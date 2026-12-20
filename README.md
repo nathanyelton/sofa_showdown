@@ -1,7 +1,7 @@
 # Sofa Showdown
 
 A living-room quiz game for up to 8 players with USB buzzer controllers (the red-button, four-colour
-kind). It runs in Google Chrome on a Mac. Players join with their buzzers, pick a name and avatar, then
+kind). It runs in Google Chrome on a Mac or Windows PC. Players join with their buzzers, pick a name and avatar, then
 play through several rounds of different types. A **Christmas theme** and a **game admin page** let you
 change the look, rounds, timers and points.
 
@@ -29,18 +29,40 @@ change the look, rounds, timers and points.
 
 ## What you need
 
-- A Mac with **Google Chrome**. Safari and Firefox can't talk to USB buzzers.
-- **Python 3** to run the small local web server. macOS usually has it already: type `python3 --version` in Terminal to check.
+- A Mac or Windows PC with **Google Chrome** (Microsoft Edge also works on Windows). Safari and Firefox can't
+  talk to USB buzzers.
+- **Python 3** to run the small local web server. macOS usually has it already: type `python3 --version` in
+  Terminal to check. On Windows, install it free from [python.org](https://www.python.org/downloads/) and tick
+  **Add python.exe to PATH** during setup.
 - Up to **two buzzer sets** (4 buzzers each, so 8 players). Wired and wireless (SLEH-00096) sets both work.
 - No buzzers? Up to 4 people can play on the Mac's keyboard instead (see [Controls](#controls)).
 
 ## Starting the game
+
+**On a Mac:**
 
 1. Plug in the buzzer receivers.
 2. Double-click **`Start Sofa Showdown.command`**. It starts a local web server and opens the game in Chrome
    at http://localhost:8765. The first time, macOS may block it: right-click it, choose **Open**, then **Open** again.
 3. Leave the Terminal window it opens running while you play. Close it to stop the server.
 4. Press **F** for full screen. This works best on a TV connected to the Mac.
+
+**On Windows:**
+
+1. Plug in the buzzer receivers. Windows sets them up by itself; no drivers are needed.
+2. Double-click **`Start Sofa Showdown.bat`**. It starts the server and opens the game in Chrome (or Edge if
+   Chrome isn't installed). The first time, Windows may show "Windows protected your PC": click **More info**,
+   then **Run anyway**.
+3. Leave the black Command Prompt window open while you play. Close it to stop the server.
+4. Press **F** for full screen.
+
+Things that can differ on Windows:
+
+- **Buzzer lights:** Windows is stricter than macOS about the message that switches the red lights on. If the
+  buzzers work but their lights don't, that's the cause; everything else still plays normally.
+- **Avatars on Windows 10:** a few newer emoji (🥸, 🐻‍❄️, 🧑‍🎄) may show as a box or as two separate pictures.
+  Windows 11 shows them all.
+- Settings, names and the admin page's line-up are saved per computer, so a Mac and a PC each keep their own.
 
 ## Players: joining, names and avatars
 
@@ -267,10 +289,12 @@ If you add a replacement buzzer, all four buzzers in that set must be paired aga
 | Problem | Fix |
 |---|---|
 | **Connect buzzers** lists nothing | Use Google Chrome, and open the game through the `.command` launcher (http://localhost:8765), not by double-clicking `index.html`. |
-| The admin button or a recent change doesn't appear | Press **Cmd+Shift+R** on the game tab. The launcher tells Chrome not to cache the game files, but a tab opened before that change may still use old ones. |
+| The admin button or a recent change doesn't appear | Press **Cmd+Shift+R** (Windows: **Ctrl+Shift+R**) on the game tab. The launcher tells Chrome not to cache the game files, but a tab opened before that change may still use old ones. |
 | Only some buzzers in a set work | Check batteries, check the buzzers aren't mixed between sets, then [re-pair the set](#buzzers-connecting-and-pairing). |
 | Not sure a buzzer is reaching the Mac | In the lobby, press **D** and press its buttons: the raw data line should change. If it doesn't, the problem is pairing or batteries, not the game. |
 | The wrong buzzer seems to be highlighted | Players join by pressing red, so it doesn't matter which set is "Set 1". |
+| Windows: "Python is needed" or the window closes at once | Install Python from python.org with **Add python.exe to PATH** ticked, then run the `.bat` again. |
+| Windows: "Port 8765 is already in use" | Another Sofa Showdown window is still open: close it and try again. |
 | No music in a music round | Check the internet connection, and the Mac's volume and 🔊 button. If Chrome says music is blocked, click anywhere on the game page once. |
 | "Could not fetch online questions" | No internet, or Open Trivia DB is busy. The game falls back to the built-in questions automatically. |
 | Want a clean start | On the admin page, click **Reset everything to defaults**. |
@@ -279,8 +303,9 @@ If you add a replacement buzzer, all four buzzers in that set must be paired aga
 
 | File | What it is |
 |---|---|
-| `Start Sofa Showdown.command` | Double-click launcher: starts the server and opens Chrome |
-| `serve.py` | Local web server, which tells Chrome not to cache the game files |
+| `Start Sofa Showdown.command` | Mac launcher: starts the server and opens Chrome |
+| `Start Sofa Showdown.bat` | Windows launcher: starts the server and opens Chrome or Edge |
+| `serve.py` | Local web server, which tells the browser not to cache the game files and opens the game on Windows |
 | `index.html` | The game page and all its styling |
 | `game.js` | Game engine: buzzers (WebHID), lights, lobby, rounds, scoring, sounds, themes |
 | `admin.html` | The game admin page |

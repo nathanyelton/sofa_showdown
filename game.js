@@ -134,11 +134,14 @@ const Input = {
     const raw = $('#raw'); if (raw) raw.textContent = 'raw: ' + Array.from(new Uint8Array(v.buffer, v.byteOffset, v.byteLength), b => b.toString(16).padStart(2, '0')).join(' ');
     if (v.byteLength < 5) return;
     const bits = v.getUint8(2) | (v.getUint8(3) << 8) | ((v.getUint8(4) & 0x0f) << 16);
-    const pressed = bits & ~(this.prevBits.get(d) || 0);
+    const prev = this.prevBits.get(d) || 0;
+    const pressed = bits & ~prev, released = prev & ~bits;
     this.prevBits.set(d, bits);
-    if (!pressed) return;
     const base = this.devices.indexOf(d) * 4;
-    for (let i = 0; i < 20; i++) if (pressed & (1 << i)) onButton(base + Math.floor(i / 5), HW_ORDER[i % 5]);
+    for (let i = 0; i < 20; i++) {
+      if (released & (1 << i)) onButtonUp(base + Math.floor(i / 5), HW_ORDER[i % 5]);
+      if (pressed & (1 << i)) onButton(base + Math.floor(i / 5), HW_ORDER[i % 5]);
+    }
   },
   setLights(slots) {   // slots: Set of slot numbers whose red light should glow
     this.devices.forEach((d, di) => {
@@ -163,7 +166,14 @@ document.addEventListener('keydown', e => {
   if (k === 'escape') { if (S.phase !== 'lobby' && confirm('Quit this game and go back to the lobby?')) toLobby(); return; }
   for (let r = 0; r < KEY_ROWS.length; r++) {
     const i = KEY_ROWS[r].indexOf(k);
-    if (i >= 0) { onButton(KEY_SLOT_BASE + r, KEY_BTNS[i]); return; }
+    if (i >= 0) { if (!e.repeat) onButton(KEY_SLOT_BASE + r, KEY_BTNS[i]); return; }   // holding is handled by onButtonUp
+  }
+});
+document.addEventListener('keyup', e => {
+  const k = e.key.toLowerCase();
+  for (let r = 0; r < KEY_ROWS.length; r++) {
+    const i = KEY_ROWS[r].indexOf(k);
+    if (i >= 0) { onButtonUp(KEY_SLOT_BASE + r, KEY_BTNS[i]); return; }
   }
 });
 document.addEventListener('pointerdown', () => Sound.init());
@@ -180,6 +190,8 @@ soundBtn.onclick = () => { Sound.on = !Sound.on; store.set('sound', Sound.on); s
 const S = {
   phase: 'lobby', next: null, canNextAt: 0,
   lobby: new Map(),     // slot -> profile {name, avatar, color}
+  naming: new Map(),    // slot -> {letter, before}: players typing their name with the buzzer
+  repeat: new Map(),    // 'slot:btn' -> timer, for hold-to-scroll
   settings: Object.assign({ source: 'builtin', difficulty: 'any',
                           theme: new Date().getMonth() === 11 ? 'christmas' : 'classic' }, store.get('settings', {})),
   players: [], bySlot: new Map(),
@@ -254,6 +266,7 @@ function loadProfile(slot) {
 }
 function lobbyButton(slot, btn) {
   let p = S.lobby.get(slot);
+  if (p && S.naming.has(slot)) return nameButton(slot, p, btn);
   if (btn === 'red') {
     if (p) { S.lobby.delete(slot); Sound.leave(); }
     else { p = loadProfile(slot); S.lobby.set(slot, p); Sound.join(); }
@@ -264,8 +277,66 @@ function lobbyButton(slot, btn) {
   if (btn === 'blue')   p.avatar = (p.avatar - 1 + AVATARS.length) % AVATARS.length;
   if (btn === 'orange') p.avatar = (p.avatar + 1) % AVATARS.length;
   if (btn === 'green')  p.color = (p.color + 1) % COLORS.length;
-  if (btn === 'yellow') p.avatar = Math.floor(Math.random() * AVATARS.length);
+  if (btn === 'yellow') return startNaming(slot, p);
   Sound.click(); store.set('p' + slot, p); updateSlot(slot);
+}
+
+// ---- Typing a name with the buzzer: a letter wheel ----
+const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' + ' -!' + '0123456789';
+const NAME_MAX = 14;
+function startNaming(slot, p) {
+  // a default "Player 3" name starts empty; a real name can be edited
+  if (/^Player \d+$/.test(p.name)) p.name = '';
+  S.naming.set(slot, { letter: 0, before: p.name });
+  Sound.join(); updateSlot(slot);
+}
+// the letter as it would be added: a capital at the start or after a space/hyphen, otherwise lowercase
+function nextChar(name, letter) {
+  const c = LETTERS[letter];
+  return (!name || /[ -]$/.test(name)) ? c : c.toLowerCase();
+}
+function nameButton(slot, p, btn) {
+  const n = S.naming.get(slot);
+  if (btn === 'blue' || btn === 'orange') {
+    const step = () => { n.letter = (n.letter + (btn === 'blue' ? -1 : 1) + LETTERS.length) % LETTERS.length; Sound.tick(); updateSlot(slot); };
+    step();
+    holdRepeat(slot, btn, step);
+    return;
+  }
+  if (btn === 'green') {
+    if (p.name.length >= NAME_MAX) { Sound.wrong(); return; }
+    const c = nextChar(p.name, n.letter);
+    if (c === ' ' && (!p.name || p.name.endsWith(' '))) { Sound.wrong(); return; }   // no leading/double spaces
+    p.name += c; Sound.lock();
+  }
+  if (btn === 'yellow') {
+    if (!p.name) { Sound.wrong(); return; }
+    p.name = p.name.slice(0, -1); Sound.leave();
+    holdRepeat(slot, btn, () => { if (p.name) { p.name = p.name.slice(0, -1); Sound.tick(); store.set('p' + slot, p); updateSlot(slot); } });
+  }
+  if (btn === 'red') {   // done
+    p.name = p.name.trim() || n.before.trim() || `Player ${[...S.lobby.keys()].indexOf(slot) + 1}`;
+    S.naming.delete(slot); stopRepeats(slot); Sound.correct();
+  }
+  store.set('p' + slot, p); updateSlot(slot);
+}
+// hold a button to keep stepping: starts after 0.4 s, then about 9 steps a second
+function holdRepeat(slot, btn, fn) {
+  const key = slot + ':' + btn;
+  clearTimeout(S.repeat.get(key));
+  const tick = () => { if (!S.naming.has(slot)) return; fn(); S.repeat.set(key, setTimeout(tick, 110)); };
+  S.repeat.set(key, setTimeout(tick, 400));
+}
+function stopRepeats(slot) {
+  for (const [k, t] of S.repeat) if (slot == null || k.startsWith(slot + ':')) { clearTimeout(t); S.repeat.delete(k); }
+}
+function onButtonUp(slot, btn) {
+  const key = slot + ':' + btn;
+  if (S.repeat.has(key)) { clearTimeout(S.repeat.get(key)); S.repeat.delete(key); }
+}
+function finishAllNaming() {   // e.g. the game starts while someone is still typing
+  for (const [slot, n] of S.naming) { const p = S.lobby.get(slot); if (p) { p.name = p.name.trim() || n.before.trim() || 'Player'; store.set('p' + slot, p); } }
+  S.naming.clear(); stopRepeats();
 }
 
 function visibleSlots() {
@@ -289,8 +360,8 @@ function showLobby() {
         <div class="help">
           On your buzzer: <span class="dot red"></span> join / leave ·
           <span class="dot blue"></span> <span class="dot orange"></span> change avatar ·
-          <span class="dot green"></span> change colour · <span class="dot yellow"></span> random avatar.
-          Click a name to type it.<br>
+          <span class="dot green"></span> change colour · <span class="dot yellow"></span> type your name
+          (or click a name to type it on the keyboard).<br>
           <span class="small">No buzzers? Keyboard players use <b>1 2 3 4 5</b>, <b>Q W E R T</b>, <b>A S D F G</b> or <b>Z X C V B</b>
           (red, blue, orange, green, yellow). Host: <b>Enter</b> = next · <b>F</b> = full screen · <b>Esc</b> = quit.</span>
         </div>
@@ -378,6 +449,12 @@ function renderSlots() {
     <div class="pcard" data-slot="${s}">
       <div class="pavatar" title="Click to join / change avatar"></div>
       <input type="text" class="pname" maxlength="14" spellcheck="false">
+      <div class="pnaming">
+        <div class="ptyped"></div>
+        <div class="wheel"><span class="wl"></span><b class="wc"></b><span class="wr"></span></div>
+        <div class="whelp"><span class="dot blue"></span><span class="dot orange"></span> letter · <span class="dot green"></span> add ·
+          <span class="dot yellow"></span> delete · <span class="dot red"></span> done</div>
+      </div>
       <div class="pjoin">Press <span class="redDot"></span> to join</div>
       <div class="plabel">${slotLabel(s)}</div>
     </div>`).join('');
@@ -398,6 +475,15 @@ function updateSlot(s) {
   card.querySelector('.pavatar').textContent = p ? AVATARS[p.avatar] : isXmas() ? '🎁' : AVATARS[(s * 5) % XMAS_AVATAR_START];
   const inp = card.querySelector('.pname');
   if (document.activeElement !== inp) inp.value = p ? p.name : '';
+  const n = p && S.naming.get(s);
+  card.classList.toggle('naming', !!n);
+  if (n) {
+    const L = LETTERS.length, show = c => c === ' ' ? '␣' : c;
+    card.querySelector('.ptyped').innerHTML = `${esc(p.name)}<span class="caret">${esc(show(nextChar(p.name, n.letter)))}</span>`;
+    card.querySelector('.wl').textContent = [-2, -1].map(o => show(LETTERS[(n.letter + o + L) % L])).join(' ');
+    card.querySelector('.wc').textContent = show(LETTERS[n.letter]);
+    card.querySelector('.wr').textContent = [1, 2].map(o => show(LETTERS[(n.letter + o) % L])).join(' ');
+  }
 }
 
 // ================= Questions =================
@@ -452,6 +538,7 @@ function markUsed(q) { const u = store.get('used', []); u.push(q); store.set('us
 
 // ================= Game flow =================
 async function startGame(keepPlayers = false) {
+  finishAllNaming();
   if (!keepPlayers) {
     if (!S.lobby.size) { toast('At least one player must press RED to join'); return; }
     S.players = [...S.lobby.entries()].sort((a, b) => a[0] - b[0]).map(([slot, p]) => ({

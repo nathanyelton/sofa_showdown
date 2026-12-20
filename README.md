@@ -54,10 +54,29 @@ On a buzzer:
 | 🔴 Red | Join, or leave if already joined |
 | 🔵 Blue / 🟠 Orange | Previous / next avatar |
 | 🟢 Green | Change colour |
-| 🟡 Yellow | Random avatar |
+| 🟡 Yellow | Type your name with the buzzer |
 
-Click a player's name on screen to type it. Names, avatars and colours are remembered for each buzzer, so
-everyone keeps their own next time. A joined player's buzzer light stays on.
+Names, avatars and colours are remembered for each buzzer, so everyone keeps their own next time.
+A joined player's buzzer light stays on.
+
+**Typing your name with the buzzer.** Press 🟡 yellow and a letter wheel appears on your card:
+
+| Button | While typing a name |
+|---|---|
+| 🔵 Blue / 🟠 Orange | Previous / next letter. Hold to scroll quickly. |
+| 🟢 Green | Add the letter |
+| 🟡 Yellow | Delete the last letter. Hold to delete more. |
+| 🔴 Red | Done |
+
+Capitals are automatic: a capital at the start of the name and after a space or hyphen, lowercase
+everywhere else. The wheel also has a space, `-`, `!` and the digits 0–9. Names can be up to 14
+characters. A default name such as "Player 3" is cleared when you start typing, and a real name is
+kept so you can edit it. Several players can type at the same time. If someone is still typing when the
+game starts, their name is saved as it stands.
+
+![Two players typing their names with the letter wheel](docs/screenshots/name-entry.png)
+
+You can also click a name on screen and type it on the Mac's keyboard.
 
 ## Game admin: rounds, timers and points
 

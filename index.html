@@ -52,7 +52,7 @@
   .panel h2 { margin: 0 0 12px; font-size: 1.3rem; display: flex; justify-content: space-between; align-items: baseline; }
   .panel h2 small { font-size: .85rem; opacity: .75; }
   .players { display: flex; flex-direction: column; min-height: 0; }
-  .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; overflow: auto; padding: 4px; }
+  .slots { display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; gap: 14px; overflow: auto; padding: 4px; }
   .pcard {
     --pc: #888; position: relative; border-radius: 18px; padding: 14px 10px 12px; text-align: center;
     background: rgba(0,0,0,.25); border: 3px dashed var(--line); transition: transform .15s, border-color .15s;
@@ -65,6 +65,21 @@
   .pcard .plabel { font-size: .75rem; opacity: .6; margin-top: 6px; }
   .pcard .pjoin { position: absolute; inset: auto 0 44px; font-size: .95rem; }
   .pcard.joined .pjoin { display: none; }
+  /* typing a name with the buzzer */
+  .pcard .pnaming { display: none; }
+  .pcard.naming .pnaming { display: block; }
+  .pcard.naming .pname, .pcard.naming .plabel { display: none; }
+  .pcard.naming { box-shadow: 0 0 0 3px var(--gold), 0 0 24px color-mix(in srgb, var(--gold) 50%, transparent); }
+  .ptyped { margin-top: 6px; min-height: 1.6em; font-size: 1.25rem; background: rgba(0,0,0,.35); border-radius: 10px; padding: .2em .4em;
+            white-space: nowrap; overflow: hidden; }
+  .ptyped .caret { color: var(--gold); border-bottom: 3px solid var(--gold); animation: blink 1s steps(1) infinite; }
+  .wheel { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 8px; font-size: 1.05rem; }
+  .wheel span { opacity: .45; letter-spacing: .25em; min-width: 3em; }
+  .wheel .wl { text-align: right; } .wheel .wr { text-align: left; }
+  .wheel .wc { font-size: 1.9rem; color: #222; background: var(--gold); border-radius: 10px; min-width: 1.5em; padding: 0 .15em; line-height: 1.35; }
+  .whelp { font-size: .72rem; opacity: .8; margin-top: 8px; line-height: 1.5; }
+  .whelp .dot { width: .75em; height: .75em; }
+  @keyframes blink { 50% { opacity: .25; } }
   .redDot { display: inline-block; width: .9em; height: .9em; border-radius: 50%; background: var(--red); vertical-align: -.1em; box-shadow: 0 0 8px var(--red); }
   .help { font-size: .9rem; opacity: .8; margin-top: 12px; line-height: 1.6; }
   .dot { display: inline-block; width: .85em; height: .85em; border-radius: 50%; vertical-align: -.08em; }

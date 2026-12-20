@@ -1,0 +1,241 @@
+# Sofa Showdown
+
+A living-room quiz game for up to 8 players with USB buzzer controllers (the red-button, four-colour
+kind). It runs in Google Chrome on a Mac. Players join with their buzzers, pick a name and avatar, then
+play through several rounds of different types. A **Christmas theme** and a **game admin page** let you
+change the look, rounds, timers and points.
+
+![The lobby, with six players joined on two buzzer sets](docs/screenshots/lobby.png)
+
+---
+
+## Contents
+
+1. [What you need](#what-you-need)
+2. [Starting the game](#starting-the-game)
+3. [Players: joining, names and avatars](#players-joining-names-and-avatars)
+4. [Game admin: rounds, timers and points](#game-admin-rounds-timers-and-points)
+5. [Playing a game](#playing-a-game)
+6. [Round types](#round-types)
+7. [Christmas theme](#christmas-theme)
+8. [Questions](#questions)
+9. [Controls](#controls)
+10. [Buzzers: connecting and pairing](#buzzers-connecting-and-pairing)
+11. [Troubleshooting](#troubleshooting)
+12. [Files](#files)
+
+---
+
+## What you need
+
+- A Mac with **Google Chrome**. Safari and Firefox can't talk to USB buzzers.
+- **Python 3** to run the small local web server. macOS usually has it already: type `python3 --version` in Terminal to check.
+- Up to **two buzzer sets** (4 buzzers each, so 8 players). Wired and wireless (SLEH-00096) sets both work.
+- No buzzers? Up to 4 people can play on the Mac's keyboard instead (see [Controls](#controls)).
+
+## Starting the game
+
+1. Plug in the buzzer receivers.
+2. Double-click **`Start Sofa Showdown.command`**. It starts a local web server and opens the game in Chrome
+   at http://localhost:8765. The first time, macOS may block it: right-click it, choose **Open**, then **Open** again.
+3. Leave the Terminal window it opens running while you play. Close it to stop the server.
+4. Press **F** for full screen. This works best on a TV connected to the Mac.
+
+## Players: joining, names and avatars
+
+Click **🔌 Connect buzzers** in the lobby and choose the *Buzz* device. Do this **once for each set**:
+click the button again for the second set. Chrome remembers the sets, so next time they connect by themselves.
+When a set connects, all four of its red lights **blink three times**.
+
+On a buzzer:
+
+| Button | In the lobby |
+|---|---|
+| 🔴 Red | Join, or leave if already joined |
+| 🔵 Blue / 🟠 Orange | Previous / next avatar |
+| 🟢 Green | Change colour |
+| 🟡 Yellow | Random avatar |
+
+Click a player's name on screen to type it. Names, avatars and colours are remembered for each buzzer, so
+everyone keeps their own next time. A joined player's buzzer light stays on.
+
+## Game admin: rounds, timers and points
+
+Click **⚙️ Rounds, timers & points…** in the lobby, or open http://localhost:8765/admin.html.
+Everything saves as you type, and an open lobby updates by itself.
+
+![The admin page: round line-up at the top, timers and points per round type below](docs/screenshots/admin.png)
+
+**Round line-up.** Decide which rounds to play, in what order:
+- Pick a **preset** as a starting point: Quick (3 rounds), Standard (4), Party (5) or Marathon (6).
+- Each row has a **round type**, a number of **questions** (1–50) and an optional **custom title**,
+  for example "Family Buzz-Off". Rounds of the same type can appear more than once.
+- **↑ / ↓** reorder rounds, **✕** removes one, and **＋ Add round** adds one at the end.
+- The **max time** column and the summary give the longest each round and the whole game can take.
+
+**Round types: timers and points.** Each round type has its own settings, which apply to every round of that type:
+- Every timer: answer time, buzz-in and answer windows, betting time, and how long the answer stays on screen.
+- Points: points for right answers, penalties for wrong ones, and the four bets in High Stakes.
+- A **gold dot** marks a setting changed from the default. **Reset to defaults** sets that type back.
+- **Players will see** shows the rules text players will get on the round's intro screen.
+- **Reset everything to defaults** at the bottom resets both the line-up and all round types.
+
+Changes made during a game apply from the **next round**. The current round keeps its settings.
+
+> Settings are stored in Chrome on this Mac. Open the admin page and the game in the same Chrome so they
+> share them.
+
+## Playing a game
+
+Click **Start game ▶**, or press Enter. Each round begins with an intro screen explaining its rules.
+Anyone presses **red** (or the host presses Enter) to begin.
+
+![A round intro screen](docs/screenshots/round-intro.png)
+
+Answer with the button whose colour matches the answer. From top to bottom on the buzzer, they are
+**blue, orange, green, yellow**. Answers lock in on the first press. A ✔ shows who has answered, and the
+buzzer lights show who still needs to.
+
+| Answering | The answer reveal |
+|---|---|
+| ![Question screen with four coloured answers](docs/screenshots/question.png) | ![Reveal: correct answer highlighted, avatars beside the answers they picked, points awarded](docs/screenshots/reveal.png) |
+
+Some rounds play differently:
+
+| Hit the Red: first to buzz answers | High Stakes: bet before you see the question |
+|---|---|
+| ![Buzz-in round: Sophie buzzed first, a wrong answer is crossed out](docs/screenshots/buzz-in.png) | ![Betting screen showing the category and four bets](docs/screenshots/wager.png) |
+
+After each round there's a scoreboard, and after the last round a podium with confetti. On the final screen,
+the winner's buzzer flashes. **Play again** keeps the same players. **Change players / settings** goes back
+to the lobby.
+
+| Scores after a round | The winner |
+|---|---|
+| ![Scoreboard with animated bars](docs/screenshots/scoreboard.png) | ![Final podium](docs/screenshots/final.png) |
+
+## Round types
+
+The rules are listed with their **default** settings. You can change every number on the [admin page](#game-admin-rounds-timers-and-points).
+
+| Round | Christmas name | How it works | Default timers | Default points |
+|---|---|---|---|---|
+| 🔥 **Warm-Up** | 🥧 Mince Pie Warm-Up | Everyone answers every question | 15 s to answer | +500 if right |
+| ⚡ **Quick Draw** | 🦌 Reindeer Rush | Everyone answers; faster right answers score more | 12 s to answer | up to +1000, at least +100 |
+| 🔴 **Hit the Red** | 🔴 Red Nose Dash | First to press red answers; a wrong answer locks you out of that question | 15 s to buzz in, 6 s to answer | +500 right, −250 wrong |
+| 💰 **High Stakes** | 🎁 Santa's Sack | See the category, bet with a colour, then answer | 10 s to bet, 15 s to answer | win or lose your bet: 250 / 500 / 750 / 1000 (no bet = 250) |
+| 🌩️ **Lightning Finale** | 🛷 Sleigh Ride Finale | Rapid fire with a short clock | 7 s to answer | +250 right, −250 wrong |
+
+The answer stays on screen for 4.5 s after each question (2.8 s in the Lightning Finale). Scores never go
+below zero.
+
+## Christmas theme
+
+In the lobby, choose **Theme → 🎄 Christmas**. It's switched on automatically in December. You get:
+
+- snow, fairy lights and a red-and-green look
+- festive round names (see the table above)
+- Christmas avatars: 🎅 🤶 🦌 ⛄ 🧝 🎄 🍪 🎁 …
+- sleigh bells and chimes, with a *Jingle Bells* fanfare on the scoreboard and final screen
+- snowflakes and presents instead of confetti
+
+| Christmas lobby | Christmas question |
+|---|---|
+| ![Christmas lobby with fairy lights and snow](docs/screenshots/xmas-lobby.png) | ![Christmas question screen](docs/screenshots/xmas-question.png) |
+
+## Questions
+
+Choose the source under **Questions from** in the lobby:
+
+| Source | What it is |
+|---|---|
+| 🎄 **Christmas pack** | 46 festive questions (`christmas-questions.js`), topped up with general ones if a game needs more |
+| 🎄 **Christmas + general** | Both packs mixed together |
+| **General pack** | 112 family questions (`questions.js`) |
+| **Online (Open Trivia DB)** | 50 random questions from the free [Open Trivia DB](https://opentdb.com), with a choice of difficulty (needs internet) |
+| **General + online** | Both mixed |
+| **My own pack** | A `.json` file you load with **📂 Load pack** |
+
+Questions you've already played are kept aside, so new games use unseen ones first.
+
+**Writing your own pack.** Make a `.json` file in either of these formats (both can be mixed):
+
+```json
+[
+  { "category": "Our Family", "question": "Who burnt the toast at Christmas?",
+    "correct": "Dad", "wrong": ["Mum", "Grandma", "The dog"] },
+  ["Movies", "Which film has a shark called Bruce?", "Finding Nemo", "Jaws 2", "Shark Tale", "Moana"]
+]
+```
+
+Each question needs one correct answer and at least three wrong ones. The answers are shuffled during play.
+You can also add questions straight into `questions.js` or `christmas-questions.js` in the array format.
+
+## Controls
+
+**Host (Mac keyboard)**
+
+| Key | Action |
+|---|---|
+| Enter / Space | Start the game, skip to the next screen, or end the timer early |
+| F | Full screen |
+| Esc | Quit to the lobby (asks first) |
+| D | In the lobby: show raw buzzer data (for troubleshooting) |
+
+The 🔊 and ⤢ buttons in the bottom-right corner turn sound on and off and toggle full screen.
+
+**Keyboard players** (when you don't have enough buzzers):
+
+| Player | Red | Blue | Orange | Green | Yellow |
+|---|---|---|---|---|---|
+| Keyboard 1 | `1` | `2` | `3` | `4` | `5` |
+| Keyboard 2 | `Q` | `W` | `E` | `R` | `T` |
+| Keyboard 3 | `A` | `S` | `D` | `F` | `G` |
+| Keyboard 4 | `Z` | `X` | `C` | `V` | `B` |
+
+Keyboard players can join alongside both buzzer sets.
+
+## Buzzers: connecting and pairing
+
+- Each **wireless** set has its own USB receiver, which handles its four buzzers. For 8 players you need
+  both receivers plugged in. Buzzers belong to their own receiver, so **keep each set's buzzers together**.
+- **Check a buzzer is paired:** press any button on it. The receiver's light should flash.
+- **Low batteries:** a buzzer's red button flashes rapidly, then switches off.
+
+**Re-pairing a wireless set (SLEH-00096)**, for example if only some of a set's buzzers respond:
+
+1. Unplug the *other* set's receiver, so buzzers can't pair with the wrong one. Keep the buzzers within about 2 m.
+2. On **each** buzzer, hold the **POWER/LOCK** switch for 4 seconds until its blue light stays on.
+3. Hold the **BIND** button on the side of the receiver. Its light comes on solid blue.
+4. The receiver's light blinks once for each buzzer that connects.
+5. Test each buzzer: a button press should flash both the buzzer's and the receiver's lights.
+
+If you add a replacement buzzer, all four buzzers in that set must be paired again.
+
+*These steps come from copies of Sony's Wireless Buzz! Buzzers manual on third-party manual websites.*
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| **Connect buzzers** lists nothing | Use Google Chrome, and open the game through the `.command` launcher (http://localhost:8765), not by double-clicking `index.html`. |
+| The admin button or a recent change doesn't appear | Press **Cmd+Shift+R** on the game tab. The launcher tells Chrome not to cache the game files, but a tab opened before that change may still use old ones. |
+| Only some buzzers in a set work | Check batteries, check the buzzers aren't mixed between sets, then [re-pair the set](#buzzers-connecting-and-pairing). |
+| Not sure a buzzer is reaching the Mac | In the lobby, press **D** and press its buttons: the raw data line should change. If it doesn't, the problem is pairing or batteries, not the game. |
+| The wrong buzzer seems to be highlighted | Players join by pressing red, so it doesn't matter which set is "Set 1". |
+| "Could not fetch online questions" | No internet, or Open Trivia DB is busy. The game falls back to the built-in questions automatically. |
+| Want a clean start | On the admin page, click **Reset everything to defaults**. |
+
+## Files
+
+| File | What it is |
+|---|---|
+| `Start Sofa Showdown.command` | Double-click launcher: starts the server and opens Chrome |
+| `serve.py` | Local web server, which tells Chrome not to cache the game files |
+| `index.html` | The game page and all its styling |
+| `game.js` | Game engine: buzzers (WebHID), lights, lobby, rounds, scoring, sounds, themes |
+| `admin.html` | The game admin page |
+| `config.js` | Round types, default timers and points, presets and the round line-up (shared by the game and admin page) |
+| `questions.js` | General question pack |
+| `christmas-questions.js` | Christmas question pack |
+| `docs/screenshots/` | Images used in this README |

@@ -1,0 +1,142 @@
+'use strict';
+/* Shared game configuration: round types, their timers/points, and the game plan (round line-up).
+   Used by the game (index.html) and the admin page (admin.html). Saved in this browser's localStorage. */
+window.SofaConfig = (() => {
+  const KEY_TYPES = 'sofa_roundCfg', KEY_PLAN = 'sofa_plan';
+
+  // Every editable setting of a round type. kind: 'sec' (seconds), 'pts' (points) or 'bets' (4 amounts).
+  const TYPES = {
+    classic: {
+      name: 'Warm-Up', icon: '🔥', xname: 'Mince Pie Warm-Up', xicon: '🥧',
+      about: 'Everyone answers every question. A fixed score for each right answer.',
+      fields: {
+        time:   { kind: 'sec', label: 'Answer time', def: 15, min: 3, max: 120 },
+        points: { kind: 'pts', label: 'Points for a right answer', def: 500 },
+        reveal: { kind: 'sec', label: 'Show the answer for', def: 4.5, min: 1, max: 30, step: 0.5 },
+      },
+    },
+    fastest: {
+      name: 'Quick Draw', icon: '⚡', xname: 'Reindeer Rush', xicon: '🦌',
+      about: 'Everyone answers. The faster a right answer, the more it scores.',
+      fields: {
+        time:      { kind: 'sec', label: 'Answer time', def: 12, min: 3, max: 120 },
+        maxPoints: { kind: 'pts', label: 'Points for an instant right answer', def: 1000 },
+        minPoints: { kind: 'pts', label: 'Points for a last-second right answer', def: 100 },
+        reveal:    { kind: 'sec', label: 'Show the answer for', def: 4.5, min: 1, max: 30, step: 0.5 },
+      },
+    },
+    buzzin: {
+      name: 'Hit the Red', icon: '🔴', xname: 'Red Nose Dash', xicon: '🔴',
+      about: 'First to press RED gets to answer. Wrong answers are locked out of that question.',
+      fields: {
+        time:       { kind: 'sec', label: 'Time for someone to buzz in', def: 15, min: 3, max: 120 },
+        answerTime: { kind: 'sec', label: 'Time to answer after buzzing', def: 6, min: 2, max: 60 },
+        points:     { kind: 'pts', label: 'Points for a right answer', def: 500 },
+        penalty:    { kind: 'pts', label: 'Points lost for a wrong answer', def: 250 },
+        reveal:     { kind: 'sec', label: 'Show the answer for', def: 4.5, min: 1, max: 30, step: 0.5 },
+      },
+    },
+    wager: {
+      name: 'High Stakes', icon: '💰', xname: 'Santa’s Sack', xicon: '🎁',
+      about: 'Players see the category, bet, then answer. Right wins the bet, wrong loses it.',
+      fields: {
+        wagerTime: { kind: 'sec', label: 'Betting time', def: 10, min: 3, max: 60 },
+        time:      { kind: 'sec', label: 'Answer time', def: 15, min: 3, max: 120 },
+        bets:      { kind: 'bets', label: 'Bets (blue, orange, green, yellow)', def: [250, 500, 750, 1000] },
+        reveal:    { kind: 'sec', label: 'Show the answer for', def: 4.5, min: 1, max: 30, step: 0.5 },
+      },
+    },
+    lightning: {
+      name: 'Lightning Finale', icon: '🌩️', xname: 'Sleigh Ride Finale', xicon: '🛷',
+      about: 'Rapid fire with a short clock. Wrong answers cost points.',
+      fields: {
+        time:    { kind: 'sec', label: 'Answer time', def: 7, min: 2, max: 60 },
+        points:  { kind: 'pts', label: 'Points for a right answer', def: 250 },
+        penalty: { kind: 'pts', label: 'Points lost for a wrong answer', def: 250 },
+        reveal:  { kind: 'sec', label: 'Show the answer for', def: 2.8, min: 1, max: 30, step: 0.5 },
+      },
+    },
+  };
+
+  const PRESETS = {
+    quick:    { label: 'Quick (3 rounds)',    plan: [['classic', 4], ['fastest', 4], ['lightning', 6]] },
+    standard: { label: 'Standard (4 rounds)', plan: [['classic', 5], ['fastest', 5], ['buzzin', 5], ['lightning', 8]] },
+    party:    { label: 'Party (5 rounds)',    plan: [['classic', 5], ['fastest', 5], ['buzzin', 5], ['wager', 5], ['lightning', 8]] },
+    marathon: { label: 'Marathon (6 rounds)', plan: [['classic', 6], ['fastest', 6], ['buzzin', 6], ['wager', 5], ['fastest', 6], ['lightning', 10]] },
+  };
+
+  const read = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+  function clean(type, key, v) {
+    const f = TYPES[type].fields[key];
+    if (f.kind === 'bets') {
+      const arr = Array.isArray(v) ? v : String(v).split(/[ ,;]+/);
+      const nums = arr.map(Number).filter(n => Number.isFinite(n) && n >= 0).map(Math.round);
+      return nums.length === 4 ? nums : f.def.slice();
+    }
+    let n = Number(v);
+    if (!Number.isFinite(n)) return f.def;
+    if (f.kind === 'pts') return Math.max(0, Math.min(100000, Math.round(n)));
+    return Math.max(f.min, Math.min(f.max, Math.round(n * 2) / 2));   // seconds, to the nearest half second
+  }
+
+  /** Settings for one round type: defaults merged with anything the admin saved. */
+  function get(type) {
+    const saved = (read(KEY_TYPES, {}) || {})[type] || {};
+    const out = {};
+    for (const [k, f] of Object.entries(TYPES[type].fields)) out[k] = k in saved ? clean(type, k, saved[k]) : (Array.isArray(f.def) ? f.def.slice() : f.def);
+    return out;
+  }
+  function set(type, key, value) {
+    const all = read(KEY_TYPES, {}) || {};
+    all[type] = Object.assign({}, all[type], { [key]: clean(type, key, value) });
+    write(KEY_TYPES, all);
+  }
+  function resetType(type) { const all = read(KEY_TYPES, {}) || {}; delete all[type]; write(KEY_TYPES, all); }
+
+  /** The round line-up: [{type, count, name}] */
+  function plan() {
+    const p = read(KEY_PLAN, null);
+    const ok = Array.isArray(p) && p.length && p.every(r => r && TYPES[r.type]);
+    return ok ? p.map(r => ({ type: r.type, count: Math.max(1, Math.min(50, Math.round(+r.count) || 5)), name: String(r.name || '').slice(0, 40) }))
+              : fromPreset('standard');
+  }
+  function setPlan(p) { write(KEY_PLAN, p); }
+  function fromPreset(key) { return PRESETS[key].plan.map(([type, count]) => ({ type, count, name: '' })); }
+  function resetAll() { localStorage.removeItem(KEY_TYPES); localStorage.removeItem(KEY_PLAN); }
+
+  /** How a round looks on screen (custom name > theme name > default name). */
+  function look(round, xmas) {
+    const t = TYPES[round.type];
+    return { name: round.name || (xmas ? t.xname : t.name), icon: xmas ? t.xicon : t.icon };
+  }
+
+  /** Player-facing rules text for the round intro screen, built from the live settings. */
+  function desc(type, c, xmas) {
+    const s = n => `${n} second${n === 1 ? '' : 's'}`;
+    switch (type) {
+      case 'classic':
+        return `Everyone answers with a coloured button. <b>${c.points} points</b> for every correct answer. ${s(c.time)} per question.`;
+      case 'fastest':
+        return `Answer fast! Points drop as the clock runs: up to <b>${c.maxPoints}</b> for an instant right answer, at least <b>${c.minPoints}</b>. ${s(c.time)} per question.`;
+      case 'buzzin':
+        return `${xmas ? 'Bop your <b>RED</b> nose button' : 'Slam your <b>RED</b> button'} first, then answer within ${s(c.answerTime)}. Right: <b>+${c.points}</b>. Wrong: <b>−${c.penalty}</b> and you’re out of that question.`;
+      case 'wager': {
+        const cols = ['blue', 'orange', 'green', 'yellow'];
+        return `You’ll see the category first. Bet with ${c.bets.map((b, i) => `<span class="dot ${cols[i]}"></span> ${b}`).join(' · ')}. Right wins your bet, wrong loses it. (No bet = ${c.bets[0]})`;
+      }
+      case 'lightning':
+        return `Rapid fire! Only ${s(c.time)} per question. Right <b>+${c.points}</b>, wrong <b>−${c.penalty}</b>. Anything can happen!`;
+    }
+    return '';
+  }
+
+  /** Longest a question of this type can take, in seconds (for the admin's time estimate). */
+  function maxSeconds(type) {
+    const c = get(type);
+    return (c.wagerTime || 0) + c.time + (c.answerTime ? c.answerTime * 2 : 0) + c.reveal + 1;
+  }
+
+  return { TYPES, PRESETS, get, set, resetType, plan, setPlan, fromPreset, resetAll, look, desc, maxSeconds };
+})();

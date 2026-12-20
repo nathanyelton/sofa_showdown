@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofa Showdown · Game Admin</title>
+<style>
+  :root { --blue: #2f7bff; --orange: #ff8a1f; --green: #2fd15d; --yellow: #ffd21f; --red: #ff2b3d; --gold: #ffcc33;
+          --card: rgba(255,255,255,.07); --line: rgba(255,255,255,.16); }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; color: #fff; font-family: "Avenir Next", system-ui, sans-serif;
+         background: radial-gradient(ellipse at 50% -10%, #4a1fa0 0%, #2a0d55 40%, #140630 100%) fixed; }
+  body.xmas { background: radial-gradient(ellipse at 50% -10%, #2a8a57 0%, #11523a 35%, #0a2238 100%) fixed; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 14px 28px;
+           background: rgba(10,4,30,.75); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  body.xmas header { background: rgba(4,20,24,.75); }
+  header h1 { margin: 0; font-size: 1.35rem; font-family: "Arial Rounded MT Bold", system-ui; }
+  header h1 span { color: var(--gold); }
+  header .grow { flex: 1; }
+  #saved { font-size: .9rem; color: var(--green); opacity: 0; transition: opacity .3s; }
+  #saved.show { opacity: 1; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 28px 60px; display: flex; flex-direction: column; gap: 26px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; }
+  h2 { margin: 0 0 4px; font-family: "Arial Rounded MT Bold", system-ui; font-size: 1.3rem; }
+  .sub { margin: 0 0 16px; opacity: .75; font-size: .95rem; }
+  button, a.btn { font: inherit; cursor: pointer; border: 0; border-radius: 10px; padding: .5em .9em; color: #fff; text-decoration: none;
+                  background: linear-gradient(#7a3cff, #5a1fd6); box-shadow: 0 3px 0 #3a0f99; display: inline-block; }
+  body.xmas button, body.xmas a.btn { background: linear-gradient(#2fa866, #1b7a45); box-shadow: 0 3px 0 #0e4a29; }
+  button:active, a.btn:active { transform: translateY(2px); box-shadow: none; }
+  button.ghost { background: rgba(255,255,255,.08); box-shadow: none; border: 1px solid var(--line); }
+  button.icon { padding: .35em .6em; background: rgba(255,255,255,.08); box-shadow: none; border: 1px solid var(--line); }
+  button.danger { background: rgba(255,43,61,.18) !important; border: 1px solid rgba(255,43,61,.5); box-shadow: none !important; }
+  button:disabled { opacity: .3; cursor: default; }
+  a.btn.play { background: linear-gradient(#ff4d5e, #d81b2c); box-shadow: 0 3px 0 #8a0d18; }
+  input, select { font: inherit; color: #fff; background: rgba(0,0,0,.35); border: 1px solid var(--line); border-radius: 8px; padding: .4em .55em; }
+  input[type=number] { width: 6.2em; text-align: right; }
+  input:focus, select:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .presets span { opacity: .75; margin-right: 4px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; opacity: .65; padding: 0 8px 8px; }
+  td { padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: middle; }
+  td.num { width: 2.5em; font-size: 1.1rem; opacity: .7; }
+  td.moves { white-space: nowrap; text-align: right; }
+  td .name { width: 100%; min-width: 12em; }
+  .rowtime { font-size: .85rem; opacity: .7; white-space: nowrap; }
+  .addrow { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  .summary { margin-left: auto; font-size: .95rem; opacity: .9; }
+  .summary b { color: var(--gold); }
+
+  .types { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .tcard { background: rgba(0,0,0,.25); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .tcard h3 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 1.15rem; }
+  .tcard h3 .ic { font-size: 1.6rem; }
+  .tcard h3 small { font-weight: 400; opacity: .6; font-size: .8rem; }
+  .tcard .about { font-size: .88rem; opacity: .75; margin: 0; }
+  .field { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .95rem; }
+  .field .unit { opacity: .6; font-size: .85rem; width: 2.4em; }
+  .field .ctl { display: flex; align-items: center; gap: 6px; }
+  .field.changed label::after { content: " •"; color: var(--gold); }
+  .field[data-k=bets] { flex-direction: column; align-items: stretch; gap: 6px; }
+  .bets { display: flex; gap: 6px; }
+  .field[data-k=bets] .ctl, .bets { width: 100%; }
+  .bets input { flex: 1; min-width: 0; width: auto; }
+  .bets input { border-width: 2px; }
+  .bets input:nth-child(1) { border-color: var(--blue); } .bets input:nth-child(2) { border-color: var(--orange); }
+  .bets input:nth-child(3) { border-color: var(--green); } .bets input:nth-child(4) { border-color: var(--yellow); }
+  .preview { font-size: .88rem; background: rgba(255,255,255,.06); border-radius: 10px; padding: 10px 12px; line-height: 1.45; }
+  .preview::before { content: "Players will see: "; opacity: .6; }
+  .dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; vertical-align: -.05em; }
+  .dot.blue { background: var(--blue);} .dot.orange { background: var(--orange);} .dot.green { background: var(--green);} .dot.yellow { background: var(--yellow);}
+  .tfoot { display: flex; justify-content: flex-end; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; opacity: .85; font-size: .9rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sofa Showdown <span>· Game Admin</span></h1>
+  <span id="saved">✓ Saved</span>
+  <div class="grow"></div>
+  <a class="btn play" href="index.html" target="sofa-game">▶ Open the game</a>
+</header>
+
+<main>
+  <section>
+    <h2>Round line-up</h2>
+    <p class="sub">Choose which rounds to play, in what order, and how many questions each has. Changes save straight away,
+      and an open game lobby updates by itself.</p>
+    <div class="presets" id="presets"><span>Start from:</span></div>
+    <table>
+      <thead><tr><th>#</th><th>Round type</th><th>Questions</th><th>Custom title <span style="text-transform:none">(optional)</span></th><th>Max time</th><th></th></tr></thead>
+      <tbody id="planBody"></tbody>
+    </table>
+    <div class="addrow">
+      <select id="addType"></select>
+      <button id="addBtn">＋ Add round</button>
+      <div class="summary" id="summary"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Round types: timers &amp; points</h2>
+    <p class="sub">These apply to every round of that type. A gold dot marks a setting changed from the default.
+      Changes take effect from the next round of a game already in progress.</p>
+    <div class="types" id="types"></div>
+  </section>
+
+  <div class="foot">
+    <span>Settings are stored in this browser on this Mac, so open the admin page and the game in the same Chrome.</span>
+    <button class="danger" id="resetAll">Reset everything to defaults</button>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script>
+'use strict';
+const C = window.SofaConfig;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const xmas = () => { try { return (JSON.parse(localStorage.getItem('sofa_settings')) || {}).theme === 'christmas'; } catch { return false; } };
+const typeLabel = t => { const l = C.look({ type: t }, xmas()); return `${l.icon} ${l.name}`; };
+const fmtTime = s => s >= 60 ? `${Math.floor(s / 60)} min ${Math.round(s % 60) ? Math.round(s % 60) + ' s' : ''}`.trim() : `${Math.round(s)} s`;
+
+let savedTimer;
+function saved() { const el = $('#saved'); el.classList.add('show'); clearTimeout(savedTimer); savedTimer = setTimeout(() => el.classList.remove('show'), 1200); }
+
+// ---------------- Round line-up ----------------
+let plan = C.plan();
+function savePlan() { C.setPlan(plan); saved(); renderSummary(); }
+
+function renderPlan() {
+  $('#planBody').innerHTML = plan.map((r, i) => `
+    <tr data-i="${i}">
+      <td class="num">${i + 1}</td>
+      <td><select class="type">${Object.keys(C.TYPES).map(t => `<option value="${t}" ${t === r.type ? 'selected' : ''}>${esc(typeLabel(t))}</option>`).join('')}</select></td>
+      <td><input class="count" type="number" min="1" max="50" value="${r.count}"></td>
+      <td><input class="name" type="text" maxlength="40" value="${esc(r.name)}" placeholder="${esc(C.look(r, xmas()).name)}"></td>
+      <td class="rowtime"></td>
+      <td class="moves">
+        <button class="icon up" title="Move up" ${i === 0 ? 'disabled' : ''}>↑</button>
+        <button class="icon down" title="Move down" ${i === plan.length - 1 ? 'disabled' : ''}>↓</button>
+        <button class="icon danger del" title="Remove round" ${plan.length === 1 ? 'disabled' : ''}>✕</button>
+      </td>
+    </tr>`).join('');
+  $('#planBody').querySelectorAll('tr').forEach(tr => {
+    const i = +tr.dataset.i;
+    tr.querySelector('.type').onchange = e => { plan[i].type = e.target.value; savePlan(); renderPlan(); };
+    tr.querySelector('.count').oninput = e => { const n = Math.round(+e.target.value); if (n >= 1 && n <= 50) { plan[i].count = n; savePlan(); } };
+    tr.querySelector('.count').onchange = e => { e.target.value = plan[i].count; };
+    tr.querySelector('.name').oninput = e => { plan[i].name = e.target.value; savePlan(); };
+    tr.querySelector('.up').onclick = () => { [plan[i - 1], plan[i]] = [plan[i], plan[i - 1]]; savePlan(); renderPlan(); };
+    tr.querySelector('.down').onclick = () => { [plan[i + 1], plan[i]] = [plan[i], plan[i + 1]]; savePlan(); renderPlan(); };
+    tr.querySelector('.del').onclick = () => { plan.splice(i, 1); savePlan(); renderPlan(); };
+  });
+  renderSummary();
+}
+function renderSummary() {
+  let total = 0, secs = 0;
+  plan.forEach((r, i) => {
+    const s = r.count * C.maxSeconds(r.type);
+    total += r.count; secs += s + 20;   // + round intro & scoreboard
+    const cell = document.querySelector(`tr[data-i="${i}"] .rowtime`); if (cell) cell.textContent = '≤ ' + fmtTime(s);
+  });
+  $('#summary').innerHTML = `<b>${plan.length}</b> rounds · <b>${total}</b> questions · at most about <b>${Math.ceil(secs / 60)} min</b>`;
+}
+
+$('#addType').innerHTML = Object.keys(C.TYPES).map(t => `<option value="${t}">${esc(typeLabel(t))}</option>`).join('');
+$('#addBtn').onclick = () => { plan.push({ type: $('#addType').value, count: 5, name: '' }); savePlan(); renderPlan(); };
+for (const [k, p] of Object.entries(C.PRESETS)) {
+  const b = document.createElement('button'); b.className = 'ghost'; b.textContent = p.label;
+  b.onclick = () => { if (confirm(`Replace the current line-up with “${p.label}”?`)) { plan = C.fromPreset(k); savePlan(); renderPlan(); } };
+  $('#presets').appendChild(b);
+}
+
+// ---------------- Round types ----------------
+function renderTypes() {
+  $('#types').innerHTML = Object.entries(C.TYPES).map(([t, T]) => {
+    const l = C.look({ type: t }, xmas());
+    return `
+    <div class="tcard" data-t="${t}">
+      <h3><span class="ic">${l.icon}</span> ${esc(l.name)} ${xmas() ? `<small>(${esc(T.name)})</small>` : ''}</h3>
+      <p class="about">${esc(T.about)}</p>
+      ${Object.entries(T.fields).map(([k, f]) => `
+        <div class="field" data-k="${k}">
+          <label for="f-${t}-${k}">${esc(f.label)}</label>
+          <div class="ctl">${f.kind === 'bets'
+            ? `<div class="bets">${[0, 1, 2, 3].map(j => `<input type="number" min="0" step="50" data-j="${j}" aria-label="Bet ${j + 1}">`).join('')}</div>`
+            : `<input id="f-${t}-${k}" type="number" ${f.kind === 'sec' ? `min="${f.min}" max="${f.max}" step="${f.step || 1}"` : 'min="0" step="50"'}>
+               <span class="unit">${f.kind === 'sec' ? 'sec' : 'pts'}</span>`}
+          </div>
+        </div>`).join('')}
+      <div class="preview"></div>
+      <div class="tfoot"><button class="ghost reset">Reset to defaults</button></div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('.tcard').forEach(card => {
+    const t = card.dataset.t;
+    fillType(card);
+    card.querySelectorAll('.field').forEach(fe => {
+      const k = fe.dataset.k, f = C.TYPES[t].fields[k];
+      const inputs = [...fe.querySelectorAll('input')];
+      const commit = () => {
+        const v = f.kind === 'bets' ? inputs.map(i => i.value) : inputs[0].value;
+        C.set(t, k, v); saved(); fillType(card, k); renderSummary();
+      };
+      inputs.forEach(inp => { inp.onchange = commit; inp.onkeydown = e => { if (e.key === 'Enter') inp.blur(); }; });
+    });
+    card.querySelector('.reset').onclick = () => { C.resetType(t); saved(); fillType(card); renderSummary(); };
+  });
+}
+// put the stored (cleaned) values back into the inputs: shows clamping, e.g. 0 s becomes the minimum
+function fillType(card, onlyKey) {
+  const t = card.dataset.t, c = C.get(t), T = C.TYPES[t];
+  card.querySelectorAll('.field').forEach(fe => {
+    const k = fe.dataset.k, f = T.fields[k];
+    if (!onlyKey || onlyKey === k) {
+      if (f.kind === 'bets') fe.querySelectorAll('input').forEach((inp, j) => inp.value = c[k][j]);
+      else fe.querySelector('input').value = c[k];
+    }
+    fe.classList.toggle('changed', JSON.stringify(c[k]) !== JSON.stringify(f.def));
+  });
+  card.querySelector('.preview').innerHTML = C.desc(t, c, xmas());
+}
+
+$('#resetAll').onclick = () => {
+  if (!confirm('Reset the round line-up and every timer and points setting to the defaults?')) return;
+  C.resetAll(); plan = C.plan(); renderPlan(); renderTypes(); saved();
+};
+
+// keep in step if settings change in another tab (e.g. the theme is switched in the game lobby)
+addEventListener('storage', e => {
+  if (!['sofa_plan', 'sofa_roundCfg', 'sofa_settings'].includes(e.key)) return;
+  if (e.key === 'sofa_plan') plan = C.plan();
+  applyTheme(); renderPlan(); renderTypes();
+});
+function applyTheme() { document.body.classList.toggle('xmas', xmas()); }
+applyTheme(); renderPlan(); renderTypes();
+</script>
+</body>
+</html>

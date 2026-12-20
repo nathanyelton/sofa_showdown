@@ -184,7 +184,7 @@ function toggleFullscreen() {
 $('#fsBtn').onclick = toggleFullscreen;
 const soundBtn = $('#soundBtn');
 soundBtn.textContent = Sound.on ? '🔊' : '🔇';
-soundBtn.onclick = () => { Sound.on = !Sound.on; store.set('sound', Sound.on); soundBtn.textContent = Sound.on ? '🔊' : '🔇'; };
+soundBtn.onclick = () => { Sound.on = !Sound.on; store.set('sound', Sound.on); soundBtn.textContent = Sound.on ? '🔊' : '🔇'; Music.mute(!Sound.on); };
 
 // ================= State =================
 const S = {
@@ -198,6 +198,7 @@ const S = {
   rounds: [], roundIdx: -1, round: null, qIdx: 0, pool: [],
   q: null, answers: new Map(), delta: new Map(), wagers: new Map(), locked: new Set(), buzzer: null, answerTimer: null,
   blink: null,
+  songQueue: [], musicNext: null, musicOffline: false, musicWarned: false, qToken: null,
 };
 
 function onButton(slot, btn) {
@@ -536,6 +537,125 @@ async function buildPool(needed) {
 }
 function markUsed(q) { const u = store.get('used', []); u.push(q); store.set('used', u.slice(-3000)); }
 
+// ================= Music rounds (30-second previews from Apple's iTunes Search API) =================
+const Music = {
+  el: null, VOL: 0.85,
+  play(audio) {
+    this.stop(true);
+    this.el = audio; audio.volume = Sound.on ? this.VOL : 0; audio.currentTime = 0;
+    audio.play().catch(e => { console.warn(e); toast('Music is blocked: click anywhere on the page once, then it will play'); });
+  },
+  stop(now = false) {
+    const a = this.el; if (!a) return; this.el = null;
+    if (now) { a.pause(); return; }
+    const v0 = a.volume, t0 = performance.now();
+    const step = () => { const k = (performance.now() - t0) / 700; if (k >= 1) { a.pause(); return; } a.volume = v0 * (1 - k); requestAnimationFrame(step); };
+    step();
+  },
+  mute(m) { if (this.el) this.el.volume = m ? 0 : this.VOL; },
+};
+const isMusicRound = () => !!S.round && Cfg.isMusic(S.round.type);
+const songObjs = (arr, x) => { const l = (arr || []).map(([t, a, y]) => ({ t, a, y, x })); l.forEach(z => z.list = l); return l; };
+function buildSongQueue() {
+  const used = new Set(store.get('usedSongs', []));
+  const order = l => {
+    const fresh = shuffle(l.filter(z => !used.has(z.t + '|' + z.a))), stale = shuffle(l.filter(z => used.has(z.t + '|' + z.a)));
+    if (fresh.length < 10) store.set('usedSongs', []);
+    return fresh.concat(stale);
+  };
+  const gen = order(songObjs(window.MUSIC_SONGS, false));
+  return isXmas() ? order(songObjs(window.CHRISTMAS_SONGS, true)).concat(gen) : gen;
+}
+const markSongUsed = z => { const u = store.get('usedSongs', []); u.push(z.t + '|' + z.a); store.set('usedSongs', u.slice(-500)); };
+
+const normTxt = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/\(.*?\)|\[.*?\]/g, ' ').replace(/&/g, ' and ').replace(/\b(the|feat|ft)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+const compact = t => normTxt(t).replace(/ /g, '');
+const NOT_ORIGINAL = /\b(live|karaoke|remix|instrumental|cover|tribute|acoustic|demo|version|sped up|slowed|re-?recorded|medley)\b/i;
+function sameArtist(ours, theirs) {
+  const a = compact(ours), b = compact(theirs);
+  if (!a || !b) return false;
+  if (a.includes(b) || b.includes(a)) return true;
+  const longest = normTxt(ours).split(' ').sort((x, y) => y.length - x.length)[0] || '';
+  return longest.length >= 4 && normTxt(theirs).split(' ').includes(longest);
+}
+function sameTitle(ours, theirs) {
+  const a = compact(ours), b = compact(theirs);
+  return !!a && !!b && (b.startsWith(a) || (a.startsWith(b) && b.length >= 4));
+}
+/** Find a preview clip for a song. Picks the original recording: right artist + title, nearest release year, no live/remix/karaoke. */
+async function findPreview(song) {
+  const region = ((navigator.language || 'en-US').split('-')[1] || 'US').toUpperCase();
+  const term = (song.a.split(/ & | and /)[0] + ' ' + song.t).replace(/[()[\]!?.,']/g, ' ');
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000);
+  let res;
+  try {
+    res = await fetch(`https://itunes.apple.com/search?media=music&entity=song&limit=25&country=${region}&term=${encodeURIComponent(term)}`, { signal: ctl.signal });
+  } finally { clearTimeout(timer); }
+  if (!res.ok) return null;
+  const { results = [] } = await res.json();
+  const ok = results.filter(r => r.previewUrl && sameArtist(song.a, r.artistName) && sameTitle(song.t, r.trackName));
+  if (!ok.length) return null;
+  const score = r => Math.abs((parseInt(r.releaseDate) || 3000) - song.y) + (NOT_ORIGINAL.test(r.trackName + ' ' + r.collectionName) ? 40 : 0);
+  ok.sort((p, q) => score(p) - score(q));
+  const best = ok[0];
+  return { url: best.previewUrl, art: (best.artworkUrl100 || '').replace('100x100bb', '400x400bb') };
+}
+/** Next playable song, with its clip already loading. null if offline or nothing found. */
+async function nextTrack() {
+  for (let tries = 0; tries < 6 && !S.musicOffline; tries++) {
+    if (!S.songQueue.length) S.songQueue = buildSongQueue();
+    const song = S.songQueue.shift(); if (!song) return null;
+    try {
+      const hit = await findPreview(song);
+      if (hit) { const audio = new Audio(); audio.preload = 'auto'; audio.src = hit.url; return { song, audio, art: hit.art }; }
+    } catch (e) { console.warn('Music lookup failed', e); S.musicOffline = true; }
+  }
+  return null;
+}
+const decadeLabel = d => d + 's';
+function musicQuestion(type, tr) {
+  const z = tr.song, list = z.list, dec = Math.floor(z.y / 10) * 10;
+  let text, options, correct;
+  if (type === 'decade') {
+    const decs = list.map(x => Math.floor(x.y / 10) * 10), lo = Math.min(...decs), hi = Math.max(...decs, lo + 30);
+    const start = Math.max(lo, Math.min(dec - 10 * Math.floor(Math.random() * 4), hi - 30));
+    options = [0, 1, 2, 3].map(i => decadeLabel(start + 10 * i));   // in time order, not shuffled
+    correct = decadeLabel(dec);
+    text = 'Which decade is this song from?';
+  } else {
+    const key = type === 'artist' ? 'a' : 't';
+    const pick = pool => shuffle([...new Set(pool.map(x => x[key]))].filter(v => v !== z[key]));
+    let wrong = pick(list.filter(x => Math.abs(x.y - z.y) <= 15)).slice(0, 3);   // similar era = harder
+    if (wrong.length < 3) wrong = wrong.concat(pick(list).filter(v => !wrong.includes(v))).slice(0, 3);
+    options = shuffle([z[key], ...wrong]);
+    correct = z[key];
+    text = type === 'artist' ? 'Who sings this song?' : 'What is this song called?';
+  }
+  return { text, cat: z.x ? '🎵 Christmas Hits' : '🎵 Music', options, correctIdx: options.indexOf(correct), music: { ...z, art: tr.art } };
+}
+async function startMusicQuestion() {
+  const token = S.qToken = {};
+  S.phase = 'loading'; updateLights();
+  const slow = setTimeout(() => { if (S.qToken === token && S.phase === 'loading') app.innerHTML = '<div class="loading">🎵 Cueing up the next song…</div>'; }, 400);
+  const tr = await (S.musicNext || nextTrack());
+  S.musicNext = null; clearTimeout(slow);
+  if (S.qToken !== token || S.phase !== 'loading') return;   // the game moved on meanwhile (e.g. back to the lobby)
+  if (!tr) {   // no internet or no clips found: play an ordinary question instead
+    if (!S.musicWarned) { S.musicWarned = true; toast(S.musicOffline ? 'Can’t reach Apple Music for song clips (no internet?), so this round uses normal questions' : 'Couldn’t find a song clip, so here’s a normal question'); }
+    if (!S.pool.length) return showRoundEnd();
+    const raw = S.pool.shift(); markUsed(raw.q);
+    const options = shuffle([raw.correct, ...raw.wrong]);
+    S.q = { text: raw.q, cat: raw.cat, options, correctIdx: options.indexOf(raw.correct) };
+    return startAsk();
+  }
+  markSongUsed(tr.song);
+  S.q = musicQuestion(S.round.type, tr);
+  if (S.qIdx + 1 < S.round.count) S.musicNext = nextTrack();   // get the next clip loading while this one plays
+  startAsk();
+  Music.play(tr.audio);
+}
+
 // ================= Game flow =================
 async function startGame(keepPlayers = false) {
   finishAllNaming();
@@ -548,6 +668,7 @@ async function startGame(keepPlayers = false) {
   S.players.forEach(p => { p.score = 0; p.roundStart = 0; });
   S.bySlot = new Map(S.players.map(p => [p.slot, p]));
   S.rounds = Cfg.plan();
+  S.songQueue = []; S.musicNext = null; S.musicOffline = false; S.musicWarned = false;
   S.phase = 'loading'; S.next = null; updateLights();
   app.innerHTML = '<div class="loading">🎲 Shuffling the questions…</div>';
   S.pool = await buildPool(S.rounds.reduce((a, r) => a + r.count, 0));
@@ -564,6 +685,7 @@ function nextRound() {
   S.players.forEach(p => p.roundStart = p.score);
   const r = Object.assign(roundLook(S.round), { desc: Cfg.desc(S.round.type, S.round.cfg, isXmas()) });
   S.phase = 'intro'; S.canNextAt = performance.now() + 1500; S.next = nextQuestion;
+  if (Cfg.isMusic(S.round.type) && !S.musicNext) S.musicNext = nextTrack();   // fetch the first clip during the intro
   S.delta = new Map();
   app.innerHTML = `
     <div class="center">
@@ -578,13 +700,15 @@ function nextRound() {
 }
 
 function nextQuestion() {
-  clearLater(); Timer.stop(); clearTimeout(S.answerTimer);
-  if (S.qIdx >= S.round.count || !S.pool.length) return showRoundEnd();
+  clearLater(); Timer.stop(); clearTimeout(S.answerTimer); Music.stop();
+  const music = isMusicRound();
+  if (S.qIdx >= S.round.count || (!music && !S.pool.length)) return showRoundEnd();
+  S.answers = new Map(); S.delta = new Map(); S.wagers = new Map(); S.locked = new Set(); S.buzzer = null;
+  S.next = null;
+  if (music) return startMusicQuestion();
   const raw = S.pool.shift(); markUsed(raw.q);
   const options = shuffle([raw.correct, ...raw.wrong]);
   S.q = { text: raw.q, cat: raw.cat, options, correctIdx: options.indexOf(raw.correct) };
-  S.answers = new Map(); S.delta = new Map(); S.wagers = new Map(); S.locked = new Set(); S.buzzer = null;
-  S.next = null;
   if (S.round.type === 'wager') startWager();
   else if (S.round.type === 'buzzin') startBuzz();
   else startAsk();
@@ -620,6 +744,7 @@ function endQuestion() {
     else if (t === 'fastest') d = ok ? Math.max(c.minPoints, Math.round(c.maxPoints * a.remaining / total / 10) * 10) : 0;
     else if (t === 'wager') { const bet = S.wagers.get(p.slot) || c.bets[0]; d = ok ? bet : -bet; }
     else if (t === 'lightning') d = ok ? c.points : (a ? -c.penalty : 0);
+    else if (Cfg.isMusic(t)) d = ok ? c.points + Math.round(c.speedBonus * a.remaining / total / 10) * 10 : 0;
     applyDelta(p, d);
   }
   anyRight ? Sound.correct() : Sound.timeup();
@@ -711,7 +836,7 @@ function endBuzzQuestion(someoneRight = false) {
 }
 
 function showRoundEnd() {
-  clearLater(); Timer.stop();
+  clearLater(); Timer.stop(); Music.stop();
   S.phase = 'roundEnd'; S.canNextAt = performance.now() + 2500;
   const last = S.roundIdx >= S.rounds.length - 1 || !S.pool.length;
   S.next = nextRound;
@@ -775,7 +900,7 @@ function confetti() {
   }
 }
 function toLobby() {
-  clearLater(); Timer.stop(); clearTimeout(S.answerTimer); clearInterval(S.blink);
+  clearLater(); Timer.stop(); clearTimeout(S.answerTimer); clearInterval(S.blink); Music.stop(true); S.musicNext = null;
   S.players = []; S.bySlot = new Map();
   showLobby();
 }
@@ -792,7 +917,7 @@ function renderQuestion() {
     <div class="game">
       ${topbarHTML()}
       <div class="timer"><div id="tbar" class="tbar" ${rev ? 'style="width:0"' : ''}></div><div id="tnum" class="tnum"></div></div>
-      <div class="qtext">${esc(S.q.text)}</div>
+      <div class="qtext ${S.q.music ? 'mq' : ''}">${S.q.music ? musicHTML(rev) : esc(S.q.text)}</div>
       <div id="banner" class="banner">${bannerHTML()}</div>
       <div class="answers">${S.q.options.map((o, i) => `
         <div class="ans ${ANSWER_COLORS[i]} ${rev ? (i === S.q.correctIdx ? 'correct' : 'dim') : ''}" style="${rev ? 'animation:none' : ''}">
@@ -802,6 +927,12 @@ function renderQuestion() {
       <div id="strip" class="strip">${stripHTML()}</div>
     </div>`;
   if (S.round.type === 'buzzin') S.locked.forEach(s => { const a = S.answers.get(s); if (a && a.choice >= 0 && !rev) document.querySelectorAll('.ans')[a.choice]?.classList.add('struck'); });
+}
+function musicHTML(rev) {
+  const m = S.q.music;
+  if (!rev) return `<div class="eq">${'<i></i>'.repeat(9)}</div><div class="mprompt">${esc(S.q.text)}</div>`;
+  return `${m.art ? `<img class="mart" src="${esc(m.art)}" alt="">` : '<div class="mart">🎵</div>'}
+    <div class="minfo"><div class="mtitle">${esc(m.t)}</div><div class="martist">${esc(m.a)} · ${m.y}</div></div>`;
 }
 function pickersHTML(i) {
   return S.players.filter(p => S.answers.get(p.slot)?.choice === i)
@@ -826,6 +957,15 @@ function bannerHTML() {
   return '';
 }
 function stripHTML() {
+  if (S.phase === 'buzzAnswer' && S.bySlot.has(S.buzzer)) {
+    const p = S.bySlot.get(S.buzzer);
+    return `<div class="spot" style="--pc:${p.color}">
+      <div class="spav">${p.avatar}</div>
+      <div class="spmid"><div class="spname">${esc(p.name)}</div><div class="spscore">${p.score}</div></div>
+      <div class="spav">${p.avatar}</div>
+      <div class="spclock" style="animation-duration:${S.round.cfg.answerTime}s"></div>
+    </div>`;
+  }
   return S.players.map(p => {
     let cls = '', badge = '';
     const a = S.answers.get(p.slot);

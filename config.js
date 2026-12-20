@@ -56,12 +56,43 @@ window.SofaConfig = (() => {
         reveal:  { kind: 'sec', label: 'Show the answer for', def: 2.8, min: 1, max: 30, step: 0.5 },
       },
     },
+    decade: {
+      name: 'Decade Detective', icon: '📻', xname: 'Christmas Time Machine', xicon: '🕰️', music: true,
+      about: 'A hit song plays. Which decade is it from? Needs internet for the song clips.',
+      fields: {
+        time:       { kind: 'sec', label: 'Answer time (the clip is 30 s)', def: 20, min: 5, max: 30 },
+        points:     { kind: 'pts', label: 'Points for a right answer', def: 500 },
+        speedBonus: { kind: 'pts', label: 'Extra for an instant answer (shrinks as the clock runs)', def: 250 },
+        reveal:     { kind: 'sec', label: 'Show the answer for', def: 6, min: 1, max: 30, step: 0.5 },
+      },
+    },
+    artist: {
+      name: 'Who Sings It?', icon: '🎤', xname: 'Who Sings This Christmas?', xicon: '🎤', music: true,
+      about: 'A song plays. Pick who sings it. Needs internet for the song clips.',
+      fields: {
+        time:       { kind: 'sec', label: 'Answer time (the clip is 30 s)', def: 20, min: 5, max: 30 },
+        points:     { kind: 'pts', label: 'Points for a right answer', def: 500 },
+        speedBonus: { kind: 'pts', label: 'Extra for an instant answer (shrinks as the clock runs)', def: 250 },
+        reveal:     { kind: 'sec', label: 'Show the answer for', def: 6, min: 1, max: 30, step: 0.5 },
+      },
+    },
+    songname: {
+      name: 'Song Spotter', icon: '🎧', xname: 'Jingle Spotter', xicon: '🔔', music: true,
+      about: 'A song plays. Pick its title. Needs internet for the song clips.',
+      fields: {
+        time:       { kind: 'sec', label: 'Answer time (the clip is 30 s)', def: 20, min: 5, max: 30 },
+        points:     { kind: 'pts', label: 'Points for a right answer', def: 500 },
+        speedBonus: { kind: 'pts', label: 'Extra for an instant answer (shrinks as the clock runs)', def: 250 },
+        reveal:     { kind: 'sec', label: 'Show the answer for', def: 6, min: 1, max: 30, step: 0.5 },
+      },
+    },
   };
 
   const PRESETS = {
     quick:    { label: 'Quick (3 rounds)',    plan: [['classic', 4], ['fastest', 4], ['lightning', 6]] },
     standard: { label: 'Standard (4 rounds)', plan: [['classic', 5], ['fastest', 5], ['buzzin', 5], ['lightning', 8]] },
     party:    { label: 'Party (5 rounds)',    plan: [['classic', 5], ['fastest', 5], ['buzzin', 5], ['wager', 5], ['lightning', 8]] },
+    music:    { label: 'Music Night (5 rounds)', plan: [['classic', 5], ['decade', 5], ['artist', 5], ['songname', 5], ['lightning', 8]] },
     marathon: { label: 'Marathon (6 rounds)', plan: [['classic', 6], ['fastest', 6], ['buzzin', 6], ['wager', 5], ['fastest', 6], ['lightning', 10]] },
   };
 
@@ -126,6 +157,10 @@ window.SofaConfig = (() => {
         const cols = ['blue', 'orange', 'green', 'yellow'];
         return `You’ll see the category first. Bet with ${c.bets.map((b, i) => `<span class="dot ${cols[i]}"></span> ${b}`).join(' · ')}. Right wins your bet, wrong loses it. (No bet = ${c.bets[0]})`;
       }
+      case 'decade': case 'artist': case 'songname': {
+        const ask = { decade: 'Which <b>decade</b> is it from?', artist: '<b>Who sings it?</b>', songname: 'What’s the <b>song called</b>?' }[type];
+        return `🎵 ${xmas ? 'A Christmas hit' : 'A hit song'} plays. ${ask} <b>${c.points} points</b>, plus up to <b>${c.speedBonus}</b> more for a fast answer. ${s(c.time)} per song.`;
+      }
       case 'lightning':
         return `Rapid fire! Only ${s(c.time)} per question. Right <b>+${c.points}</b>, wrong <b>−${c.penalty}</b>. Anything can happen!`;
     }
@@ -138,5 +173,7 @@ window.SofaConfig = (() => {
     return (c.wagerTime || 0) + c.time + (c.answerTime ? c.answerTime * 2 : 0) + c.reveal + 1;
   }
 
-  return { TYPES, PRESETS, get, set, resetType, plan, setPlan, fromPreset, resetAll, look, desc, maxSeconds };
+  const isMusic = type => !!(TYPES[type] && TYPES[type].music);
+
+  return { TYPES, PRESETS, isMusic, get, set, resetType, plan, setPlan, fromPreset, resetAll, look, desc, maxSeconds };
 })();

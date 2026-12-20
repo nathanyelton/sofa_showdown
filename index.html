@@ -108,6 +108,16 @@
     background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); border: 2px solid var(--line); border-radius: 26px;
     min-height: 16vh; display: flex; align-items: center; justify-content: center; animation: drop .45s cubic-bezier(.2,1.4,.4,1);
   }
+  .qtext.mq { gap: 2.5vw; }
+  .eq { display: flex; align-items: flex-end; gap: .5vw; height: 10vh; }
+  .eq i { width: 1.1vw; min-width: 8px; border-radius: 6px; background: linear-gradient(0deg, var(--gold), #ff6bcb); animation: eq 1s ease-in-out infinite alternate; }
+  .eq i:nth-child(2n) { animation-duration: .7s; } .eq i:nth-child(3n) { animation-duration: 1.3s; } .eq i:nth-child(4n+1) { animation-delay: -.4s; }
+  @keyframes eq { from { height: 15%; } to { height: 100%; } }
+  .mprompt { text-align: left; }
+  .mart { width: 15vh; height: 15vh; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.5); object-fit: cover; display: grid; place-items: center; font-size: 8vh; background: rgba(0,0,0,.3); animation: pop .4s; }
+  .minfo { text-align: left; min-width: 0; }
+  .mtitle { font-weight: 800; }
+  .martist { font-size: .55em; color: var(--gold); }
   .banner { text-align: center; font-size: clamp(1.1rem, 2.2vw, 1.9rem); min-height: 1.4em; color: var(--gold); }
   .banner .who { display: inline-flex; gap: .4em; align-items: center; background: rgba(0,0,0,.35); padding: .1em .8em; border-radius: 99px; border: 2px solid var(--pc); animation: pulse .6s infinite alternate; }
   .answers { display: flex; flex-direction: column; gap: 1.2vh; flex: 1; min-height: 0; }
@@ -139,6 +149,20 @@
   .pchip.locked { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 30%, rgba(0,0,0,.35)); }
   .pchip.buzzing { border-color: var(--red); transform: scale(1.12); box-shadow: 0 0 25px var(--red); }
   .pchip.out { opacity: .35; }
+  .spot {
+    position: relative; overflow: hidden; width: 100%; display: flex; align-items: center; justify-content: space-between;
+    gap: 2vw; padding: .8vh 3vw; border-radius: 20px; border: 4px solid var(--pc);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 55%, #000), color-mix(in srgb, var(--pc) 25%, #000) 50%, color-mix(in srgb, var(--pc) 55%, #000));
+    box-shadow: 0 0 30px var(--pc); animation: pop .3s;
+  }
+  .spav { font-size: clamp(2.8rem, 6vw, 5.5rem); line-height: 1; animation: spbounce .6s ease-in-out infinite alternate; }
+  .spot .spav + .spmid + .spav { animation-delay: .3s; }
+  .spmid { flex: 1; min-width: 0; text-align: center; }
+  .spname { font-size: clamp(2rem, 5vw, 4.5rem); font-weight: 800; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 3px 10px rgba(0,0,0,.5); }
+  .spscore { font-size: clamp(1rem, 1.8vw, 1.6rem); color: var(--gold); }
+  .spclock { position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: var(--red); transform-origin: left; animation: spclock linear forwards; }
+  @keyframes spclock { to { transform: scaleX(0); } }
+  @keyframes spbounce { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-8%) rotate(6deg); } }
   .pchip.right { border-color: var(--green); box-shadow: 0 0 18px var(--green); }
   .pchip.wrong { border-color: #555; opacity: .7; }
   .cdelta { position: absolute; left: 50%; top: -1.4em; transform: translateX(-50%); font-size: 1.1rem; animation: rise 1.2s ease-out both; }
@@ -228,6 +252,7 @@
   </div>
   <script src="questions.js"></script>
   <script src="christmas-questions.js"></script>
+  <script src="music-songs.js"></script>
   <script src="config.js"></script>
   <script src="game.js"></script>
 </body>

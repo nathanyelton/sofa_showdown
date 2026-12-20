@@ -17,12 +17,13 @@ change the look, rounds, timers and points.
 4. [Game admin: rounds, timers and points](#game-admin-rounds-timers-and-points)
 5. [Playing a game](#playing-a-game)
 6. [Round types](#round-types)
-7. [Christmas theme](#christmas-theme)
-8. [Questions](#questions)
-9. [Controls](#controls)
-10. [Buzzers: connecting and pairing](#buzzers-connecting-and-pairing)
-11. [Troubleshooting](#troubleshooting)
-12. [Files](#files)
+7. [Music rounds](#music-rounds)
+8. [Christmas theme](#christmas-theme)
+9. [Questions](#questions)
+10. [Controls](#controls)
+11. [Buzzers: connecting and pairing](#buzzers-connecting-and-pairing)
+12. [Troubleshooting](#troubleshooting)
+13. [Files](#files)
 
 ---
 
@@ -86,7 +87,7 @@ Everything saves as you type, and an open lobby updates by itself.
 ![The admin page: round line-up at the top, timers and points per round type below](docs/screenshots/admin.png)
 
 **Round line-up.** Decide which rounds to play, in what order:
-- Pick a **preset** as a starting point: Quick (3 rounds), Standard (4), Party (5) or Marathon (6).
+- Pick a **preset** as a starting point: Quick (3 rounds), Standard (4), Party (5), Music Night (5, with three music rounds) or Marathon (6).
 - Each row has a **round type**, a number of **questions** (1–50) and an optional **custom title**,
   for example "Family Buzz-Off". Rounds of the same type can appear more than once.
 - **↑ / ↓** reorder rounds, **✕** removes one, and **＋ Add round** adds one at the end.
@@ -144,9 +145,37 @@ The rules are listed with their **default** settings. You can change every numbe
 | 🔴 **Hit the Red** | 🔴 Red Nose Dash | First to press red answers; a wrong answer locks you out of that question | 15 s to buzz in, 6 s to answer | +500 right, −250 wrong |
 | 💰 **High Stakes** | 🎁 Santa's Sack | See the category, bet with a colour, then answer | 10 s to bet, 15 s to answer | win or lose your bet: 250 / 500 / 750 / 1000 (no bet = 250) |
 | 🌩️ **Lightning Finale** | 🛷 Sleigh Ride Finale | Rapid fire with a short clock | 7 s to answer | +250 right, −250 wrong |
+| 📻 **Decade Detective** | 🕰️ Christmas Time Machine | A song plays; pick the decade it came out | 20 s to answer | +500 right, up to +250 more for speed |
+| 🎤 **Who Sings It?** | 🎤 Who Sings This Christmas? | A song plays; pick the artist | 20 s to answer | +500 right, up to +250 more for speed |
+| 🎧 **Song Spotter** | 🔔 Jingle Spotter | A song plays; pick the title | 20 s to answer | +500 right, up to +250 more for speed |
 
-The answer stays on screen for 4.5 s after each question (2.8 s in the Lightning Finale). Scores never go
+The answer stays on screen for 4.5 s after each question (2.8 s in the Lightning Finale, 6 s in music rounds). Scores never go
 below zero.
+
+## Music rounds
+
+The three music rounds play a **30-second clip** of a hit song while everyone answers. The music keeps going
+while the answer is shown, with the album cover, the title, the artist and the year.
+
+| A song playing | The answer |
+|---|---|
+| ![Decade Detective question with the music bars](docs/screenshots/music-question.png) | ![Answer screen with the album cover, title, artist and year](docs/screenshots/music-reveal.png) |
+
+- **Songs:** about 110 well-known hits from the 1950s to the 2020s, and about 40 Christmas hits from the 1940s
+  on. They're listed in `music-songs.js` with the year each song first came out. With the Christmas theme
+  on, the Christmas songs come first.
+- **Decade Detective** always offers four decades in a row, in time order, one of them right. **Who Sings
+  It?** and **Song Spotter** take their wrong answers from songs of a similar era, so they're not too easy.
+- **Clips come from Apple's free iTunes preview service**, so music rounds **need internet**. No Apple
+  account or Apple Music subscription is needed. The game picks the original recording, not a live
+  version, remix or cover.
+- **No internet?** The round carries on with normal quiz questions, and a message says why.
+- Songs a household has heard recently are saved for later games, as with questions.
+- **Volume:** use the Mac's volume. The 🔊 button mutes the music along with the sound effects.
+
+**Adding songs:** add lines to `music-songs.js` in the form `['Title', 'Artist', year],`. Use the year the
+song was first released, because that's the answer in Decade Detective. If Apple has no clip for a song,
+the game skips it.
 
 ## Christmas theme
 
@@ -242,6 +271,7 @@ If you add a replacement buzzer, all four buzzers in that set must be paired aga
 | Only some buzzers in a set work | Check batteries, check the buzzers aren't mixed between sets, then [re-pair the set](#buzzers-connecting-and-pairing). |
 | Not sure a buzzer is reaching the Mac | In the lobby, press **D** and press its buttons: the raw data line should change. If it doesn't, the problem is pairing or batteries, not the game. |
 | The wrong buzzer seems to be highlighted | Players join by pressing red, so it doesn't matter which set is "Set 1". |
+| No music in a music round | Check the internet connection, and the Mac's volume and 🔊 button. If Chrome says music is blocked, click anywhere on the game page once. |
 | "Could not fetch online questions" | No internet, or Open Trivia DB is busy. The game falls back to the built-in questions automatically. |
 | Want a clean start | On the admin page, click **Reset everything to defaults**. |
 
@@ -257,4 +287,5 @@ If you add a replacement buzzer, all four buzzers in that set must be paired aga
 | `config.js` | Round types, default timers and points, presets and the round line-up (shared by the game and admin page) |
 | `questions.js` | General question pack |
 | `christmas-questions.js` | Christmas question pack |
+| `music-songs.js` | Songs for the music rounds (title, artist, year) |
 | `docs/screenshots/` | Images used in this README |

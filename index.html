@@ -211,6 +211,77 @@
   .corner button { padding: .35em .7em; font-size: .85rem; }
 
 
+  /* ---------- Studio set (both themes; Christmas recolours it below) ---------- */
+  #studio { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  #app { z-index: 1; }
+  body:not(.xmas) { background: radial-gradient(ellipse 90% 70% at 50% 0%, #3b2aa8 0%, #1b1466 38%, #0b0a2e 72%, #05051a 100%); }
+  body:not(.xmas)::before { display: none; }
+  /* LED video wall behind the set, with a slow wash of colour */
+  #studio .wall { position: absolute; left: 0; right: 0; top: 0; height: 72vh;
+    background: radial-gradient(circle, rgba(170,180,255,.55) 1.1px, transparent 1.8px) 0 0 / 13px 13px;
+    -webkit-mask: linear-gradient(#000 10%, transparent); mask: linear-gradient(#000 10%, transparent); opacity: .5; }
+  #studio .wash { position: absolute; left: -50%; right: -50%; top: 0; height: 72vh; opacity: .35; mix-blend-mode: screen;
+    background: linear-gradient(90deg, #ff2bd6, #2bd9ff, #7a5cff, #ff2bd6, #2bd9ff);
+    -webkit-mask: linear-gradient(#000, transparent 85%); mask: linear-gradient(#000, transparent 85%);
+    animation: wash 24s linear infinite alternate; }
+  @keyframes wash { to { transform: translateX(33%); } }
+  /* moving spotlights */
+  #studio .beam { position: absolute; top: -12vh; width: 26vw; height: 135vh; transform-origin: 50% 0; mix-blend-mode: screen; opacity: .32;
+    clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); filter: blur(10px); will-change: transform;
+    background: linear-gradient(to bottom, var(--bc), transparent 80%); }
+  #studio .b1 { --bc: #7fe7ff; left: 2vw;  animation: sweepL 11s ease-in-out infinite alternate; }
+  #studio .b2 { --bc: #ff8bea; right: 2vw; animation: sweepR 13s ease-in-out infinite alternate; }
+  #studio .b3 { --bc: #fff0b3; left: 37vw; opacity: .18; animation: sweepC 17s ease-in-out infinite alternate; }
+  @keyframes sweepL { from { transform: rotate(-32deg); } to { transform: rotate(12deg); } }
+  @keyframes sweepR { from { transform: rotate(30deg); } to { transform: rotate(-14deg); } }
+  @keyframes sweepC { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+  /* glowing stage floor */
+  #studio .floor { position: absolute; left: -30%; right: -30%; bottom: 0; height: 30vh; transform: perspective(30vh) rotateX(58deg); transform-origin: 50% 100%;
+    background:
+      radial-gradient(ellipse 50% 90% at 50% 100%, rgba(110,140,255,.55), transparent 70%),
+      repeating-linear-gradient(90deg, rgba(130,170,255,.35) 0 2px, transparent 2px 6vw),
+      repeating-linear-gradient(0deg, rgba(130,170,255,.3) 0 2px, transparent 2px 5vh),
+      linear-gradient(#141a5a, #070a26);
+    -webkit-mask: linear-gradient(transparent, #000 35%); mask: linear-gradient(transparent, #000 35%); }
+  #studio .edge { position: absolute; left: 0; right: 0; bottom: 14vh; height: 2px; opacity: .6;
+    background: linear-gradient(90deg, transparent, #9fb4ff 20%, #fff 50%, #9fb4ff 80%, transparent); box-shadow: 0 0 18px 3px rgba(130,160,255,.6); }
+
+  /* marquee bulbs around the big signs: a frame of bulbs, gently glowing */
+  .bulbs { position: relative; }
+  body .bulbs::before {
+    content: ""; position: absolute; inset: -20px; border-radius: 38px; padding: 20px; pointer-events: none;
+    background: radial-gradient(circle, #fffdf0 0 2.2px, #ffcf3a 3.4px, rgba(255,190,40,.35) 5px, transparent 7px) 0 0 / 20px 20px space;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: bulbs 1.6s ease-in-out infinite alternate;
+  }
+  @keyframes bulbs { from { filter: brightness(.75); } to { filter: brightness(1.25) drop-shadow(0 0 4px #ffcf3a); } }
+  body .qtext {
+    background: linear-gradient(180deg, rgba(48,40,140,.92), rgba(16,14,58,.94)); border: 3px solid #ffcc33;
+    box-shadow: 0 0 0 7px #120e38, 0 0 50px rgba(255,204,51,.22), inset 0 2px 0 rgba(255,255,255,.25), inset 0 -20px 40px rgba(0,0,0,.35);
+    margin: 14px 18px 4px;
+  }
+  body .logo h1 { display: inline-block; padding: .18em .5em .22em; }
+  body .logo h1.bulbs::before { inset: -6px; border-radius: 28px; padding: 18px; }
+  body .rtitle.bulbs { padding: .15em .6em; }
+  body .rtitle.bulbs::before { inset: -4px; border-radius: 30px; }
+  /* glossy answer bars */
+  body .ans {
+    background: linear-gradient(180deg, rgba(255,255,255,.13), rgba(10,10,40,.55) 52%, rgba(10,10,40,.75));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 0 16px color-mix(in srgb, var(--c) 30%, transparent);
+  }
+  /* contestant podiums */
+  body .pchip {
+    background: linear-gradient(180deg, #34328a, #15134a 60%, #0c0b30);
+    border: 2px solid color-mix(in srgb, var(--pc) 55%, #000); border-top: 6px solid var(--pc); border-radius: 12px 12px 6px 6px;
+    box-shadow: 0 10px 18px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.25), 0 -4px 14px color-mix(in srgb, var(--pc) 35%, transparent);
+  }
+  body .pchip.locked { background: linear-gradient(180deg, color-mix(in srgb, var(--pc) 55%, #15134a), #0c0b30); }
+  body .pchip.right { border-color: var(--green); border-top-color: var(--green); }
+  body .pchip.buzzing { border-color: var(--red); border-top-color: var(--red); }
+  body .panel { background: linear-gradient(180deg, rgba(60,52,170,.35), rgba(12,10,45,.6)); border-color: rgba(160,170,255,.22); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  body .ricon { filter: drop-shadow(0 0 28px rgba(255,255,255,.35)); }
+
   /* ---------- Christmas theme ---------- */
   #snow { position: fixed; inset: 0; pointer-events: none; z-index: 3; display: none; }
   #lights { position: fixed; top: 0; left: 0; right: 0; height: 28px; pointer-events: none; z-index: 4; display: none; }
@@ -218,8 +289,50 @@
   #lights i { position: absolute; top: 10px; width: 10px; height: 15px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: var(--b); box-shadow: 0 0 12px 3px var(--b); animation: twinkle 1.6s infinite alternate; }
   @keyframes twinkle { 0%, 40% { opacity: 1; } 100% { opacity: .25; box-shadow: none; } }
   body.xmas #snow, body.xmas #lights { display: block; }
-  body.xmas { background: radial-gradient(ellipse at 50% -10%, #2a8a57 0%, #11523a 32%, #0a2238 75%, #061426 100%); }
-  body.xmas::before { opacity: .08; }
+  body.xmas::before { display: none; }
+  /* the studio set, dressed for Christmas */
+  body.xmas { background: radial-gradient(ellipse 90% 70% at 50% 0%, #1f7a4d 0%, #0f4a33 38%, #0a2238 72%, #050f1c 100%); }
+  body.xmas #studio .wall { background: radial-gradient(circle, rgba(255,226,160,.75) 1.1px, transparent 1.9px) 0 0 / 13px 13px; opacity: .45; }
+  body.xmas #studio .wash { background: linear-gradient(90deg, #ff2b3d, #ffcc33, #22c55e, #ff2b3d, #ffcc33); opacity: .3; }
+  body.xmas #studio .b1 { --bc: #ffe7a3; }
+  body.xmas #studio .b2 { --bc: #bfe9ff; }
+  body.xmas #studio .b3 { --bc: #ff9b9b; }
+  body.xmas #studio .floor { background:
+      radial-gradient(ellipse 50% 90% at 50% 100%, rgba(235,248,255,.6), transparent 70%),
+      repeating-linear-gradient(90deg, rgba(225,242,255,.32) 0 2px, transparent 2px 6vw),
+      repeating-linear-gradient(0deg, rgba(225,242,255,.28) 0 2px, transparent 2px 5vh),
+      linear-gradient(#2a4a6a, #0b1a2c); }
+  body.xmas #studio .edge { background: linear-gradient(90deg, transparent, #ffe9a8 20%, #fff 50%, #ffe9a8 80%, transparent); box-shadow: 0 0 18px 3px rgba(255,240,200,.6); }
+  #studio .tree { display: none; position: absolute; bottom: 1vh; font-size: 15vh; line-height: 1; font-style: normal; filter: drop-shadow(0 0 24px rgba(255,220,120,.45)); }
+  body.xmas #studio .tree { display: block; }
+  #studio .t1 { left: 1vw; } #studio .t2 { right: 1vw; }
+  /* multicoloured Christmas-light bulbs, twinkling in two alternating sets */
+  body.xmas .bulbs::before, body.xmas .bulbs::after {
+    content: ""; position: absolute; inset: -20px; border-radius: 38px; padding: 20px; pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: bulbs 1.2s ease-in-out infinite alternate;
+  }
+  body.xmas .bulbs::before { background:
+      radial-gradient(circle at 25% 25%, #fff 0 1.8px, #ff3b3b 3.2px, rgba(255,59,59,.4) 5px, transparent 7px),
+      radial-gradient(circle at 75% 75%, #fff 0 1.8px, #ffd21f 3.2px, rgba(255,210,31,.4) 5px, transparent 7px);
+    background-size: 40px 40px; background-repeat: round; }
+  body.xmas .bulbs::after { background:
+      radial-gradient(circle at 75% 25%, #fff 0 1.8px, #2fd15d 3.2px, rgba(47,209,93,.4) 5px, transparent 7px),
+      radial-gradient(circle at 25% 75%, #fff 0 1.8px, #4dabff 3.2px, rgba(77,171,255,.4) 5px, transparent 7px);
+    background-size: 40px 40px; background-repeat: round; animation-direction: alternate-reverse; }
+  body.xmas .logo h1.bulbs::before, body.xmas .logo h1.bulbs::after { inset: -6px; border-radius: 28px; padding: 18px; }
+  body.xmas .rtitle.bulbs::before, body.xmas .rtitle.bulbs::after { inset: -4px; border-radius: 30px; }
+  body.xmas .qtext { background: linear-gradient(180deg, rgba(178,22,44,.94), rgba(86,8,22,.96)); border: 3px solid #ffcc33; border-top: 7px solid #f4fbff;
+    box-shadow: 0 0 0 7px #2a0610, 0 0 50px rgba(255,204,51,.22), inset 0 6px 8px -6px #fff, inset 0 -20px 40px rgba(0,0,0,.35); }
+  body.xmas .ans { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 0 16px color-mix(in srgb, var(--c) 30%, transparent); }
+  body.xmas .pchip { background: linear-gradient(180deg, #1f6b45, #0f3d29 60%, #082318); }
+  body.xmas .pchip.locked { background: linear-gradient(180deg, color-mix(in srgb, var(--pc) 55%, #0f3d29), #082318); }
+  body.xmas .pchip::after { content: ""; position: absolute; left: 4px; right: 4px; top: -12px; height: 14px; pointer-events: none;
+    background: radial-gradient(circle at 50% 100%, #fff 0 8px, transparent 8.5px) 0 0 / 15px 14px round, linear-gradient(transparent 55%, #fff 55%);
+    border-radius: 8px 8px 0 0;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); }
+  body.xmas .panel { background: linear-gradient(180deg, rgba(31,107,69,.4), rgba(8,30,24,.65)); border-color: rgba(200,255,220,.22); }
   body.xmas button { background: linear-gradient(#2fa866, #1b7a45); box-shadow: 0 4px 0 #0e4a29; }
   body.xmas button.big { background: linear-gradient(#ff4d5e, #c8102e); box-shadow: 0 5px 0 #7a0a1c; }
   body.xmas button.ghost { background: var(--card); box-shadow: none; }
@@ -227,8 +340,8 @@
     filter: drop-shadow(0 4px 0 #b3001b) drop-shadow(0 10px 20px rgba(0,0,0,.45)); }
   body.xmas .logo { padding-top: 3.4vh; }
   body.xmas .logo p { color: #ffe9a8; opacity: 1; font-size: 1.2rem; }
-  body.xmas .panel, body.xmas .qtext { border-top: 7px solid #f4fbff; box-shadow: inset 0 6px 8px -6px #fff; }
-  body.xmas .rtitle { filter: drop-shadow(0 4px 0 #b3001b); }
+  body.xmas .panel { border-top: 7px solid #f4fbff; box-shadow: inset 0 6px 8px -6px #fff, 0 12px 30px rgba(0,0,0,.35); }
+  body.xmas .rtitle { filter: none; text-shadow: 0 4px 0 #b3001b, 0 10px 24px rgba(0,0,0,.45); }
   body.xmas .topbar .cat { background: rgba(200,16,46,.35); }
   body.xmas .game { padding-top: 4.2vh; }
   body.xmas .center { padding-top: 5vh; }
@@ -243,6 +356,7 @@
 </style>
 </head>
 <body>
+  <div id="studio"><div class="wall"></div><div class="wash"></div><i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i><div class="floor"></div><div class="edge"></div><i class="tree t1">🎄</i><i class="tree t2">🎄</i></div>
   <canvas id="snow"></canvas>
   <div id="lights"></div>
   <div id="app"></div>

@@ -353,7 +353,7 @@ function showLobby() {
   S.phase = 'lobby'; S.next = () => startGame(); Timer.stop(); clearLater();
   const st = S.settings;
   app.innerHTML = `
-    <div class="logo"><h1>Sofa Showdown</h1><p>${isXmas() ? '🎄 The Christmas Special 🎄' : 'The living-room quiz battle'}</p></div>
+    <div class="logo"><h1 class="bulbs">Sofa Showdown</h1><p>${isXmas() ? '🎄 The Christmas Special 🎄' : 'The living-room quiz battle'}</p></div>
     <div class="lobby">
       <section class="panel players">
         <h2>Players <small>Press <span class="redDot"></span> RED to join</small></h2>
@@ -373,7 +373,7 @@ function showLobby() {
         <div id="raw"></div>
         <h2 style="margin-top:6px">Game setup</h2>
         <label>Theme <select id="setTheme">
-          ${[['christmas', '🎄 Christmas'], ['classic', '🎉 Classic']].map(([v, t]) => `<option value="${v}" ${v === st.theme ? 'selected' : ''}>${t}</option>`).join('')}
+          ${[['christmas', '🎄 Christmas'], ['classic', '📺 Studio']].map(([v, t]) => `<option value="${v}" ${v === st.theme ? 'selected' : ''}>${t}</option>`).join('')}
         </select></label>
         <label>Questions from <select id="setSource">
           ${[['christmas', '🎄 Christmas pack'], ['xmasmix', '🎄 Christmas + general'], ['builtin', 'General pack'], ['online', 'Online (Open Trivia DB)'], ['mix', 'General + online'], ['custom', 'My own pack']]
@@ -581,7 +581,7 @@ function sameArtist(ours, theirs) {
 }
 function sameTitle(ours, theirs) {
   const a = compact(ours), b = compact(theirs);
-  return !!a && !!b && (b.startsWith(a) || (a.startsWith(b) && b.length >= 4));
+  return !!a && !!b && (b.startsWith(a) || (a.startsWith(b) && b.length >= Math.max(4, a.length * 0.6)));   // 'Cold' must not match 'Cold Heart'
 }
 /** Find a preview clip for a song. Picks the original recording: right artist + title, nearest release year, no live/remix/karaoke. */
 async function findPreview(song) {
@@ -691,7 +691,7 @@ function nextRound() {
     <div class="center">
       <div class="rnum">Round ${S.roundIdx + 1} of ${S.rounds.length}${S.roundIdx === S.rounds.length - 1 ? ' · Final round' : ''}</div>
       <div class="ricon">${r.icon}</div>
-      <h1 class="rtitle">${esc(r.name)}</h1>
+      <h1 class="rtitle bulbs">${esc(r.name)}</h1>
       <div class="rdesc">${r.desc}</div>
       <div class="strip">${stripHTML()}</div>
       <div class="prompt">Anyone press <span class="redDot"></span> RED (or host presses Enter) to begin</div>
@@ -742,7 +742,7 @@ function endQuestion() {
     let d = 0;
     if (t === 'classic') d = ok ? c.points : 0;
     else if (t === 'fastest') d = ok ? Math.max(c.minPoints, Math.round(c.maxPoints * a.remaining / total / 10) * 10) : 0;
-    else if (t === 'wager') { const bet = S.wagers.get(p.slot) || c.bets[0]; d = ok ? bet : -bet; }
+    else if (t === 'wager') { const bet = S.wagers.get(p.slot) || Math.min(...c.bets); d = ok ? bet : -bet; }
     else if (t === 'lightning') d = ok ? c.points : (a ? -c.penalty : 0);
     else if (Cfg.isMusic(t)) d = ok ? c.points + Math.round(c.speedBonus * a.remaining / total / 10) * 10 : 0;
     applyDelta(p, d);
@@ -917,7 +917,7 @@ function renderQuestion() {
     <div class="game">
       ${topbarHTML()}
       <div class="timer"><div id="tbar" class="tbar" ${rev ? 'style="width:0"' : ''}></div><div id="tnum" class="tnum"></div></div>
-      <div class="qtext ${S.q.music ? 'mq' : ''}">${S.q.music ? musicHTML(rev) : esc(S.q.text)}</div>
+      <div class="qtext bulbs ${S.q.music ? 'mq' : ''}">${S.q.music ? musicHTML(rev) : esc(S.q.text)}</div>
       <div id="banner" class="banner">${bannerHTML()}</div>
       <div class="answers">${S.q.options.map((o, i) => `
         <div class="ans ${ANSWER_COLORS[i]} ${rev ? (i === S.q.correctIdx ? 'correct' : 'dim') : ''}" style="${rev ? 'animation:none' : ''}">
@@ -971,7 +971,7 @@ function stripHTML() {
     const a = S.answers.get(p.slot);
     if (S.phase === 'question' && a) { cls = 'locked'; badge = '✔'; }
     if (S.phase === 'wager' && S.wagers.has(p.slot)) { cls = 'locked'; badge = S.wagers.get(p.slot); }
-    if (S.phase === 'question' && S.round.type === 'wager') badge = (a ? '✔ ' : '') + (S.wagers.get(p.slot) || S.round.cfg.bets[0]);
+    if (S.phase === 'question' && S.round.type === 'wager') badge = (a ? '✔ ' : '') + (S.wagers.get(p.slot) || Math.min(...S.round.cfg.bets));
     if ((S.phase === 'buzz' || S.phase === 'buzzAnswer') && S.locked.has(p.slot)) cls = 'out';
     if (S.phase === 'buzzAnswer' && S.buzzer === p.slot) cls = 'buzzing';
     if (S.phase === 'reveal') cls = (S.delta.get(p.slot) || 0) > 0 ? 'right' : a ? 'wrong' : '';
@@ -986,7 +986,7 @@ function stripHTML() {
 function updateStrip()  { const el = $('#strip');  if (el) el.innerHTML = stripHTML(); }
 function updateBanner() { const el = $('#banner'); if (el) el.innerHTML = bannerHTML(); }
 
-// ================= Theme (Christmas / Classic) =================
+// ================= Theme (Christmas / Studio) =================
 function isXmas() { return S.settings.theme === 'christmas'; }
 function applyTheme() {
   const x = isXmas();

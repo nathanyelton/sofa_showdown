@@ -42,7 +42,7 @@ window.SofaConfig = (() => {
       fields: {
         wagerTime: { kind: 'sec', label: 'Betting time', def: 10, min: 3, max: 60 },
         time:      { kind: 'sec', label: 'Answer time', def: 15, min: 3, max: 120 },
-        bets:      { kind: 'bets', label: 'Bets (blue, orange, green, yellow)', def: [250, 500, 750, 1000] },
+        bets:      { kind: 'bets', label: 'Bets, highest first (blue, orange, green, yellow)', def: [1000, 750, 500, 250] },
         reveal:    { kind: 'sec', label: 'Show the answer for', def: 4.5, min: 1, max: 30, step: 0.5 },
       },
     },
@@ -104,7 +104,7 @@ window.SofaConfig = (() => {
     if (f.kind === 'bets') {
       const arr = Array.isArray(v) ? v : String(v).split(/[ ,;]+/);
       const nums = arr.map(Number).filter(n => Number.isFinite(n) && n >= 0).map(Math.round);
-      return nums.length === 4 ? nums : f.def.slice();
+      return nums.length === 4 ? nums.sort((a, b) => b - a) : f.def.slice();   // highest bet on blue, the top button
     }
     let n = Number(v);
     if (!Number.isFinite(n)) return f.def;
@@ -155,7 +155,7 @@ window.SofaConfig = (() => {
         return `${xmas ? 'Bop your <b>RED</b> nose button' : 'Slam your <b>RED</b> button'} first, then answer within ${s(c.answerTime)}. Right: <b>+${c.points}</b>. Wrong: <b>−${c.penalty}</b> and you’re out of that question.`;
       case 'wager': {
         const cols = ['blue', 'orange', 'green', 'yellow'];
-        return `You’ll see the category first. Bet with ${c.bets.map((b, i) => `<span class="dot ${cols[i]}"></span> ${b}`).join(' · ')}. Right wins your bet, wrong loses it. (No bet = ${c.bets[0]})`;
+        return `You’ll see the category first. Bet with ${c.bets.map((b, i) => `<span class="dot ${cols[i]}"></span> ${b}`).join(' · ')}. Right wins your bet, wrong loses it. (No bet = ${Math.min(...c.bets)})`;
       }
       case 'decade': case 'artist': case 'songname': {
         const ask = { decade: 'Which <b>decade</b> is it from?', artist: '<b>Who sings it?</b>', songname: 'What’s the <b>song called</b>?' }[type];

@@ -2,7 +2,7 @@
 
 A living-room quiz game for up to 8 players with USB buzzer controllers (the red-button, four-colour
 kind). It runs in Google Chrome on a Mac or Windows PC. Players join with their buzzers, pick a name and avatar, then
-play through several rounds of different types. A **Christmas theme** and a **game admin page** let you
+play through several rounds of different types, on a TV-studio set with spotlights and marquee lights. A **Christmas theme** and a **game admin page** let you
 change the look, rounds, timers and points.
 
 ![The lobby, with six players joined on two buzzer sets](docs/screenshots/lobby.png)
@@ -146,7 +146,7 @@ Some rounds play differently:
 
 | Hit the Red: first to buzz answers | High Stakes: bet before you see the question |
 |---|---|
-| ![Buzz-in round: Sophie buzzed first, a wrong answer is crossed out](docs/screenshots/buzz-in.png) | ![Betting screen showing the category and four bets](docs/screenshots/wager.png) |
+| ![Buzz-in round: Dad's wrong answer is crossed out and Mary-Jo has buzzed in](docs/screenshots/buzz-in.png) | ![Betting screen showing the category and four bets](docs/screenshots/wager.png) |
 
 After each round there's a scoreboard, and after the last round a podium with confetti. On the final screen,
 the winner's buzzer flashes. **Play again** keeps the same players. **Change players / settings** goes back
@@ -165,7 +165,7 @@ The rules are listed with their **default** settings. You can change every numbe
 | 🔥 **Warm-Up** | 🥧 Mince Pie Warm-Up | Everyone answers every question | 15 s to answer | +500 if right |
 | ⚡ **Quick Draw** | 🦌 Reindeer Rush | Everyone answers; faster right answers score more | 12 s to answer | up to +1000, at least +100 |
 | 🔴 **Hit the Red** | 🔴 Red Nose Dash | First to press red answers; a wrong answer locks you out of that question | 15 s to buzz in, 6 s to answer | +500 right, −250 wrong |
-| 💰 **High Stakes** | 🎁 Santa's Sack | See the category, bet with a colour, then answer | 10 s to bet, 15 s to answer | win or lose your bet: 250 / 500 / 750 / 1000 (no bet = 250) |
+| 💰 **High Stakes** | 🎁 Santa's Sack | See the category, bet with a colour, then answer | 10 s to bet, 15 s to answer | win or lose your bet: 1000 / 750 / 500 / 250, highest on blue (no bet = 250) |
 | 🌩️ **Lightning Finale** | 🛷 Sleigh Ride Finale | Rapid fire with a short clock | 7 s to answer | +250 right, −250 wrong |
 | 📻 **Decade Detective** | 🕰️ Christmas Time Machine | A song plays; pick the decade it came out | 20 s to answer | +500 right, up to +250 more for speed |
 | 🎤 **Who Sings It?** | 🎤 Who Sings This Christmas? | A song plays; pick the artist | 20 s to answer | +500 right, up to +250 more for speed |
@@ -183,7 +183,7 @@ while the answer is shown, with the album cover, the title, the artist and the y
 |---|---|
 | ![Decade Detective question with the music bars](docs/screenshots/music-question.png) | ![Answer screen with the album cover, title, artist and year](docs/screenshots/music-reveal.png) |
 
-- **Songs:** about 110 well-known hits from the 1950s to the 2020s, and about 40 Christmas hits from the 1940s
+- **Songs:** about 270 well-known hits from the 1950s to the 2020s (with plenty of UK favourites), and about 50 Christmas hits from the 1940s
   on. They're listed in `music-songs.js` with the year each song first came out. With the Christmas theme
   on, the Christmas songs come first.
 - **Decade Detective** always offers four decades in a row, in time order, one of them right. **Who Sings
@@ -203,7 +203,7 @@ the game skips it.
 
 In the lobby, choose **Theme → 🎄 Christmas**. It's switched on automatically in December. You get:
 
-- snow, fairy lights and a red-and-green look
+- the studio set dressed for Christmas: snow, fairy lights, warm spotlights, a snowy stage with a tree either side, twinkling coloured bulbs round the question board and snow-capped name plates
 - festive round names (see the table above)
 - Christmas avatars: 🎅 🤶 🦌 ⛄ 🧝 🎄 🍪 🎁 …
 - sleigh bells and chimes, with a *Jingle Bells* fanfare on the scoreboard and final screen

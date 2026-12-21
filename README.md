@@ -56,10 +56,12 @@ change the look, rounds, timers and points.
 3. Leave the black Command Prompt window open while you play. Close it to stop the server.
 4. Press **F** for full screen.
 
+Tested on Windows 10 with Chrome: the buzzers, their lights and a music round all work.
+
 Things that can differ on Windows:
 
-- **Buzzer lights:** Windows is stricter than macOS about the message that switches the red lights on. If the
-  buzzers work but their lights don't, that's the cause; everything else still plays normally.
+- **Buzzer lights:** they work on Windows 10, but Windows is stricter than macOS about the message that switches
+  them on. If your buzzers work but their lights don't, that's the likely cause; everything else still plays normally.
 - **Avatars on Windows 10:** a few newer emoji (🥸, 🐻‍❄️, 🧑‍🎄) may show as a box or as two separate pictures.
   Windows 11 shows them all.
 - Settings, names and the admin page's line-up are saved per computer, so a Mac and a PC each keep their own.

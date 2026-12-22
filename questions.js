@@ -1,686 +1,1044 @@
-// Built-in family question pack.
-// Format: [category, question, correct answer, wrong 1, wrong 2, wrong 3]
-// Answers are shuffled at runtime, so the correct one can always go first.
-window.BUILTIN_QUESTIONS = [
-  // ---- Animals ----
-  ['Animals', 'What is the largest mammal on Earth?', 'Blue whale', 'African elephant', 'Giraffe', 'Hippopotamus'],
-  ['Animals', 'How many legs does a spider have?', '8', '6', '10', '12'],
-  ['Animals', 'What is a group of lions called?', 'A pride', 'A pack', 'A herd', 'A school'],
-  ['Animals', 'Which bird can fly backwards?', 'Hummingbird', 'Eagle', 'Sparrow', 'Pelican'],
-  ['Animals', 'What do giant pandas mainly eat?', 'Bamboo', 'Eucalyptus', 'Fish', 'Berries'],
-  ['Animals', 'Which animal is known as the “ship of the desert”?', 'Camel', 'Horse', 'Ostrich', 'Lizard'],
-  ['Animals', 'How many hearts does an octopus have?', '3', '1', '2', '8'],
-  ['Animals', 'What is the fastest land animal?', 'Cheetah', 'Lion', 'Greyhound', 'Pronghorn'],
-  ['Animals', 'What is a baby kangaroo called?', 'Joey', 'Kit', 'Cub', 'Calf'],
-  ['Animals', 'Which of these is NOT a mammal?', 'Shark', 'Dolphin', 'Bat', 'Whale'],
-  ['Animals', 'What colour is a polar bear’s skin?', 'Black', 'White', 'Pink', 'Grey'],
-  ['Animals', 'Which insect makes honey?', 'Bee', 'Wasp', 'Ant', 'Butterfly'],
-  ['Animals', 'What is the tallest animal in the world?', 'Giraffe', 'Elephant', 'Ostrich', 'Moose'],
-  ['Animals', 'Which animal has black and white stripes?', 'Zebra', 'Leopard', 'Panda', 'Tapir'],
-  ['Animals', 'What is a baby frog called?', 'Tadpole', 'Calf', 'Cub', 'Fawn'],
-  ['Animals', 'What is the national animal of Scotland?', 'Unicorn', 'Lion', 'Stag', 'Golden eagle'],
-  ['Animals', 'How many legs does an insect have?', '6', '4', '8', '10'],
-  ['Animals', 'What does a caterpillar turn into?', 'A butterfly or moth', 'A beetle', 'A bee', 'A dragonfly'],
-  ['Animals', 'What is the largest bird in the world?', 'Ostrich', 'Emu', 'Albatross', 'Golden eagle'],
-  ['Animals', 'What do we call an animal that eats only plants?', 'Herbivore', 'Carnivore', 'Omnivore', 'Insectivore'],
-  ['Animals', 'Which of these mammals can truly fly?', 'Bat', 'Flying squirrel', 'Sugar glider', 'Lemur'],
-  ['Animals', 'What is a male red deer called?', 'A stag', 'A ram', 'A boar', 'A cob'],
-  ['Animals', 'How many arms does a starfish usually have?', '5', '4', '6', '8'],
-  ['Animals', 'Which animal is famous for moving very slowly through the trees?', 'Sloth', 'Koala', 'Lemur', 'Orangutan'],
-  ['Animals', 'What is a female sheep called?', 'A ewe', 'A ram', 'A doe', 'A nanny'],
-  ['Animals', 'Which bird is a symbol of peace?', 'Dove', 'Robin', 'Swan', 'Owl'],
-  ['Animals', 'Which of these animals lays eggs?', 'Platypus', 'Dolphin', 'Kangaroo', 'Bat'],
-  ['Animals', 'What does a hedgehog do to protect itself?', 'Rolls into a spiky ball', 'Runs very fast', 'Sprays a bad smell', 'Changes colour'],
-  ['Animals', 'Which animal can change colour to blend in?', 'Chameleon', 'Iguana', 'Tortoise', 'Newt'],
-  ['Animals', 'In which country do koalas live in the wild?', 'Australia', 'New Zealand', 'South Africa', 'Brazil'],
-  ['Animals', 'What is a baby cat called?', 'Kitten', 'Puppy', 'Cub', 'Foal'],
-  ['Animals', 'What is the largest living reptile?', 'Saltwater crocodile', 'Komodo dragon', 'Anaconda', 'Green iguana'],
-  ['Animals', 'What is a baby horse called?', 'Foal', 'Calf', 'Kid', 'Lamb'],
-  ['Animals', 'How many legs does a crab have, including its claws?', '10', '6', '8', '12'],
-  ['Animals', 'What is the largest kind of big cat?', 'Tiger', 'Lion', 'Jaguar', 'Leopard'],
-  ['Animals', 'Which animal is known as the “king of the jungle”?', 'Lion', 'Tiger', 'Gorilla', 'Elephant'],
-  ['Animals', 'What is a female fox called?', 'A vixen', 'A doe', 'A sow', 'A hen'],
-  ['Animals', 'Which animal sleeps hanging upside down?', 'Bat', 'Owl', 'Squirrel', 'Hedgehog'],
-  ['Animals', 'What is the largest kind of penguin?', 'Emperor penguin', 'King penguin', 'Adélie penguin', 'Gentoo penguin'],
-  ['Animals', 'Which British garden bird has a red breast?', 'Robin', 'Blue tit', 'Wren', 'Blackbird'],
-  ['Animals', 'Which animal builds dams across rivers?', 'Beaver', 'Otter', 'Badger', 'Water vole'],
-  ['Animals', 'What is a badger’s home called?', 'A sett', 'A drey', 'A holt', 'A form'],
-  ['Animals', 'How many humps does a Bactrian camel have?', '2', '1', '3', '0'],
-  ['Animals', 'Why are flamingos pink?', 'Because of the food they eat', 'They are born pink', 'Because of the sun', 'Because of the cold water'],
-  ['Animals', 'Which farm animal gives us wool?', 'Sheep', 'Cow', 'Pig', 'Chicken'],
-  ['Animals', 'What is a male duck called?', 'A drake', 'A gander', 'A cob', 'A cockerel'],
-  ['Animals', 'What do we call an animal that is active at night?', 'Nocturnal', 'Diurnal', 'Aquatic', 'Migratory'],
-  ['Animals', 'Which bird is famous for copying human speech?', 'Parrot', 'Pigeon', 'Penguin', 'Puffin'],
-  ['Animals', 'Which of these animals has a trunk?', 'Elephant', 'Rhino', 'Hippo', 'Giraffe'],
-  ['Animals', 'What kind of animal is a Komodo dragon?', 'A lizard', 'A snake', 'A dinosaur', 'A crocodile'],
-  ['Animals', 'Apart from the platypus, which other mammal lays eggs?', 'Echidna', 'Wombat', 'Armadillo', 'Koala'],
-  ['Animals', 'What is a baby swan called?', 'A cygnet', 'A gosling', 'A duckling', 'A kit'],
-  ['Animals', 'How many eyes does a honeybee have?', '5', '2', '4', '8'],
-  ['Animals', 'Which is the fastest bird when diving?', 'Peregrine falcon', 'Golden eagle', 'Swift', 'Ostrich'],
-  ['Animals', 'Which animal has fingerprints that are almost the same as a human’s?', 'Koala', 'Panda', 'Sloth', 'Dog'],
-  ['Animals', 'Which garden creature carries its shell on its back?', 'Snail', 'Slug', 'Worm', 'Beetle'],
-  ['Animals', 'Which sea mammal is sometimes called a “sea cow”?', 'Manatee', 'Walrus', 'Seal', 'Dolphin'],
-  ['Animals', 'Which animal is the symbol of the WWF?', 'Giant panda', 'Polar bear', 'Tiger', 'Elephant'],
-  ['Animals', 'What do we call mammals that carry their babies in a pouch?', 'Marsupials', 'Rodents', 'Reptiles', 'Primates'],
-  ['Animals', 'What is the largest rodent in the world?', 'Capybara', 'Beaver', 'Rat', 'Porcupine'],
-
-  // ---- Geography ----
-  ['Geography', 'What is the capital of Australia?', 'Canberra', 'Sydney', 'Melbourne', 'Perth'],
-  ['Geography', 'Which is the largest ocean?', 'Pacific', 'Atlantic', 'Indian', 'Arctic'],
-  ['Geography', 'What is the capital of Canada?', 'Ottawa', 'Toronto', 'Vancouver', 'Montreal'],
-  ['Geography', 'On which continent is the Sahara Desert?', 'Africa', 'Asia', 'Australia', 'South America'],
-  ['Geography', 'How many continents are there?', '7', '5', '6', '8'],
-  ['Geography', 'What is the capital of Japan?', 'Tokyo', 'Kyoto', 'Osaka', 'Seoul'],
-  ['Geography', 'Which country is shaped like a boot?', 'Italy', 'Spain', 'Greece', 'Portugal'],
-  ['Geography', 'What is the smallest country in the world?', 'Vatican City', 'Monaco', 'San Marino', 'Liechtenstein'],
-  ['Geography', 'Which river flows through Paris?', 'Seine', 'Thames', 'Rhine', 'Danube'],
-  ['Geography', 'What is the capital of Spain?', 'Madrid', 'Barcelona', 'Seville', 'Lisbon'],
-  ['Geography', 'Which US state is made up entirely of islands?', 'Hawaii', 'Alaska', 'Florida', 'Rhode Island'],
-  ['Geography', 'What is the capital of Egypt?', 'Cairo', 'Alexandria', 'Giza', 'Luxor'],
-  ['Geography', 'In which country is Machu Picchu?', 'Peru', 'Mexico', 'Chile', 'Bolivia'],
-  ['Geography', 'What is the tallest mountain on Earth (above sea level)?', 'Mount Everest', 'K2', 'Kilimanjaro', 'Mont Blanc'],
-  ['Geography', 'Which country has the most people?', 'India', 'China', 'USA', 'Indonesia'],
-  ['Geography', 'What is the capital of Italy?', 'Rome', 'Milan', 'Venice', 'Naples'],
-  ['Geography', 'What is the capital of Scotland?', 'Edinburgh', 'Glasgow', 'Aberdeen', 'Dundee'],
-  ['Geography', 'What is the longest river in the UK?', 'Severn', 'Thames', 'Trent', 'Wye'],
-  ['Geography', 'What is the capital of Wales?', 'Cardiff', 'Swansea', 'Newport', 'Bangor'],
-  ['Geography', 'What is the highest mountain in the UK?', 'Ben Nevis', 'Snowdon (Yr Wyddfa)', 'Scafell Pike', 'Slieve Donard'],
-  ['Geography', 'In which country is Amsterdam?', 'Netherlands', 'Belgium', 'Denmark', 'Germany'],
-  ['Geography', 'What is the capital of France?', 'Paris', 'Lyon', 'Marseille', 'Nice'],
-  ['Geography', 'Which ocean lies between the UK and America?', 'Atlantic', 'Pacific', 'Indian', 'Arctic'],
-  ['Geography', 'Which country is home to the Great Wall?', 'China', 'Japan', 'India', 'Mongolia'],
-  ['Geography', 'In which city is the Statue of Liberty?', 'New York', 'Washington DC', 'Boston', 'Chicago'],
-  ['Geography', 'What is the capital of Ireland?', 'Dublin', 'Cork', 'Galway', 'Limerick'],
-  ['Geography', 'Which country has a red maple leaf on its flag?', 'Canada', 'Japan', 'Switzerland', 'Austria'],
-  ['Geography', 'What is the largest country in the world by area?', 'Russia', 'Canada', 'China', 'USA'],
-  ['Geography', 'Which tunnel links England and France?', 'The Channel Tunnel', 'The Severn Tunnel', 'The Mersey Tunnel', 'The Thames Tunnel'],
-  ['Geography', 'On which continent is Brazil?', 'South America', 'Africa', 'North America', 'Europe'],
-  ['Geography', 'What is the capital of Germany?', 'Berlin', 'Munich', 'Frankfurt', 'Hamburg'],
-  ['Geography', 'What is the capital of Northern Ireland?', 'Belfast', 'Derry', 'Armagh', 'Newry'],
-  ['Geography', 'Which river is usually named as the longest in the world?', 'The Nile', 'The Amazon', 'The Yangtze', 'The Mississippi'],
-  ['Geography', 'What is the capital of the USA?', 'Washington DC', 'New York', 'Los Angeles', 'Chicago'],
-  ['Geography', 'What is the capital of Greece?', 'Athens', 'Sparta', 'Thessaloniki', 'Corinth'],
-  ['Geography', 'What is the largest lake in the UK by area?', 'Lough Neagh', 'Loch Lomond', 'Windermere', 'Loch Ness'],
-  ['Geography', 'Which Scottish loch is said to be home to a monster?', 'Loch Ness', 'Loch Lomond', 'Loch Tay', 'Loch Awe'],
-  ['Geography', 'What is the capital of Portugal?', 'Lisbon', 'Porto', 'Madrid', 'Faro'],
-  ['Geography', 'What is the capital of Norway?', 'Oslo', 'Stockholm', 'Bergen', 'Copenhagen'],
-  ['Geography', 'Which is the smallest continent?', 'Australia', 'Europe', 'Antarctica', 'South America'],
-  ['Geography', 'Which is the coldest continent?', 'Antarctica', 'Asia', 'Europe', 'North America'],
-  ['Geography', 'Which mountain range runs down the west side of South America?', 'The Andes', 'The Alps', 'The Himalayas', 'The Rockies'],
-  ['Geography', 'In which mountain range is Mount Everest?', 'The Himalayas', 'The Andes', 'The Alps', 'The Rockies'],
-  ['Geography', 'What is the capital of Russia?', 'Moscow', 'St Petersburg', 'Kyiv', 'Minsk'],
-  ['Geography', 'Which English city is famous for its Roman baths?', 'Bath', 'York', 'Chester', 'Lincoln'],
-  ['Geography', 'Which sea lies between Great Britain and Ireland?', 'The Irish Sea', 'The North Sea', 'The Baltic Sea', 'The Mediterranean Sea'],
-  ['Geography', 'What is the capital of India?', 'New Delhi', 'Mumbai', 'Kolkata', 'Bangalore'],
-  ['Geography', 'What is the largest country in South America?', 'Brazil', 'Argentina', 'Peru', 'Colombia'],
-  ['Geography', 'How many countries make up the United Kingdom?', '4', '3', '5', '6'],
-  ['Geography', 'Which famous waterfall lies on the border of Canada and the USA?', 'Niagara Falls', 'Victoria Falls', 'Angel Falls', 'Iguazu Falls'],
-  ['Geography', 'What is the capital of China?', 'Beijing', 'Shanghai', 'Hong Kong', 'Shenzhen'],
-  ['Geography', 'People from which country are nicknamed “Kiwis”?', 'New Zealand', 'Australia', 'Fiji', 'South Africa'],
-  ['Geography', 'What is the largest island in the world?', 'Greenland', 'Madagascar', 'Borneo', 'Iceland'],
-  ['Geography', 'Which imaginary line runs around the middle of the Earth?', 'The Equator', 'The Tropic of Cancer', 'The Prime Meridian', 'The Arctic Circle'],
-  ['Geography', 'In which national park is Scafell Pike, England’s highest mountain?', 'The Lake District', 'The Peak District', 'Dartmoor', 'The Yorkshire Dales'],
-  ['Geography', 'What is the capital of Argentina?', 'Buenos Aires', 'Santiago', 'Lima', 'Montevideo'],
-  ['Geography', 'Which river flows through London?', 'The Thames', 'The Severn', 'The Trent', 'The Mersey'],
-  ['Geography', 'What is the capital of Turkey?', 'Ankara', 'Istanbul', 'Izmir', 'Antalya'],
-  ['Geography', 'Which long, thin country runs down the west coast of South America?', 'Chile', 'Peru', 'Argentina', 'Colombia'],
-  ['Geography', 'Which island off the south coast of England is famous for the Needles?', 'Isle of Wight', 'Isle of Man', 'Anglesey', 'Jersey'],
-
-  // ---- Science ----
-  ['Science', 'What is the chemical formula for water?', 'H₂O', 'CO₂', 'O₂', 'NaCl'],
-  ['Science', 'Which gas do plants absorb from the air?', 'Carbon dioxide', 'Oxygen', 'Nitrogen', 'Helium'],
-  ['Science', 'How many bones are in the adult human body?', '206', '180', '212', '250'],
-  ['Science', 'What is the hardest natural substance?', 'Diamond', 'Gold', 'Iron', 'Quartz'],
-  ['Science', 'At what temperature (°C) does water boil at sea level?', '100', '90', '110', '212'],
-  ['Science', 'Which metal has the chemical symbol Au?', 'Gold', 'Silver', 'Copper', 'Aluminium'],
-  ['Science', 'What is the largest organ of the human body?', 'Skin', 'Liver', 'Brain', 'Lungs'],
-  ['Science', 'Roughly how fast does light travel?', '300,000 km per second', '30,000 km per second', '3,000 km per second', '3 million km per second'],
-  ['Science', 'What force keeps us on the ground?', 'Gravity', 'Magnetism', 'Friction', 'Inertia'],
-  ['Science', 'At what temperature (°F) does water freeze?', '32', '0', '100', '12'],
-  ['Science', 'Which part of a plant does most of the photosynthesis?', 'Leaves', 'Roots', 'Stem', 'Flowers'],
-  ['Science', 'What do you get if you mix blue and yellow paint?', 'Green', 'Purple', 'Orange', 'Brown'],
-  ['Science', 'Which organ pumps blood around the body?', 'Heart', 'Lungs', 'Liver', 'Kidneys'],
-  ['Science', 'Which gas do we need to breathe in to stay alive?', 'Oxygen', 'Carbon dioxide', 'Helium', 'Hydrogen'],
-  ['Science', 'At what temperature (°C) does water freeze?', '0', '10', '−10', '32'],
-  ['Science', 'How many teeth does an adult usually have, including wisdom teeth?', '32', '28', '24', '36'],
-  ['Science', 'What do bees collect from flowers to make honey?', 'Nectar', 'Sap', 'Water', 'Petals'],
-  ['Science', 'What is the longest bone in the human body?', 'Thigh bone (femur)', 'Shin bone (tibia)', 'Upper arm bone (humerus)', 'Spine'],
-  ['Science', 'What does a thermometer measure?', 'Temperature', 'Weight', 'Speed', 'Height'],
-  ['Science', 'What is the chemical symbol for oxygen?', 'O', 'Ox', 'Om', 'Og'],
-  ['Science', 'Which sense do we use our nose for?', 'Smell', 'Taste', 'Hearing', 'Touch'],
-  ['Science', 'Which scientist is famous for an apple falling on (or near) his head?', 'Isaac Newton', 'Albert Einstein', 'Galileo Galilei', 'Charles Darwin'],
-  ['Science', 'Which of these is attracted to a magnet?', 'Iron', 'Wood', 'Plastic', 'Glass'],
-  ['Science', 'What is the centre of an atom called?', 'The nucleus', 'The electron', 'The shell', 'The molecule'],
-  ['Science', 'Which blood cells fight infection?', 'White blood cells', 'Red blood cells', 'Platelets', 'Plasma'],
-  ['Science', 'How many senses are humans traditionally said to have?', '5', '4', '6', '7'],
-  ['Science', 'What makes a rainbow?', 'Sunlight shining through raindrops', 'Moonlight on clouds', 'Wind blowing dust', 'Lightning'],
-  ['Science', 'What is the coloured part of the eye called?', 'Iris', 'Pupil', 'Retina', 'Lens'],
-  ['Science', 'Which gas makes up most of the air?', 'Nitrogen', 'Oxygen', 'Carbon dioxide', 'Argon'],
-  ['Science', 'What is the name for animals with a backbone?', 'Vertebrates', 'Invertebrates', 'Mammals', 'Reptiles'],
-  ['Science', 'What is the chemical symbol for sodium?', 'Na', 'So', 'Sd', 'S'],
-  ['Science', 'Which organs do we use to breathe?', 'Lungs', 'Liver', 'Kidneys', 'Stomach'],
-  ['Science', 'Where is the smallest bone in the human body?', 'In the ear', 'In the toe', 'In the finger', 'In the nose'],
-  ['Science', 'Which scientist came up with the theory of evolution by natural selection?', 'Charles Darwin', 'Isaac Newton', 'Albert Einstein', 'Galileo Galilei'],
-  ['Science', 'Which scientist is famous for the equation E = mc²?', 'Albert Einstein', 'Isaac Newton', 'Stephen Hawking', 'Marie Curie'],
-  ['Science', 'What are the three states of matter?', 'Solid, liquid and gas', 'Hot, warm and cold', 'Rock, water and air', 'Light, sound and heat'],
-  ['Science', 'What is the chemical symbol for iron?', 'Fe', 'Ir', 'In', 'I'],
-  ['Science', 'What do we call water turning into vapour when it is heated?', 'Evaporation', 'Condensation', 'Freezing', 'Melting'],
-  ['Science', 'What does a seismograph detect?', 'Earthquakes', 'Rainfall', 'Wind speed', 'Sunlight'],
-  ['Science', 'Which vitamin does our skin make in sunlight?', 'Vitamin D', 'Vitamin C', 'Vitamin A', 'Vitamin B12'],
-  ['Science', 'What kind of energy does a moving object have?', 'Kinetic energy', 'Potential energy', 'Chemical energy', 'Nuclear energy'],
-  ['Science', 'Which three colours of light are mixed to make every colour on a TV screen?', 'Red, green and blue', 'Red, yellow and blue', 'Black, white and grey', 'Orange, purple and green'],
-  ['Science', 'Which organ controls everything your body does?', 'The brain', 'The heart', 'The stomach', 'The lungs'],
-  ['Science', 'What is the largest organ inside the human body?', 'The liver', 'The heart', 'The brain', 'The lungs'],
-  ['Science', 'What kind of animal is a frog?', 'An amphibian', 'A reptile', 'A mammal', 'A fish'],
-  ['Science', 'Which instrument do we use to see very tiny things?', 'A microscope', 'A telescope', 'A periscope', 'A stethoscope'],
-  ['Science', 'Which metal is a liquid at room temperature?', 'Mercury', 'Lead', 'Tin', 'Aluminium'],
-  ['Science', 'How many chambers does the human heart have?', '4', '2', '3', '6'],
-  ['Science', 'What is a scientist who studies rocks called?', 'A geologist', 'A biologist', 'An astronomer', 'A zoologist'],
-  ['Science', 'What do we call electricity made from sunlight?', 'Solar power', 'Wind power', 'Tidal power', 'Nuclear power'],
-  ['Science', 'What is the chemical symbol for carbon?', 'C', 'Ca', 'Cb', 'Co'],
-  ['Science', 'On the pH scale, what is the opposite of an acid?', 'An alkali', 'A salt', 'A metal', 'A gas'],
-  ['Science', 'Which travels faster: light or sound?', 'Light', 'Sound', 'They travel at the same speed', 'It depends on the weather'],
-  ['Science', 'Which part of a plant takes in water from the soil?', 'The roots', 'The petals', 'The leaves', 'The flowers'],
-  ['Science', 'Which British scientist discovered how to make electricity using magnets?', 'Michael Faraday', 'Isaac Newton', 'Charles Darwin', 'Edward Jenner'],
-  ['Science', 'Which gas makes party balloons float?', 'Helium', 'Oxygen', 'Nitrogen', 'Carbon dioxide'],
-  ['Science', 'What is the force that slows things down when they rub together?', 'Friction', 'Gravity', 'Magnetism', 'Thrust'],
-  ['Science', 'What are a child’s first set of teeth called?', 'Milk teeth', 'Wisdom teeth', 'Baby fangs', 'Soft teeth'],
-  ['Science', 'What is the study of living things called?', 'Biology', 'Geology', 'Physics', 'Astronomy'],
-  ['Science', 'What is the black dot in the middle of your eye called?', 'The pupil', 'The iris', 'The retina', 'The lens'],
-
-  // ---- Space ----
-  ['Space', 'Which planet is known as the Red Planet?', 'Mars', 'Venus', 'Jupiter', 'Mercury'],
-  ['Space', 'What is the largest planet in our solar system?', 'Jupiter', 'Saturn', 'Neptune', 'Earth'],
-  ['Space', 'Who was the first person to walk on the Moon?', 'Neil Armstrong', 'Buzz Aldrin', 'Yuri Gagarin', 'Michael Collins'],
-  ['Space', 'What is the closest star to Earth?', 'The Sun', 'Proxima Centauri', 'Sirius', 'Polaris'],
-  ['Space', 'Which planet has the most famous rings?', 'Saturn', 'Uranus', 'Mars', 'Venus'],
-  ['Space', 'Which planet is closest to the Sun?', 'Mercury', 'Venus', 'Mars', 'Earth'],
-  ['Space', 'What is the name of our galaxy?', 'The Milky Way', 'Andromeda', 'Whirlpool', 'Sombrero'],
-  ['Space', 'How long does it take Earth to orbit the Sun?', 'About 365 days', 'About 30 days', '24 hours', 'About 100 days'],
-  ['Space', 'How many planets are in our solar system?', '8', '9', '7', '10'],
-  ['Space', 'Which is the hottest planet in our solar system?', 'Venus', 'Mercury', 'Mars', 'Jupiter'],
-  ['Space', 'Who was the first person to travel into space?', 'Yuri Gagarin', 'Neil Armstrong', 'John Glenn', 'Buzz Aldrin'],
-  ['Space', 'Which planet has a giant storm called the Great Red Spot?', 'Jupiter', 'Mars', 'Saturn', 'Neptune'],
-  ['Space', 'What is a shooting star really?', 'A space rock burning up', 'A star falling to Earth', 'A planet moving fast', 'A satellite'],
-  ['Space', 'Which planet is farthest from the Sun?', 'Neptune', 'Uranus', 'Saturn', 'Jupiter'],
-  ['Space', 'In 2006, Pluto was renamed as what?', 'A dwarf planet', 'A moon', 'An asteroid', 'A comet'],
-  ['Space', 'Roughly how long does the Moon take to orbit Earth?', 'About a month', 'About a week', 'About a year', 'About a day'],
-  ['Space', 'What is the name of the USA’s space agency?', 'NASA', 'ESA', 'JAXA', 'ISRO'],
-  ['Space', 'Which British astronaut lived on the International Space Station in 2015–16?', 'Tim Peake', 'Helen Sharman', 'Brian Cox', 'Patrick Moore'],
-  ['Space', 'Who was the first British astronaut, in 1991?', 'Helen Sharman', 'Tim Peake', 'Michael Foale', 'Piers Sellers'],
-  ['Space', 'What does ISS stand for?', 'International Space Station', 'Interplanetary Science Ship', 'International Star Satellite', 'Inner Solar System'],
-  ['Space', 'Which planet spins on its side?', 'Uranus', 'Neptune', 'Saturn', 'Venus'],
-  ['Space', 'What are Saturn’s rings mainly made of?', 'Ice and rock', 'Gas', 'Fire', 'Metal'],
-  ['Space', 'What is the Sun mostly made of?', 'Hydrogen', 'Oxygen', 'Iron', 'Carbon'],
-  ['Space', 'What do we call a group of stars that makes a picture in the sky?', 'A constellation', 'A galaxy', 'A nebula', 'An orbit'],
-  ['Space', 'Which planet is often called the Morning Star or Evening Star?', 'Venus', 'Mars', 'Mercury', 'Jupiter'],
-  ['Space', 'About how long does sunlight take to reach Earth?', '8 minutes', '8 seconds', '8 hours', '8 days'],
-  ['Space', 'What was the first man-made satellite, launched in 1957?', 'Sputnik 1', 'Apollo 1', 'Voyager 1', 'Hubble'],
-  ['Space', 'Which mission first landed people on the Moon?', 'Apollo 11', 'Apollo 13', 'Gemini 4', 'Voyager 1'],
-  ['Space', 'Which large space telescope was launched in 2021?', 'James Webb Space Telescope', 'Hubble Space Telescope', 'Kepler Space Telescope', 'Spitzer Space Telescope'],
-  ['Space', 'The Plough is part of which constellation?', 'The Great Bear', 'Orion', 'Cassiopeia', 'The Swan'],
-  ['Space', 'What was the name of the dog that became the first animal to orbit Earth?', 'Laika', 'Lassie', 'Belka', 'Rex'],
-  ['Space', 'What is Saturn’s largest moon?', 'Titan', 'Europa', 'Io', 'Ganymede'],
-  ['Space', 'How many moons does Earth have?', '1', '0', '2', '3'],
-  ['Space', 'What is the path a planet takes around the Sun called?', 'An orbit', 'An axis', 'A spiral', 'An eclipse'],
-  ['Space', 'What happens during a solar eclipse?', 'The Moon blocks out the Sun', 'The Earth blocks out the Moon', 'The Sun disappears behind a cloud', 'The Sun goes out'],
-  ['Space', 'What do we call the Moon when we can see the whole of it lit up?', 'A full moon', 'A new moon', 'A crescent moon', 'A half moon'],
-  ['Space', 'What is a light year?', 'The distance light travels in a year', 'The time light takes to reach the Moon', 'A year with no clouds', 'A very bright year'],
-  ['Space', 'Who was the second person to walk on the Moon?', 'Buzz Aldrin', 'Michael Collins', 'Yuri Gagarin', 'John Glenn'],
-  ['Space', 'Why does Mars look red?', 'Its soil is full of rust', 'It is very hot', 'It is covered in red plants', 'It reflects the Sun’s fire'],
-  ['Space', 'Which NASA rover landed on Mars in 2021?', 'Perseverance', 'Curiosity', 'Spirit', 'Opportunity'],
-  ['Space', 'What do we call the huge explosion of a dying star?', 'A supernova', 'A black hole', 'A nebula', 'A comet'],
-  ['Space', 'What is special about a black hole?', 'Not even light can escape it', 'It is completely empty', 'It is the hottest star', 'It is a hole in the Moon'],
-  ['Space', 'What is a nebula?', 'A cloud of gas and dust in space', 'A small planet', 'A type of rocket', 'A frozen comet'],
-  ['Space', 'What is it called when an astronaut goes outside the spacecraft?', 'A spacewalk', 'A moonwalk', 'A star jump', 'A sky dive'],
-  ['Space', 'How many astronauts flew on Apollo 11?', '3', '2', '4', '1'],
-  ['Space', 'What causes day and night on Earth?', 'Earth spinning on its axis', 'The Sun moving around Earth', 'The Moon blocking the Sun', 'Clouds covering the Sun'],
-  ['Space', 'What causes the seasons on Earth?', 'The tilt of Earth’s axis', 'Earth getting closer to the Sun', 'The Moon’s orbit', 'The Sun getting hotter'],
-  ['Space', 'Where is the main asteroid belt in our solar system?', 'Between Mars and Jupiter', 'Between Earth and Mars', 'Beyond Neptune', 'Around the Sun’s surface'],
-  ['Space', 'Which company founded by Elon Musk builds Falcon rockets?', 'SpaceX', 'Blue Origin', 'Virgin Galactic', 'Boeing'],
-  ['Space', 'About how old is the Earth?', '4.5 billion years', '6,000 years', '1 million years', '100 billion years'],
-  ['Space', 'Which is the nearest large galaxy to the Milky Way?', 'Andromeda', 'Whirlpool', 'Sombrero', 'Pinwheel'],
-  ['Space', 'What are the round dents on the Moon’s surface called?', 'Craters', 'Volcanoes', 'Oceans', 'Canyons'],
-  ['Space', 'On which planet is Olympus Mons, the tallest volcano in the solar system?', 'Mars', 'Venus', 'Earth', 'Mercury'],
-  ['Space', 'What do we call a space rock that lands on Earth?', 'A meteorite', 'An asteroid', 'A comet', 'A satellite'],
-  ['Space', 'Who was the first woman to travel into space?', 'Valentina Tereshkova', 'Sally Ride', 'Helen Sharman', 'Mae Jemison'],
-  ['Space', 'What is the layer of gases around the Earth called?', 'The atmosphere', 'The crust', 'The orbit', 'The ozone ball'],
-  ['Space', 'Which planet is the only one not named after a god?', 'Earth', 'Mars', 'Venus', 'Jupiter'],
-  ['Space', 'Which NASA spacecraft flew past Pluto in 2015?', 'New Horizons', 'Voyager 1', 'Apollo 13', 'Hubble'],
-  ['Space', 'What is an astronaut from Russia’s space programme called?', 'A cosmonaut', 'A taikonaut', 'A starman', 'A rocketeer'],
-  ['Space', 'How many stars make up Orion’s Belt?', '3', '2', '5', '7'],
-
-  // ---- History ----
-  ['History', 'Who painted the Mona Lisa?', 'Leonardo da Vinci', 'Michelangelo', 'Pablo Picasso', 'Vincent van Gogh'],
-  ['History', 'In which year did World War II end?', '1945', '1918', '1939', '1950'],
-  ['History', 'Who was the first President of the United States?', 'George Washington', 'Abraham Lincoln', 'Thomas Jefferson', 'John Adams'],
-  ['History', 'Which Ancient Wonder of the World is still standing?', 'Great Pyramid of Giza', 'Colossus of Rhodes', 'Hanging Gardens of Babylon', 'Lighthouse of Alexandria'],
-  ['History', 'Which ship sank in 1912 after hitting an iceberg?', 'Titanic', 'Lusitania', 'Mayflower', 'Bismarck'],
-  ['History', 'Who is credited with inventing the telephone?', 'Alexander Graham Bell', 'Thomas Edison', 'Nikola Tesla', 'Guglielmo Marconi'],
-  ['History', 'Which civilisation built Machu Picchu?', 'The Inca', 'The Aztecs', 'The Maya', 'The Olmecs'],
-  ['History', 'In which year did the Berlin Wall fall?', '1989', '1979', '1991', '1961'],
-  ['History', 'Julius Caesar was a leader in which ancient civilisation?', 'Roman', 'Greek', 'Egyptian', 'Persian'],
-  ['History', 'Who wrote “Romeo and Juliet”?', 'William Shakespeare', 'Charles Dickens', 'Jane Austen', 'Geoffrey Chaucer'],
-  ['History', 'What were the Wright brothers famous for?', 'The first powered aeroplane flight', 'Inventing the car', 'Inventing the light bulb', 'Reaching the South Pole'],
-  ['History', 'Which British monarch reigned for over 70 years?', 'Elizabeth II', 'Victoria', 'Elizabeth I', 'George III'],
-  ['History', 'In which year was the Battle of Hastings?', '1066', '1215', '1415', '966'],
-  ['History', 'Which English king had six wives?', 'Henry VIII', 'Henry VII', 'Edward VI', 'Charles I'],
-  ['History', 'Who was the UK’s first woman Prime Minister?', 'Margaret Thatcher', 'Theresa May', 'Liz Truss', 'Barbara Castle'],
-  ['History', 'Who was known as “the Lady with the Lamp”?', 'Florence Nightingale', 'Mary Seacole', 'Edith Cavell', 'Grace Darling'],
-  ['History', 'Which wall did the Romans build across northern England?', 'Hadrian’s Wall', 'Offa’s Dyke', 'The Antonine Wall', 'The Great Wall'],
-  ['History', 'Whose tomb was discovered in Egypt in 1922?', 'Tutankhamun', 'Ramesses II', 'Cleopatra', 'Khufu'],
-  ['History', 'Who was Prime Minister for most of World War II?', 'Winston Churchill', 'Neville Chamberlain', 'Clement Attlee', 'Harold Wilson'],
-  ['History', 'Which ship took the Pilgrims to America in 1620?', 'The Mayflower', 'The Golden Hind', 'The Mary Rose', 'The Endeavour'],
-  ['History', 'Who discovered penicillin?', 'Alexander Fleming', 'Louis Pasteur', 'Marie Curie', 'Edward Jenner'],
-  ['History', 'In which year was the Great Fire of London?', '1666', '1066', '1766', '1566'],
-  ['History', 'Who kept a famous diary describing the Great Fire of London?', 'Samuel Pepys', 'Charles Dickens', 'William Shakespeare', 'Isaac Newton'],
-  ['History', 'Who first reached the top of Mount Everest, in 1953?', 'Edmund Hillary and Tenzing Norgay', 'George Mallory and Andrew Irvine', 'Robert Scott and Ernest Shackleton', 'Lewis and Clark'],
-  ['History', 'Which Roman town was buried when Mount Vesuvius erupted?', 'Pompeii', 'Rome', 'Venice', 'Florence'],
-  ['History', 'Which country gave the Statue of Liberty to the USA?', 'France', 'United Kingdom', 'Spain', 'Italy'],
-  ['History', 'In which year did people first land on the Moon?', '1969', '1959', '1972', '1981'],
-  ['History', 'Which queen of the Iceni tribe fought against the Romans?', 'Boudica', 'Cleopatra', 'Matilda', 'Victoria'],
-  ['History', 'Which famous document did King John agree to in 1215?', 'Magna Carta', 'The Domesday Book', 'The Bill of Rights', 'The Treaty of Versailles'],
-  ['History', 'Which queen reigned for most of the 1800s?', 'Queen Victoria', 'Elizabeth I', 'Queen Anne', 'Mary I'],
-  ['History', 'Who was the first emperor of Rome?', 'Augustus', 'Julius Caesar', 'Nero', 'Caligula'],
-  ['History', 'In which year did World War I begin?', '1914', '1910', '1918', '1939'],
-  ['History', 'Who was caught trying to blow up Parliament in 1605?', 'Guy Fawkes', 'Oliver Cromwell', 'Walter Raleigh', 'Francis Drake'],
-  ['History', 'What was the picture writing of Ancient Egypt called?', 'Hieroglyphs', 'Runes', 'Latin', 'Emojis'],
-  ['History', 'Which explorer sailed across the Atlantic to the Americas in 1492?', 'Christopher Columbus', 'Captain Cook', 'Francis Drake', 'Vasco da Gama'],
-  ['History', 'What was the name of Captain Cook’s ship on his first great voyage?', 'HMS Endeavour', 'HMS Victory', 'The Mary Rose', 'The Golden Hind'],
-  ['History', 'Which queen was on the throne when the Spanish Armada attacked England?', 'Elizabeth I', 'Mary I', 'Victoria', 'Anne'],
-  ['History', 'In which year did the Spanish Armada sail against England?', '1588', '1066', '1666', '1805'],
-  ['History', 'Which sea battle did Admiral Nelson win in 1805?', 'Trafalgar', 'Waterloo', 'Hastings', 'Bosworth'],
-  ['History', 'Who was defeated at the Battle of Waterloo in 1815?', 'Napoleon', 'Nelson', 'Wellington', 'Henry VIII'],
-  ['History', 'What were Viking ships called?', 'Longships', 'Galleons', 'Clippers', 'Steamers'],
-  ['History', 'Which part of the world did the Vikings come from?', 'Scandinavia', 'Italy', 'Egypt', 'Greece'],
-  ['History', 'Who led the suffragettes in their campaign for women’s votes in Britain?', 'Emmeline Pankhurst', 'Florence Nightingale', 'Queen Victoria', 'Jane Austen'],
-  ['History', 'Who was the first woman to fly solo across the Atlantic?', 'Amelia Earhart', 'Amy Johnson', 'Helen Sharman', 'Marie Curie'],
-  ['History', 'In which part of Ancient Greece were the first Olympic Games held?', 'Olympia', 'Athens', 'Sparta', 'Troy'],
-  ['History', 'Which American civil rights leader gave the famous “I have a dream” speech?', 'Martin Luther King Jr.', 'Abraham Lincoln', 'Barack Obama', 'Nelson Mandela'],
-  ['History', 'Who became South Africa’s first black president in 1994?', 'Nelson Mandela', 'Desmond Tutu', 'Thabo Mbeki', 'Jacob Zuma'],
-  ['History', 'Which ancient stone circle stands on Salisbury Plain?', 'Stonehenge', 'Avebury', 'Callanish', 'Castlerigg'],
-  ['History', 'Which English king was beheaded in 1649?', 'Charles I', 'Henry VIII', 'Richard III', 'James I'],
-  ['History', 'Who built the famous steam locomotive “Rocket” in 1829?', 'George Stephenson', 'James Watt', 'Isambard Kingdom Brunel', 'Thomas Edison'],
-  ['History', 'Which great Victorian engineer designed the Clifton Suspension Bridge?', 'Isambard Kingdom Brunel', 'George Stephenson', 'Thomas Telford', 'James Watt'],
-  ['History', 'In 1955, what did Rosa Parks refuse to give up?', 'Her seat on a bus', 'Her house', 'Her job', 'Her library book'],
-  ['History', 'Which age came straight after the Stone Age?', 'The Bronze Age', 'The Iron Age', 'The Ice Age', 'The Space Age'],
-  ['History', 'Which famous queen ruled Ancient Egypt in the time of Julius Caesar?', 'Cleopatra', 'Nefertiti', 'Boudica', 'Hatshepsut'],
-  ['History', 'In which year did the NHS begin?', '1948', '1918', '1966', '1901'],
-  ['History', 'Which war was fought between the Royalists and the Parliamentarians?', 'The English Civil War', 'The Hundred Years’ War', 'The Wars of the Roses', 'The Crimean War'],
-  ['History', 'Who led the first team to reach the South Pole, in 1911?', 'Roald Amundsen', 'Robert Falcon Scott', 'Ernest Shackleton', 'Edmund Hillary'],
-  ['History', 'Which doctor made the first vaccine, against smallpox?', 'Edward Jenner', 'Alexander Fleming', 'Louis Pasteur', 'Joseph Lister'],
-  ['History', 'Which Tudor king came to the throne after Henry VIII?', 'Edward VI', 'Henry VII', 'James I', 'Richard III'],
-  ['History', 'Who was Queen Elizabeth II’s father?', 'George VI', 'George V', 'Edward VIII', 'Edward VII'],
-
-  // ---- Food & Drink ----
-  ['Food & Drink', 'What is the main ingredient in guacamole?', 'Avocado', 'Peas', 'Cucumber', 'Lime'],
-  ['Food & Drink', 'Which country does pizza come from?', 'Italy', 'Greece', 'France', 'USA'],
-  ['Food & Drink', 'What is sushi usually wrapped in?', 'Seaweed', 'Rice paper', 'Lettuce', 'Banana leaf'],
-  ['Food & Drink', 'Which nut is used to make marzipan?', 'Almond', 'Peanut', 'Cashew', 'Walnut'],
-  ['Food & Drink', 'Which fruit has its seeds on the outside?', 'Strawberry', 'Raspberry', 'Kiwi', 'Blueberry'],
-  ['Food & Drink', 'Which vegetable can make you cry when you cut it?', 'Onion', 'Carrot', 'Celery', 'Potato'],
-  ['Food & Drink', 'What is tofu made from?', 'Soybeans', 'Rice', 'Chickpeas', 'Wheat'],
-  ['Food & Drink', 'Which spice is the most expensive by weight?', 'Saffron', 'Vanilla', 'Cinnamon', 'Cardamom'],
-  ['Food & Drink', 'What is the main ingredient in hummus?', 'Chickpeas', 'Lentils', 'Kidney beans', 'Peas'],
-  ['Food & Drink', 'What are dried grapes called?', 'Raisins', 'Prunes', 'Dates', 'Figs'],
-  ['Food & Drink', 'What is Pancake Day also called?', 'Shrove Tuesday', 'Ash Wednesday', 'Good Friday', 'Easter Monday'],
-  ['Food & Drink', 'What kind of food is Wensleydale?', 'Cheese', 'Bread', 'Sausage', 'Cake'],
-  ['Food & Drink', 'Which fruit is used to make marmalade?', 'Oranges', 'Strawberries', 'Apples', 'Grapes'],
-  ['Food & Drink', 'What beans are in a tin of baked beans?', 'Haricot beans', 'Kidney beans', 'Broad beans', 'Green beans'],
-  ['Food & Drink', 'Which country does paella come from?', 'Spain', 'Italy', 'Mexico', 'Portugal'],
-  ['Food & Drink', 'What is a Cornish pasty?', 'A pastry filled with meat and vegetables', 'A type of cake', 'A cheese', 'A biscuit'],
-  ['Food & Drink', 'Which country is famous for maple syrup?', 'Canada', 'Sweden', 'Norway', 'Switzerland'],
-  ['Food & Drink', 'What is the yellow part of an egg called?', 'The yolk', 'The white', 'The shell', 'The albumen'],
-  ['Food & Drink', 'What is the national dish of Scotland?', 'Haggis', 'Shepherd’s pie', 'Fish and chips', 'Toad in the hole'],
-  ['Food & Drink', 'Which fruit is dried to make prunes?', 'Plums', 'Grapes', 'Apricots', 'Figs'],
-  ['Food & Drink', 'What is meringue mainly made from?', 'Egg whites and sugar', 'Flour and butter', 'Cream and jam', 'Milk and honey'],
-  ['Food & Drink', 'Which country does feta cheese come from?', 'Greece', 'Italy', 'France', 'Spain'],
-  ['Food & Drink', 'What is bubble and squeak mainly made from?', 'Leftover potato and cabbage', 'Rice and peas', 'Bread and jam', 'Sausages and beans'],
-  ['Food & Drink', 'Which grain is porridge usually made from?', 'Oats', 'Rice', 'Barley', 'Corn'],
-  ['Food & Drink', 'Which two ingredients give banoffee pie its name?', 'Banana and toffee', 'Banana and coffee', 'Bread and toffee', 'Berries and coffee'],
-  ['Food & Drink', 'Which food is Melton Mowbray famous for?', 'Pork pies', 'Pasties', 'Bakewell tarts', 'Eccles cakes'],
-  ['Food & Drink', 'Which Derbyshire town gives its name to a jam and almond tart?', 'Bakewell', 'Eccles', 'Chelsea', 'Bath'],
-  ['Food & Drink', 'What kind of food is ciabatta?', 'Bread', 'Pasta', 'Cheese', 'Ice cream'],
-  ['Food & Drink', 'Which of these is a type of pasta?', 'Penne', 'Paella', 'Pakora', 'Panini'],
-  ['Food & Drink', 'What is a “cuppa”?', 'A cup of tea', 'A cupcake', 'A cup of soup', 'A small glass of milk'],
-  ['Food & Drink', 'What are chips made from?', 'Potatoes', 'Carrots', 'Parsnips', 'Turnips'],
-  ['Food & Drink', 'Which country is famous for croissants and baguettes?', 'France', 'Germany', 'Spain', 'Italy'],
-  ['Food & Drink', 'What is the main ingredient of an omelette?', 'Eggs', 'Flour', 'Milk', 'Cheese'],
-  ['Food & Drink', 'Which spiky fruit is famous for its very strong smell?', 'Durian', 'Pineapple', 'Lychee', 'Kiwi'],
-  ['Food & Drink', 'Which orange vegetable are you told will help you see in the dark?', 'Carrot', 'Pumpkin', 'Sweet potato', 'Swede'],
-  ['Food & Drink', 'Which kind of pastry is used for éclairs and profiteroles?', 'Choux', 'Puff', 'Shortcrust', 'Filo'],
-  ['Food & Drink', 'What is the Italian word for ice cream?', 'Gelato', 'Tiramisu', 'Panna cotta', 'Biscotti'],
-  ['Food & Drink', 'What is popcorn made from?', 'Maize (corn)', 'Rice', 'Wheat', 'Barley'],
-  ['Food & Drink', 'What colour is the inside of a kiwi fruit usually?', 'Green', 'Orange', 'Red', 'Purple'],
-  ['Food & Drink', 'Which country does ramen come from?', 'Japan', 'Thailand', 'India', 'Mexico'],
-  ['Food & Drink', 'Which coffee is an espresso topped with steamed, frothy milk?', 'Cappuccino', 'Americano', 'Ristretto', 'Iced coffee'],
-  ['Food & Drink', 'What is the Japanese dish of thin slices of raw fish called?', 'Sashimi', 'Tempura', 'Teriyaki', 'Miso'],
-  ['Food & Drink', 'Which nuts are used in traditional pesto?', 'Pine nuts', 'Peanuts', 'Walnuts', 'Cashews'],
-  ['Food & Drink', 'What is wrapped around the egg in a Scotch egg?', 'Sausage meat', 'Bacon', 'Pastry', 'Mashed potato'],
-  ['Food & Drink', 'Which of these fruits has a fuzzy skin and a stone in the middle?', 'Peach', 'Plum', 'Cherry', 'Mango'],
-  ['Food & Drink', 'Toad in the hole is sausages baked in what?', 'Batter', 'Pastry', 'Mashed potato', 'Gravy'],
-  ['Food & Drink', 'What is the main ingredient in a risotto?', 'Rice', 'Pasta', 'Potato', 'Couscous'],
-  ['Food & Drink', 'Which country do tacos come from?', 'Mexico', 'Spain', 'Brazil', 'Portugal'],
-  ['Food & Drink', 'Which sauce is traditionally served with roast lamb?', 'Mint sauce', 'Apple sauce', 'Cranberry sauce', 'Bread sauce'],
-  ['Food & Drink', 'What is Welsh rarebit?', 'Cheese sauce on toast', 'A rabbit stew', 'A fish pie', 'A leek soup'],
-  ['Food & Drink', 'Which vegetable is a national emblem of Wales?', 'Leek', 'Onion', 'Potato', 'Cabbage'],
-  ['Food & Drink', 'What is a Bramley?', 'A cooking apple', 'A pear', 'A potato', 'A cheese'],
-  ['Food & Drink', 'Which sponge cake is named after a queen?', 'Victoria sponge', 'Battenberg', 'Madeira cake', 'Swiss roll'],
-  ['Food & Drink', 'Which cake has a pink and yellow checked pattern inside?', 'Battenberg', 'Victoria sponge', 'Bakewell tart', 'Dundee cake'],
-  ['Food & Drink', 'Which grain is most bread in the UK made from?', 'Wheat', 'Rice', 'Oats', 'Maize'],
-  ['Food & Drink', 'Which biscuit with currants inside is named after an Italian hero?', 'Garibaldi', 'Bourbon', 'Custard cream', 'Digestive'],
-  ['Food & Drink', 'Fish and chips is often served with which mushy vegetable?', 'Peas', 'Carrots', 'Sprouts', 'Swede'],
-  ['Food & Drink', 'Which yellow spice gives many curries their colour?', 'Turmeric', 'Paprika', 'Cinnamon', 'Nutmeg'],
-  ['Food & Drink', 'Which of these is a fruit, even though people often call it a vegetable?', 'Tomato', 'Carrot', 'Radish', 'Beetroot'],
-  ['Food & Drink', 'Which country is famous for its chocolate, waffles and sprouts from its capital?', 'Belgium', 'Switzerland', 'Austria', 'Denmark'],
-
-  // ---- Music & Film ----
-  ['Music & Film', 'How many keys are on a standard piano?', '88', '76', '92', '64'],
-  ['Music & Film', 'Which band sang “Hey Jude”?', 'The Beatles', 'The Rolling Stones', 'Queen', 'The Who'],
-  ['Music & Film', 'In “The Lion King”, what is Simba’s father called?', 'Mufasa', 'Scar', 'Rafiki', 'Zazu'],
-  ['Music & Film', 'How many strings does a standard guitar have?', '6', '4', '5', '8'],
-  ['Music & Film', 'What is the name of Harry Potter’s school?', 'Hogwarts', 'Durmstrang', 'Beauxbatons', 'Brakebills'],
-  ['Music & Film', 'Who composed “The Four Seasons”?', 'Vivaldi', 'Mozart', 'Bach', 'Beethoven'],
-  ['Music & Film', 'Which film features a toy cowboy called Woody?', 'Toy Story', 'Cars', 'Shrek', 'Monsters, Inc.'],
-  ['Music & Film', 'What is the name of the fairy in “Peter Pan”?', 'Tinker Bell', 'Flora', 'Wendy', 'Tiger Lily'],
-  ['Music & Film', 'Who is known as the “King of Pop”?', 'Michael Jackson', 'Elvis Presley', 'Prince', 'Freddie Mercury'],
-  ['Music & Film', 'Freddie Mercury was the lead singer of which band?', 'Queen', 'ABBA', 'The Beatles', 'Led Zeppelin'],
-  ['Music & Film', 'How many musicians are in a quartet?', '4', '3', '5', '6'],
-  ['Music & Film', 'Which Disney princess has a pet tiger called Rajah?', 'Jasmine', 'Mulan', 'Ariel', 'Belle'],
-  ['Music & Film', 'Which Disney film features the song “Let It Go”?', 'Frozen', 'Moana', 'Tangled', 'Encanto'],
-  ['Music & Film', 'In “Finding Nemo”, what kind of fish is Nemo?', 'Clownfish', 'Goldfish', 'Angelfish', 'Pufferfish'],
-  ['Music & Film', 'Which British girl group sang “Wannabe”?', 'Spice Girls', 'Little Mix', 'Girls Aloud', 'Sugababes'],
-  ['Music & Film', 'What is the name of Wallace’s dog?', 'Gromit', 'Shaun', 'Pluto', 'Snoopy'],
-  ['Music & Film', 'What kind of animal is Paddington?', 'A bear', 'A dog', 'A rabbit', 'A badger'],
-  ['Music & Film', 'Which is the largest instrument in the string family?', 'Double bass', 'Cello', 'Viola', 'Violin'],
-  ['Music & Film', 'Which Pixar film is about a rat who dreams of being a chef?', 'Ratatouille', 'Cars', 'Up', 'Coco'],
-  ['Music & Film', 'Who sang “Shape of You”?', 'Ed Sheeran', 'Harry Styles', 'Sam Smith', 'Lewis Capaldi'],
-  ['Music & Film', 'Harry Styles first became famous in which band?', 'One Direction', 'Take That', 'Westlife', 'McFly'],
-  ['Music & Film', 'In “Shrek”, what kind of creature is Shrek?', 'An ogre', 'A troll', 'A giant', 'A goblin'],
-  ['Music & Film', 'What is the name of the space ranger toy in “Toy Story”?', 'Buzz Lightyear', 'Flash Gordon', 'Captain Zap', 'Rex'],
-  ['Music & Film', 'How many lines are on a music stave?', '5', '4', '6', '7'],
-  ['Music & Film', 'Which country did ABBA come from?', 'Sweden', 'Norway', 'Denmark', 'Finland'],
-  ['Music & Film', 'What does Mary Poppins use to fly?', 'An umbrella', 'A broomstick', 'A kite', 'A magic carpet'],
-  ['Music & Film', 'In which film series do the Minions first appear?', 'Despicable Me', 'Ice Age', 'Madagascar', 'Kung Fu Panda'],
-  ['Music & Film', 'Who wrote the music for “Star Wars” and “Jurassic Park”?', 'John Williams', 'Hans Zimmer', 'Andrew Lloyd Webber', 'Danny Elfman'],
-  ['Music & Film', 'What is the name of the lion in “The Lion, the Witch and the Wardrobe”?', 'Aslan', 'Simba', 'Mufasa', 'Leo'],
-  ['Music & Film', 'In “Encanto”, who do “we don’t talk about”?', 'Bruno', 'Mirabel', 'Luisa', 'Isabela'],
-  ['Music & Film', 'What is the name of Woody’s horse in “Toy Story”?', 'Bullseye', 'Rex', 'Hamm', 'Slinky'],
-  ['Music & Film', 'In which film does Dorothy follow the Yellow Brick Road?', 'The Wizard of Oz', 'Alice in Wonderland', 'Peter Pan', 'Mary Poppins'],
-  ['Music & Film', 'What kind of animal is Dumbo?', 'An elephant', 'A mouse', 'A hippo', 'A rhino'],
-  ['Music & Film', 'What is the name of Mickey Mouse’s girlfriend?', 'Minnie Mouse', 'Daisy Duck', 'Clarabelle Cow', 'Jerry'],
-  ['Music & Film', 'In “The Lion King”, what kind of animal is Pumbaa?', 'A warthog', 'A meerkat', 'A hyena', 'A baboon'],
-  ['Music & Film', 'Which instrument has 47 strings and pedals?', 'The harp', 'The piano', 'The violin', 'The cello'],
-  ['Music & Film', 'Who is the headmaster of Hogwarts in the first Harry Potter book?', 'Albus Dumbledore', 'Severus Snape', 'Rubeus Hagrid', 'Minerva McGonagall'],
-  ['Music & Film', 'Who sang “Bad Romance” and “Poker Face”?', 'Lady Gaga', 'Madonna', 'Katy Perry', 'Rihanna'],
-  ['Music & Film', 'What is the name of the princess Shrek marries?', 'Fiona', 'Aurora', 'Belle', 'Jasmine'],
-  ['Music & Film', 'In “Frozen”, what is the name of Elsa’s sister?', 'Anna', 'Moana', 'Rapunzel', 'Merida'],
-  ['Music & Film', 'Which band had hits with “Dancing Queen” and “Waterloo”?', 'ABBA', 'The Beatles', 'Queen', 'Bee Gees'],
-  ['Music & Film', 'Who played the young Willy Wonka in the 2023 film “Wonka”?', 'Timothée Chalamet', 'Tom Holland', 'Daniel Radcliffe', 'Johnny Depp'],
-  ['Music & Film', 'Which superhero is known as the Dark Knight?', 'Batman', 'Superman', 'Spider-Man', 'Iron Man'],
-  ['Music & Film', 'Which superhero’s secret name is Peter Parker?', 'Spider-Man', 'Batman', 'Superman', 'Captain America'],
-  ['Music & Film', 'In “Finding Nemo”, what is the name of Nemo’s dad?', 'Marlin', 'Dory', 'Bruce', 'Crush'],
-  ['Music & Film', 'Which wooden puppet wants to become a real boy?', 'Pinocchio', 'Geppetto', 'Jiminy Cricket', 'Peter Pan'],
-  ['Music & Film', 'In “101 Dalmatians”, who wants to make a coat from the puppies?', 'Cruella de Vil', 'Ursula', 'Maleficent', 'Mother Gothel'],
-  ['Music & Film', 'Which instrument does Scottish musician Nicola Benedetti play?', 'Violin', 'Piano', 'Flute', 'Trumpet'],
-  ['Music & Film', 'In “Moana”, what is the name of the shape-shifting demigod?', 'Maui', 'Tamatoa', 'Heihei', 'Pua'],
-  ['Music & Film', 'Which musical features the songs “Do-Re-Mi” and “Edelweiss”?', 'The Sound of Music', 'Mary Poppins', 'Oliver!', 'Annie'],
-  ['Music & Film', 'Which Pixar film is about a little robot cleaning up an empty Earth?', 'WALL-E', 'Cars', 'Up', 'Inside Out'],
-  ['Music & Film', 'Which Disney heroine disguises herself as a soldier to save her father?', 'Mulan', 'Pocahontas', 'Merida', 'Belle'],
-  ['Music & Film', 'In the Pixar film “Up”, what lifts Carl’s house into the sky?', 'Balloons', 'A rocket', 'A tornado', 'Giant birds'],
-  ['Music & Film', 'What does a conductor hold to lead an orchestra?', 'A baton', 'A bow', 'A drumstick', 'A wand'],
-  ['Music & Film', 'Which singer is often called the “Queen of Pop”?', 'Madonna', 'Adele', 'Kylie Minogue', 'Lady Gaga'],
-  ['Music & Film', 'Who wrote the Harry Potter books?', 'J.K. Rowling', 'Roald Dahl', 'Enid Blyton', 'David Walliams'],
-  ['Music & Film', 'In “Mary Poppins”, what is Bert’s job in the famous rooftop dance?', 'Chimney sweep', 'Window cleaner', 'Postman', 'Painter'],
-  ['Music & Film', 'What is the name of the bear in “The Jungle Book”?', 'Baloo', 'Bagheera', 'Shere Khan', 'Kaa'],
-  ['Music & Film', 'Which British band had a hit with “Yellow”?', 'Coldplay', 'Oasis', 'Blur', 'Take That'],
-  ['Music & Film', 'Which brass instrument has a slide?', 'Trombone', 'Trumpet', 'Tuba', 'French horn'],
-
-  // ---- Sport ----
-  ['Sport', 'How many players does a football (soccer) team have on the pitch?', '11', '9', '10', '12'],
-  ['Sport', 'In which sport do you hit a shuttlecock?', 'Badminton', 'Tennis', 'Squash', 'Volleyball'],
-  ['Sport', 'How often are the Summer Olympics held?', 'Every 4 years', 'Every 2 years', 'Every year', 'Every 5 years'],
-  ['Sport', 'How many rings are on the Olympic flag?', '5', '4', '6', '7'],
-  ['Sport', 'Which sport is played at Wimbledon?', 'Tennis', 'Golf', 'Cricket', 'Rugby'],
-  ['Sport', 'In bowling, what is it called when you knock down all the pins with your first ball?', 'A strike', 'A spare', 'A split', 'A turkey'],
-  ['Sport', 'How many points is a touchdown worth in American football?', '6', '3', '7', '2'],
-  ['Sport', 'How many players from one team are on a basketball court at once?', '5', '6', '7', '4'],
-  ['Sport', 'In which country did judo originate?', 'Japan', 'China', 'Korea', 'Brazil'],
-  ['Sport', 'How long is a marathon?', 'About 42 km', 'About 26 km', 'About 50 km', 'About 21 km'],
-  ['Sport', 'How many players does a rugby union team have on the pitch?', '15', '13', '11', '12'],
-  ['Sport', 'In cricket, how many balls are in an over?', '6', '5', '8', '10'],
-  ['Sport', 'Which city hosted the 2012 Summer Olympics?', 'London', 'Beijing', 'Rio de Janeiro', 'Paris'],
-  ['Sport', 'In snooker, which colour ball is worth the most points?', 'Black', 'Pink', 'Blue', 'Yellow'],
-  ['Sport', 'How many holes are on a standard golf course?', '18', '9', '12', '20'],
-  ['Sport', 'Which famous horse race is held at Aintree?', 'The Grand National', 'The Derby', 'Royal Ascot', 'The Cheltenham Gold Cup'],
-  ['Sport', 'What is the highest score possible with three darts?', '180', '150', '160', '200'],
-  ['Sport', 'In tennis, what is a score of zero called?', 'Love', 'Nil', 'Duck', 'Zip'],
-  ['Sport', 'In cricket, what is it called when a batter is out for zero?', 'A duck', 'A love', 'A blank', 'A goose'],
-  ['Sport', 'Which sport has tries and scrums?', 'Rugby', 'Cricket', 'Hockey', 'Netball'],
-  ['Sport', 'Which two universities race in the Boat Race on the Thames?', 'Oxford and Cambridge', 'Durham and York', 'Bristol and Bath', 'Edinburgh and Glasgow'],
-  ['Sport', 'How many players does a netball team have on court?', '7', '5', '6', '9'],
-  ['Sport', 'What colour jersey does the leader of the Tour de France wear?', 'Yellow', 'Green', 'Red', 'Pink'],
-  ['Sport', 'Which sport is Lewis Hamilton famous for?', 'Formula 1', 'Cycling', 'Tennis', 'Golf'],
-  ['Sport', 'Which country won the first football World Cup, in 1930?', 'Uruguay', 'Brazil', 'Italy', 'England'],
-  ['Sport', 'In which year did England win the men’s football World Cup?', '1966', '1970', '1958', '1982'],
-  ['Sport', 'How many points is a bullseye worth in darts?', '50', '25', '60', '100'],
-  ['Sport', 'In which sport might you do a slam dunk?', 'Basketball', 'Volleyball', 'Tennis', 'Netball'],
-  ['Sport', 'Which sport is played at Lord’s in London?', 'Cricket', 'Tennis', 'Rugby', 'Football'],
-  ['Sport', 'Which event is made up of swimming, cycling and running?', 'Triathlon', 'Pentathlon', 'Decathlon', 'Biathlon'],
-  ['Sport', 'How many players from each team are on a volleyball court?', '6', '5', '7', '11'],
-  ['Sport', 'In which sport do players hit a puck?', 'Ice hockey', 'Polo', 'Lacrosse', 'Curling'],
-  ['Sport', 'How long is a normal football match, not counting extra time?', '90 minutes', '60 minutes', '80 minutes', '100 minutes'],
-  ['Sport', 'Which golf trophy is played for by Europe and the USA?', 'The Ryder Cup', 'The Davis Cup', 'The Ashes', 'The Calcutta Cup'],
-  ['Sport', 'Which country has won the men’s football World Cup the most times?', 'Brazil', 'Germany', 'Italy', 'Argentina'],
-  ['Sport', 'In golf, what is a score of one under par called?', 'A birdie', 'An eagle', 'A bogey', 'An albatross'],
-  ['Sport', 'In which sport do competitors use a foil, épée or sabre?', 'Fencing', 'Archery', 'Rowing', 'Judo'],
-  ['Sport', 'Which sport is Tom Daley famous for?', 'Diving', 'Swimming', 'Gymnastics', 'Cycling'],
-  ['Sport', 'Which Grand Slam tennis title did Emma Raducanu win in 2021?', 'US Open', 'Wimbledon', 'French Open', 'Australian Open'],
-  ['Sport', 'What is the usual maximum break in snooker?', '147', '100', '155', '180'],
-  ['Sport', 'In which country is the Tour de France mainly held?', 'France', 'Italy', 'Spain', 'Belgium'],
-  ['Sport', 'How many points is a try worth in rugby union?', '5', '3', '4', '7'],
-  ['Sport', 'In which sport could you score a hole in one?', 'Golf', 'Snooker', 'Cricket', 'Bowls'],
-  ['Sport', 'Which Jamaican sprinter holds the 100 m world record?', 'Usain Bolt', 'Mo Farah', 'Carl Lewis', 'Linford Christie'],
-  ['Sport', 'Which British athlete won heptathlon gold at the London 2012 Olympics?', 'Jessica Ennis-Hill', 'Paula Radcliffe', 'Kelly Holmes', 'Dina Asher-Smith'],
-  ['Sport', 'What colour is the centre of an archery target?', 'Gold', 'Red', 'Blue', 'Black'],
-  ['Sport', 'Which football club plays at Old Trafford?', 'Manchester United', 'Manchester City', 'Liverpool', 'Arsenal'],
-  ['Sport', 'Which football club plays at Anfield?', 'Liverpool', 'Everton', 'Chelsea', 'Leeds United'],
-  ['Sport', 'Which martial art’s name means “empty hand”?', 'Karate', 'Judo', 'Kung fu', 'Taekwondo'],
-  ['Sport', 'In which sport would you throw a jab and an uppercut?', 'Boxing', 'Tennis', 'Netball', 'Golf'],
-  ['Sport', 'Which medal is given for third place at the Olympics?', 'Bronze', 'Silver', 'Copper', 'Gold'],
-  ['Sport', 'What is the nickname of England’s women’s football team?', 'The Lionesses', 'The Red Roses', 'The Three Lions', 'The Tigresses'],
-  ['Sport', 'What is the nickname of England’s women’s rugby team?', 'The Red Roses', 'The Lionesses', 'The White Swans', 'The Lionhearts'],
-  ['Sport', 'Which country won the men’s Rugby World Cup in 2003?', 'England', 'Australia', 'New Zealand', 'South Africa'],
-  ['Sport', 'Which city hosted the 2024 Summer Olympics?', 'Paris', 'Tokyo', 'Los Angeles', 'Rome'],
-  ['Sport', 'Which sport does Ronnie O’Sullivan play?', 'Snooker', 'Darts', 'Golf', 'Tennis'],
-  ['Sport', 'In motor racing, which flag is waved when the race is over?', 'The chequered flag', 'The red flag', 'The yellow flag', 'The green flag'],
-  ['Sport', 'In which sport would you swim butterfly?', 'Swimming', 'Rowing', 'Water polo', 'Diving'],
-  ['Sport', 'What shape is a rugby ball?', 'Oval', 'Round', 'Square', 'Triangular'],
-  ['Sport', 'Which sport takes place on a track in a velodrome?', 'Cycling', 'Running', 'Horse racing', 'Skating'],
-
-  // ---- Brain Teasers ----
-  ['Brain Teasers', 'How many colours are in a rainbow?', '7', '5', '6', '8'],
-  ['Brain Teasers', 'How many sides does a hexagon have?', '6', '5', '7', '8'],
-  ['Brain Teasers', 'What is 7 × 8?', '56', '54', '48', '64'],
-  ['Brain Teasers', 'How many minutes are in a day?', '1,440', '1,240', '1,600', '1,000'],
-  ['Brain Teasers', 'Which of these words is a palindrome?', 'Racecar', 'Rocket', 'Ladder', 'Carpet'],
-  ['Brain Teasers', 'Which month has the fewest days?', 'February', 'April', 'June', 'November'],
-  ['Brain Teasers', 'What is the square root of 81?', '9', '8', '7', '11'],
-  ['Brain Teasers', 'How many zeros are in one million?', '6', '5', '7', '9'],
-  ['Brain Teasers', 'How many hours are in a week?', '168', '144', '172', '156'],
-  ['Brain Teasers', 'What does the Roman numeral X stand for?', '10', '5', '50', '100'],
-  ['Brain Teasers', 'If you have 3 apples and take away 2, how many do YOU have?', '2', '1', '3', '0'],
-  ['Brain Teasers', 'What is 12 × 12?', '144', '124', '142', '132'],
-  ['Brain Teasers', 'How many sides does an octagon have?', '8', '6', '7', '10'],
-  ['Brain Teasers', 'What comes next: 2, 4, 8, 16, …?', '32', '24', '20', '18'],
-  ['Brain Teasers', 'How many seconds are in an hour?', '3,600', '360', '6,000', '1,200'],
-  ['Brain Teasers', 'What is half of 150?', '75', '50', '65', '80'],
-  ['Brain Teasers', 'Which of these is a prime number?', '7', '9', '15', '21'],
-  ['Brain Teasers', 'How many days are in a leap year?', '366', '365', '364', '367'],
-  ['Brain Teasers', 'What does the Roman numeral L stand for?', '50', '5', '100', '500'],
-  ['Brain Teasers', 'A farmer has 10 sheep and all but 4 run away. How many are left?', '4', '6', '10', '0'],
-  ['Brain Teasers', 'How many months of the year have 28 days?', 'All 12', '1', '2', '4'],
-  ['Brain Teasers', 'What is 25% of 200?', '50', '25', '75', '40'],
-  ['Brain Teasers', 'How many edges does a cube have?', '12', '8', '6', '10'],
-  ['Brain Teasers', 'What comes next: 1, 1, 2, 3, 5, 8, …?', '13', '11', '10', '15'],
-  ['Brain Teasers', 'Which is heavier: a kilogram of feathers or a kilogram of bricks?', 'They weigh the same', 'The bricks', 'The feathers', 'It depends on the weather'],
-  ['Brain Teasers', 'On a normal dice, what do opposite faces always add up to?', '7', '6', '8', '12'],
-  ['Brain Teasers', 'How many legs do three spiders have altogether?', '24', '18', '21', '32'],
-  ['Brain Teasers', 'If today is Monday, what day will it be in 10 days’ time?', 'Thursday', 'Wednesday', 'Friday', 'Tuesday'],
-  ['Brain Teasers', 'Which word gets shorter when you add two letters to it?', 'Short', 'Long', 'Small', 'Tiny'],
-  ['Brain Teasers', 'What is 1,000 take away 1?', '999', '900', '990', '1,001'],
-  ['Brain Teasers', 'What is 9 × 9?', '81', '72', '99', '89'],
-  ['Brain Teasers', 'How many sides does a pentagon have?', '5', '4', '6', '7'],
-  ['Brain Teasers', 'What is 100 divided by 4?', '25', '20', '40', '50'],
-  ['Brain Teasers', 'How many days are there in four weeks?', '28', '30', '24', '32'],
-  ['Brain Teasers', 'What comes next: 3, 6, 9, 12, …?', '15', '14', '16', '18'],
-  ['Brain Teasers', 'What does the Roman numeral D stand for?', '500', '100', '1,000', '50'],
-  ['Brain Teasers', 'What is a third of 60?', '20', '30', '15', '25'],
-  ['Brain Teasers', 'How many minutes are in three hours?', '180', '120', '300', '150'],
-  ['Brain Teasers', 'Which is the odd one out: 3, 5, 8, 11?', '8', '3', '5', '11'],
-  ['Brain Teasers', 'What is 15 + 27?', '42', '32', '41', '43'],
-  ['Brain Teasers', 'How many corners does a triangle have?', '3', '4', '2', '6'],
-  ['Brain Teasers', 'In a race, you overtake the person in second place. What place are you in now?', 'Second', 'First', 'Third', 'Last'],
-  ['Brain Teasers', 'What has keys but can’t open locks?', 'A piano', 'A door', 'A car', 'A safe'],
-  ['Brain Teasers', 'What gets wetter the more it dries?', 'A towel', 'A sponge', 'The sea', 'An umbrella'],
-  ['Brain Teasers', 'What has hands but can’t clap?', 'A clock', 'A glove', 'A tree', 'A statue'],
-  ['Brain Teasers', 'Which month comes two months after October?', 'December', 'November', 'January', 'September'],
-  ['Brain Teasers', 'How many faces does a cube have?', '6', '4', '8', '12'],
-  ['Brain Teasers', 'What is a half plus a quarter?', 'Three quarters', 'Two sixths', 'One whole', 'A third'],
-  ['Brain Teasers', 'What comes next: A, C, E, G, …?', 'I', 'H', 'J', 'K'],
-  ['Brain Teasers', 'Mary’s dad has four daughters: Nana, Nene, Nini and… what is the fourth called?', 'Mary', 'Nono', 'Nunu', 'Nina'],
-  ['Brain Teasers', 'How many months of the year have 31 days?', '7', '6', '5', '8'],
-  ['Brain Teasers', 'What is 10% of 50?', '5', '10', '15', '0.5'],
-  ['Brain Teasers', 'How many 10p coins make £1?', '10', '5', '20', '100'],
-  ['Brain Teasers', 'What can you catch but not throw?', 'A cold', 'A ball', 'A fish', 'A bus'],
-  ['Brain Teasers', 'What is 6 squared?', '36', '12', '26', '66'],
-  ['Brain Teasers', 'How many years are in a century?', '100', '10', '50', '1,000'],
-  ['Brain Teasers', 'What goes up but never comes down?', 'Your age', 'A ball', 'A kite', 'A lift'],
-  ['Brain Teasers', 'What is 3 × 3 × 3?', '27', '9', '18', '33'],
-  ['Brain Teasers', 'What has a neck but no head?', 'A bottle', 'A giraffe', 'A guitar case', 'A snake'],
-  ['Brain Teasers', 'How many sides do two squares and a triangle have altogether?', '11', '10', '12', '9'],
-
-  // ---- Tech & Words ----
-  ['Tech & Words', 'What does “www” stand for?', 'World Wide Web', 'World Web Wide', 'Wide World Web', 'Web World Wide'],
-  ['Tech & Words', 'What does “CPU” stand for?', 'Central Processing Unit', 'Computer Power Unit', 'Central Program Utility', 'Core Processing Upload'],
-  ['Tech & Words', 'Who co-founded Apple with Steve Wozniak?', 'Steve Jobs', 'Bill Gates', 'Elon Musk', 'Jeff Bezos'],
-  ['Tech & Words', 'Which language has the most native speakers?', 'Mandarin Chinese', 'English', 'Spanish', 'Hindi'],
-  ['Tech & Words', 'What is the opposite of “ancient”?', 'Modern', 'Antique', 'Old', 'Historic'],
-  ['Tech & Words', 'How many letters are in the English alphabet?', '26', '24', '25', '28'],
-  ['Tech & Words', 'Which is the most common vowel in English?', 'E', 'A', 'I', 'O'],
-  ['Tech & Words', 'Who invented the World Wide Web?', 'Tim Berners-Lee', 'Bill Gates', 'Steve Jobs', 'Alan Turing'],
-  ['Tech & Words', 'What does “USB” stand for?', 'Universal Serial Bus', 'United System Board', 'Universal Speed Box', 'User Serial Button'],
-  ['Tech & Words', 'What is the plural of “mouse” (the animal)?', 'Mice', 'Mouses', 'Meese', 'Mousen'],
-  ['Tech & Words', 'Which codebreaker worked at Bletchley Park during World War II?', 'Alan Turing', 'Charles Babbage', 'Isaac Newton', 'James Watt'],
-  ['Tech & Words', 'What do we call a word that means the same as another word?', 'A synonym', 'An antonym', 'A homophone', 'An acronym'],
-  ['Tech & Words', 'What do we call a word that means the opposite of another word?', 'An antonym', 'A synonym', 'A pronoun', 'An anagram'],
-  ['Tech & Words', 'How many bits are in a byte?', '8', '4', '10', '16'],
-  ['Tech & Words', 'What does Wi-Fi let you do?', 'Connect to the internet without wires', 'Charge a phone', 'Print in colour', 'Make a computer faster'],
-  ['Tech & Words', 'Which company makes the iPhone?', 'Apple', 'Samsung', 'Google', 'Sony'],
-  ['Tech & Words', 'Which of these words is spelt correctly?', 'Necessary', 'Neccessary', 'Necesary', 'Neccesary'],
-  ['Tech & Words', 'What do we call a word made from the first letters of other words, like NASA?', 'An acronym', 'An anagram', 'A synonym', 'A palindrome'],
-  ['Tech & Words', 'Which word is an anagram of “listen”?', 'Silent', 'Lentil', 'Little', 'Lists'],
-  ['Tech & Words', 'What is the name of Amazon’s voice assistant?', 'Alexa', 'Siri', 'Cortana', 'Bixby'],
-  ['Tech & Words', 'What does “PIN” stand for?', 'Personal Identification Number', 'Private Internet Number', 'Personal Internet Name', 'Private Identity Note'],
-  ['Tech & Words', 'Which key makes every letter you type a capital?', 'Caps Lock', 'Tab', 'Ctrl', 'Alt'],
-  ['Tech & Words', 'What is the past tense of “swim”?', 'Swam', 'Swimmed', 'Swum', 'Swimming'],
-  ['Tech & Words', 'Which language is mainly spoken in Brazil?', 'Portuguese', 'Spanish', 'Brazilian', 'French'],
-  ['Tech & Words', 'Who designed the Difference Engine, an early mechanical computer?', 'Charles Babbage', 'Alan Turing', 'Isaac Newton', 'James Watt'],
-  ['Tech & Words', 'What does the “e” in “email” stand for?', 'Electronic', 'Easy', 'Express', 'External'],
-  ['Tech & Words', 'How many letters are in the word “alphabet”?', '8', '7', '9', '10'],
-  ['Tech & Words', 'Which of these words is a noun?', 'Table', 'Quickly', 'Happy', 'Beautiful'],
-  ['Tech & Words', 'What is the opposite of “generous”?', 'Mean', 'Kind', 'Rich', 'Polite'],
-  ['Tech & Words', 'What is the name of Google’s web browser?', 'Chrome', 'Safari', 'Firefox', 'Edge'],
-  ['Tech & Words', 'What does “HTML” stand for?', 'HyperText Markup Language', 'High Tech Modern Language', 'Home Tool Making Language', 'Hyperlink Text Mode Line'],
-  ['Tech & Words', 'What is the plural of “child”?', 'Children', 'Childs', 'Childes', 'Childrens'],
-  ['Tech & Words', 'In a text message, what does “LOL” usually mean?', 'Laugh out loud', 'Lots of love', 'Lost or late', 'Look over left'],
-  ['Tech & Words', 'Which company makes Windows?', 'Microsoft', 'Apple', 'Google', 'Amazon'],
-  ['Tech & Words', 'What is the opposite of “brave”?', 'Cowardly', 'Bold', 'Strong', 'Fearless'],
-  ['Tech & Words', 'What do we call words that sound the same but mean different things, like “bear” and “bare”?', 'Homophones', 'Synonyms', 'Antonyms', 'Acronyms'],
-  ['Tech & Words', 'Which word is an anagram of “heart”?', 'Earth', 'Hater', 'Heard', 'Theatre'],
-  ['Tech & Words', 'What does GPS on a phone help you do?', 'Find where you are', 'Take photos', 'Charge faster', 'Play music'],
-  ['Tech & Words', 'What is the past tense of “run”?', 'Ran', 'Runned', 'Running', 'Runs'],
-  ['Tech & Words', 'Which company owns YouTube?', 'Google', 'Apple', 'Microsoft', 'Amazon'],
-  ['Tech & Words', 'What do we call the little pictures people add to messages, like 😀?', 'Emojis', 'Icons', 'Pixels', 'Logos'],
-  ['Tech & Words', 'Not counting Y, how many vowels are in the English alphabet?', '5', '4', '6', '7'],
-  ['Tech & Words', 'In technology, what does “AI” stand for?', 'Artificial intelligence', 'Automatic internet', 'Advanced input', 'Apple iPhone'],
-  ['Tech & Words', 'What does “RAM” stand for in a computer?', 'Random Access Memory', 'Read And Move', 'Rapid Action Mode', 'Real Audio Machine'],
-  ['Tech & Words', 'What is the plural of “sheep”?', 'Sheep', 'Sheeps', 'Sheepies', 'Shoop'],
-  ['Tech & Words', 'What is the punctuation mark “!” called?', 'An exclamation mark', 'A question mark', 'A full stop', 'An apostrophe'],
-  ['Tech & Words', 'Which language is mainly spoken in Mexico?', 'Spanish', 'Portuguese', 'English', 'Mexican'],
-  ['Tech & Words', 'What do we call a person who writes books?', 'An author', 'An editor', 'A librarian', 'An actor'],
-  ['Tech & Words', 'What is the opposite of “always”?', 'Never', 'Sometimes', 'Often', 'Forever'],
-  ['Tech & Words', 'Which is the right spelling of the word that means “for sure”?', 'Definitely', 'Definately', 'Defenitely', 'Definitly'],
-  ['Tech & Words', 'What does the French word “bonjour” mean?', 'Hello', 'Goodbye', 'Thank you', 'Please'],
-  ['Tech & Words', 'What does the Spanish word “gracias” mean?', 'Thank you', 'Hello', 'Sorry', 'Goodnight'],
-  ['Tech & Words', 'Which key deletes the letter just before the cursor?', 'Backspace', 'Shift', 'Enter', 'Tab'],
-  ['Tech & Words', 'Which letter is silent in the word “lamb”?', 'B', 'L', 'A', 'M'],
-  ['Tech & Words', 'What do we call a group of sentences about one idea?', 'A paragraph', 'A chapter', 'A verse', 'A clause'],
-  ['Tech & Words', 'What kind of word is “jump”, which describes an action?', 'A verb', 'A noun', 'An adjective', 'A pronoun'],
-  ['Tech & Words', 'Which company makes the PlayStation?', 'Sony', 'Nintendo', 'Microsoft', 'Sega'],
-  ['Tech & Words', 'Which company makes the Switch games console?', 'Nintendo', 'Sony', 'Microsoft', 'Apple'],
-  ['Tech & Words', 'On most computers, what does Ctrl + C do?', 'Copies', 'Closes', 'Cuts', 'Cancels'],
-  ['Tech & Words', 'What is the symbol # called on social media?', 'A hashtag', 'A star', 'An at sign', 'A tilde'],
-
-  // ---- 2026 in Review ----
-  ['2026 in Review', 'Which country won the 2026 FIFA World Cup?', 'Spain', 'Argentina', 'France', 'England'],
-  ['2026 in Review', 'Which three countries hosted the 2026 World Cup?', 'USA, Canada and Mexico', 'USA, Brazil and Mexico', 'Spain, Portugal and Morocco', 'Canada, Mexico and Argentina'],
-  ['2026 in Review', 'How many teams took part in the 2026 World Cup, the most ever?', '48', '32', '36', '64'],
-  ['2026 in Review', 'Scotland won their first game of the 2026 World Cup 1–0. Who did they beat?', 'Haiti', 'Brazil', 'Morocco', 'Japan'],
-  ['2026 in Review', 'Which country hosted the 2026 Winter Olympics?', 'Italy', 'France', 'Switzerland', 'Austria'],
-  ['2026 in Review', 'Which Scottish city hosted the 2026 Commonwealth Games?', 'Glasgow', 'Edinburgh', 'Aberdeen', 'Dundee'],
-  ['2026 in Review', 'Who became UK Prime Minister in July 2026?', 'Andy Burnham', 'Keir Starmer', 'Wes Streeting', 'Angela Rayner'],
-  ['2026 in Review', 'Which country won the Eurovision Song Contest in 2026?', 'Bulgaria', 'Sweden', 'Ukraine', 'United Kingdom'],
-  ['2026 in Review', 'In which city was Eurovision 2026 held?', 'Vienna', 'Stockholm', 'Liverpool', 'Basel'],
-  ['2026 in Review', 'Who became the youngest ever Formula 1 world champion in 2026?', 'Kimi Antonelli', 'Lando Norris', 'Max Verstappen', 'Oliver Bearman'],
-  ['2026 in Review', 'Which horse won the Grand National in 2026, its second win?', 'I Am Maximus', 'Tiger Roll', 'Red Rum', 'Corach Rambler'],
-  ['2026 in Review', 'In April 2026, NASA’s Artemis II mission flew four astronauts around what?', 'The Moon', 'Mars', 'The Sun', 'Jupiter'],
-  ['2026 in Review', 'Which famous naturalist celebrated his 100th birthday in May 2026?', 'Sir David Attenborough', 'Chris Packham', 'Steve Backshall', 'Bear Grylls'],
-  ['2026 in Review', 'A new species named after Sir David Attenborough for his 100th birthday was what kind of creature?', 'A wasp', 'A frog', 'A beetle', 'A spider'],
-  ['2026 in Review', 'Who won the PDC World Darts Championship again in January 2026?', 'Luke Littler', 'Luke Humphries', 'Michael van Gerwen', 'Gian van Veen'],
-  ['2026 in Review', 'Who became the first woman Archbishop of Canterbury?', 'Sarah Mullally', 'Libby Lane', 'Rose Hudson-Wilkin', 'Guli Francis-Dehqani'],
-  ['2026 in Review', 'Which country started using the euro on 1 January 2026?', 'Bulgaria', 'Poland', 'Sweden', 'Denmark'],
-  ['2026 in Review', 'In 2026 the BRIT Awards were held outside London for the first time. In which city?', 'Manchester', 'Birmingham', 'Glasgow', 'Liverpool'],
-  ['2026 in Review', 'Which country won the men’s T20 Cricket World Cup in March 2026?', 'India', 'England', 'Australia', 'New Zealand'],
-  ['2026 in Review', 'Sabastian Sawe made history at the 2026 London Marathon by running it in under how long?', '2 hours', '1 hour', '3 hours', '90 minutes'],
-  ['2026 in Review', 'Who won the 2026 World Snooker Championship, beating Shaun Murphy 18–17?', 'Wu Yize', 'Judd Trump', 'Ronnie O’Sullivan', 'Zhao Xintong'],
-  ['2026 in Review', 'Which English golfer won the US PGA Championship in May 2026?', 'Aaron Rai', 'Tommy Fleetwood', 'Justin Rose', 'Tyrrell Hatton'],
-  ['2026 in Review', 'Scottish runner Josh Kerr broke the world record for which race in July 2026?', 'The mile', 'The 100 metres', 'The marathon', 'The 5,000 metres'],
-  ['2026 in Review', 'Which Sam Fender and Olivia Dean duet spent a record-breaking run at No. 1 in 2026?', 'Rein Me In', 'Seventeen Going Under', 'Dear Life', 'Man I Need'],
-  ['2026 in Review', 'Which Pacific island country changed its name to Naoero in 2026?', 'Nauru', 'Tonga', 'Fiji', 'Samoa'],
-  ['2026 in Review', 'In January 2026, Wing Commander Sasha Nash became the first woman to lead which team?', 'The Red Arrows', 'The England rugby team', 'The Household Cavalry', 'Team GB'],
-  ['2026 in Review', 'Which team won Super Bowl LX in February 2026?', 'Seattle Seahawks', 'New England Patriots', 'Kansas City Chiefs', 'Philadelphia Eagles'],
-  ['2026 in Review', 'Who became the UK’s first billionaire sportsman in 2026?', 'David Beckham', 'Lewis Hamilton', 'Harry Kane', 'Andy Murray'],
-  ['2026 in Review', 'The 2026 Women’s T20 Cricket World Cup was held in England and Wales. Who won it?', 'Australia', 'England', 'India', 'New Zealand'],
-  ['2026 in Review', 'In November 2026, which spacecraft became the first human-made object to travel one “light-day” from Earth?', 'Voyager 1', 'Voyager 2', 'New Horizons', 'Hubble'],
-  ['2026 in Review', 'Which club won the 2025–26 Premier League title?', 'Arsenal', 'Liverpool', 'Manchester City', 'Chelsea'],
-  ['2026 in Review', 'Which team beat Arsenal on penalties in the 2026 Champions League final?', 'Paris Saint-Germain', 'Real Madrid', 'Bayern Munich', 'Barcelona'],
-  ['2026 in Review', 'Which English club won the 2026 Europa League, beating Freiburg 3–0 in the final?', 'Aston Villa', 'Tottenham Hotspur', 'Manchester United', 'Newcastle United'],
-  ['2026 in Review', 'Which film won Best Picture at the Oscars in March 2026?', 'One Battle After Another', 'Hamnet', 'Sinners', 'Frankenstein'],
-  ['2026 in Review', 'Which film won the Oscar for Best Animated Feature in 2026?', 'KPop Demon Hunters', 'Zootropolis 2', 'Elio', 'Inside Out 2'],
-  ['2026 in Review', 'Which KPop Demon Hunters song won an Oscar and became the first K-pop song to win a Grammy?', 'Golden', 'Soda Pop', 'Your Idol', 'Takedown'],
-  ['2026 in Review', 'Who won Album of the Year at the 2026 Grammys with the first Spanish-language album to win it?', 'Bad Bunny', 'Shakira', 'Rosalía', 'J Balvin'],
-  ['2026 in Review', 'Who won the men’s singles title at Wimbledon in 2026?', 'Jannik Sinner', 'Carlos Alcaraz', 'Alexander Zverev', 'Novak Djokovic'],
-  ['2026 in Review', 'Which Czech player won the women’s singles title at Wimbledon in 2026?', 'Linda Nosková', 'Karolína Muchová', 'Barbora Krejčíková', 'Markéta Vondroušová'],
-  ['2026 in Review', 'Which golfer won the Masters for the second year running in April 2026?', 'Rory McIlroy', 'Scottie Scheffler', 'Tommy Fleetwood', 'Jon Rahm'],
-  ['2026 in Review', 'Which country won the 2026 Six Nations, beating England 48–46 with the last kick?', 'France', 'Ireland', 'Scotland', 'Wales'],
-  ['2026 in Review', 'In the 2026 Six Nations, which country beat England at rugby for the first time ever?', 'Italy', 'Wales', 'Scotland', 'Ireland'],
-  ['2026 in Review', 'Which England captain won the 2026 Ballon d’Or?', 'Harry Kane', 'Jude Bellingham', 'Bukayo Saka', 'Declan Rice'],
-  ['2026 in Review', 'Which horse won the Cheltenham Gold Cup in March 2026?', 'Gaelic Warrior', 'Galopin Des Champs', 'Fact To File', 'Inothewayurthinkin'],
-  ['2026 in Review', 'A horse with a festive name won the 2026 Epsom Derby. What was it called?', 'Christmas Day', 'Rudolph', 'Snowman', 'Mistletoe'],
-  ['2026 in Review', 'Who won the Open golf championship at Royal Birkdale in July 2026?', 'Ryan Fox', 'Cameron Young', 'Rory McIlroy', 'Shane Lowry'],
-  ['2026 in Review', 'Matt Weston won two gold medals at the 2026 Winter Olympics in which sport?', 'Skeleton', 'Bobsleigh', 'Curling', 'Ski jumping'],
-  ['2026 in Review', 'In 2026 Great Britain won its first ever Olympic gold medal on snow. In which event?', 'Snowboard cross', 'Downhill skiing', 'Ski jumping', 'Biathlon'],
-  ['2026 in Review', 'Who replaced Prue Leith as a judge on The Great British Bake Off in 2026?', 'Nigella Lawson', 'Mary Berry', 'Jamie Oliver', 'Nadiya Hussain'],
-  ['2026 in Review', 'Which Pixar sequel came out in cinemas in June 2026?', 'Toy Story 5', 'Finding Nemo 3', 'Cars 4', 'Up 2'],
-  ['2026 in Review', 'Who played Odysseus in Christopher Nolan’s 2026 film “The Odyssey”?', 'Matt Damon', 'Tom Holland', 'Cillian Murphy', 'Robert Pattinson'],
-  ['2026 in Review', 'Who played the singer in the 2026 film “Michael”, about Michael Jackson?', 'Jaafar Jackson', 'Jermaine Jackson', 'Bruno Mars', 'Prince Jackson'],
-  ['2026 in Review', 'Finnie, the mascot of the 2026 Commonwealth Games, is what kind of creature?', 'A unicorn', 'A Highland cow', 'A Loch Ness monster', 'A stag'],
-  ['2026 in Review', 'Which country topped the medal table at the 2026 Commonwealth Games?', 'Australia', 'England', 'Scotland', 'Canada'],
-  ['2026 in Review', 'In August 2026, in which of these countries could you see a total eclipse of the Sun?', 'Spain', 'England', 'Ireland', 'Italy'],
-  ['2026 in Review', 'Who won the Golden Boot as top scorer at the 2026 World Cup?', 'Kylian Mbappé', 'Harry Kane', 'Lionel Messi', 'Erling Haaland'],
-  ['2026 in Review', 'How did England finish at the 2026 World Cup?', 'Third place', 'Winners', 'Runners-up', 'Out in the group stage'],
-  ['2026 in Review', 'Which much-loved BBC Breakfast weather presenter left the BBC in April 2026 after 28 years?', 'Carol Kirkwood', 'Louise Lear', 'Tomasz Schafernaker', 'Sian Welby'],
-  ['2026 in Review', 'Who announced in March 2026 that he was stepping down as host of the BBC quiz “House of Games”?', 'Richard Osman', 'Alexander Armstrong', 'Bradley Walsh', 'Ben Shephard'],
-  ['2026 in Review', 'In March 2026, two long-lost episodes of which classic BBC show were found?', 'Doctor Who', 'Blue Peter', 'Dad’s Army', 'Top of the Pops'],
-];
+// Sofa Showdown built-in pack: questions.js
+// Base64-encoded so the answers aren't spoiled for anyone browsing the repo. Don't edit it here:
+//   python3 tools/questions.py decode   ->  edit questions-src/questions.js
+//   python3 tools/questions.py encode   ->  writes this file again
+(function (b64) {
+  const bytes = Uint8Array.from(atob(b64.replace(/\s+/g, '')), c => c.charCodeAt(0));
+  new Function(new TextDecoder().decode(bytes))();
+})(/*BEGIN-PACK*/`
+Ly8gQnVpbHQtaW4gZmFtaWx5IHF1ZXN0aW9uIHBhY2suCi8vIEZvcm1hdDogW2NhdGVnb3J5LCBxdWVzdGlvbiwgY29ycmVjdCBh
+bnN3ZXIsIHdyb25nIDEsIHdyb25nIDIsIHdyb25nIDNdCi8vIEFuc3dlcnMgYXJlIHNodWZmbGVkIGF0IHJ1bnRpbWUsIHNvIHRo
+ZSBjb3JyZWN0IG9uZSBjYW4gYWx3YXlzIGdvIGZpcnN0Lgp3aW5kb3cuQlVJTFRJTl9RVUVTVElPTlMgPSBbCiAgLy8gLS0tLSBB
+bmltYWxzIC0tLS0KICBbJ0FuaW1hbHMnLCAnV2hhdCBpcyB0aGUgbGFyZ2VzdCBtYW1tYWwgb24gRWFydGg/JywgJ0JsdWUgd2hh
+bGUnLCAnQWZyaWNhbiBlbGVwaGFudCcsICdHaXJhZmZlJywgJ0hpcHBvcG90YW11cyddLAogIFsnQW5pbWFscycsICdIb3cgbWFu
+eSBsZWdzIGRvZXMgYSBzcGlkZXIgaGF2ZT8nLCAnOCcsICc2JywgJzEwJywgJzEyJ10sCiAgWydBbmltYWxzJywgJ1doYXQgaXMg
+YSBncm91cCBvZiBsaW9ucyBjYWxsZWQ/JywgJ0EgcHJpZGUnLCAnQSBwYWNrJywgJ0EgaGVyZCcsICdBIHNjaG9vbCddLAogIFsn
+QW5pbWFscycsICdXaGljaCBiaXJkIGNhbiBmbHkgYmFja3dhcmRzPycsICdIdW1taW5nYmlyZCcsICdFYWdsZScsICdTcGFycm93
+JywgJ1BlbGljYW4nXSwKICBbJ0FuaW1hbHMnLCAnV2hhdCBkbyBnaWFudCBwYW5kYXMgbWFpbmx5IGVhdD8nLCAnQmFtYm9vJywg
+J0V1Y2FseXB0dXMnLCAnRmlzaCcsICdCZXJyaWVzJ10sCiAgWydBbmltYWxzJywgJ1doaWNoIGFuaW1hbCBpcyBrbm93biBhcyB0
+aGUg4oCcc2hpcCBvZiB0aGUgZGVzZXJ04oCdPycsICdDYW1lbCcsICdIb3JzZScsICdPc3RyaWNoJywgJ0xpemFyZCddLAogIFsn
+QW5pbWFscycsICdIb3cgbWFueSBoZWFydHMgZG9lcyBhbiBvY3RvcHVzIGhhdmU/JywgJzMnLCAnMScsICcyJywgJzgnXSwKICBb
+J0FuaW1hbHMnLCAnV2hhdCBpcyB0aGUgZmFzdGVzdCBsYW5kIGFuaW1hbD8nLCAnQ2hlZXRhaCcsICdMaW9uJywgJ0dyZXlob3Vu
+ZCcsICdQcm9uZ2hvcm4nXSwKICBbJ0FuaW1hbHMnLCAnV2hhdCBpcyBhIGJhYnkga2FuZ2Fyb28gY2FsbGVkPycsICdKb2V5Jywg
+J0tpdCcsICdDdWInLCAnQ2FsZiddLAogIFsnQW5pbWFscycsICdXaGljaCBvZiB0aGVzZSBpcyBOT1QgYSBtYW1tYWw/JywgJ1No
+YXJrJywgJ0RvbHBoaW4nLCAnQmF0JywgJ1doYWxlJ10sCiAgWydBbmltYWxzJywgJ1doYXQgY29sb3VyIGlzIGEgcG9sYXIgYmVh
+cuKAmXMgc2tpbj8nLCAnQmxhY2snLCAnV2hpdGUnLCAnUGluaycsICdHcmV5J10sCiAgWydBbmltYWxzJywgJ1doaWNoIGluc2Vj
+dCBtYWtlcyBob25leT8nLCAnQmVlJywgJ1dhc3AnLCAnQW50JywgJ0J1dHRlcmZseSddLAogIFsnQW5pbWFscycsICdXaGF0IGlz
+IHRoZSB0YWxsZXN0IGFuaW1hbCBpbiB0aGUgd29ybGQ/JywgJ0dpcmFmZmUnLCAnRWxlcGhhbnQnLCAnT3N0cmljaCcsICdNb29z
+ZSddLAogIFsnQW5pbWFscycsICdXaGljaCBhbmltYWwgaGFzIGJsYWNrIGFuZCB3aGl0ZSBzdHJpcGVzPycsICdaZWJyYScsICdM
+ZW9wYXJkJywgJ1BhbmRhJywgJ1RhcGlyJ10sCiAgWydBbmltYWxzJywgJ1doYXQgaXMgYSBiYWJ5IGZyb2cgY2FsbGVkPycsICdU
+YWRwb2xlJywgJ0NhbGYnLCAnQ3ViJywgJ0Zhd24nXSwKICBbJ0FuaW1hbHMnLCAnV2hhdCBpcyB0aGUgbmF0aW9uYWwgYW5pbWFs
+IG9mIFNjb3RsYW5kPycsICdVbmljb3JuJywgJ0xpb24nLCAnU3RhZycsICdHb2xkZW4gZWFnbGUnXSwKICBbJ0FuaW1hbHMnLCAn
+SG93IG1hbnkgbGVncyBkb2VzIGFuIGluc2VjdCBoYXZlPycsICc2JywgJzQnLCAnOCcsICcxMCddLAogIFsnQW5pbWFscycsICdX
+aGF0IGRvZXMgYSBjYXRlcnBpbGxhciB0dXJuIGludG8/JywgJ0EgYnV0dGVyZmx5IG9yIG1vdGgnLCAnQSBiZWV0bGUnLCAnQSBi
+ZWUnLCAnQSBkcmFnb25mbHknXSwKICBbJ0FuaW1hbHMnLCAnV2hhdCBpcyB0aGUgbGFyZ2VzdCBiaXJkIGluIHRoZSB3b3JsZD8n
+LCAnT3N0cmljaCcsICdFbXUnLCAnQWxiYXRyb3NzJywgJ0dvbGRlbiBlYWdsZSddLAogIFsnQW5pbWFscycsICdXaGF0IGRvIHdl
+IGNhbGwgYW4gYW5pbWFsIHRoYXQgZWF0cyBvbmx5IHBsYW50cz8nLCAnSGVyYml2b3JlJywgJ0Nhcm5pdm9yZScsICdPbW5pdm9y
+ZScsICdJbnNlY3Rpdm9yZSddLAogIFsnQW5pbWFscycsICdXaGljaCBvZiB0aGVzZSBtYW1tYWxzIGNhbiB0cnVseSBmbHk/Jywg
+J0JhdCcsICdGbHlpbmcgc3F1aXJyZWwnLCAnU3VnYXIgZ2xpZGVyJywgJ0xlbXVyJ10sCiAgWydBbmltYWxzJywgJ1doYXQgaXMg
+YSBtYWxlIHJlZCBkZWVyIGNhbGxlZD8nLCAnQSBzdGFnJywgJ0EgcmFtJywgJ0EgYm9hcicsICdBIGNvYiddLAogIFsnQW5pbWFs
+cycsICdIb3cgbWFueSBhcm1zIGRvZXMgYSBzdGFyZmlzaCB1c3VhbGx5IGhhdmU/JywgJzUnLCAnNCcsICc2JywgJzgnXSwKICBb
+J0FuaW1hbHMnLCAnV2hpY2ggYW5pbWFsIGlzIGZhbW91cyBmb3IgbW92aW5nIHZlcnkgc2xvd2x5IHRocm91Z2ggdGhlIHRyZWVz
+PycsICdTbG90aCcsICdLb2FsYScsICdMZW11cicsICdPcmFuZ3V0YW4nXSwKICBbJ0FuaW1hbHMnLCAnV2hhdCBpcyBhIGZlbWFs
+ZSBzaGVlcCBjYWxsZWQ/JywgJ0EgZXdlJywgJ0EgcmFtJywgJ0EgZG9lJywgJ0EgbmFubnknXSwKICBbJ0FuaW1hbHMnLCAnV2hp
+Y2ggYmlyZCBpcyBhIHN5bWJvbCBvZiBwZWFjZT8nLCAnRG92ZScsICdSb2JpbicsICdTd2FuJywgJ093bCddLAogIFsnQW5pbWFs
+cycsICdXaGljaCBvZiB0aGVzZSBhbmltYWxzIGxheXMgZWdncz8nLCAnUGxhdHlwdXMnLCAnRG9scGhpbicsICdLYW5nYXJvbycs
+ICdCYXQnXSwKICBbJ0FuaW1hbHMnLCAnV2hhdCBkb2VzIGEgaGVkZ2Vob2cgZG8gdG8gcHJvdGVjdCBpdHNlbGY/JywgJ1JvbGxz
+IGludG8gYSBzcGlreSBiYWxsJywgJ1J1bnMgdmVyeSBmYXN0JywgJ1NwcmF5cyBhIGJhZCBzbWVsbCcsICdDaGFuZ2VzIGNvbG91
+ciddLAogIFsnQW5pbWFscycsICdXaGljaCBhbmltYWwgY2FuIGNoYW5nZSBjb2xvdXIgdG8gYmxlbmQgaW4/JywgJ0NoYW1lbGVv
+bicsICdJZ3VhbmEnLCAnVG9ydG9pc2UnLCAnTmV3dCddLAogIFsnQW5pbWFscycsICdJbiB3aGljaCBjb3VudHJ5IGRvIGtvYWxh
+cyBsaXZlIGluIHRoZSB3aWxkPycsICdBdXN0cmFsaWEnLCAnTmV3IFplYWxhbmQnLCAnU291dGggQWZyaWNhJywgJ0JyYXppbCdd
+LAogIFsnQW5pbWFscycsICdXaGF0IGlzIGEgYmFieSBjYXQgY2FsbGVkPycsICdLaXR0ZW4nLCAnUHVwcHknLCAnQ3ViJywgJ0Zv
+YWwnXSwKICBbJ0FuaW1hbHMnLCAnV2hhdCBpcyB0aGUgbGFyZ2VzdCBsaXZpbmcgcmVwdGlsZT8nLCAnU2FsdHdhdGVyIGNyb2Nv
+ZGlsZScsICdLb21vZG8gZHJhZ29uJywgJ0FuYWNvbmRhJywgJ0dyZWVuIGlndWFuYSddLAogIFsnQW5pbWFscycsICdXaGF0IGlz
+IGEgYmFieSBob3JzZSBjYWxsZWQ/JywgJ0ZvYWwnLCAnQ2FsZicsICdLaWQnLCAnTGFtYiddLAogIFsnQW5pbWFscycsICdIb3cg
+bWFueSBsZWdzIGRvZXMgYSBjcmFiIGhhdmUsIGluY2x1ZGluZyBpdHMgY2xhd3M/JywgJzEwJywgJzYnLCAnOCcsICcxMiddLAog
+IFsnQW5pbWFscycsICdXaGF0IGlzIHRoZSBsYXJnZXN0IGtpbmQgb2YgYmlnIGNhdD8nLCAnVGlnZXInLCAnTGlvbicsICdKYWd1
+YXInLCAnTGVvcGFyZCddLAogIFsnQW5pbWFscycsICdXaGljaCBhbmltYWwgaXMga25vd24gYXMgdGhlIOKAnGtpbmcgb2YgdGhl
+IGp1bmdsZeKAnT8nLCAnTGlvbicsICdUaWdlcicsICdHb3JpbGxhJywgJ0VsZXBoYW50J10sCiAgWydBbmltYWxzJywgJ1doYXQg
+aXMgYSBmZW1hbGUgZm94IGNhbGxlZD8nLCAnQSB2aXhlbicsICdBIGRvZScsICdBIHNvdycsICdBIGhlbiddLAogIFsnQW5pbWFs
+cycsICdXaGljaCBhbmltYWwgc2xlZXBzIGhhbmdpbmcgdXBzaWRlIGRvd24/JywgJ0JhdCcsICdPd2wnLCAnU3F1aXJyZWwnLCAn
+SGVkZ2Vob2cnXSwKICBbJ0FuaW1hbHMnLCAnV2hhdCBpcyB0aGUgbGFyZ2VzdCBraW5kIG9mIHBlbmd1aW4/JywgJ0VtcGVyb3Ig
+cGVuZ3VpbicsICdLaW5nIHBlbmd1aW4nLCAnQWTDqWxpZSBwZW5ndWluJywgJ0dlbnRvbyBwZW5ndWluJ10sCiAgWydBbmltYWxz
+JywgJ1doaWNoIEJyaXRpc2ggZ2FyZGVuIGJpcmQgaGFzIGEgcmVkIGJyZWFzdD8nLCAnUm9iaW4nLCAnQmx1ZSB0aXQnLCAnV3Jl
+bicsICdCbGFja2JpcmQnXSwKICBbJ0FuaW1hbHMnLCAnV2hpY2ggYW5pbWFsIGJ1aWxkcyBkYW1zIGFjcm9zcyByaXZlcnM/Jywg
+J0JlYXZlcicsICdPdHRlcicsICdCYWRnZXInLCAnV2F0ZXIgdm9sZSddLAogIFsnQW5pbWFscycsICdXaGF0IGlzIGEgYmFkZ2Vy
+4oCZcyBob21lIGNhbGxlZD8nLCAnQSBzZXR0JywgJ0EgZHJleScsICdBIGhvbHQnLCAnQSBmb3JtJ10sCiAgWydBbmltYWxzJywg
+J0hvdyBtYW55IGh1bXBzIGRvZXMgYSBCYWN0cmlhbiBjYW1lbCBoYXZlPycsICcyJywgJzEnLCAnMycsICcwJ10sCiAgWydBbmlt
+YWxzJywgJ1doeSBhcmUgZmxhbWluZ29zIHBpbms/JywgJ0JlY2F1c2Ugb2YgdGhlIGZvb2QgdGhleSBlYXQnLCAnVGhleSBhcmUg
+Ym9ybiBwaW5rJywgJ0JlY2F1c2Ugb2YgdGhlIHN1bicsICdCZWNhdXNlIG9mIHRoZSBjb2xkIHdhdGVyJ10sCiAgWydBbmltYWxz
+JywgJ1doaWNoIGZhcm0gYW5pbWFsIGdpdmVzIHVzIHdvb2w/JywgJ1NoZWVwJywgJ0NvdycsICdQaWcnLCAnQ2hpY2tlbiddLAog
+IFsnQW5pbWFscycsICdXaGF0IGlzIGEgbWFsZSBkdWNrIGNhbGxlZD8nLCAnQSBkcmFrZScsICdBIGdhbmRlcicsICdBIGNvYics
+ICdBIGNvY2tlcmVsJ10sCiAgWydBbmltYWxzJywgJ1doYXQgZG8gd2UgY2FsbCBhbiBhbmltYWwgdGhhdCBpcyBhY3RpdmUgYXQg
+bmlnaHQ/JywgJ05vY3R1cm5hbCcsICdEaXVybmFsJywgJ0FxdWF0aWMnLCAnTWlncmF0b3J5J10sCiAgWydBbmltYWxzJywgJ1do
+aWNoIGJpcmQgaXMgZmFtb3VzIGZvciBjb3B5aW5nIGh1bWFuIHNwZWVjaD8nLCAnUGFycm90JywgJ1BpZ2VvbicsICdQZW5ndWlu
+JywgJ1B1ZmZpbiddLAogIFsnQW5pbWFscycsICdXaGljaCBvZiB0aGVzZSBhbmltYWxzIGhhcyBhIHRydW5rPycsICdFbGVwaGFu
+dCcsICdSaGlubycsICdIaXBwbycsICdHaXJhZmZlJ10sCiAgWydBbmltYWxzJywgJ1doYXQga2luZCBvZiBhbmltYWwgaXMgYSBL
+b21vZG8gZHJhZ29uPycsICdBIGxpemFyZCcsICdBIHNuYWtlJywgJ0EgZGlub3NhdXInLCAnQSBjcm9jb2RpbGUnXSwKICBbJ0Fu
+aW1hbHMnLCAnQXBhcnQgZnJvbSB0aGUgcGxhdHlwdXMsIHdoaWNoIG90aGVyIG1hbW1hbCBsYXlzIGVnZ3M/JywgJ0VjaGlkbmEn
+LCAnV29tYmF0JywgJ0FybWFkaWxsbycsICdLb2FsYSddLAogIFsnQW5pbWFscycsICdXaGF0IGlzIGEgYmFieSBzd2FuIGNhbGxl
+ZD8nLCAnQSBjeWduZXQnLCAnQSBnb3NsaW5nJywgJ0EgZHVja2xpbmcnLCAnQSBraXQnXSwKICBbJ0FuaW1hbHMnLCAnSG93IG1h
+bnkgZXllcyBkb2VzIGEgaG9uZXliZWUgaGF2ZT8nLCAnNScsICcyJywgJzQnLCAnOCddLAogIFsnQW5pbWFscycsICdXaGljaCBp
+cyB0aGUgZmFzdGVzdCBiaXJkIHdoZW4gZGl2aW5nPycsICdQZXJlZ3JpbmUgZmFsY29uJywgJ0dvbGRlbiBlYWdsZScsICdTd2lm
+dCcsICdPc3RyaWNoJ10sCiAgWydBbmltYWxzJywgJ1doaWNoIGFuaW1hbCBoYXMgZmluZ2VycHJpbnRzIHRoYXQgYXJlIGFsbW9z
+dCB0aGUgc2FtZSBhcyBhIGh1bWFu4oCZcz8nLCAnS29hbGEnLCAnUGFuZGEnLCAnU2xvdGgnLCAnRG9nJ10sCiAgWydBbmltYWxz
+JywgJ1doaWNoIGdhcmRlbiBjcmVhdHVyZSBjYXJyaWVzIGl0cyBzaGVsbCBvbiBpdHMgYmFjaz8nLCAnU25haWwnLCAnU2x1Zycs
+ICdXb3JtJywgJ0JlZXRsZSddLAogIFsnQW5pbWFscycsICdXaGljaCBzZWEgbWFtbWFsIGlzIHNvbWV0aW1lcyBjYWxsZWQgYSDi
+gJxzZWEgY2934oCdPycsICdNYW5hdGVlJywgJ1dhbHJ1cycsICdTZWFsJywgJ0RvbHBoaW4nXSwKICBbJ0FuaW1hbHMnLCAnV2hp
+Y2ggYW5pbWFsIGlzIHRoZSBzeW1ib2wgb2YgdGhlIFdXRj8nLCAnR2lhbnQgcGFuZGEnLCAnUG9sYXIgYmVhcicsICdUaWdlcics
+ICdFbGVwaGFudCddLAogIFsnQW5pbWFscycsICdXaGF0IGRvIHdlIGNhbGwgbWFtbWFscyB0aGF0IGNhcnJ5IHRoZWlyIGJhYmll
+cyBpbiBhIHBvdWNoPycsICdNYXJzdXBpYWxzJywgJ1JvZGVudHMnLCAnUmVwdGlsZXMnLCAnUHJpbWF0ZXMnXSwKICBbJ0FuaW1h
+bHMnLCAnV2hhdCBpcyB0aGUgbGFyZ2VzdCByb2RlbnQgaW4gdGhlIHdvcmxkPycsICdDYXB5YmFyYScsICdCZWF2ZXInLCAnUmF0
+JywgJ1BvcmN1cGluZSddLAoKICAvLyAtLS0tIEdlb2dyYXBoeSAtLS0tCiAgWydHZW9ncmFwaHknLCAnV2hhdCBpcyB0aGUgY2Fw
+aXRhbCBvZiBBdXN0cmFsaWE/JywgJ0NhbmJlcnJhJywgJ1N5ZG5leScsICdNZWxib3VybmUnLCAnUGVydGgnXSwKICBbJ0dlb2dy
+YXBoeScsICdXaGljaCBpcyB0aGUgbGFyZ2VzdCBvY2Vhbj8nLCAnUGFjaWZpYycsICdBdGxhbnRpYycsICdJbmRpYW4nLCAnQXJj
+dGljJ10sCiAgWydHZW9ncmFwaHknLCAnV2hhdCBpcyB0aGUgY2FwaXRhbCBvZiBDYW5hZGE/JywgJ090dGF3YScsICdUb3JvbnRv
+JywgJ1ZhbmNvdXZlcicsICdNb250cmVhbCddLAogIFsnR2VvZ3JhcGh5JywgJ09uIHdoaWNoIGNvbnRpbmVudCBpcyB0aGUgU2Fo
+YXJhIERlc2VydD8nLCAnQWZyaWNhJywgJ0FzaWEnLCAnQXVzdHJhbGlhJywgJ1NvdXRoIEFtZXJpY2EnXSwKICBbJ0dlb2dyYXBo
+eScsICdIb3cgbWFueSBjb250aW5lbnRzIGFyZSB0aGVyZT8nLCAnNycsICc1JywgJzYnLCAnOCddLAogIFsnR2VvZ3JhcGh5Jywg
+J1doYXQgaXMgdGhlIGNhcGl0YWwgb2YgSmFwYW4/JywgJ1Rva3lvJywgJ0t5b3RvJywgJ09zYWthJywgJ1Nlb3VsJ10sCiAgWydH
+ZW9ncmFwaHknLCAnV2hpY2ggY291bnRyeSBpcyBzaGFwZWQgbGlrZSBhIGJvb3Q/JywgJ0l0YWx5JywgJ1NwYWluJywgJ0dyZWVj
+ZScsICdQb3J0dWdhbCddLAogIFsnR2VvZ3JhcGh5JywgJ1doYXQgaXMgdGhlIHNtYWxsZXN0IGNvdW50cnkgaW4gdGhlIHdvcmxk
+PycsICdWYXRpY2FuIENpdHknLCAnTW9uYWNvJywgJ1NhbiBNYXJpbm8nLCAnTGllY2h0ZW5zdGVpbiddLAogIFsnR2VvZ3JhcGh5
+JywgJ1doaWNoIHJpdmVyIGZsb3dzIHRocm91Z2ggUGFyaXM/JywgJ1NlaW5lJywgJ1RoYW1lcycsICdSaGluZScsICdEYW51YmUn
+XSwKICBbJ0dlb2dyYXBoeScsICdXaGF0IGlzIHRoZSBjYXBpdGFsIG9mIFNwYWluPycsICdNYWRyaWQnLCAnQmFyY2Vsb25hJywg
+J1NldmlsbGUnLCAnTGlzYm9uJ10sCiAgWydHZW9ncmFwaHknLCAnV2hpY2ggVVMgc3RhdGUgaXMgbWFkZSB1cCBlbnRpcmVseSBv
+ZiBpc2xhbmRzPycsICdIYXdhaWknLCAnQWxhc2thJywgJ0Zsb3JpZGEnLCAnUmhvZGUgSXNsYW5kJ10sCiAgWydHZW9ncmFwaHkn
+LCAnV2hhdCBpcyB0aGUgY2FwaXRhbCBvZiBFZ3lwdD8nLCAnQ2Fpcm8nLCAnQWxleGFuZHJpYScsICdHaXphJywgJ0x1eG9yJ10s
+CiAgWydHZW9ncmFwaHknLCAnSW4gd2hpY2ggY291bnRyeSBpcyBNYWNodSBQaWNjaHU/JywgJ1BlcnUnLCAnTWV4aWNvJywgJ0No
+aWxlJywgJ0JvbGl2aWEnXSwKICBbJ0dlb2dyYXBoeScsICdXaGF0IGlzIHRoZSB0YWxsZXN0IG1vdW50YWluIG9uIEVhcnRoIChh
+Ym92ZSBzZWEgbGV2ZWwpPycsICdNb3VudCBFdmVyZXN0JywgJ0syJywgJ0tpbGltYW5qYXJvJywgJ01vbnQgQmxhbmMnXSwKICBb
+J0dlb2dyYXBoeScsICdXaGljaCBjb3VudHJ5IGhhcyB0aGUgbW9zdCBwZW9wbGU/JywgJ0luZGlhJywgJ0NoaW5hJywgJ1VTQScs
+ICdJbmRvbmVzaWEnXSwKICBbJ0dlb2dyYXBoeScsICdXaGF0IGlzIHRoZSBjYXBpdGFsIG9mIEl0YWx5PycsICdSb21lJywgJ01p
+bGFuJywgJ1ZlbmljZScsICdOYXBsZXMnXSwKICBbJ0dlb2dyYXBoeScsICdXaGF0IGlzIHRoZSBjYXBpdGFsIG9mIFNjb3RsYW5k
+PycsICdFZGluYnVyZ2gnLCAnR2xhc2dvdycsICdBYmVyZGVlbicsICdEdW5kZWUnXSwKICBbJ0dlb2dyYXBoeScsICdXaGF0IGlz
+IHRoZSBsb25nZXN0IHJpdmVyIGluIHRoZSBVSz8nLCAnU2V2ZXJuJywgJ1RoYW1lcycsICdUcmVudCcsICdXeWUnXSwKICBbJ0dl
+b2dyYXBoeScsICdXaGF0IGlzIHRoZSBjYXBpdGFsIG9mIFdhbGVzPycsICdDYXJkaWZmJywgJ1N3YW5zZWEnLCAnTmV3cG9ydCcs
+ICdCYW5nb3InXSwKICBbJ0dlb2dyYXBoeScsICdXaGF0IGlzIHRoZSBoaWdoZXN0IG1vdW50YWluIGluIHRoZSBVSz8nLCAnQmVu
+IE5ldmlzJywgJ1Nub3dkb24gKFlyIFd5ZGRmYSknLCAnU2NhZmVsbCBQaWtlJywgJ1NsaWV2ZSBEb25hcmQnXSwKICBbJ0dlb2dy
+YXBoeScsICdJbiB3aGljaCBjb3VudHJ5IGlzIEFtc3RlcmRhbT8nLCAnTmV0aGVybGFuZHMnLCAnQmVsZ2l1bScsICdEZW5tYXJr
+JywgJ0dlcm1hbnknXSwKICBbJ0dlb2dyYXBoeScsICdXaGF0IGlzIHRoZSBjYXBpdGFsIG9mIEZyYW5jZT8nLCAnUGFyaXMnLCAn
+THlvbicsICdNYXJzZWlsbGUnLCAnTmljZSddLAogIFsnR2VvZ3JhcGh5JywgJ1doaWNoIG9jZWFuIGxpZXMgYmV0d2VlbiB0aGUg
+VUsgYW5kIEFtZXJpY2E/JywgJ0F0bGFudGljJywgJ1BhY2lmaWMnLCAnSW5kaWFuJywgJ0FyY3RpYyddLAogIFsnR2VvZ3JhcGh5
+JywgJ1doaWNoIGNvdW50cnkgaXMgaG9tZSB0byB0aGUgR3JlYXQgV2FsbD8nLCAnQ2hpbmEnLCAnSmFwYW4nLCAnSW5kaWEnLCAn
+TW9uZ29saWEnXSwKICBbJ0dlb2dyYXBoeScsICdJbiB3aGljaCBjaXR5IGlzIHRoZSBTdGF0dWUgb2YgTGliZXJ0eT8nLCAnTmV3
+IFlvcmsnLCAnV2FzaGluZ3RvbiBEQycsICdCb3N0b24nLCAnQ2hpY2FnbyddLAogIFsnR2VvZ3JhcGh5JywgJ1doYXQgaXMgdGhl
+IGNhcGl0YWwgb2YgSXJlbGFuZD8nLCAnRHVibGluJywgJ0NvcmsnLCAnR2Fsd2F5JywgJ0xpbWVyaWNrJ10sCiAgWydHZW9ncmFw
+aHknLCAnV2hpY2ggY291bnRyeSBoYXMgYSByZWQgbWFwbGUgbGVhZiBvbiBpdHMgZmxhZz8nLCAnQ2FuYWRhJywgJ0phcGFuJywg
+J1N3aXR6ZXJsYW5kJywgJ0F1c3RyaWEnXSwKICBbJ0dlb2dyYXBoeScsICdXaGF0IGlzIHRoZSBsYXJnZXN0IGNvdW50cnkgaW4g
+dGhlIHdvcmxkIGJ5IGFyZWE/JywgJ1J1c3NpYScsICdDYW5hZGEnLCAnQ2hpbmEnLCAnVVNBJ10sCiAgWydHZW9ncmFwaHknLCAn
+V2hpY2ggdHVubmVsIGxpbmtzIEVuZ2xhbmQgYW5kIEZyYW5jZT8nLCAnVGhlIENoYW5uZWwgVHVubmVsJywgJ1RoZSBTZXZlcm4g
+VHVubmVsJywgJ1RoZSBNZXJzZXkgVHVubmVsJywgJ1RoZSBUaGFtZXMgVHVubmVsJ10sCiAgWydHZW9ncmFwaHknLCAnT24gd2hp
+Y2ggY29udGluZW50IGlzIEJyYXppbD8nLCAnU291dGggQW1lcmljYScsICdBZnJpY2EnLCAnTm9ydGggQW1lcmljYScsICdFdXJv
+cGUnXSwKICBbJ0dlb2dyYXBoeScsICdXaGF0IGlzIHRoZSBjYXBpdGFsIG9mIEdlcm1hbnk/JywgJ0JlcmxpbicsICdNdW5pY2gn
+LCAnRnJhbmtmdXJ0JywgJ0hhbWJ1cmcnXSwKICBbJ0dlb2dyYXBoeScsICdXaGF0IGlzIHRoZSBjYXBpdGFsIG9mIE5vcnRoZXJu
+IElyZWxhbmQ/JywgJ0JlbGZhc3QnLCAnRGVycnknLCAnQXJtYWdoJywgJ05ld3J5J10sCiAgWydHZW9ncmFwaHknLCAnV2hpY2gg
+cml2ZXIgaXMgdXN1YWxseSBuYW1lZCBhcyB0aGUgbG9uZ2VzdCBpbiB0aGUgd29ybGQ/JywgJ1RoZSBOaWxlJywgJ1RoZSBBbWF6
+b24nLCAnVGhlIFlhbmd0emUnLCAnVGhlIE1pc3Npc3NpcHBpJ10sCiAgWydHZW9ncmFwaHknLCAnV2hhdCBpcyB0aGUgY2FwaXRh
+bCBvZiB0aGUgVVNBPycsICdXYXNoaW5ndG9uIERDJywgJ05ldyBZb3JrJywgJ0xvcyBBbmdlbGVzJywgJ0NoaWNhZ28nXSwKICBb
+J0dlb2dyYXBoeScsICdXaGF0IGlzIHRoZSBjYXBpdGFsIG9mIEdyZWVjZT8nLCAnQXRoZW5zJywgJ1NwYXJ0YScsICdUaGVzc2Fs
+b25pa2knLCAnQ29yaW50aCddLAogIFsnR2VvZ3JhcGh5JywgJ1doYXQgaXMgdGhlIGxhcmdlc3QgbGFrZSBpbiB0aGUgVUsgYnkg
+YXJlYT8nLCAnTG91Z2ggTmVhZ2gnLCAnTG9jaCBMb21vbmQnLCAnV2luZGVybWVyZScsICdMb2NoIE5lc3MnXSwKICBbJ0dlb2dy
+YXBoeScsICdXaGljaCBTY290dGlzaCBsb2NoIGlzIHNhaWQgdG8gYmUgaG9tZSB0byBhIG1vbnN0ZXI/JywgJ0xvY2ggTmVzcycs
+ICdMb2NoIExvbW9uZCcsICdMb2NoIFRheScsICdMb2NoIEF3ZSddLAogIFsnR2VvZ3JhcGh5JywgJ1doYXQgaXMgdGhlIGNhcGl0
+YWwgb2YgUG9ydHVnYWw/JywgJ0xpc2JvbicsICdQb3J0bycsICdNYWRyaWQnLCAnRmFybyddLAogIFsnR2VvZ3JhcGh5JywgJ1do
+YXQgaXMgdGhlIGNhcGl0YWwgb2YgTm9yd2F5PycsICdPc2xvJywgJ1N0b2NraG9sbScsICdCZXJnZW4nLCAnQ29wZW5oYWdlbidd
+LAogIFsnR2VvZ3JhcGh5JywgJ1doaWNoIGlzIHRoZSBzbWFsbGVzdCBjb250aW5lbnQ/JywgJ0F1c3RyYWxpYScsICdFdXJvcGUn
+LCAnQW50YXJjdGljYScsICdTb3V0aCBBbWVyaWNhJ10sCiAgWydHZW9ncmFwaHknLCAnV2hpY2ggaXMgdGhlIGNvbGRlc3QgY29u
+dGluZW50PycsICdBbnRhcmN0aWNhJywgJ0FzaWEnLCAnRXVyb3BlJywgJ05vcnRoIEFtZXJpY2EnXSwKICBbJ0dlb2dyYXBoeScs
+ICdXaGljaCBtb3VudGFpbiByYW5nZSBydW5zIGRvd24gdGhlIHdlc3Qgc2lkZSBvZiBTb3V0aCBBbWVyaWNhPycsICdUaGUgQW5k
+ZXMnLCAnVGhlIEFscHMnLCAnVGhlIEhpbWFsYXlhcycsICdUaGUgUm9ja2llcyddLAogIFsnR2VvZ3JhcGh5JywgJ0luIHdoaWNo
+IG1vdW50YWluIHJhbmdlIGlzIE1vdW50IEV2ZXJlc3Q/JywgJ1RoZSBIaW1hbGF5YXMnLCAnVGhlIEFuZGVzJywgJ1RoZSBBbHBz
+JywgJ1RoZSBSb2NraWVzJ10sCiAgWydHZW9ncmFwaHknLCAnV2hhdCBpcyB0aGUgY2FwaXRhbCBvZiBSdXNzaWE/JywgJ01vc2Nv
+dycsICdTdCBQZXRlcnNidXJnJywgJ0t5aXYnLCAnTWluc2snXSwKICBbJ0dlb2dyYXBoeScsICdXaGljaCBFbmdsaXNoIGNpdHkg
+aXMgZmFtb3VzIGZvciBpdHMgUm9tYW4gYmF0aHM/JywgJ0JhdGgnLCAnWW9yaycsICdDaGVzdGVyJywgJ0xpbmNvbG4nXSwKICBb
+J0dlb2dyYXBoeScsICdXaGljaCBzZWEgbGllcyBiZXR3ZWVuIEdyZWF0IEJyaXRhaW4gYW5kIElyZWxhbmQ/JywgJ1RoZSBJcmlz
+aCBTZWEnLCAnVGhlIE5vcnRoIFNlYScsICdUaGUgQmFsdGljIFNlYScsICdUaGUgTWVkaXRlcnJhbmVhbiBTZWEnXSwKICBbJ0dl
+b2dyYXBoeScsICdXaGF0IGlzIHRoZSBjYXBpdGFsIG9mIEluZGlhPycsICdOZXcgRGVsaGknLCAnTXVtYmFpJywgJ0tvbGthdGEn
+LCAnQmFuZ2Fsb3JlJ10sCiAgWydHZW9ncmFwaHknLCAnV2hhdCBpcyB0aGUgbGFyZ2VzdCBjb3VudHJ5IGluIFNvdXRoIEFtZXJp
+Y2E/JywgJ0JyYXppbCcsICdBcmdlbnRpbmEnLCAnUGVydScsICdDb2xvbWJpYSddLAogIFsnR2VvZ3JhcGh5JywgJ0hvdyBtYW55
+IGNvdW50cmllcyBtYWtlIHVwIHRoZSBVbml0ZWQgS2luZ2RvbT8nLCAnNCcsICczJywgJzUnLCAnNiddLAogIFsnR2VvZ3JhcGh5
+JywgJ1doaWNoIGZhbW91cyB3YXRlcmZhbGwgbGllcyBvbiB0aGUgYm9yZGVyIG9mIENhbmFkYSBhbmQgdGhlIFVTQT8nLCAnTmlh
+Z2FyYSBGYWxscycsICdWaWN0b3JpYSBGYWxscycsICdBbmdlbCBGYWxscycsICdJZ3VhenUgRmFsbHMnXSwKICBbJ0dlb2dyYXBo
+eScsICdXaGF0IGlzIHRoZSBjYXBpdGFsIG9mIENoaW5hPycsICdCZWlqaW5nJywgJ1NoYW5naGFpJywgJ0hvbmcgS29uZycsICdT
+aGVuemhlbiddLAogIFsnR2VvZ3JhcGh5JywgJ1Blb3BsZSBmcm9tIHdoaWNoIGNvdW50cnkgYXJlIG5pY2tuYW1lZCDigJxLaXdp
+c+KAnT8nLCAnTmV3IFplYWxhbmQnLCAnQXVzdHJhbGlhJywgJ0ZpamknLCAnU291dGggQWZyaWNhJ10sCiAgWydHZW9ncmFwaHkn
+LCAnV2hhdCBpcyB0aGUgbGFyZ2VzdCBpc2xhbmQgaW4gdGhlIHdvcmxkPycsICdHcmVlbmxhbmQnLCAnTWFkYWdhc2NhcicsICdC
+b3JuZW8nLCAnSWNlbGFuZCddLAogIFsnR2VvZ3JhcGh5JywgJ1doaWNoIGltYWdpbmFyeSBsaW5lIHJ1bnMgYXJvdW5kIHRoZSBt
+aWRkbGUgb2YgdGhlIEVhcnRoPycsICdUaGUgRXF1YXRvcicsICdUaGUgVHJvcGljIG9mIENhbmNlcicsICdUaGUgUHJpbWUgTWVy
+aWRpYW4nLCAnVGhlIEFyY3RpYyBDaXJjbGUnXSwKICBbJ0dlb2dyYXBoeScsICdJbiB3aGljaCBuYXRpb25hbCBwYXJrIGlzIFNj
+YWZlbGwgUGlrZSwgRW5nbGFuZOKAmXMgaGlnaGVzdCBtb3VudGFpbj8nLCAnVGhlIExha2UgRGlzdHJpY3QnLCAnVGhlIFBlYWsg
+RGlzdHJpY3QnLCAnRGFydG1vb3InLCAnVGhlIFlvcmtzaGlyZSBEYWxlcyddLAogIFsnR2VvZ3JhcGh5JywgJ1doYXQgaXMgdGhl
+IGNhcGl0YWwgb2YgQXJnZW50aW5hPycsICdCdWVub3MgQWlyZXMnLCAnU2FudGlhZ28nLCAnTGltYScsICdNb250ZXZpZGVvJ10s
+CiAgWydHZW9ncmFwaHknLCAnV2hpY2ggcml2ZXIgZmxvd3MgdGhyb3VnaCBMb25kb24/JywgJ1RoZSBUaGFtZXMnLCAnVGhlIFNl
+dmVybicsICdUaGUgVHJlbnQnLCAnVGhlIE1lcnNleSddLAogIFsnR2VvZ3JhcGh5JywgJ1doYXQgaXMgdGhlIGNhcGl0YWwgb2Yg
+VHVya2V5PycsICdBbmthcmEnLCAnSXN0YW5idWwnLCAnSXptaXInLCAnQW50YWx5YSddLAogIFsnR2VvZ3JhcGh5JywgJ1doaWNo
+IGxvbmcsIHRoaW4gY291bnRyeSBydW5zIGRvd24gdGhlIHdlc3QgY29hc3Qgb2YgU291dGggQW1lcmljYT8nLCAnQ2hpbGUnLCAn
+UGVydScsICdBcmdlbnRpbmEnLCAnQ29sb21iaWEnXSwKICBbJ0dlb2dyYXBoeScsICdXaGljaCBpc2xhbmQgb2ZmIHRoZSBzb3V0
+aCBjb2FzdCBvZiBFbmdsYW5kIGlzIGZhbW91cyBmb3IgdGhlIE5lZWRsZXM/JywgJ0lzbGUgb2YgV2lnaHQnLCAnSXNsZSBvZiBN
+YW4nLCAnQW5nbGVzZXknLCAnSmVyc2V5J10sCgogIC8vIC0tLS0gU2NpZW5jZSAtLS0tCiAgWydTY2llbmNlJywgJ1doYXQgaXMg
+dGhlIGNoZW1pY2FsIGZvcm11bGEgZm9yIHdhdGVyPycsICdI4oKCTycsICdDT+KCgicsICdP4oKCJywgJ05hQ2wnXSwKICBbJ1Nj
+aWVuY2UnLCAnV2hpY2ggZ2FzIGRvIHBsYW50cyBhYnNvcmIgZnJvbSB0aGUgYWlyPycsICdDYXJib24gZGlveGlkZScsICdPeHln
+ZW4nLCAnTml0cm9nZW4nLCAnSGVsaXVtJ10sCiAgWydTY2llbmNlJywgJ0hvdyBtYW55IGJvbmVzIGFyZSBpbiB0aGUgYWR1bHQg
+aHVtYW4gYm9keT8nLCAnMjA2JywgJzE4MCcsICcyMTInLCAnMjUwJ10sCiAgWydTY2llbmNlJywgJ1doYXQgaXMgdGhlIGhhcmRl
+c3QgbmF0dXJhbCBzdWJzdGFuY2U/JywgJ0RpYW1vbmQnLCAnR29sZCcsICdJcm9uJywgJ1F1YXJ0eiddLAogIFsnU2NpZW5jZScs
+ICdBdCB3aGF0IHRlbXBlcmF0dXJlICjCsEMpIGRvZXMgd2F0ZXIgYm9pbCBhdCBzZWEgbGV2ZWw/JywgJzEwMCcsICc5MCcsICcx
+MTAnLCAnMjEyJ10sCiAgWydTY2llbmNlJywgJ1doaWNoIG1ldGFsIGhhcyB0aGUgY2hlbWljYWwgc3ltYm9sIEF1PycsICdHb2xk
+JywgJ1NpbHZlcicsICdDb3BwZXInLCAnQWx1bWluaXVtJ10sCiAgWydTY2llbmNlJywgJ1doYXQgaXMgdGhlIGxhcmdlc3Qgb3Jn
+YW4gb2YgdGhlIGh1bWFuIGJvZHk/JywgJ1NraW4nLCAnTGl2ZXInLCAnQnJhaW4nLCAnTHVuZ3MnXSwKICBbJ1NjaWVuY2UnLCAn
+Um91Z2hseSBob3cgZmFzdCBkb2VzIGxpZ2h0IHRyYXZlbD8nLCAnMzAwLDAwMCBrbSBwZXIgc2Vjb25kJywgJzMwLDAwMCBrbSBw
+ZXIgc2Vjb25kJywgJzMsMDAwIGttIHBlciBzZWNvbmQnLCAnMyBtaWxsaW9uIGttIHBlciBzZWNvbmQnXSwKICBbJ1NjaWVuY2Un
+LCAnV2hhdCBmb3JjZSBrZWVwcyB1cyBvbiB0aGUgZ3JvdW5kPycsICdHcmF2aXR5JywgJ01hZ25ldGlzbScsICdGcmljdGlvbics
+ICdJbmVydGlhJ10sCiAgWydTY2llbmNlJywgJ0F0IHdoYXQgdGVtcGVyYXR1cmUgKMKwRikgZG9lcyB3YXRlciBmcmVlemU/Jywg
+JzMyJywgJzAnLCAnMTAwJywgJzEyJ10sCiAgWydTY2llbmNlJywgJ1doaWNoIHBhcnQgb2YgYSBwbGFudCBkb2VzIG1vc3Qgb2Yg
+dGhlIHBob3Rvc3ludGhlc2lzPycsICdMZWF2ZXMnLCAnUm9vdHMnLCAnU3RlbScsICdGbG93ZXJzJ10sCiAgWydTY2llbmNlJywg
+J1doYXQgZG8geW91IGdldCBpZiB5b3UgbWl4IGJsdWUgYW5kIHllbGxvdyBwYWludD8nLCAnR3JlZW4nLCAnUHVycGxlJywgJ09y
+YW5nZScsICdCcm93biddLAogIFsnU2NpZW5jZScsICdXaGljaCBvcmdhbiBwdW1wcyBibG9vZCBhcm91bmQgdGhlIGJvZHk/Jywg
+J0hlYXJ0JywgJ0x1bmdzJywgJ0xpdmVyJywgJ0tpZG5leXMnXSwKICBbJ1NjaWVuY2UnLCAnV2hpY2ggZ2FzIGRvIHdlIG5lZWQg
+dG8gYnJlYXRoZSBpbiB0byBzdGF5IGFsaXZlPycsICdPeHlnZW4nLCAnQ2FyYm9uIGRpb3hpZGUnLCAnSGVsaXVtJywgJ0h5ZHJv
+Z2VuJ10sCiAgWydTY2llbmNlJywgJ0F0IHdoYXQgdGVtcGVyYXR1cmUgKMKwQykgZG9lcyB3YXRlciBmcmVlemU/JywgJzAnLCAn
+MTAnLCAn4oiSMTAnLCAnMzInXSwKICBbJ1NjaWVuY2UnLCAnSG93IG1hbnkgdGVldGggZG9lcyBhbiBhZHVsdCB1c3VhbGx5IGhh
+dmUsIGluY2x1ZGluZyB3aXNkb20gdGVldGg/JywgJzMyJywgJzI4JywgJzI0JywgJzM2J10sCiAgWydTY2llbmNlJywgJ1doYXQg
+ZG8gYmVlcyBjb2xsZWN0IGZyb20gZmxvd2VycyB0byBtYWtlIGhvbmV5PycsICdOZWN0YXInLCAnU2FwJywgJ1dhdGVyJywgJ1Bl
+dGFscyddLAogIFsnU2NpZW5jZScsICdXaGF0IGlzIHRoZSBsb25nZXN0IGJvbmUgaW4gdGhlIGh1bWFuIGJvZHk/JywgJ1RoaWdo
+IGJvbmUgKGZlbXVyKScsICdTaGluIGJvbmUgKHRpYmlhKScsICdVcHBlciBhcm0gYm9uZSAoaHVtZXJ1cyknLCAnU3BpbmUnXSwK
+ICBbJ1NjaWVuY2UnLCAnV2hhdCBkb2VzIGEgdGhlcm1vbWV0ZXIgbWVhc3VyZT8nLCAnVGVtcGVyYXR1cmUnLCAnV2VpZ2h0Jywg
+J1NwZWVkJywgJ0hlaWdodCddLAogIFsnU2NpZW5jZScsICdXaGF0IGlzIHRoZSBjaGVtaWNhbCBzeW1ib2wgZm9yIG94eWdlbj8n
+LCAnTycsICdPeCcsICdPbScsICdPZyddLAogIFsnU2NpZW5jZScsICdXaGljaCBzZW5zZSBkbyB3ZSB1c2Ugb3VyIG5vc2UgZm9y
+PycsICdTbWVsbCcsICdUYXN0ZScsICdIZWFyaW5nJywgJ1RvdWNoJ10sCiAgWydTY2llbmNlJywgJ1doaWNoIHNjaWVudGlzdCBp
+cyBmYW1vdXMgZm9yIGFuIGFwcGxlIGZhbGxpbmcgb24gKG9yIG5lYXIpIGhpcyBoZWFkPycsICdJc2FhYyBOZXd0b24nLCAnQWxi
+ZXJ0IEVpbnN0ZWluJywgJ0dhbGlsZW8gR2FsaWxlaScsICdDaGFybGVzIERhcndpbiddLAogIFsnU2NpZW5jZScsICdXaGljaCBv
+ZiB0aGVzZSBpcyBhdHRyYWN0ZWQgdG8gYSBtYWduZXQ/JywgJ0lyb24nLCAnV29vZCcsICdQbGFzdGljJywgJ0dsYXNzJ10sCiAg
+WydTY2llbmNlJywgJ1doYXQgaXMgdGhlIGNlbnRyZSBvZiBhbiBhdG9tIGNhbGxlZD8nLCAnVGhlIG51Y2xldXMnLCAnVGhlIGVs
+ZWN0cm9uJywgJ1RoZSBzaGVsbCcsICdUaGUgbW9sZWN1bGUnXSwKICBbJ1NjaWVuY2UnLCAnV2hpY2ggYmxvb2QgY2VsbHMgZmln
+aHQgaW5mZWN0aW9uPycsICdXaGl0ZSBibG9vZCBjZWxscycsICdSZWQgYmxvb2QgY2VsbHMnLCAnUGxhdGVsZXRzJywgJ1BsYXNt
+YSddLAogIFsnU2NpZW5jZScsICdIb3cgbWFueSBzZW5zZXMgYXJlIGh1bWFucyB0cmFkaXRpb25hbGx5IHNhaWQgdG8gaGF2ZT8n
+LCAnNScsICc0JywgJzYnLCAnNyddLAogIFsnU2NpZW5jZScsICdXaGF0IG1ha2VzIGEgcmFpbmJvdz8nLCAnU3VubGlnaHQgc2hp
+bmluZyB0aHJvdWdoIHJhaW5kcm9wcycsICdNb29ubGlnaHQgb24gY2xvdWRzJywgJ1dpbmQgYmxvd2luZyBkdXN0JywgJ0xpZ2h0
+bmluZyddLAogIFsnU2NpZW5jZScsICdXaGF0IGlzIHRoZSBjb2xvdXJlZCBwYXJ0IG9mIHRoZSBleWUgY2FsbGVkPycsICdJcmlz
+JywgJ1B1cGlsJywgJ1JldGluYScsICdMZW5zJ10sCiAgWydTY2llbmNlJywgJ1doaWNoIGdhcyBtYWtlcyB1cCBtb3N0IG9mIHRo
+ZSBhaXI/JywgJ05pdHJvZ2VuJywgJ094eWdlbicsICdDYXJib24gZGlveGlkZScsICdBcmdvbiddLAogIFsnU2NpZW5jZScsICdX
+aGF0IGlzIHRoZSBuYW1lIGZvciBhbmltYWxzIHdpdGggYSBiYWNrYm9uZT8nLCAnVmVydGVicmF0ZXMnLCAnSW52ZXJ0ZWJyYXRl
+cycsICdNYW1tYWxzJywgJ1JlcHRpbGVzJ10sCiAgWydTY2llbmNlJywgJ1doYXQgaXMgdGhlIGNoZW1pY2FsIHN5bWJvbCBmb3Ig
+c29kaXVtPycsICdOYScsICdTbycsICdTZCcsICdTJ10sCiAgWydTY2llbmNlJywgJ1doaWNoIG9yZ2FucyBkbyB3ZSB1c2UgdG8g
+YnJlYXRoZT8nLCAnTHVuZ3MnLCAnTGl2ZXInLCAnS2lkbmV5cycsICdTdG9tYWNoJ10sCiAgWydTY2llbmNlJywgJ1doZXJlIGlz
+IHRoZSBzbWFsbGVzdCBib25lIGluIHRoZSBodW1hbiBib2R5PycsICdJbiB0aGUgZWFyJywgJ0luIHRoZSB0b2UnLCAnSW4gdGhl
+IGZpbmdlcicsICdJbiB0aGUgbm9zZSddLAogIFsnU2NpZW5jZScsICdXaGljaCBzY2llbnRpc3QgY2FtZSB1cCB3aXRoIHRoZSB0
+aGVvcnkgb2YgZXZvbHV0aW9uIGJ5IG5hdHVyYWwgc2VsZWN0aW9uPycsICdDaGFybGVzIERhcndpbicsICdJc2FhYyBOZXd0b24n
+LCAnQWxiZXJ0IEVpbnN0ZWluJywgJ0dhbGlsZW8gR2FsaWxlaSddLAogIFsnU2NpZW5jZScsICdXaGljaCBzY2llbnRpc3QgaXMg
+ZmFtb3VzIGZvciB0aGUgZXF1YXRpb24gRSA9IG1jwrI/JywgJ0FsYmVydCBFaW5zdGVpbicsICdJc2FhYyBOZXd0b24nLCAnU3Rl
+cGhlbiBIYXdraW5nJywgJ01hcmllIEN1cmllJ10sCiAgWydTY2llbmNlJywgJ1doYXQgYXJlIHRoZSB0aHJlZSBzdGF0ZXMgb2Yg
+bWF0dGVyPycsICdTb2xpZCwgbGlxdWlkIGFuZCBnYXMnLCAnSG90LCB3YXJtIGFuZCBjb2xkJywgJ1JvY2ssIHdhdGVyIGFuZCBh
+aXInLCAnTGlnaHQsIHNvdW5kIGFuZCBoZWF0J10sCiAgWydTY2llbmNlJywgJ1doYXQgaXMgdGhlIGNoZW1pY2FsIHN5bWJvbCBm
+b3IgaXJvbj8nLCAnRmUnLCAnSXInLCAnSW4nLCAnSSddLAogIFsnU2NpZW5jZScsICdXaGF0IGRvIHdlIGNhbGwgd2F0ZXIgdHVy
+bmluZyBpbnRvIHZhcG91ciB3aGVuIGl0IGlzIGhlYXRlZD8nLCAnRXZhcG9yYXRpb24nLCAnQ29uZGVuc2F0aW9uJywgJ0ZyZWV6
+aW5nJywgJ01lbHRpbmcnXSwKICBbJ1NjaWVuY2UnLCAnV2hhdCBkb2VzIGEgc2Vpc21vZ3JhcGggZGV0ZWN0PycsICdFYXJ0aHF1
+YWtlcycsICdSYWluZmFsbCcsICdXaW5kIHNwZWVkJywgJ1N1bmxpZ2h0J10sCiAgWydTY2llbmNlJywgJ1doaWNoIHZpdGFtaW4g
+ZG9lcyBvdXIgc2tpbiBtYWtlIGluIHN1bmxpZ2h0PycsICdWaXRhbWluIEQnLCAnVml0YW1pbiBDJywgJ1ZpdGFtaW4gQScsICdW
+aXRhbWluIEIxMiddLAogIFsnU2NpZW5jZScsICdXaGF0IGtpbmQgb2YgZW5lcmd5IGRvZXMgYSBtb3Zpbmcgb2JqZWN0IGhhdmU/
+JywgJ0tpbmV0aWMgZW5lcmd5JywgJ1BvdGVudGlhbCBlbmVyZ3knLCAnQ2hlbWljYWwgZW5lcmd5JywgJ051Y2xlYXIgZW5lcmd5
+J10sCiAgWydTY2llbmNlJywgJ1doaWNoIHRocmVlIGNvbG91cnMgb2YgbGlnaHQgYXJlIG1peGVkIHRvIG1ha2UgZXZlcnkgY29s
+b3VyIG9uIGEgVFYgc2NyZWVuPycsICdSZWQsIGdyZWVuIGFuZCBibHVlJywgJ1JlZCwgeWVsbG93IGFuZCBibHVlJywgJ0JsYWNr
+LCB3aGl0ZSBhbmQgZ3JleScsICdPcmFuZ2UsIHB1cnBsZSBhbmQgZ3JlZW4nXSwKICBbJ1NjaWVuY2UnLCAnV2hpY2ggb3JnYW4g
+Y29udHJvbHMgZXZlcnl0aGluZyB5b3VyIGJvZHkgZG9lcz8nLCAnVGhlIGJyYWluJywgJ1RoZSBoZWFydCcsICdUaGUgc3RvbWFj
+aCcsICdUaGUgbHVuZ3MnXSwKICBbJ1NjaWVuY2UnLCAnV2hhdCBpcyB0aGUgbGFyZ2VzdCBvcmdhbiBpbnNpZGUgdGhlIGh1bWFu
+IGJvZHk/JywgJ1RoZSBsaXZlcicsICdUaGUgaGVhcnQnLCAnVGhlIGJyYWluJywgJ1RoZSBsdW5ncyddLAogIFsnU2NpZW5jZScs
+ICdXaGF0IGtpbmQgb2YgYW5pbWFsIGlzIGEgZnJvZz8nLCAnQW4gYW1waGliaWFuJywgJ0EgcmVwdGlsZScsICdBIG1hbW1hbCcs
+ICdBIGZpc2gnXSwKICBbJ1NjaWVuY2UnLCAnV2hpY2ggaW5zdHJ1bWVudCBkbyB3ZSB1c2UgdG8gc2VlIHZlcnkgdGlueSB0aGlu
+Z3M/JywgJ0EgbWljcm9zY29wZScsICdBIHRlbGVzY29wZScsICdBIHBlcmlzY29wZScsICdBIHN0ZXRob3Njb3BlJ10sCiAgWydT
+Y2llbmNlJywgJ1doaWNoIG1ldGFsIGlzIGEgbGlxdWlkIGF0IHJvb20gdGVtcGVyYXR1cmU/JywgJ01lcmN1cnknLCAnTGVhZCcs
+ICdUaW4nLCAnQWx1bWluaXVtJ10sCiAgWydTY2llbmNlJywgJ0hvdyBtYW55IGNoYW1iZXJzIGRvZXMgdGhlIGh1bWFuIGhlYXJ0
+IGhhdmU/JywgJzQnLCAnMicsICczJywgJzYnXSwKICBbJ1NjaWVuY2UnLCAnV2hhdCBpcyBhIHNjaWVudGlzdCB3aG8gc3R1ZGll
+cyByb2NrcyBjYWxsZWQ/JywgJ0EgZ2VvbG9naXN0JywgJ0EgYmlvbG9naXN0JywgJ0FuIGFzdHJvbm9tZXInLCAnQSB6b29sb2dp
+c3QnXSwKICBbJ1NjaWVuY2UnLCAnV2hhdCBkbyB3ZSBjYWxsIGVsZWN0cmljaXR5IG1hZGUgZnJvbSBzdW5saWdodD8nLCAnU29s
+YXIgcG93ZXInLCAnV2luZCBwb3dlcicsICdUaWRhbCBwb3dlcicsICdOdWNsZWFyIHBvd2VyJ10sCiAgWydTY2llbmNlJywgJ1do
+YXQgaXMgdGhlIGNoZW1pY2FsIHN5bWJvbCBmb3IgY2FyYm9uPycsICdDJywgJ0NhJywgJ0NiJywgJ0NvJ10sCiAgWydTY2llbmNl
+JywgJ09uIHRoZSBwSCBzY2FsZSwgd2hhdCBpcyB0aGUgb3Bwb3NpdGUgb2YgYW4gYWNpZD8nLCAnQW4gYWxrYWxpJywgJ0Egc2Fs
+dCcsICdBIG1ldGFsJywgJ0EgZ2FzJ10sCiAgWydTY2llbmNlJywgJ1doaWNoIHRyYXZlbHMgZmFzdGVyOiBsaWdodCBvciBzb3Vu
+ZD8nLCAnTGlnaHQnLCAnU291bmQnLCAnVGhleSB0cmF2ZWwgYXQgdGhlIHNhbWUgc3BlZWQnLCAnSXQgZGVwZW5kcyBvbiB0aGUg
+d2VhdGhlciddLAogIFsnU2NpZW5jZScsICdXaGljaCBwYXJ0IG9mIGEgcGxhbnQgdGFrZXMgaW4gd2F0ZXIgZnJvbSB0aGUgc29p
+bD8nLCAnVGhlIHJvb3RzJywgJ1RoZSBwZXRhbHMnLCAnVGhlIGxlYXZlcycsICdUaGUgZmxvd2VycyddLAogIFsnU2NpZW5jZScs
+ICdXaGljaCBCcml0aXNoIHNjaWVudGlzdCBkaXNjb3ZlcmVkIGhvdyB0byBtYWtlIGVsZWN0cmljaXR5IHVzaW5nIG1hZ25ldHM/
+JywgJ01pY2hhZWwgRmFyYWRheScsICdJc2FhYyBOZXd0b24nLCAnQ2hhcmxlcyBEYXJ3aW4nLCAnRWR3YXJkIEplbm5lciddLAog
+IFsnU2NpZW5jZScsICdXaGljaCBnYXMgbWFrZXMgcGFydHkgYmFsbG9vbnMgZmxvYXQ/JywgJ0hlbGl1bScsICdPeHlnZW4nLCAn
+Tml0cm9nZW4nLCAnQ2FyYm9uIGRpb3hpZGUnXSwKICBbJ1NjaWVuY2UnLCAnV2hhdCBpcyB0aGUgZm9yY2UgdGhhdCBzbG93cyB0
+aGluZ3MgZG93biB3aGVuIHRoZXkgcnViIHRvZ2V0aGVyPycsICdGcmljdGlvbicsICdHcmF2aXR5JywgJ01hZ25ldGlzbScsICdU
+aHJ1c3QnXSwKICBbJ1NjaWVuY2UnLCAnV2hhdCBhcmUgYSBjaGlsZOKAmXMgZmlyc3Qgc2V0IG9mIHRlZXRoIGNhbGxlZD8nLCAn
+TWlsayB0ZWV0aCcsICdXaXNkb20gdGVldGgnLCAnQmFieSBmYW5ncycsICdTb2Z0IHRlZXRoJ10sCiAgWydTY2llbmNlJywgJ1do
+YXQgaXMgdGhlIHN0dWR5IG9mIGxpdmluZyB0aGluZ3MgY2FsbGVkPycsICdCaW9sb2d5JywgJ0dlb2xvZ3knLCAnUGh5c2ljcycs
+ICdBc3Ryb25vbXknXSwKICBbJ1NjaWVuY2UnLCAnV2hhdCBpcyB0aGUgYmxhY2sgZG90IGluIHRoZSBtaWRkbGUgb2YgeW91ciBl
+eWUgY2FsbGVkPycsICdUaGUgcHVwaWwnLCAnVGhlIGlyaXMnLCAnVGhlIHJldGluYScsICdUaGUgbGVucyddLAoKICAvLyAtLS0t
+IFNwYWNlIC0tLS0KICBbJ1NwYWNlJywgJ1doaWNoIHBsYW5ldCBpcyBrbm93biBhcyB0aGUgUmVkIFBsYW5ldD8nLCAnTWFycycs
+ICdWZW51cycsICdKdXBpdGVyJywgJ01lcmN1cnknXSwKICBbJ1NwYWNlJywgJ1doYXQgaXMgdGhlIGxhcmdlc3QgcGxhbmV0IGlu
+IG91ciBzb2xhciBzeXN0ZW0/JywgJ0p1cGl0ZXInLCAnU2F0dXJuJywgJ05lcHR1bmUnLCAnRWFydGgnXSwKICBbJ1NwYWNlJywg
+J1dobyB3YXMgdGhlIGZpcnN0IHBlcnNvbiB0byB3YWxrIG9uIHRoZSBNb29uPycsICdOZWlsIEFybXN0cm9uZycsICdCdXp6IEFs
+ZHJpbicsICdZdXJpIEdhZ2FyaW4nLCAnTWljaGFlbCBDb2xsaW5zJ10sCiAgWydTcGFjZScsICdXaGF0IGlzIHRoZSBjbG9zZXN0
+IHN0YXIgdG8gRWFydGg/JywgJ1RoZSBTdW4nLCAnUHJveGltYSBDZW50YXVyaScsICdTaXJpdXMnLCAnUG9sYXJpcyddLAogIFsn
+U3BhY2UnLCAnV2hpY2ggcGxhbmV0IGhhcyB0aGUgbW9zdCBmYW1vdXMgcmluZ3M/JywgJ1NhdHVybicsICdVcmFudXMnLCAnTWFy
+cycsICdWZW51cyddLAogIFsnU3BhY2UnLCAnV2hpY2ggcGxhbmV0IGlzIGNsb3Nlc3QgdG8gdGhlIFN1bj8nLCAnTWVyY3VyeScs
+ICdWZW51cycsICdNYXJzJywgJ0VhcnRoJ10sCiAgWydTcGFjZScsICdXaGF0IGlzIHRoZSBuYW1lIG9mIG91ciBnYWxheHk/Jywg
+J1RoZSBNaWxreSBXYXknLCAnQW5kcm9tZWRhJywgJ1doaXJscG9vbCcsICdTb21icmVybyddLAogIFsnU3BhY2UnLCAnSG93IGxv
+bmcgZG9lcyBpdCB0YWtlIEVhcnRoIHRvIG9yYml0IHRoZSBTdW4/JywgJ0Fib3V0IDM2NSBkYXlzJywgJ0Fib3V0IDMwIGRheXMn
+LCAnMjQgaG91cnMnLCAnQWJvdXQgMTAwIGRheXMnXSwKICBbJ1NwYWNlJywgJ0hvdyBtYW55IHBsYW5ldHMgYXJlIGluIG91ciBz
+b2xhciBzeXN0ZW0/JywgJzgnLCAnOScsICc3JywgJzEwJ10sCiAgWydTcGFjZScsICdXaGljaCBpcyB0aGUgaG90dGVzdCBwbGFu
+ZXQgaW4gb3VyIHNvbGFyIHN5c3RlbT8nLCAnVmVudXMnLCAnTWVyY3VyeScsICdNYXJzJywgJ0p1cGl0ZXInXSwKICBbJ1NwYWNl
+JywgJ1dobyB3YXMgdGhlIGZpcnN0IHBlcnNvbiB0byB0cmF2ZWwgaW50byBzcGFjZT8nLCAnWXVyaSBHYWdhcmluJywgJ05laWwg
+QXJtc3Ryb25nJywgJ0pvaG4gR2xlbm4nLCAnQnV6eiBBbGRyaW4nXSwKICBbJ1NwYWNlJywgJ1doaWNoIHBsYW5ldCBoYXMgYSBn
+aWFudCBzdG9ybSBjYWxsZWQgdGhlIEdyZWF0IFJlZCBTcG90PycsICdKdXBpdGVyJywgJ01hcnMnLCAnU2F0dXJuJywgJ05lcHR1
+bmUnXSwKICBbJ1NwYWNlJywgJ1doYXQgaXMgYSBzaG9vdGluZyBzdGFyIHJlYWxseT8nLCAnQSBzcGFjZSByb2NrIGJ1cm5pbmcg
+dXAnLCAnQSBzdGFyIGZhbGxpbmcgdG8gRWFydGgnLCAnQSBwbGFuZXQgbW92aW5nIGZhc3QnLCAnQSBzYXRlbGxpdGUnXSwKICBb
+J1NwYWNlJywgJ1doaWNoIHBsYW5ldCBpcyBmYXJ0aGVzdCBmcm9tIHRoZSBTdW4/JywgJ05lcHR1bmUnLCAnVXJhbnVzJywgJ1Nh
+dHVybicsICdKdXBpdGVyJ10sCiAgWydTcGFjZScsICdJbiAyMDA2LCBQbHV0byB3YXMgcmVuYW1lZCBhcyB3aGF0PycsICdBIGR3
+YXJmIHBsYW5ldCcsICdBIG1vb24nLCAnQW4gYXN0ZXJvaWQnLCAnQSBjb21ldCddLAogIFsnU3BhY2UnLCAnUm91Z2hseSBob3cg
+bG9uZyBkb2VzIHRoZSBNb29uIHRha2UgdG8gb3JiaXQgRWFydGg/JywgJ0Fib3V0IGEgbW9udGgnLCAnQWJvdXQgYSB3ZWVrJywg
+J0Fib3V0IGEgeWVhcicsICdBYm91dCBhIGRheSddLAogIFsnU3BhY2UnLCAnV2hhdCBpcyB0aGUgbmFtZSBvZiB0aGUgVVNB4oCZ
+cyBzcGFjZSBhZ2VuY3k/JywgJ05BU0EnLCAnRVNBJywgJ0pBWEEnLCAnSVNSTyddLAogIFsnU3BhY2UnLCAnV2hpY2ggQnJpdGlz
+aCBhc3Ryb25hdXQgbGl2ZWQgb24gdGhlIEludGVybmF0aW9uYWwgU3BhY2UgU3RhdGlvbiBpbiAyMDE14oCTMTY/JywgJ1RpbSBQ
+ZWFrZScsICdIZWxlbiBTaGFybWFuJywgJ0JyaWFuIENveCcsICdQYXRyaWNrIE1vb3JlJ10sCiAgWydTcGFjZScsICdXaG8gd2Fz
+IHRoZSBmaXJzdCBCcml0aXNoIGFzdHJvbmF1dCwgaW4gMTk5MT8nLCAnSGVsZW4gU2hhcm1hbicsICdUaW0gUGVha2UnLCAnTWlj
+aGFlbCBGb2FsZScsICdQaWVycyBTZWxsZXJzJ10sCiAgWydTcGFjZScsICdXaGF0IGRvZXMgSVNTIHN0YW5kIGZvcj8nLCAnSW50
+ZXJuYXRpb25hbCBTcGFjZSBTdGF0aW9uJywgJ0ludGVycGxhbmV0YXJ5IFNjaWVuY2UgU2hpcCcsICdJbnRlcm5hdGlvbmFsIFN0
+YXIgU2F0ZWxsaXRlJywgJ0lubmVyIFNvbGFyIFN5c3RlbSddLAogIFsnU3BhY2UnLCAnV2hpY2ggcGxhbmV0IHNwaW5zIG9uIGl0
+cyBzaWRlPycsICdVcmFudXMnLCAnTmVwdHVuZScsICdTYXR1cm4nLCAnVmVudXMnXSwKICBbJ1NwYWNlJywgJ1doYXQgYXJlIFNh
+dHVybuKAmXMgcmluZ3MgbWFpbmx5IG1hZGUgb2Y/JywgJ0ljZSBhbmQgcm9jaycsICdHYXMnLCAnRmlyZScsICdNZXRhbCddLAog
+IFsnU3BhY2UnLCAnV2hhdCBpcyB0aGUgU3VuIG1vc3RseSBtYWRlIG9mPycsICdIeWRyb2dlbicsICdPeHlnZW4nLCAnSXJvbics
+ICdDYXJib24nXSwKICBbJ1NwYWNlJywgJ1doYXQgZG8gd2UgY2FsbCBhIGdyb3VwIG9mIHN0YXJzIHRoYXQgbWFrZXMgYSBwaWN0
+dXJlIGluIHRoZSBza3k/JywgJ0EgY29uc3RlbGxhdGlvbicsICdBIGdhbGF4eScsICdBIG5lYnVsYScsICdBbiBvcmJpdCddLAog
+IFsnU3BhY2UnLCAnV2hpY2ggcGxhbmV0IGlzIG9mdGVuIGNhbGxlZCB0aGUgTW9ybmluZyBTdGFyIG9yIEV2ZW5pbmcgU3Rhcj8n
+LCAnVmVudXMnLCAnTWFycycsICdNZXJjdXJ5JywgJ0p1cGl0ZXInXSwKICBbJ1NwYWNlJywgJ0Fib3V0IGhvdyBsb25nIGRvZXMg
+c3VubGlnaHQgdGFrZSB0byByZWFjaCBFYXJ0aD8nLCAnOCBtaW51dGVzJywgJzggc2Vjb25kcycsICc4IGhvdXJzJywgJzggZGF5
+cyddLAogIFsnU3BhY2UnLCAnV2hhdCB3YXMgdGhlIGZpcnN0IG1hbi1tYWRlIHNhdGVsbGl0ZSwgbGF1bmNoZWQgaW4gMTk1Nz8n
+LCAnU3B1dG5payAxJywgJ0Fwb2xsbyAxJywgJ1ZveWFnZXIgMScsICdIdWJibGUnXSwKICBbJ1NwYWNlJywgJ1doaWNoIG1pc3Np
+b24gZmlyc3QgbGFuZGVkIHBlb3BsZSBvbiB0aGUgTW9vbj8nLCAnQXBvbGxvIDExJywgJ0Fwb2xsbyAxMycsICdHZW1pbmkgNCcs
+ICdWb3lhZ2VyIDEnXSwKICBbJ1NwYWNlJywgJ1doaWNoIGxhcmdlIHNwYWNlIHRlbGVzY29wZSB3YXMgbGF1bmNoZWQgaW4gMjAy
+MT8nLCAnSmFtZXMgV2ViYiBTcGFjZSBUZWxlc2NvcGUnLCAnSHViYmxlIFNwYWNlIFRlbGVzY29wZScsICdLZXBsZXIgU3BhY2Ug
+VGVsZXNjb3BlJywgJ1NwaXR6ZXIgU3BhY2UgVGVsZXNjb3BlJ10sCiAgWydTcGFjZScsICdUaGUgUGxvdWdoIGlzIHBhcnQgb2Yg
+d2hpY2ggY29uc3RlbGxhdGlvbj8nLCAnVGhlIEdyZWF0IEJlYXInLCAnT3Jpb24nLCAnQ2Fzc2lvcGVpYScsICdUaGUgU3dhbidd
+LAogIFsnU3BhY2UnLCAnV2hhdCB3YXMgdGhlIG5hbWUgb2YgdGhlIGRvZyB0aGF0IGJlY2FtZSB0aGUgZmlyc3QgYW5pbWFsIHRv
+IG9yYml0IEVhcnRoPycsICdMYWlrYScsICdMYXNzaWUnLCAnQmVsa2EnLCAnUmV4J10sCiAgWydTcGFjZScsICdXaGF0IGlzIFNh
+dHVybuKAmXMgbGFyZ2VzdCBtb29uPycsICdUaXRhbicsICdFdXJvcGEnLCAnSW8nLCAnR2FueW1lZGUnXSwKICBbJ1NwYWNlJywg
+J0hvdyBtYW55IG1vb25zIGRvZXMgRWFydGggaGF2ZT8nLCAnMScsICcwJywgJzInLCAnMyddLAogIFsnU3BhY2UnLCAnV2hhdCBp
+cyB0aGUgcGF0aCBhIHBsYW5ldCB0YWtlcyBhcm91bmQgdGhlIFN1biBjYWxsZWQ/JywgJ0FuIG9yYml0JywgJ0FuIGF4aXMnLCAn
+QSBzcGlyYWwnLCAnQW4gZWNsaXBzZSddLAogIFsnU3BhY2UnLCAnV2hhdCBoYXBwZW5zIGR1cmluZyBhIHNvbGFyIGVjbGlwc2U/
+JywgJ1RoZSBNb29uIGJsb2NrcyBvdXQgdGhlIFN1bicsICdUaGUgRWFydGggYmxvY2tzIG91dCB0aGUgTW9vbicsICdUaGUgU3Vu
+IGRpc2FwcGVhcnMgYmVoaW5kIGEgY2xvdWQnLCAnVGhlIFN1biBnb2VzIG91dCddLAogIFsnU3BhY2UnLCAnV2hhdCBkbyB3ZSBj
+YWxsIHRoZSBNb29uIHdoZW4gd2UgY2FuIHNlZSB0aGUgd2hvbGUgb2YgaXQgbGl0IHVwPycsICdBIGZ1bGwgbW9vbicsICdBIG5l
+dyBtb29uJywgJ0EgY3Jlc2NlbnQgbW9vbicsICdBIGhhbGYgbW9vbiddLAogIFsnU3BhY2UnLCAnV2hhdCBpcyBhIGxpZ2h0IHll
+YXI/JywgJ1RoZSBkaXN0YW5jZSBsaWdodCB0cmF2ZWxzIGluIGEgeWVhcicsICdUaGUgdGltZSBsaWdodCB0YWtlcyB0byByZWFj
+aCB0aGUgTW9vbicsICdBIHllYXIgd2l0aCBubyBjbG91ZHMnLCAnQSB2ZXJ5IGJyaWdodCB5ZWFyJ10sCiAgWydTcGFjZScsICdX
+aG8gd2FzIHRoZSBzZWNvbmQgcGVyc29uIHRvIHdhbGsgb24gdGhlIE1vb24/JywgJ0J1enogQWxkcmluJywgJ01pY2hhZWwgQ29s
+bGlucycsICdZdXJpIEdhZ2FyaW4nLCAnSm9obiBHbGVubiddLAogIFsnU3BhY2UnLCAnV2h5IGRvZXMgTWFycyBsb29rIHJlZD8n
+LCAnSXRzIHNvaWwgaXMgZnVsbCBvZiBydXN0JywgJ0l0IGlzIHZlcnkgaG90JywgJ0l0IGlzIGNvdmVyZWQgaW4gcmVkIHBsYW50
+cycsICdJdCByZWZsZWN0cyB0aGUgU3Vu4oCZcyBmaXJlJ10sCiAgWydTcGFjZScsICdXaGljaCBOQVNBIHJvdmVyIGxhbmRlZCBv
+biBNYXJzIGluIDIwMjE/JywgJ1BlcnNldmVyYW5jZScsICdDdXJpb3NpdHknLCAnU3Bpcml0JywgJ09wcG9ydHVuaXR5J10sCiAg
+WydTcGFjZScsICdXaGF0IGRvIHdlIGNhbGwgdGhlIGh1Z2UgZXhwbG9zaW9uIG9mIGEgZHlpbmcgc3Rhcj8nLCAnQSBzdXBlcm5v
+dmEnLCAnQSBibGFjayBob2xlJywgJ0EgbmVidWxhJywgJ0EgY29tZXQnXSwKICBbJ1NwYWNlJywgJ1doYXQgaXMgc3BlY2lhbCBh
+Ym91dCBhIGJsYWNrIGhvbGU/JywgJ05vdCBldmVuIGxpZ2h0IGNhbiBlc2NhcGUgaXQnLCAnSXQgaXMgY29tcGxldGVseSBlbXB0
+eScsICdJdCBpcyB0aGUgaG90dGVzdCBzdGFyJywgJ0l0IGlzIGEgaG9sZSBpbiB0aGUgTW9vbiddLAogIFsnU3BhY2UnLCAnV2hh
+dCBpcyBhIG5lYnVsYT8nLCAnQSBjbG91ZCBvZiBnYXMgYW5kIGR1c3QgaW4gc3BhY2UnLCAnQSBzbWFsbCBwbGFuZXQnLCAnQSB0
+eXBlIG9mIHJvY2tldCcsICdBIGZyb3plbiBjb21ldCddLAogIFsnU3BhY2UnLCAnV2hhdCBpcyBpdCBjYWxsZWQgd2hlbiBhbiBh
+c3Ryb25hdXQgZ29lcyBvdXRzaWRlIHRoZSBzcGFjZWNyYWZ0PycsICdBIHNwYWNld2FsaycsICdBIG1vb253YWxrJywgJ0Egc3Rh
+ciBqdW1wJywgJ0Egc2t5IGRpdmUnXSwKICBbJ1NwYWNlJywgJ0hvdyBtYW55IGFzdHJvbmF1dHMgZmxldyBvbiBBcG9sbG8gMTE/
+JywgJzMnLCAnMicsICc0JywgJzEnXSwKICBbJ1NwYWNlJywgJ1doYXQgY2F1c2VzIGRheSBhbmQgbmlnaHQgb24gRWFydGg/Jywg
+J0VhcnRoIHNwaW5uaW5nIG9uIGl0cyBheGlzJywgJ1RoZSBTdW4gbW92aW5nIGFyb3VuZCBFYXJ0aCcsICdUaGUgTW9vbiBibG9j
+a2luZyB0aGUgU3VuJywgJ0Nsb3VkcyBjb3ZlcmluZyB0aGUgU3VuJ10sCiAgWydTcGFjZScsICdXaGF0IGNhdXNlcyB0aGUgc2Vh
+c29ucyBvbiBFYXJ0aD8nLCAnVGhlIHRpbHQgb2YgRWFydGjigJlzIGF4aXMnLCAnRWFydGggZ2V0dGluZyBjbG9zZXIgdG8gdGhl
+IFN1bicsICdUaGUgTW9vbuKAmXMgb3JiaXQnLCAnVGhlIFN1biBnZXR0aW5nIGhvdHRlciddLAogIFsnU3BhY2UnLCAnV2hlcmUg
+aXMgdGhlIG1haW4gYXN0ZXJvaWQgYmVsdCBpbiBvdXIgc29sYXIgc3lzdGVtPycsICdCZXR3ZWVuIE1hcnMgYW5kIEp1cGl0ZXIn
+LCAnQmV0d2VlbiBFYXJ0aCBhbmQgTWFycycsICdCZXlvbmQgTmVwdHVuZScsICdBcm91bmQgdGhlIFN1buKAmXMgc3VyZmFjZSdd
+LAogIFsnU3BhY2UnLCAnV2hpY2ggY29tcGFueSBmb3VuZGVkIGJ5IEVsb24gTXVzayBidWlsZHMgRmFsY29uIHJvY2tldHM/Jywg
+J1NwYWNlWCcsICdCbHVlIE9yaWdpbicsICdWaXJnaW4gR2FsYWN0aWMnLCAnQm9laW5nJ10sCiAgWydTcGFjZScsICdBYm91dCBo
+b3cgb2xkIGlzIHRoZSBFYXJ0aD8nLCAnNC41IGJpbGxpb24geWVhcnMnLCAnNiwwMDAgeWVhcnMnLCAnMSBtaWxsaW9uIHllYXJz
+JywgJzEwMCBiaWxsaW9uIHllYXJzJ10sCiAgWydTcGFjZScsICdXaGljaCBpcyB0aGUgbmVhcmVzdCBsYXJnZSBnYWxheHkgdG8g
+dGhlIE1pbGt5IFdheT8nLCAnQW5kcm9tZWRhJywgJ1doaXJscG9vbCcsICdTb21icmVybycsICdQaW53aGVlbCddLAogIFsnU3Bh
+Y2UnLCAnV2hhdCBhcmUgdGhlIHJvdW5kIGRlbnRzIG9uIHRoZSBNb29u4oCZcyBzdXJmYWNlIGNhbGxlZD8nLCAnQ3JhdGVycycs
+ICdWb2xjYW5vZXMnLCAnT2NlYW5zJywgJ0NhbnlvbnMnXSwKICBbJ1NwYWNlJywgJ09uIHdoaWNoIHBsYW5ldCBpcyBPbHltcHVz
+IE1vbnMsIHRoZSB0YWxsZXN0IHZvbGNhbm8gaW4gdGhlIHNvbGFyIHN5c3RlbT8nLCAnTWFycycsICdWZW51cycsICdFYXJ0aCcs
+ICdNZXJjdXJ5J10sCiAgWydTcGFjZScsICdXaGF0IGRvIHdlIGNhbGwgYSBzcGFjZSByb2NrIHRoYXQgbGFuZHMgb24gRWFydGg/
+JywgJ0EgbWV0ZW9yaXRlJywgJ0FuIGFzdGVyb2lkJywgJ0EgY29tZXQnLCAnQSBzYXRlbGxpdGUnXSwKICBbJ1NwYWNlJywgJ1do
+byB3YXMgdGhlIGZpcnN0IHdvbWFuIHRvIHRyYXZlbCBpbnRvIHNwYWNlPycsICdWYWxlbnRpbmEgVGVyZXNoa292YScsICdTYWxs
+eSBSaWRlJywgJ0hlbGVuIFNoYXJtYW4nLCAnTWFlIEplbWlzb24nXSwKICBbJ1NwYWNlJywgJ1doYXQgaXMgdGhlIGxheWVyIG9m
+IGdhc2VzIGFyb3VuZCB0aGUgRWFydGggY2FsbGVkPycsICdUaGUgYXRtb3NwaGVyZScsICdUaGUgY3J1c3QnLCAnVGhlIG9yYml0
+JywgJ1RoZSBvem9uZSBiYWxsJ10sCiAgWydTcGFjZScsICdXaGljaCBwbGFuZXQgaXMgdGhlIG9ubHkgb25lIG5vdCBuYW1lZCBh
+ZnRlciBhIGdvZD8nLCAnRWFydGgnLCAnTWFycycsICdWZW51cycsICdKdXBpdGVyJ10sCiAgWydTcGFjZScsICdXaGljaCBOQVNB
+IHNwYWNlY3JhZnQgZmxldyBwYXN0IFBsdXRvIGluIDIwMTU/JywgJ05ldyBIb3Jpem9ucycsICdWb3lhZ2VyIDEnLCAnQXBvbGxv
+IDEzJywgJ0h1YmJsZSddLAogIFsnU3BhY2UnLCAnV2hhdCBpcyBhbiBhc3Ryb25hdXQgZnJvbSBSdXNzaWHigJlzIHNwYWNlIHBy
+b2dyYW1tZSBjYWxsZWQ/JywgJ0EgY29zbW9uYXV0JywgJ0EgdGFpa29uYXV0JywgJ0Egc3Rhcm1hbicsICdBIHJvY2tldGVlcidd
+LAogIFsnU3BhY2UnLCAnSG93IG1hbnkgc3RhcnMgbWFrZSB1cCBPcmlvbuKAmXMgQmVsdD8nLCAnMycsICcyJywgJzUnLCAnNydd
+LAoKICAvLyAtLS0tIEhpc3RvcnkgLS0tLQogIFsnSGlzdG9yeScsICdXaG8gcGFpbnRlZCB0aGUgTW9uYSBMaXNhPycsICdMZW9u
+YXJkbyBkYSBWaW5jaScsICdNaWNoZWxhbmdlbG8nLCAnUGFibG8gUGljYXNzbycsICdWaW5jZW50IHZhbiBHb2doJ10sCiAgWydI
+aXN0b3J5JywgJ0luIHdoaWNoIHllYXIgZGlkIFdvcmxkIFdhciBJSSBlbmQ/JywgJzE5NDUnLCAnMTkxOCcsICcxOTM5JywgJzE5
+NTAnXSwKICBbJ0hpc3RvcnknLCAnV2hvIHdhcyB0aGUgZmlyc3QgUHJlc2lkZW50IG9mIHRoZSBVbml0ZWQgU3RhdGVzPycsICdH
+ZW9yZ2UgV2FzaGluZ3RvbicsICdBYnJhaGFtIExpbmNvbG4nLCAnVGhvbWFzIEplZmZlcnNvbicsICdKb2huIEFkYW1zJ10sCiAg
+WydIaXN0b3J5JywgJ1doaWNoIEFuY2llbnQgV29uZGVyIG9mIHRoZSBXb3JsZCBpcyBzdGlsbCBzdGFuZGluZz8nLCAnR3JlYXQg
+UHlyYW1pZCBvZiBHaXphJywgJ0NvbG9zc3VzIG9mIFJob2RlcycsICdIYW5naW5nIEdhcmRlbnMgb2YgQmFieWxvbicsICdMaWdo
+dGhvdXNlIG9mIEFsZXhhbmRyaWEnXSwKICBbJ0hpc3RvcnknLCAnV2hpY2ggc2hpcCBzYW5rIGluIDE5MTIgYWZ0ZXIgaGl0dGlu
+ZyBhbiBpY2ViZXJnPycsICdUaXRhbmljJywgJ0x1c2l0YW5pYScsICdNYXlmbG93ZXInLCAnQmlzbWFyY2snXSwKICBbJ0hpc3Rv
+cnknLCAnV2hvIGlzIGNyZWRpdGVkIHdpdGggaW52ZW50aW5nIHRoZSB0ZWxlcGhvbmU/JywgJ0FsZXhhbmRlciBHcmFoYW0gQmVs
+bCcsICdUaG9tYXMgRWRpc29uJywgJ05pa29sYSBUZXNsYScsICdHdWdsaWVsbW8gTWFyY29uaSddLAogIFsnSGlzdG9yeScsICdX
+aGljaCBjaXZpbGlzYXRpb24gYnVpbHQgTWFjaHUgUGljY2h1PycsICdUaGUgSW5jYScsICdUaGUgQXp0ZWNzJywgJ1RoZSBNYXlh
+JywgJ1RoZSBPbG1lY3MnXSwKICBbJ0hpc3RvcnknLCAnSW4gd2hpY2ggeWVhciBkaWQgdGhlIEJlcmxpbiBXYWxsIGZhbGw/Jywg
+JzE5ODknLCAnMTk3OScsICcxOTkxJywgJzE5NjEnXSwKICBbJ0hpc3RvcnknLCAnSnVsaXVzIENhZXNhciB3YXMgYSBsZWFkZXIg
+aW4gd2hpY2ggYW5jaWVudCBjaXZpbGlzYXRpb24/JywgJ1JvbWFuJywgJ0dyZWVrJywgJ0VneXB0aWFuJywgJ1BlcnNpYW4nXSwK
+ICBbJ0hpc3RvcnknLCAnV2hvIHdyb3RlIOKAnFJvbWVvIGFuZCBKdWxpZXTigJ0/JywgJ1dpbGxpYW0gU2hha2VzcGVhcmUnLCAn
+Q2hhcmxlcyBEaWNrZW5zJywgJ0phbmUgQXVzdGVuJywgJ0dlb2ZmcmV5IENoYXVjZXInXSwKICBbJ0hpc3RvcnknLCAnV2hhdCB3
+ZXJlIHRoZSBXcmlnaHQgYnJvdGhlcnMgZmFtb3VzIGZvcj8nLCAnVGhlIGZpcnN0IHBvd2VyZWQgYWVyb3BsYW5lIGZsaWdodCcs
+ICdJbnZlbnRpbmcgdGhlIGNhcicsICdJbnZlbnRpbmcgdGhlIGxpZ2h0IGJ1bGInLCAnUmVhY2hpbmcgdGhlIFNvdXRoIFBvbGUn
+XSwKICBbJ0hpc3RvcnknLCAnV2hpY2ggQnJpdGlzaCBtb25hcmNoIHJlaWduZWQgZm9yIG92ZXIgNzAgeWVhcnM/JywgJ0VsaXph
+YmV0aCBJSScsICdWaWN0b3JpYScsICdFbGl6YWJldGggSScsICdHZW9yZ2UgSUlJJ10sCiAgWydIaXN0b3J5JywgJ0luIHdoaWNo
+IHllYXIgd2FzIHRoZSBCYXR0bGUgb2YgSGFzdGluZ3M/JywgJzEwNjYnLCAnMTIxNScsICcxNDE1JywgJzk2NiddLAogIFsnSGlz
+dG9yeScsICdXaGljaCBFbmdsaXNoIGtpbmcgaGFkIHNpeCB3aXZlcz8nLCAnSGVucnkgVklJSScsICdIZW5yeSBWSUknLCAnRWR3
+YXJkIFZJJywgJ0NoYXJsZXMgSSddLAogIFsnSGlzdG9yeScsICdXaG8gd2FzIHRoZSBVS+KAmXMgZmlyc3Qgd29tYW4gUHJpbWUg
+TWluaXN0ZXI/JywgJ01hcmdhcmV0IFRoYXRjaGVyJywgJ1RoZXJlc2EgTWF5JywgJ0xpeiBUcnVzcycsICdCYXJiYXJhIENhc3Rs
+ZSddLAogIFsnSGlzdG9yeScsICdXaG8gd2FzIGtub3duIGFzIOKAnHRoZSBMYWR5IHdpdGggdGhlIExhbXDigJ0/JywgJ0Zsb3Jl
+bmNlIE5pZ2h0aW5nYWxlJywgJ01hcnkgU2VhY29sZScsICdFZGl0aCBDYXZlbGwnLCAnR3JhY2UgRGFybGluZyddLAogIFsnSGlz
+dG9yeScsICdXaGljaCB3YWxsIGRpZCB0aGUgUm9tYW5zIGJ1aWxkIGFjcm9zcyBub3J0aGVybiBFbmdsYW5kPycsICdIYWRyaWFu
+4oCZcyBXYWxsJywgJ09mZmHigJlzIER5a2UnLCAnVGhlIEFudG9uaW5lIFdhbGwnLCAnVGhlIEdyZWF0IFdhbGwnXSwKICBbJ0hp
+c3RvcnknLCAnV2hvc2UgdG9tYiB3YXMgZGlzY292ZXJlZCBpbiBFZ3lwdCBpbiAxOTIyPycsICdUdXRhbmtoYW11bicsICdSYW1l
+c3NlcyBJSScsICdDbGVvcGF0cmEnLCAnS2h1ZnUnXSwKICBbJ0hpc3RvcnknLCAnV2hvIHdhcyBQcmltZSBNaW5pc3RlciBmb3Ig
+bW9zdCBvZiBXb3JsZCBXYXIgSUk/JywgJ1dpbnN0b24gQ2h1cmNoaWxsJywgJ05ldmlsbGUgQ2hhbWJlcmxhaW4nLCAnQ2xlbWVu
+dCBBdHRsZWUnLCAnSGFyb2xkIFdpbHNvbiddLAogIFsnSGlzdG9yeScsICdXaGljaCBzaGlwIHRvb2sgdGhlIFBpbGdyaW1zIHRv
+IEFtZXJpY2EgaW4gMTYyMD8nLCAnVGhlIE1heWZsb3dlcicsICdUaGUgR29sZGVuIEhpbmQnLCAnVGhlIE1hcnkgUm9zZScsICdU
+aGUgRW5kZWF2b3VyJ10sCiAgWydIaXN0b3J5JywgJ1dobyBkaXNjb3ZlcmVkIHBlbmljaWxsaW4/JywgJ0FsZXhhbmRlciBGbGVt
+aW5nJywgJ0xvdWlzIFBhc3RldXInLCAnTWFyaWUgQ3VyaWUnLCAnRWR3YXJkIEplbm5lciddLAogIFsnSGlzdG9yeScsICdJbiB3
+aGljaCB5ZWFyIHdhcyB0aGUgR3JlYXQgRmlyZSBvZiBMb25kb24/JywgJzE2NjYnLCAnMTA2NicsICcxNzY2JywgJzE1NjYnXSwK
+ICBbJ0hpc3RvcnknLCAnV2hvIGtlcHQgYSBmYW1vdXMgZGlhcnkgZGVzY3JpYmluZyB0aGUgR3JlYXQgRmlyZSBvZiBMb25kb24/
+JywgJ1NhbXVlbCBQZXB5cycsICdDaGFybGVzIERpY2tlbnMnLCAnV2lsbGlhbSBTaGFrZXNwZWFyZScsICdJc2FhYyBOZXd0b24n
+XSwKICBbJ0hpc3RvcnknLCAnV2hvIGZpcnN0IHJlYWNoZWQgdGhlIHRvcCBvZiBNb3VudCBFdmVyZXN0LCBpbiAxOTUzPycsICdF
+ZG11bmQgSGlsbGFyeSBhbmQgVGVuemluZyBOb3JnYXknLCAnR2VvcmdlIE1hbGxvcnkgYW5kIEFuZHJldyBJcnZpbmUnLCAnUm9i
+ZXJ0IFNjb3R0IGFuZCBFcm5lc3QgU2hhY2tsZXRvbicsICdMZXdpcyBhbmQgQ2xhcmsnXSwKICBbJ0hpc3RvcnknLCAnV2hpY2gg
+Um9tYW4gdG93biB3YXMgYnVyaWVkIHdoZW4gTW91bnQgVmVzdXZpdXMgZXJ1cHRlZD8nLCAnUG9tcGVpaScsICdSb21lJywgJ1Zl
+bmljZScsICdGbG9yZW5jZSddLAogIFsnSGlzdG9yeScsICdXaGljaCBjb3VudHJ5IGdhdmUgdGhlIFN0YXR1ZSBvZiBMaWJlcnR5
+IHRvIHRoZSBVU0E/JywgJ0ZyYW5jZScsICdVbml0ZWQgS2luZ2RvbScsICdTcGFpbicsICdJdGFseSddLAogIFsnSGlzdG9yeScs
+ICdJbiB3aGljaCB5ZWFyIGRpZCBwZW9wbGUgZmlyc3QgbGFuZCBvbiB0aGUgTW9vbj8nLCAnMTk2OScsICcxOTU5JywgJzE5NzIn
+LCAnMTk4MSddLAogIFsnSGlzdG9yeScsICdXaGljaCBxdWVlbiBvZiB0aGUgSWNlbmkgdHJpYmUgZm91Z2h0IGFnYWluc3QgdGhl
+IFJvbWFucz8nLCAnQm91ZGljYScsICdDbGVvcGF0cmEnLCAnTWF0aWxkYScsICdWaWN0b3JpYSddLAogIFsnSGlzdG9yeScsICdX
+aGljaCBmYW1vdXMgZG9jdW1lbnQgZGlkIEtpbmcgSm9obiBhZ3JlZSB0byBpbiAxMjE1PycsICdNYWduYSBDYXJ0YScsICdUaGUg
+RG9tZXNkYXkgQm9vaycsICdUaGUgQmlsbCBvZiBSaWdodHMnLCAnVGhlIFRyZWF0eSBvZiBWZXJzYWlsbGVzJ10sCiAgWydIaXN0
+b3J5JywgJ1doaWNoIHF1ZWVuIHJlaWduZWQgZm9yIG1vc3Qgb2YgdGhlIDE4MDBzPycsICdRdWVlbiBWaWN0b3JpYScsICdFbGl6
+YWJldGggSScsICdRdWVlbiBBbm5lJywgJ01hcnkgSSddLAogIFsnSGlzdG9yeScsICdXaG8gd2FzIHRoZSBmaXJzdCBlbXBlcm9y
+IG9mIFJvbWU/JywgJ0F1Z3VzdHVzJywgJ0p1bGl1cyBDYWVzYXInLCAnTmVybycsICdDYWxpZ3VsYSddLAogIFsnSGlzdG9yeScs
+ICdJbiB3aGljaCB5ZWFyIGRpZCBXb3JsZCBXYXIgSSBiZWdpbj8nLCAnMTkxNCcsICcxOTEwJywgJzE5MTgnLCAnMTkzOSddLAog
+IFsnSGlzdG9yeScsICdXaG8gd2FzIGNhdWdodCB0cnlpbmcgdG8gYmxvdyB1cCBQYXJsaWFtZW50IGluIDE2MDU/JywgJ0d1eSBG
+YXdrZXMnLCAnT2xpdmVyIENyb213ZWxsJywgJ1dhbHRlciBSYWxlaWdoJywgJ0ZyYW5jaXMgRHJha2UnXSwKICBbJ0hpc3Rvcnkn
+LCAnV2hhdCB3YXMgdGhlIHBpY3R1cmUgd3JpdGluZyBvZiBBbmNpZW50IEVneXB0IGNhbGxlZD8nLCAnSGllcm9nbHlwaHMnLCAn
+UnVuZXMnLCAnTGF0aW4nLCAnRW1vamlzJ10sCiAgWydIaXN0b3J5JywgJ1doaWNoIGV4cGxvcmVyIHNhaWxlZCBhY3Jvc3MgdGhl
+IEF0bGFudGljIHRvIHRoZSBBbWVyaWNhcyBpbiAxNDkyPycsICdDaHJpc3RvcGhlciBDb2x1bWJ1cycsICdDYXB0YWluIENvb2sn
+LCAnRnJhbmNpcyBEcmFrZScsICdWYXNjbyBkYSBHYW1hJ10sCiAgWydIaXN0b3J5JywgJ1doYXQgd2FzIHRoZSBuYW1lIG9mIENh
+cHRhaW4gQ29va+KAmXMgc2hpcCBvbiBoaXMgZmlyc3QgZ3JlYXQgdm95YWdlPycsICdITVMgRW5kZWF2b3VyJywgJ0hNUyBWaWN0
+b3J5JywgJ1RoZSBNYXJ5IFJvc2UnLCAnVGhlIEdvbGRlbiBIaW5kJ10sCiAgWydIaXN0b3J5JywgJ1doaWNoIHF1ZWVuIHdhcyBv
+biB0aGUgdGhyb25lIHdoZW4gdGhlIFNwYW5pc2ggQXJtYWRhIGF0dGFja2VkIEVuZ2xhbmQ/JywgJ0VsaXphYmV0aCBJJywgJ01h
+cnkgSScsICdWaWN0b3JpYScsICdBbm5lJ10sCiAgWydIaXN0b3J5JywgJ0luIHdoaWNoIHllYXIgZGlkIHRoZSBTcGFuaXNoIEFy
+bWFkYSBzYWlsIGFnYWluc3QgRW5nbGFuZD8nLCAnMTU4OCcsICcxMDY2JywgJzE2NjYnLCAnMTgwNSddLAogIFsnSGlzdG9yeScs
+ICdXaGljaCBzZWEgYmF0dGxlIGRpZCBBZG1pcmFsIE5lbHNvbiB3aW4gaW4gMTgwNT8nLCAnVHJhZmFsZ2FyJywgJ1dhdGVybG9v
+JywgJ0hhc3RpbmdzJywgJ0Jvc3dvcnRoJ10sCiAgWydIaXN0b3J5JywgJ1dobyB3YXMgZGVmZWF0ZWQgYXQgdGhlIEJhdHRsZSBv
+ZiBXYXRlcmxvbyBpbiAxODE1PycsICdOYXBvbGVvbicsICdOZWxzb24nLCAnV2VsbGluZ3RvbicsICdIZW5yeSBWSUlJJ10sCiAg
+WydIaXN0b3J5JywgJ1doYXQgd2VyZSBWaWtpbmcgc2hpcHMgY2FsbGVkPycsICdMb25nc2hpcHMnLCAnR2FsbGVvbnMnLCAnQ2xp
+cHBlcnMnLCAnU3RlYW1lcnMnXSwKICBbJ0hpc3RvcnknLCAnV2hpY2ggcGFydCBvZiB0aGUgd29ybGQgZGlkIHRoZSBWaWtpbmdz
+IGNvbWUgZnJvbT8nLCAnU2NhbmRpbmF2aWEnLCAnSXRhbHknLCAnRWd5cHQnLCAnR3JlZWNlJ10sCiAgWydIaXN0b3J5JywgJ1do
+byBsZWQgdGhlIHN1ZmZyYWdldHRlcyBpbiB0aGVpciBjYW1wYWlnbiBmb3Igd29tZW7igJlzIHZvdGVzIGluIEJyaXRhaW4/Jywg
+J0VtbWVsaW5lIFBhbmtodXJzdCcsICdGbG9yZW5jZSBOaWdodGluZ2FsZScsICdRdWVlbiBWaWN0b3JpYScsICdKYW5lIEF1c3Rl
+biddLAogIFsnSGlzdG9yeScsICdXaG8gd2FzIHRoZSBmaXJzdCB3b21hbiB0byBmbHkgc29sbyBhY3Jvc3MgdGhlIEF0bGFudGlj
+PycsICdBbWVsaWEgRWFyaGFydCcsICdBbXkgSm9obnNvbicsICdIZWxlbiBTaGFybWFuJywgJ01hcmllIEN1cmllJ10sCiAgWydI
+aXN0b3J5JywgJ0luIHdoaWNoIHBhcnQgb2YgQW5jaWVudCBHcmVlY2Ugd2VyZSB0aGUgZmlyc3QgT2x5bXBpYyBHYW1lcyBoZWxk
+PycsICdPbHltcGlhJywgJ0F0aGVucycsICdTcGFydGEnLCAnVHJveSddLAogIFsnSGlzdG9yeScsICdXaGljaCBBbWVyaWNhbiBj
+aXZpbCByaWdodHMgbGVhZGVyIGdhdmUgdGhlIGZhbW91cyDigJxJIGhhdmUgYSBkcmVhbeKAnSBzcGVlY2g/JywgJ01hcnRpbiBM
+dXRoZXIgS2luZyBKci4nLCAnQWJyYWhhbSBMaW5jb2xuJywgJ0JhcmFjayBPYmFtYScsICdOZWxzb24gTWFuZGVsYSddLAogIFsn
+SGlzdG9yeScsICdXaG8gYmVjYW1lIFNvdXRoIEFmcmljYeKAmXMgZmlyc3QgYmxhY2sgcHJlc2lkZW50IGluIDE5OTQ/JywgJ05l
+bHNvbiBNYW5kZWxhJywgJ0Rlc21vbmQgVHV0dScsICdUaGFibyBNYmVraScsICdKYWNvYiBadW1hJ10sCiAgWydIaXN0b3J5Jywg
+J1doaWNoIGFuY2llbnQgc3RvbmUgY2lyY2xlIHN0YW5kcyBvbiBTYWxpc2J1cnkgUGxhaW4/JywgJ1N0b25laGVuZ2UnLCAnQXZl
+YnVyeScsICdDYWxsYW5pc2gnLCAnQ2FzdGxlcmlnZyddLAogIFsnSGlzdG9yeScsICdXaGljaCBFbmdsaXNoIGtpbmcgd2FzIGJl
+aGVhZGVkIGluIDE2NDk/JywgJ0NoYXJsZXMgSScsICdIZW5yeSBWSUlJJywgJ1JpY2hhcmQgSUlJJywgJ0phbWVzIEknXSwKICBb
+J0hpc3RvcnknLCAnV2hvIGJ1aWx0IHRoZSBmYW1vdXMgc3RlYW0gbG9jb21vdGl2ZSDigJxSb2NrZXTigJ0gaW4gMTgyOT8nLCAn
+R2VvcmdlIFN0ZXBoZW5zb24nLCAnSmFtZXMgV2F0dCcsICdJc2FtYmFyZCBLaW5nZG9tIEJydW5lbCcsICdUaG9tYXMgRWRpc29u
+J10sCiAgWydIaXN0b3J5JywgJ1doaWNoIGdyZWF0IFZpY3RvcmlhbiBlbmdpbmVlciBkZXNpZ25lZCB0aGUgQ2xpZnRvbiBTdXNw
+ZW5zaW9uIEJyaWRnZT8nLCAnSXNhbWJhcmQgS2luZ2RvbSBCcnVuZWwnLCAnR2VvcmdlIFN0ZXBoZW5zb24nLCAnVGhvbWFzIFRl
+bGZvcmQnLCAnSmFtZXMgV2F0dCddLAogIFsnSGlzdG9yeScsICdJbiAxOTU1LCB3aGF0IGRpZCBSb3NhIFBhcmtzIHJlZnVzZSB0
+byBnaXZlIHVwPycsICdIZXIgc2VhdCBvbiBhIGJ1cycsICdIZXIgaG91c2UnLCAnSGVyIGpvYicsICdIZXIgbGlicmFyeSBib29r
+J10sCiAgWydIaXN0b3J5JywgJ1doaWNoIGFnZSBjYW1lIHN0cmFpZ2h0IGFmdGVyIHRoZSBTdG9uZSBBZ2U/JywgJ1RoZSBCcm9u
+emUgQWdlJywgJ1RoZSBJcm9uIEFnZScsICdUaGUgSWNlIEFnZScsICdUaGUgU3BhY2UgQWdlJ10sCiAgWydIaXN0b3J5JywgJ1do
+aWNoIGZhbW91cyBxdWVlbiBydWxlZCBBbmNpZW50IEVneXB0IGluIHRoZSB0aW1lIG9mIEp1bGl1cyBDYWVzYXI/JywgJ0NsZW9w
+YXRyYScsICdOZWZlcnRpdGknLCAnQm91ZGljYScsICdIYXRzaGVwc3V0J10sCiAgWydIaXN0b3J5JywgJ0luIHdoaWNoIHllYXIg
+ZGlkIHRoZSBOSFMgYmVnaW4/JywgJzE5NDgnLCAnMTkxOCcsICcxOTY2JywgJzE5MDEnXSwKICBbJ0hpc3RvcnknLCAnV2hpY2gg
+d2FyIHdhcyBmb3VnaHQgYmV0d2VlbiB0aGUgUm95YWxpc3RzIGFuZCB0aGUgUGFybGlhbWVudGFyaWFucz8nLCAnVGhlIEVuZ2xp
+c2ggQ2l2aWwgV2FyJywgJ1RoZSBIdW5kcmVkIFllYXJz4oCZIFdhcicsICdUaGUgV2FycyBvZiB0aGUgUm9zZXMnLCAnVGhlIENy
+aW1lYW4gV2FyJ10sCiAgWydIaXN0b3J5JywgJ1dobyBsZWQgdGhlIGZpcnN0IHRlYW0gdG8gcmVhY2ggdGhlIFNvdXRoIFBvbGUs
+IGluIDE5MTE/JywgJ1JvYWxkIEFtdW5kc2VuJywgJ1JvYmVydCBGYWxjb24gU2NvdHQnLCAnRXJuZXN0IFNoYWNrbGV0b24nLCAn
+RWRtdW5kIEhpbGxhcnknXSwKICBbJ0hpc3RvcnknLCAnV2hpY2ggZG9jdG9yIG1hZGUgdGhlIGZpcnN0IHZhY2NpbmUsIGFnYWlu
+c3Qgc21hbGxwb3g/JywgJ0Vkd2FyZCBKZW5uZXInLCAnQWxleGFuZGVyIEZsZW1pbmcnLCAnTG91aXMgUGFzdGV1cicsICdKb3Nl
+cGggTGlzdGVyJ10sCiAgWydIaXN0b3J5JywgJ1doaWNoIFR1ZG9yIGtpbmcgY2FtZSB0byB0aGUgdGhyb25lIGFmdGVyIEhlbnJ5
+IFZJSUk/JywgJ0Vkd2FyZCBWSScsICdIZW5yeSBWSUknLCAnSmFtZXMgSScsICdSaWNoYXJkIElJSSddLAogIFsnSGlzdG9yeScs
+ICdXaG8gd2FzIFF1ZWVuIEVsaXphYmV0aCBJSeKAmXMgZmF0aGVyPycsICdHZW9yZ2UgVkknLCAnR2VvcmdlIFYnLCAnRWR3YXJk
+IFZJSUknLCAnRWR3YXJkIFZJSSddLAoKICAvLyAtLS0tIEZvb2QgJiBEcmluayAtLS0tCiAgWydGb29kICYgRHJpbmsnLCAnV2hh
+dCBpcyB0aGUgbWFpbiBpbmdyZWRpZW50IGluIGd1YWNhbW9sZT8nLCAnQXZvY2FkbycsICdQZWFzJywgJ0N1Y3VtYmVyJywgJ0xp
+bWUnXSwKICBbJ0Zvb2QgJiBEcmluaycsICdXaGljaCBjb3VudHJ5IGRvZXMgcGl6emEgY29tZSBmcm9tPycsICdJdGFseScsICdH
+cmVlY2UnLCAnRnJhbmNlJywgJ1VTQSddLAogIFsnRm9vZCAmIERyaW5rJywgJ1doYXQgaXMgc3VzaGkgdXN1YWxseSB3cmFwcGVk
+IGluPycsICdTZWF3ZWVkJywgJ1JpY2UgcGFwZXInLCAnTGV0dHVjZScsICdCYW5hbmEgbGVhZiddLAogIFsnRm9vZCAmIERyaW5r
+JywgJ1doaWNoIG51dCBpcyB1c2VkIHRvIG1ha2UgbWFyemlwYW4/JywgJ0FsbW9uZCcsICdQZWFudXQnLCAnQ2FzaGV3JywgJ1dh
+bG51dCddLAogIFsnRm9vZCAmIERyaW5rJywgJ1doaWNoIGZydWl0IGhhcyBpdHMgc2VlZHMgb24gdGhlIG91dHNpZGU/JywgJ1N0
+cmF3YmVycnknLCAnUmFzcGJlcnJ5JywgJ0tpd2knLCAnQmx1ZWJlcnJ5J10sCiAgWydGb29kICYgRHJpbmsnLCAnV2hpY2ggdmVn
+ZXRhYmxlIGNhbiBtYWtlIHlvdSBjcnkgd2hlbiB5b3UgY3V0IGl0PycsICdPbmlvbicsICdDYXJyb3QnLCAnQ2VsZXJ5JywgJ1Bv
+dGF0byddLAogIFsnRm9vZCAmIERyaW5rJywgJ1doYXQgaXMgdG9mdSBtYWRlIGZyb20/JywgJ1NveWJlYW5zJywgJ1JpY2UnLCAn
+Q2hpY2twZWFzJywgJ1doZWF0J10sCiAgWydGb29kICYgRHJpbmsnLCAnV2hpY2ggc3BpY2UgaXMgdGhlIG1vc3QgZXhwZW5zaXZl
+IGJ5IHdlaWdodD8nLCAnU2FmZnJvbicsICdWYW5pbGxhJywgJ0Npbm5hbW9uJywgJ0NhcmRhbW9tJ10sCiAgWydGb29kICYgRHJp
+bmsnLCAnV2hhdCBpcyB0aGUgbWFpbiBpbmdyZWRpZW50IGluIGh1bW11cz8nLCAnQ2hpY2twZWFzJywgJ0xlbnRpbHMnLCAnS2lk
+bmV5IGJlYW5zJywgJ1BlYXMnXSwKICBbJ0Zvb2QgJiBEcmluaycsICdXaGF0IGFyZSBkcmllZCBncmFwZXMgY2FsbGVkPycsICdS
+YWlzaW5zJywgJ1BydW5lcycsICdEYXRlcycsICdGaWdzJ10sCiAgWydGb29kICYgRHJpbmsnLCAnV2hhdCBpcyBQYW5jYWtlIERh
+eSBhbHNvIGNhbGxlZD8nLCAnU2hyb3ZlIFR1ZXNkYXknLCAnQXNoIFdlZG5lc2RheScsICdHb29kIEZyaWRheScsICdFYXN0ZXIg
+TW9uZGF5J10sCiAgWydGb29kICYgRHJpbmsnLCAnV2hhdCBraW5kIG9mIGZvb2QgaXMgV2Vuc2xleWRhbGU/JywgJ0NoZWVzZScs
+ICdCcmVhZCcsICdTYXVzYWdlJywgJ0Nha2UnXSwKICBbJ0Zvb2QgJiBEcmluaycsICdXaGljaCBmcnVpdCBpcyB1c2VkIHRvIG1h
+a2UgbWFybWFsYWRlPycsICdPcmFuZ2VzJywgJ1N0cmF3YmVycmllcycsICdBcHBsZXMnLCAnR3JhcGVzJ10sCiAgWydGb29kICYg
+RHJpbmsnLCAnV2hhdCBiZWFucyBhcmUgaW4gYSB0aW4gb2YgYmFrZWQgYmVhbnM/JywgJ0hhcmljb3QgYmVhbnMnLCAnS2lkbmV5
+IGJlYW5zJywgJ0Jyb2FkIGJlYW5zJywgJ0dyZWVuIGJlYW5zJ10sCiAgWydGb29kICYgRHJpbmsnLCAnV2hpY2ggY291bnRyeSBk
+b2VzIHBhZWxsYSBjb21lIGZyb20/JywgJ1NwYWluJywgJ0l0YWx5JywgJ01leGljbycsICdQb3J0dWdhbCddLAogIFsnRm9vZCAm
+IERyaW5rJywgJ1doYXQgaXMgYSBDb3JuaXNoIHBhc3R5PycsICdBIHBhc3RyeSBmaWxsZWQgd2l0aCBtZWF0IGFuZCB2ZWdldGFi
+bGVzJywgJ0EgdHlwZSBvZiBjYWtlJywgJ0EgY2hlZXNlJywgJ0EgYmlzY3VpdCddLAogIFsnRm9vZCAmIERyaW5rJywgJ1doaWNo
+IGNvdW50cnkgaXMgZmFtb3VzIGZvciBtYXBsZSBzeXJ1cD8nLCAnQ2FuYWRhJywgJ1N3ZWRlbicsICdOb3J3YXknLCAnU3dpdHpl
+cmxhbmQnXSwKICBbJ0Zvb2QgJiBEcmluaycsICdXaGF0IGlzIHRoZSB5ZWxsb3cgcGFydCBvZiBhbiBlZ2cgY2FsbGVkPycsICdU
+aGUgeW9saycsICdUaGUgd2hpdGUnLCAnVGhlIHNoZWxsJywgJ1RoZSBhbGJ1bWVuJ10sCiAgWydGb29kICYgRHJpbmsnLCAnV2hh
+dCBpcyB0aGUgbmF0aW9uYWwgZGlzaCBvZiBTY290bGFuZD8nLCAnSGFnZ2lzJywgJ1NoZXBoZXJk4oCZcyBwaWUnLCAnRmlzaCBh
+bmQgY2hpcHMnLCAnVG9hZCBpbiB0aGUgaG9sZSddLAogIFsnRm9vZCAmIERyaW5rJywgJ1doaWNoIGZydWl0IGlzIGRyaWVkIHRv
+IG1ha2UgcHJ1bmVzPycsICdQbHVtcycsICdHcmFwZXMnLCAnQXByaWNvdHMnLCAnRmlncyddLAogIFsnRm9vZCAmIERyaW5rJywg
+J1doYXQgaXMgbWVyaW5ndWUgbWFpbmx5IG1hZGUgZnJvbT8nLCAnRWdnIHdoaXRlcyBhbmQgc3VnYXInLCAnRmxvdXIgYW5kIGJ1
+dHRlcicsICdDcmVhbSBhbmQgamFtJywgJ01pbGsgYW5kIGhvbmV5J10sCiAgWydGb29kICYgRHJpbmsnLCAnV2hpY2ggY291bnRy
+eSBkb2VzIGZldGEgY2hlZXNlIGNvbWUgZnJvbT8nLCAnR3JlZWNlJywgJ0l0YWx5JywgJ0ZyYW5jZScsICdTcGFpbiddLAogIFsn
+Rm9vZCAmIERyaW5rJywgJ1doYXQgaXMgYnViYmxlIGFuZCBzcXVlYWsgbWFpbmx5IG1hZGUgZnJvbT8nLCAnTGVmdG92ZXIgcG90
+YXRvIGFuZCBjYWJiYWdlJywgJ1JpY2UgYW5kIHBlYXMnLCAnQnJlYWQgYW5kIGphbScsICdTYXVzYWdlcyBhbmQgYmVhbnMnXSwK
+ICBbJ0Zvb2QgJiBEcmluaycsICdXaGljaCBncmFpbiBpcyBwb3JyaWRnZSB1c3VhbGx5IG1hZGUgZnJvbT8nLCAnT2F0cycsICdS
+aWNlJywgJ0JhcmxleScsICdDb3JuJ10sCiAgWydGb29kICYgRHJpbmsnLCAnV2hpY2ggdHdvIGluZ3JlZGllbnRzIGdpdmUgYmFu
+b2ZmZWUgcGllIGl0cyBuYW1lPycsICdCYW5hbmEgYW5kIHRvZmZlZScsICdCYW5hbmEgYW5kIGNvZmZlZScsICdCcmVhZCBhbmQg
+dG9mZmVlJywgJ0JlcnJpZXMgYW5kIGNvZmZlZSddLAogIFsnRm9vZCAmIERyaW5rJywgJ1doaWNoIGZvb2QgaXMgTWVsdG9uIE1v
+d2JyYXkgZmFtb3VzIGZvcj8nLCAnUG9yayBwaWVzJywgJ1Bhc3RpZXMnLCAnQmFrZXdlbGwgdGFydHMnLCAnRWNjbGVzIGNha2Vz
+J10sCiAgWydGb29kICYgRHJpbmsnLCAnV2hpY2ggRGVyYnlzaGlyZSB0b3duIGdpdmVzIGl0cyBuYW1lIHRvIGEgamFtIGFuZCBh
+bG1vbmQgdGFydD8nLCAnQmFrZXdlbGwnLCAnRWNjbGVzJywgJ0NoZWxzZWEnLCAnQmF0aCddLAogIFsnRm9vZCAmIERyaW5rJywg
+J1doYXQga2luZCBvZiBmb29kIGlzIGNpYWJhdHRhPycsICdCcmVhZCcsICdQYXN0YScsICdDaGVlc2UnLCAnSWNlIGNyZWFtJ10s
+CiAgWydGb29kICYgRHJpbmsnLCAnV2hpY2ggb2YgdGhlc2UgaXMgYSB0eXBlIG9mIHBhc3RhPycsICdQZW5uZScsICdQYWVsbGEn
+LCAnUGFrb3JhJywgJ1BhbmluaSddLAogIFsnRm9vZCAmIERyaW5rJywgJ1doYXQgaXMgYSDigJxjdXBwYeKAnT8nLCAnQSBjdXAg
+b2YgdGVhJywgJ0EgY3VwY2FrZScsICdBIGN1cCBvZiBzb3VwJywgJ0Egc21hbGwgZ2xhc3Mgb2YgbWlsayddLAogIFsnRm9vZCAm
+IERyaW5rJywgJ1doYXQgYXJlIGNoaXBzIG1hZGUgZnJvbT8nLCAnUG90YXRvZXMnLCAnQ2Fycm90cycsICdQYXJzbmlwcycsICdU
+dXJuaXBzJ10sCiAgWydGb29kICYgRHJpbmsnLCAnV2hpY2ggY291bnRyeSBpcyBmYW1vdXMgZm9yIGNyb2lzc2FudHMgYW5kIGJh
+Z3VldHRlcz8nLCAnRnJhbmNlJywgJ0dlcm1hbnknLCAnU3BhaW4nLCAnSXRhbHknXSwKICBbJ0Zvb2QgJiBEcmluaycsICdXaGF0
+IGlzIHRoZSBtYWluIGluZ3JlZGllbnQgb2YgYW4gb21lbGV0dGU/JywgJ0VnZ3MnLCAnRmxvdXInLCAnTWlsaycsICdDaGVlc2Un
+XSwKICBbJ0Zvb2QgJiBEcmluaycsICdXaGljaCBzcGlreSBmcnVpdCBpcyBmYW1vdXMgZm9yIGl0cyB2ZXJ5IHN0cm9uZyBzbWVs
+bD8nLCAnRHVyaWFuJywgJ1BpbmVhcHBsZScsICdMeWNoZWUnLCAnS2l3aSddLAogIFsnRm9vZCAmIERyaW5rJywgJ1doaWNoIG9y
+YW5nZSB2ZWdldGFibGUgYXJlIHlvdSB0b2xkIHdpbGwgaGVscCB5b3Ugc2VlIGluIHRoZSBkYXJrPycsICdDYXJyb3QnLCAnUHVt
+cGtpbicsICdTd2VldCBwb3RhdG8nLCAnU3dlZGUnXSwKICBbJ0Zvb2QgJiBEcmluaycsICdXaGljaCBraW5kIG9mIHBhc3RyeSBp
+cyB1c2VkIGZvciDDqWNsYWlycyBhbmQgcHJvZml0ZXJvbGVzPycsICdDaG91eCcsICdQdWZmJywgJ1Nob3J0Y3J1c3QnLCAnRmls
+byddLAogIFsnRm9vZCAmIERyaW5rJywgJ1doYXQgaXMgdGhlIEl0YWxpYW4gd29yZCBmb3IgaWNlIGNyZWFtPycsICdHZWxhdG8n
+LCAnVGlyYW1pc3UnLCAnUGFubmEgY290dGEnLCAnQmlzY290dGknXSwKICBbJ0Zvb2QgJiBEcmluaycsICdXaGF0IGlzIHBvcGNv
+cm4gbWFkZSBmcm9tPycsICdNYWl6ZSAoY29ybiknLCAnUmljZScsICdXaGVhdCcsICdCYXJsZXknXSwKICBbJ0Zvb2QgJiBEcmlu
+aycsICdXaGF0IGNvbG91ciBpcyB0aGUgaW5zaWRlIG9mIGEga2l3aSBmcnVpdCB1c3VhbGx5PycsICdHcmVlbicsICdPcmFuZ2Un
+LCAnUmVkJywgJ1B1cnBsZSddLAogIFsnRm9vZCAmIERyaW5rJywgJ1doaWNoIGNvdW50cnkgZG9lcyByYW1lbiBjb21lIGZyb20/
+JywgJ0phcGFuJywgJ1RoYWlsYW5kJywgJ0luZGlhJywgJ01leGljbyddLAogIFsnRm9vZCAmIERyaW5rJywgJ1doaWNoIGNvZmZl
+ZSBpcyBhbiBlc3ByZXNzbyB0b3BwZWQgd2l0aCBzdGVhbWVkLCBmcm90aHkgbWlsaz8nLCAnQ2FwcHVjY2lubycsICdBbWVyaWNh
+bm8nLCAnUmlzdHJldHRvJywgJ0ljZWQgY29mZmVlJ10sCiAgWydGb29kICYgRHJpbmsnLCAnV2hhdCBpcyB0aGUgSmFwYW5lc2Ug
+ZGlzaCBvZiB0aGluIHNsaWNlcyBvZiByYXcgZmlzaCBjYWxsZWQ/JywgJ1Nhc2hpbWknLCAnVGVtcHVyYScsICdUZXJpeWFraScs
+ICdNaXNvJ10sCiAgWydGb29kICYgRHJpbmsnLCAnV2hpY2ggbnV0cyBhcmUgdXNlZCBpbiB0cmFkaXRpb25hbCBwZXN0bz8nLCAn
+UGluZSBudXRzJywgJ1BlYW51dHMnLCAnV2FsbnV0cycsICdDYXNoZXdzJ10sCiAgWydGb29kICYgRHJpbmsnLCAnV2hhdCBpcyB3
+cmFwcGVkIGFyb3VuZCB0aGUgZWdnIGluIGEgU2NvdGNoIGVnZz8nLCAnU2F1c2FnZSBtZWF0JywgJ0JhY29uJywgJ1Bhc3RyeScs
+ICdNYXNoZWQgcG90YXRvJ10sCiAgWydGb29kICYgRHJpbmsnLCAnV2hpY2ggb2YgdGhlc2UgZnJ1aXRzIGhhcyBhIGZ1enp5IHNr
+aW4gYW5kIGEgc3RvbmUgaW4gdGhlIG1pZGRsZT8nLCAnUGVhY2gnLCAnUGx1bScsICdDaGVycnknLCAnTWFuZ28nXSwKICBbJ0Zv
+b2QgJiBEcmluaycsICdUb2FkIGluIHRoZSBob2xlIGlzIHNhdXNhZ2VzIGJha2VkIGluIHdoYXQ/JywgJ0JhdHRlcicsICdQYXN0
+cnknLCAnTWFzaGVkIHBvdGF0bycsICdHcmF2eSddLAogIFsnRm9vZCAmIERyaW5rJywgJ1doYXQgaXMgdGhlIG1haW4gaW5ncmVk
+aWVudCBpbiBhIHJpc290dG8/JywgJ1JpY2UnLCAnUGFzdGEnLCAnUG90YXRvJywgJ0NvdXNjb3VzJ10sCiAgWydGb29kICYgRHJp
+bmsnLCAnV2hpY2ggY291bnRyeSBkbyB0YWNvcyBjb21lIGZyb20/JywgJ01leGljbycsICdTcGFpbicsICdCcmF6aWwnLCAnUG9y
+dHVnYWwnXSwKICBbJ0Zvb2QgJiBEcmluaycsICdXaGljaCBzYXVjZSBpcyB0cmFkaXRpb25hbGx5IHNlcnZlZCB3aXRoIHJvYXN0
+IGxhbWI/JywgJ01pbnQgc2F1Y2UnLCAnQXBwbGUgc2F1Y2UnLCAnQ3JhbmJlcnJ5IHNhdWNlJywgJ0JyZWFkIHNhdWNlJ10sCiAg
+WydGb29kICYgRHJpbmsnLCAnV2hhdCBpcyBXZWxzaCByYXJlYml0PycsICdDaGVlc2Ugc2F1Y2Ugb24gdG9hc3QnLCAnQSByYWJi
+aXQgc3RldycsICdBIGZpc2ggcGllJywgJ0EgbGVlayBzb3VwJ10sCiAgWydGb29kICYgRHJpbmsnLCAnV2hpY2ggdmVnZXRhYmxl
+IGlzIGEgbmF0aW9uYWwgZW1ibGVtIG9mIFdhbGVzPycsICdMZWVrJywgJ09uaW9uJywgJ1BvdGF0bycsICdDYWJiYWdlJ10sCiAg
+WydGb29kICYgRHJpbmsnLCAnV2hhdCBpcyBhIEJyYW1sZXk/JywgJ0EgY29va2luZyBhcHBsZScsICdBIHBlYXInLCAnQSBwb3Rh
+dG8nLCAnQSBjaGVlc2UnXSwKICBbJ0Zvb2QgJiBEcmluaycsICdXaGljaCBzcG9uZ2UgY2FrZSBpcyBuYW1lZCBhZnRlciBhIHF1
+ZWVuPycsICdWaWN0b3JpYSBzcG9uZ2UnLCAnQmF0dGVuYmVyZycsICdNYWRlaXJhIGNha2UnLCAnU3dpc3Mgcm9sbCddLAogIFsn
+Rm9vZCAmIERyaW5rJywgJ1doaWNoIGNha2UgaGFzIGEgcGluayBhbmQgeWVsbG93IGNoZWNrZWQgcGF0dGVybiBpbnNpZGU/Jywg
+J0JhdHRlbmJlcmcnLCAnVmljdG9yaWEgc3BvbmdlJywgJ0Jha2V3ZWxsIHRhcnQnLCAnRHVuZGVlIGNha2UnXSwKICBbJ0Zvb2Qg
+JiBEcmluaycsICdXaGljaCBncmFpbiBpcyBtb3N0IGJyZWFkIGluIHRoZSBVSyBtYWRlIGZyb20/JywgJ1doZWF0JywgJ1JpY2Un
+LCAnT2F0cycsICdNYWl6ZSddLAogIFsnRm9vZCAmIERyaW5rJywgJ1doaWNoIGJpc2N1aXQgd2l0aCBjdXJyYW50cyBpbnNpZGUg
+aXMgbmFtZWQgYWZ0ZXIgYW4gSXRhbGlhbiBoZXJvPycsICdHYXJpYmFsZGknLCAnQm91cmJvbicsICdDdXN0YXJkIGNyZWFtJywg
+J0RpZ2VzdGl2ZSddLAogIFsnRm9vZCAmIERyaW5rJywgJ0Zpc2ggYW5kIGNoaXBzIGlzIG9mdGVuIHNlcnZlZCB3aXRoIHdoaWNo
+IG11c2h5IHZlZ2V0YWJsZT8nLCAnUGVhcycsICdDYXJyb3RzJywgJ1Nwcm91dHMnLCAnU3dlZGUnXSwKICBbJ0Zvb2QgJiBEcmlu
+aycsICdXaGljaCB5ZWxsb3cgc3BpY2UgZ2l2ZXMgbWFueSBjdXJyaWVzIHRoZWlyIGNvbG91cj8nLCAnVHVybWVyaWMnLCAnUGFw
+cmlrYScsICdDaW5uYW1vbicsICdOdXRtZWcnXSwKICBbJ0Zvb2QgJiBEcmluaycsICdXaGljaCBvZiB0aGVzZSBpcyBhIGZydWl0
+LCBldmVuIHRob3VnaCBwZW9wbGUgb2Z0ZW4gY2FsbCBpdCBhIHZlZ2V0YWJsZT8nLCAnVG9tYXRvJywgJ0NhcnJvdCcsICdSYWRp
+c2gnLCAnQmVldHJvb3QnXSwKICBbJ0Zvb2QgJiBEcmluaycsICdXaGljaCBjb3VudHJ5IGlzIGZhbW91cyBmb3IgaXRzIGNob2Nv
+bGF0ZSwgd2FmZmxlcyBhbmQgc3Byb3V0cyBmcm9tIGl0cyBjYXBpdGFsPycsICdCZWxnaXVtJywgJ1N3aXR6ZXJsYW5kJywgJ0F1
+c3RyaWEnLCAnRGVubWFyayddLAoKICAvLyAtLS0tIE11c2ljICYgRmlsbSAtLS0tCiAgWydNdXNpYyAmIEZpbG0nLCAnSG93IG1h
+bnkga2V5cyBhcmUgb24gYSBzdGFuZGFyZCBwaWFubz8nLCAnODgnLCAnNzYnLCAnOTInLCAnNjQnXSwKICBbJ011c2ljICYgRmls
+bScsICdXaGljaCBiYW5kIHNhbmcg4oCcSGV5IEp1ZGXigJ0/JywgJ1RoZSBCZWF0bGVzJywgJ1RoZSBSb2xsaW5nIFN0b25lcycs
+ICdRdWVlbicsICdUaGUgV2hvJ10sCiAgWydNdXNpYyAmIEZpbG0nLCAnSW4g4oCcVGhlIExpb24gS2luZ+KAnSwgd2hhdCBpcyBT
+aW1iYeKAmXMgZmF0aGVyIGNhbGxlZD8nLCAnTXVmYXNhJywgJ1NjYXInLCAnUmFmaWtpJywgJ1phenUnXSwKICBbJ011c2ljICYg
+RmlsbScsICdIb3cgbWFueSBzdHJpbmdzIGRvZXMgYSBzdGFuZGFyZCBndWl0YXIgaGF2ZT8nLCAnNicsICc0JywgJzUnLCAnOCdd
+LAogIFsnTXVzaWMgJiBGaWxtJywgJ1doYXQgaXMgdGhlIG5hbWUgb2YgSGFycnkgUG90dGVy4oCZcyBzY2hvb2w/JywgJ0hvZ3dh
+cnRzJywgJ0R1cm1zdHJhbmcnLCAnQmVhdXhiYXRvbnMnLCAnQnJha2ViaWxscyddLAogIFsnTXVzaWMgJiBGaWxtJywgJ1dobyBj
+b21wb3NlZCDigJxUaGUgRm91ciBTZWFzb25z4oCdPycsICdWaXZhbGRpJywgJ01vemFydCcsICdCYWNoJywgJ0JlZXRob3Zlbidd
+LAogIFsnTXVzaWMgJiBGaWxtJywgJ1doaWNoIGZpbG0gZmVhdHVyZXMgYSB0b3kgY293Ym95IGNhbGxlZCBXb29keT8nLCAnVG95
+IFN0b3J5JywgJ0NhcnMnLCAnU2hyZWsnLCAnTW9uc3RlcnMsIEluYy4nXSwKICBbJ011c2ljICYgRmlsbScsICdXaGF0IGlzIHRo
+ZSBuYW1lIG9mIHRoZSBmYWlyeSBpbiDigJxQZXRlciBQYW7igJ0/JywgJ1RpbmtlciBCZWxsJywgJ0Zsb3JhJywgJ1dlbmR5Jywg
+J1RpZ2VyIExpbHknXSwKICBbJ011c2ljICYgRmlsbScsICdXaG8gaXMga25vd24gYXMgdGhlIOKAnEtpbmcgb2YgUG9w4oCdPycs
+ICdNaWNoYWVsIEphY2tzb24nLCAnRWx2aXMgUHJlc2xleScsICdQcmluY2UnLCAnRnJlZGRpZSBNZXJjdXJ5J10sCiAgWydNdXNp
+YyAmIEZpbG0nLCAnRnJlZGRpZSBNZXJjdXJ5IHdhcyB0aGUgbGVhZCBzaW5nZXIgb2Ygd2hpY2ggYmFuZD8nLCAnUXVlZW4nLCAn
+QUJCQScsICdUaGUgQmVhdGxlcycsICdMZWQgWmVwcGVsaW4nXSwKICBbJ011c2ljICYgRmlsbScsICdIb3cgbWFueSBtdXNpY2lh
+bnMgYXJlIGluIGEgcXVhcnRldD8nLCAnNCcsICczJywgJzUnLCAnNiddLAogIFsnTXVzaWMgJiBGaWxtJywgJ1doaWNoIERpc25l
+eSBwcmluY2VzcyBoYXMgYSBwZXQgdGlnZXIgY2FsbGVkIFJhamFoPycsICdKYXNtaW5lJywgJ011bGFuJywgJ0FyaWVsJywgJ0Jl
+bGxlJ10sCiAgWydNdXNpYyAmIEZpbG0nLCAnV2hpY2ggRGlzbmV5IGZpbG0gZmVhdHVyZXMgdGhlIHNvbmcg4oCcTGV0IEl0IEdv
+4oCdPycsICdGcm96ZW4nLCAnTW9hbmEnLCAnVGFuZ2xlZCcsICdFbmNhbnRvJ10sCiAgWydNdXNpYyAmIEZpbG0nLCAnSW4g4oCc
+RmluZGluZyBOZW1v4oCdLCB3aGF0IGtpbmQgb2YgZmlzaCBpcyBOZW1vPycsICdDbG93bmZpc2gnLCAnR29sZGZpc2gnLCAnQW5n
+ZWxmaXNoJywgJ1B1ZmZlcmZpc2gnXSwKICBbJ011c2ljICYgRmlsbScsICdXaGljaCBCcml0aXNoIGdpcmwgZ3JvdXAgc2FuZyDi
+gJxXYW5uYWJl4oCdPycsICdTcGljZSBHaXJscycsICdMaXR0bGUgTWl4JywgJ0dpcmxzIEFsb3VkJywgJ1N1Z2FiYWJlcyddLAog
+IFsnTXVzaWMgJiBGaWxtJywgJ1doYXQgaXMgdGhlIG5hbWUgb2YgV2FsbGFjZeKAmXMgZG9nPycsICdHcm9taXQnLCAnU2hhdW4n
+LCAnUGx1dG8nLCAnU25vb3B5J10sCiAgWydNdXNpYyAmIEZpbG0nLCAnV2hhdCBraW5kIG9mIGFuaW1hbCBpcyBQYWRkaW5ndG9u
+PycsICdBIGJlYXInLCAnQSBkb2cnLCAnQSByYWJiaXQnLCAnQSBiYWRnZXInXSwKICBbJ011c2ljICYgRmlsbScsICdXaGljaCBp
+cyB0aGUgbGFyZ2VzdCBpbnN0cnVtZW50IGluIHRoZSBzdHJpbmcgZmFtaWx5PycsICdEb3VibGUgYmFzcycsICdDZWxsbycsICdW
+aW9sYScsICdWaW9saW4nXSwKICBbJ011c2ljICYgRmlsbScsICdXaGljaCBQaXhhciBmaWxtIGlzIGFib3V0IGEgcmF0IHdobyBk
+cmVhbXMgb2YgYmVpbmcgYSBjaGVmPycsICdSYXRhdG91aWxsZScsICdDYXJzJywgJ1VwJywgJ0NvY28nXSwKICBbJ011c2ljICYg
+RmlsbScsICdXaG8gc2FuZyDigJxTaGFwZSBvZiBZb3XigJ0/JywgJ0VkIFNoZWVyYW4nLCAnSGFycnkgU3R5bGVzJywgJ1NhbSBT
+bWl0aCcsICdMZXdpcyBDYXBhbGRpJ10sCiAgWydNdXNpYyAmIEZpbG0nLCAnSGFycnkgU3R5bGVzIGZpcnN0IGJlY2FtZSBmYW1v
+dXMgaW4gd2hpY2ggYmFuZD8nLCAnT25lIERpcmVjdGlvbicsICdUYWtlIFRoYXQnLCAnV2VzdGxpZmUnLCAnTWNGbHknXSwKICBb
+J011c2ljICYgRmlsbScsICdJbiDigJxTaHJla+KAnSwgd2hhdCBraW5kIG9mIGNyZWF0dXJlIGlzIFNocmVrPycsICdBbiBvZ3Jl
+JywgJ0EgdHJvbGwnLCAnQSBnaWFudCcsICdBIGdvYmxpbiddLAogIFsnTXVzaWMgJiBGaWxtJywgJ1doYXQgaXMgdGhlIG5hbWUg
+b2YgdGhlIHNwYWNlIHJhbmdlciB0b3kgaW4g4oCcVG95IFN0b3J54oCdPycsICdCdXp6IExpZ2h0eWVhcicsICdGbGFzaCBHb3Jk
+b24nLCAnQ2FwdGFpbiBaYXAnLCAnUmV4J10sCiAgWydNdXNpYyAmIEZpbG0nLCAnSG93IG1hbnkgbGluZXMgYXJlIG9uIGEgbXVz
+aWMgc3RhdmU/JywgJzUnLCAnNCcsICc2JywgJzcnXSwKICBbJ011c2ljICYgRmlsbScsICdXaGljaCBjb3VudHJ5IGRpZCBBQkJB
+IGNvbWUgZnJvbT8nLCAnU3dlZGVuJywgJ05vcndheScsICdEZW5tYXJrJywgJ0ZpbmxhbmQnXSwKICBbJ011c2ljICYgRmlsbScs
+ICdXaGF0IGRvZXMgTWFyeSBQb3BwaW5zIHVzZSB0byBmbHk/JywgJ0FuIHVtYnJlbGxhJywgJ0EgYnJvb21zdGljaycsICdBIGtp
+dGUnLCAnQSBtYWdpYyBjYXJwZXQnXSwKICBbJ011c2ljICYgRmlsbScsICdJbiB3aGljaCBmaWxtIHNlcmllcyBkbyB0aGUgTWlu
+aW9ucyBmaXJzdCBhcHBlYXI/JywgJ0Rlc3BpY2FibGUgTWUnLCAnSWNlIEFnZScsICdNYWRhZ2FzY2FyJywgJ0t1bmcgRnUgUGFu
+ZGEnXSwKICBbJ011c2ljICYgRmlsbScsICdXaG8gd3JvdGUgdGhlIG11c2ljIGZvciDigJxTdGFyIFdhcnPigJ0gYW5kIOKAnEp1
+cmFzc2ljIFBhcmvigJ0/JywgJ0pvaG4gV2lsbGlhbXMnLCAnSGFucyBaaW1tZXInLCAnQW5kcmV3IExsb3lkIFdlYmJlcicsICdE
+YW5ueSBFbGZtYW4nXSwKICBbJ011c2ljICYgRmlsbScsICdXaGF0IGlzIHRoZSBuYW1lIG9mIHRoZSBsaW9uIGluIOKAnFRoZSBM
+aW9uLCB0aGUgV2l0Y2ggYW5kIHRoZSBXYXJkcm9iZeKAnT8nLCAnQXNsYW4nLCAnU2ltYmEnLCAnTXVmYXNhJywgJ0xlbyddLAog
+IFsnTXVzaWMgJiBGaWxtJywgJ0luIOKAnEVuY2FudG/igJ0sIHdobyBkbyDigJx3ZSBkb27igJl0IHRhbGsgYWJvdXTigJ0/Jywg
+J0JydW5vJywgJ01pcmFiZWwnLCAnTHVpc2EnLCAnSXNhYmVsYSddLAogIFsnTXVzaWMgJiBGaWxtJywgJ1doYXQgaXMgdGhlIG5h
+bWUgb2YgV29vZHnigJlzIGhvcnNlIGluIOKAnFRveSBTdG9yeeKAnT8nLCAnQnVsbHNleWUnLCAnUmV4JywgJ0hhbW0nLCAnU2xp
+bmt5J10sCiAgWydNdXNpYyAmIEZpbG0nLCAnSW4gd2hpY2ggZmlsbSBkb2VzIERvcm90aHkgZm9sbG93IHRoZSBZZWxsb3cgQnJp
+Y2sgUm9hZD8nLCAnVGhlIFdpemFyZCBvZiBPeicsICdBbGljZSBpbiBXb25kZXJsYW5kJywgJ1BldGVyIFBhbicsICdNYXJ5IFBv
+cHBpbnMnXSwKICBbJ011c2ljICYgRmlsbScsICdXaGF0IGtpbmQgb2YgYW5pbWFsIGlzIER1bWJvPycsICdBbiBlbGVwaGFudCcs
+ICdBIG1vdXNlJywgJ0EgaGlwcG8nLCAnQSByaGlubyddLAogIFsnTXVzaWMgJiBGaWxtJywgJ1doYXQgaXMgdGhlIG5hbWUgb2Yg
+TWlja2V5IE1vdXNl4oCZcyBnaXJsZnJpZW5kPycsICdNaW5uaWUgTW91c2UnLCAnRGFpc3kgRHVjaycsICdDbGFyYWJlbGxlIENv
+dycsICdKZXJyeSddLAogIFsnTXVzaWMgJiBGaWxtJywgJ0luIOKAnFRoZSBMaW9uIEtpbmfigJ0sIHdoYXQga2luZCBvZiBhbmlt
+YWwgaXMgUHVtYmFhPycsICdBIHdhcnRob2cnLCAnQSBtZWVya2F0JywgJ0EgaHllbmEnLCAnQSBiYWJvb24nXSwKICBbJ011c2lj
+ICYgRmlsbScsICdXaGljaCBpbnN0cnVtZW50IGhhcyA0NyBzdHJpbmdzIGFuZCBwZWRhbHM/JywgJ1RoZSBoYXJwJywgJ1RoZSBw
+aWFubycsICdUaGUgdmlvbGluJywgJ1RoZSBjZWxsbyddLAogIFsnTXVzaWMgJiBGaWxtJywgJ1dobyBpcyB0aGUgaGVhZG1hc3Rl
+ciBvZiBIb2d3YXJ0cyBpbiB0aGUgZmlyc3QgSGFycnkgUG90dGVyIGJvb2s/JywgJ0FsYnVzIER1bWJsZWRvcmUnLCAnU2V2ZXJ1
+cyBTbmFwZScsICdSdWJldXMgSGFncmlkJywgJ01pbmVydmEgTWNHb25hZ2FsbCddLAogIFsnTXVzaWMgJiBGaWxtJywgJ1dobyBz
+YW5nIOKAnEJhZCBSb21hbmNl4oCdIGFuZCDigJxQb2tlciBGYWNl4oCdPycsICdMYWR5IEdhZ2EnLCAnTWFkb25uYScsICdLYXR5
+IFBlcnJ5JywgJ1JpaGFubmEnXSwKICBbJ011c2ljICYgRmlsbScsICdXaGF0IGlzIHRoZSBuYW1lIG9mIHRoZSBwcmluY2VzcyBT
+aHJlayBtYXJyaWVzPycsICdGaW9uYScsICdBdXJvcmEnLCAnQmVsbGUnLCAnSmFzbWluZSddLAogIFsnTXVzaWMgJiBGaWxtJywg
+J0luIOKAnEZyb3plbuKAnSwgd2hhdCBpcyB0aGUgbmFtZSBvZiBFbHNh4oCZcyBzaXN0ZXI/JywgJ0FubmEnLCAnTW9hbmEnLCAn
+UmFwdW56ZWwnLCAnTWVyaWRhJ10sCiAgWydNdXNpYyAmIEZpbG0nLCAnV2hpY2ggYmFuZCBoYWQgaGl0cyB3aXRoIOKAnERhbmNp
+bmcgUXVlZW7igJ0gYW5kIOKAnFdhdGVybG9v4oCdPycsICdBQkJBJywgJ1RoZSBCZWF0bGVzJywgJ1F1ZWVuJywgJ0JlZSBHZWVz
+J10sCiAgWydNdXNpYyAmIEZpbG0nLCAnV2hvIHBsYXllZCB0aGUgeW91bmcgV2lsbHkgV29ua2EgaW4gdGhlIDIwMjMgZmlsbSDi
+gJxXb25rYeKAnT8nLCAnVGltb3Row6llIENoYWxhbWV0JywgJ1RvbSBIb2xsYW5kJywgJ0RhbmllbCBSYWRjbGlmZmUnLCAnSm9o
+bm55IERlcHAnXSwKICBbJ011c2ljICYgRmlsbScsICdXaGljaCBzdXBlcmhlcm8gaXMga25vd24gYXMgdGhlIERhcmsgS25pZ2h0
+PycsICdCYXRtYW4nLCAnU3VwZXJtYW4nLCAnU3BpZGVyLU1hbicsICdJcm9uIE1hbiddLAogIFsnTXVzaWMgJiBGaWxtJywgJ1do
+aWNoIHN1cGVyaGVyb+KAmXMgc2VjcmV0IG5hbWUgaXMgUGV0ZXIgUGFya2VyPycsICdTcGlkZXItTWFuJywgJ0JhdG1hbicsICdT
+dXBlcm1hbicsICdDYXB0YWluIEFtZXJpY2EnXSwKICBbJ011c2ljICYgRmlsbScsICdJbiDigJxGaW5kaW5nIE5lbW/igJ0sIHdo
+YXQgaXMgdGhlIG5hbWUgb2YgTmVtb+KAmXMgZGFkPycsICdNYXJsaW4nLCAnRG9yeScsICdCcnVjZScsICdDcnVzaCddLAogIFsn
+TXVzaWMgJiBGaWxtJywgJ1doaWNoIHdvb2RlbiBwdXBwZXQgd2FudHMgdG8gYmVjb21lIGEgcmVhbCBib3k/JywgJ1Bpbm9jY2hp
+bycsICdHZXBwZXR0bycsICdKaW1pbnkgQ3JpY2tldCcsICdQZXRlciBQYW4nXSwKICBbJ011c2ljICYgRmlsbScsICdJbiDigJwx
+MDEgRGFsbWF0aWFuc+KAnSwgd2hvIHdhbnRzIHRvIG1ha2UgYSBjb2F0IGZyb20gdGhlIHB1cHBpZXM/JywgJ0NydWVsbGEgZGUg
+VmlsJywgJ1Vyc3VsYScsICdNYWxlZmljZW50JywgJ01vdGhlciBHb3RoZWwnXSwKICBbJ011c2ljICYgRmlsbScsICdXaGljaCBp
+bnN0cnVtZW50IGRvZXMgU2NvdHRpc2ggbXVzaWNpYW4gTmljb2xhIEJlbmVkZXR0aSBwbGF5PycsICdWaW9saW4nLCAnUGlhbm8n
+LCAnRmx1dGUnLCAnVHJ1bXBldCddLAogIFsnTXVzaWMgJiBGaWxtJywgJ0luIOKAnE1vYW5h4oCdLCB3aGF0IGlzIHRoZSBuYW1l
+IG9mIHRoZSBzaGFwZS1zaGlmdGluZyBkZW1pZ29kPycsICdNYXVpJywgJ1RhbWF0b2EnLCAnSGVpaGVpJywgJ1B1YSddLAogIFsn
+TXVzaWMgJiBGaWxtJywgJ1doaWNoIG11c2ljYWwgZmVhdHVyZXMgdGhlIHNvbmdzIOKAnERvLVJlLU1p4oCdIGFuZCDigJxFZGVs
+d2Vpc3PigJ0/JywgJ1RoZSBTb3VuZCBvZiBNdXNpYycsICdNYXJ5IFBvcHBpbnMnLCAnT2xpdmVyIScsICdBbm5pZSddLAogIFsn
+TXVzaWMgJiBGaWxtJywgJ1doaWNoIFBpeGFyIGZpbG0gaXMgYWJvdXQgYSBsaXR0bGUgcm9ib3QgY2xlYW5pbmcgdXAgYW4gZW1w
+dHkgRWFydGg/JywgJ1dBTEwtRScsICdDYXJzJywgJ1VwJywgJ0luc2lkZSBPdXQnXSwKICBbJ011c2ljICYgRmlsbScsICdXaGlj
+aCBEaXNuZXkgaGVyb2luZSBkaXNndWlzZXMgaGVyc2VsZiBhcyBhIHNvbGRpZXIgdG8gc2F2ZSBoZXIgZmF0aGVyPycsICdNdWxh
+bicsICdQb2NhaG9udGFzJywgJ01lcmlkYScsICdCZWxsZSddLAogIFsnTXVzaWMgJiBGaWxtJywgJ0luIHRoZSBQaXhhciBmaWxt
+IOKAnFVw4oCdLCB3aGF0IGxpZnRzIENhcmzigJlzIGhvdXNlIGludG8gdGhlIHNreT8nLCAnQmFsbG9vbnMnLCAnQSByb2NrZXQn
+LCAnQSB0b3JuYWRvJywgJ0dpYW50IGJpcmRzJ10sCiAgWydNdXNpYyAmIEZpbG0nLCAnV2hhdCBkb2VzIGEgY29uZHVjdG9yIGhv
+bGQgdG8gbGVhZCBhbiBvcmNoZXN0cmE/JywgJ0EgYmF0b24nLCAnQSBib3cnLCAnQSBkcnVtc3RpY2snLCAnQSB3YW5kJ10sCiAg
+WydNdXNpYyAmIEZpbG0nLCAnV2hpY2ggc2luZ2VyIGlzIG9mdGVuIGNhbGxlZCB0aGUg4oCcUXVlZW4gb2YgUG9w4oCdPycsICdN
+YWRvbm5hJywgJ0FkZWxlJywgJ0t5bGllIE1pbm9ndWUnLCAnTGFkeSBHYWdhJ10sCiAgWydNdXNpYyAmIEZpbG0nLCAnV2hvIHdy
+b3RlIHRoZSBIYXJyeSBQb3R0ZXIgYm9va3M/JywgJ0ouSy4gUm93bGluZycsICdSb2FsZCBEYWhsJywgJ0VuaWQgQmx5dG9uJywg
+J0RhdmlkIFdhbGxpYW1zJ10sCiAgWydNdXNpYyAmIEZpbG0nLCAnSW4g4oCcTWFyeSBQb3BwaW5z4oCdLCB3aGF0IGlzIEJlcnTi
+gJlzIGpvYiBpbiB0aGUgZmFtb3VzIHJvb2Z0b3AgZGFuY2U/JywgJ0NoaW1uZXkgc3dlZXAnLCAnV2luZG93IGNsZWFuZXInLCAn
+UG9zdG1hbicsICdQYWludGVyJ10sCiAgWydNdXNpYyAmIEZpbG0nLCAnV2hhdCBpcyB0aGUgbmFtZSBvZiB0aGUgYmVhciBpbiDi
+gJxUaGUgSnVuZ2xlIEJvb2vigJ0/JywgJ0JhbG9vJywgJ0JhZ2hlZXJhJywgJ1NoZXJlIEtoYW4nLCAnS2FhJ10sCiAgWydNdXNp
+YyAmIEZpbG0nLCAnV2hpY2ggQnJpdGlzaCBiYW5kIGhhZCBhIGhpdCB3aXRoIOKAnFllbGxvd+KAnT8nLCAnQ29sZHBsYXknLCAn
+T2FzaXMnLCAnQmx1cicsICdUYWtlIFRoYXQnXSwKICBbJ011c2ljICYgRmlsbScsICdXaGljaCBicmFzcyBpbnN0cnVtZW50IGhh
+cyBhIHNsaWRlPycsICdUcm9tYm9uZScsICdUcnVtcGV0JywgJ1R1YmEnLCAnRnJlbmNoIGhvcm4nXSwKCiAgLy8gLS0tLSBTcG9y
+dCAtLS0tCiAgWydTcG9ydCcsICdIb3cgbWFueSBwbGF5ZXJzIGRvZXMgYSBmb290YmFsbCAoc29jY2VyKSB0ZWFtIGhhdmUgb24g
+dGhlIHBpdGNoPycsICcxMScsICc5JywgJzEwJywgJzEyJ10sCiAgWydTcG9ydCcsICdJbiB3aGljaCBzcG9ydCBkbyB5b3UgaGl0
+IGEgc2h1dHRsZWNvY2s/JywgJ0JhZG1pbnRvbicsICdUZW5uaXMnLCAnU3F1YXNoJywgJ1ZvbGxleWJhbGwnXSwKICBbJ1Nwb3J0
+JywgJ0hvdyBvZnRlbiBhcmUgdGhlIFN1bW1lciBPbHltcGljcyBoZWxkPycsICdFdmVyeSA0IHllYXJzJywgJ0V2ZXJ5IDIgeWVh
+cnMnLCAnRXZlcnkgeWVhcicsICdFdmVyeSA1IHllYXJzJ10sCiAgWydTcG9ydCcsICdIb3cgbWFueSByaW5ncyBhcmUgb24gdGhl
+IE9seW1waWMgZmxhZz8nLCAnNScsICc0JywgJzYnLCAnNyddLAogIFsnU3BvcnQnLCAnV2hpY2ggc3BvcnQgaXMgcGxheWVkIGF0
+IFdpbWJsZWRvbj8nLCAnVGVubmlzJywgJ0dvbGYnLCAnQ3JpY2tldCcsICdSdWdieSddLAogIFsnU3BvcnQnLCAnSW4gYm93bGlu
+Zywgd2hhdCBpcyBpdCBjYWxsZWQgd2hlbiB5b3Uga25vY2sgZG93biBhbGwgdGhlIHBpbnMgd2l0aCB5b3VyIGZpcnN0IGJhbGw/
+JywgJ0Egc3RyaWtlJywgJ0Egc3BhcmUnLCAnQSBzcGxpdCcsICdBIHR1cmtleSddLAogIFsnU3BvcnQnLCAnSG93IG1hbnkgcG9p
+bnRzIGlzIGEgdG91Y2hkb3duIHdvcnRoIGluIEFtZXJpY2FuIGZvb3RiYWxsPycsICc2JywgJzMnLCAnNycsICcyJ10sCiAgWydT
+cG9ydCcsICdIb3cgbWFueSBwbGF5ZXJzIGZyb20gb25lIHRlYW0gYXJlIG9uIGEgYmFza2V0YmFsbCBjb3VydCBhdCBvbmNlPycs
+ICc1JywgJzYnLCAnNycsICc0J10sCiAgWydTcG9ydCcsICdJbiB3aGljaCBjb3VudHJ5IGRpZCBqdWRvIG9yaWdpbmF0ZT8nLCAn
+SmFwYW4nLCAnQ2hpbmEnLCAnS29yZWEnLCAnQnJhemlsJ10sCiAgWydTcG9ydCcsICdIb3cgbG9uZyBpcyBhIG1hcmF0aG9uPycs
+ICdBYm91dCA0MiBrbScsICdBYm91dCAyNiBrbScsICdBYm91dCA1MCBrbScsICdBYm91dCAyMSBrbSddLAogIFsnU3BvcnQnLCAn
+SG93IG1hbnkgcGxheWVycyBkb2VzIGEgcnVnYnkgdW5pb24gdGVhbSBoYXZlIG9uIHRoZSBwaXRjaD8nLCAnMTUnLCAnMTMnLCAn
+MTEnLCAnMTInXSwKICBbJ1Nwb3J0JywgJ0luIGNyaWNrZXQsIGhvdyBtYW55IGJhbGxzIGFyZSBpbiBhbiBvdmVyPycsICc2Jywg
+JzUnLCAnOCcsICcxMCddLAogIFsnU3BvcnQnLCAnV2hpY2ggY2l0eSBob3N0ZWQgdGhlIDIwMTIgU3VtbWVyIE9seW1waWNzPycs
+ICdMb25kb24nLCAnQmVpamluZycsICdSaW8gZGUgSmFuZWlybycsICdQYXJpcyddLAogIFsnU3BvcnQnLCAnSW4gc25vb2tlciwg
+d2hpY2ggY29sb3VyIGJhbGwgaXMgd29ydGggdGhlIG1vc3QgcG9pbnRzPycsICdCbGFjaycsICdQaW5rJywgJ0JsdWUnLCAnWWVs
+bG93J10sCiAgWydTcG9ydCcsICdIb3cgbWFueSBob2xlcyBhcmUgb24gYSBzdGFuZGFyZCBnb2xmIGNvdXJzZT8nLCAnMTgnLCAn
+OScsICcxMicsICcyMCddLAogIFsnU3BvcnQnLCAnV2hpY2ggZmFtb3VzIGhvcnNlIHJhY2UgaXMgaGVsZCBhdCBBaW50cmVlPycs
+ICdUaGUgR3JhbmQgTmF0aW9uYWwnLCAnVGhlIERlcmJ5JywgJ1JveWFsIEFzY290JywgJ1RoZSBDaGVsdGVuaGFtIEdvbGQgQ3Vw
+J10sCiAgWydTcG9ydCcsICdXaGF0IGlzIHRoZSBoaWdoZXN0IHNjb3JlIHBvc3NpYmxlIHdpdGggdGhyZWUgZGFydHM/JywgJzE4
+MCcsICcxNTAnLCAnMTYwJywgJzIwMCddLAogIFsnU3BvcnQnLCAnSW4gdGVubmlzLCB3aGF0IGlzIGEgc2NvcmUgb2YgemVybyBj
+YWxsZWQ/JywgJ0xvdmUnLCAnTmlsJywgJ0R1Y2snLCAnWmlwJ10sCiAgWydTcG9ydCcsICdJbiBjcmlja2V0LCB3aGF0IGlzIGl0
+IGNhbGxlZCB3aGVuIGEgYmF0dGVyIGlzIG91dCBmb3IgemVybz8nLCAnQSBkdWNrJywgJ0EgbG92ZScsICdBIGJsYW5rJywgJ0Eg
+Z29vc2UnXSwKICBbJ1Nwb3J0JywgJ1doaWNoIHNwb3J0IGhhcyB0cmllcyBhbmQgc2NydW1zPycsICdSdWdieScsICdDcmlja2V0
+JywgJ0hvY2tleScsICdOZXRiYWxsJ10sCiAgWydTcG9ydCcsICdXaGljaCB0d28gdW5pdmVyc2l0aWVzIHJhY2UgaW4gdGhlIEJv
+YXQgUmFjZSBvbiB0aGUgVGhhbWVzPycsICdPeGZvcmQgYW5kIENhbWJyaWRnZScsICdEdXJoYW0gYW5kIFlvcmsnLCAnQnJpc3Rv
+bCBhbmQgQmF0aCcsICdFZGluYnVyZ2ggYW5kIEdsYXNnb3cnXSwKICBbJ1Nwb3J0JywgJ0hvdyBtYW55IHBsYXllcnMgZG9lcyBh
+IG5ldGJhbGwgdGVhbSBoYXZlIG9uIGNvdXJ0PycsICc3JywgJzUnLCAnNicsICc5J10sCiAgWydTcG9ydCcsICdXaGF0IGNvbG91
+ciBqZXJzZXkgZG9lcyB0aGUgbGVhZGVyIG9mIHRoZSBUb3VyIGRlIEZyYW5jZSB3ZWFyPycsICdZZWxsb3cnLCAnR3JlZW4nLCAn
+UmVkJywgJ1BpbmsnXSwKICBbJ1Nwb3J0JywgJ1doaWNoIHNwb3J0IGlzIExld2lzIEhhbWlsdG9uIGZhbW91cyBmb3I/JywgJ0Zv
+cm11bGEgMScsICdDeWNsaW5nJywgJ1Rlbm5pcycsICdHb2xmJ10sCiAgWydTcG9ydCcsICdXaGljaCBjb3VudHJ5IHdvbiB0aGUg
+Zmlyc3QgZm9vdGJhbGwgV29ybGQgQ3VwLCBpbiAxOTMwPycsICdVcnVndWF5JywgJ0JyYXppbCcsICdJdGFseScsICdFbmdsYW5k
+J10sCiAgWydTcG9ydCcsICdJbiB3aGljaCB5ZWFyIGRpZCBFbmdsYW5kIHdpbiB0aGUgbWVu4oCZcyBmb290YmFsbCBXb3JsZCBD
+dXA/JywgJzE5NjYnLCAnMTk3MCcsICcxOTU4JywgJzE5ODInXSwKICBbJ1Nwb3J0JywgJ0hvdyBtYW55IHBvaW50cyBpcyBhIGJ1
+bGxzZXllIHdvcnRoIGluIGRhcnRzPycsICc1MCcsICcyNScsICc2MCcsICcxMDAnXSwKICBbJ1Nwb3J0JywgJ0luIHdoaWNoIHNw
+b3J0IG1pZ2h0IHlvdSBkbyBhIHNsYW0gZHVuaz8nLCAnQmFza2V0YmFsbCcsICdWb2xsZXliYWxsJywgJ1Rlbm5pcycsICdOZXRi
+YWxsJ10sCiAgWydTcG9ydCcsICdXaGljaCBzcG9ydCBpcyBwbGF5ZWQgYXQgTG9yZOKAmXMgaW4gTG9uZG9uPycsICdDcmlja2V0
+JywgJ1Rlbm5pcycsICdSdWdieScsICdGb290YmFsbCddLAogIFsnU3BvcnQnLCAnV2hpY2ggZXZlbnQgaXMgbWFkZSB1cCBvZiBz
+d2ltbWluZywgY3ljbGluZyBhbmQgcnVubmluZz8nLCAnVHJpYXRobG9uJywgJ1BlbnRhdGhsb24nLCAnRGVjYXRobG9uJywgJ0Jp
+YXRobG9uJ10sCiAgWydTcG9ydCcsICdIb3cgbWFueSBwbGF5ZXJzIGZyb20gZWFjaCB0ZWFtIGFyZSBvbiBhIHZvbGxleWJhbGwg
+Y291cnQ/JywgJzYnLCAnNScsICc3JywgJzExJ10sCiAgWydTcG9ydCcsICdJbiB3aGljaCBzcG9ydCBkbyBwbGF5ZXJzIGhpdCBh
+IHB1Y2s/JywgJ0ljZSBob2NrZXknLCAnUG9sbycsICdMYWNyb3NzZScsICdDdXJsaW5nJ10sCiAgWydTcG9ydCcsICdIb3cgbG9u
+ZyBpcyBhIG5vcm1hbCBmb290YmFsbCBtYXRjaCwgbm90IGNvdW50aW5nIGV4dHJhIHRpbWU/JywgJzkwIG1pbnV0ZXMnLCAnNjAg
+bWludXRlcycsICc4MCBtaW51dGVzJywgJzEwMCBtaW51dGVzJ10sCiAgWydTcG9ydCcsICdXaGljaCBnb2xmIHRyb3BoeSBpcyBw
+bGF5ZWQgZm9yIGJ5IEV1cm9wZSBhbmQgdGhlIFVTQT8nLCAnVGhlIFJ5ZGVyIEN1cCcsICdUaGUgRGF2aXMgQ3VwJywgJ1RoZSBB
+c2hlcycsICdUaGUgQ2FsY3V0dGEgQ3VwJ10sCiAgWydTcG9ydCcsICdXaGljaCBjb3VudHJ5IGhhcyB3b24gdGhlIG1lbuKAmXMg
+Zm9vdGJhbGwgV29ybGQgQ3VwIHRoZSBtb3N0IHRpbWVzPycsICdCcmF6aWwnLCAnR2VybWFueScsICdJdGFseScsICdBcmdlbnRp
+bmEnXSwKICBbJ1Nwb3J0JywgJ0luIGdvbGYsIHdoYXQgaXMgYSBzY29yZSBvZiBvbmUgdW5kZXIgcGFyIGNhbGxlZD8nLCAnQSBi
+aXJkaWUnLCAnQW4gZWFnbGUnLCAnQSBib2dleScsICdBbiBhbGJhdHJvc3MnXSwKICBbJ1Nwb3J0JywgJ0luIHdoaWNoIHNwb3J0
+IGRvIGNvbXBldGl0b3JzIHVzZSBhIGZvaWwsIMOpcMOpZSBvciBzYWJyZT8nLCAnRmVuY2luZycsICdBcmNoZXJ5JywgJ1Jvd2lu
+ZycsICdKdWRvJ10sCiAgWydTcG9ydCcsICdXaGljaCBzcG9ydCBpcyBUb20gRGFsZXkgZmFtb3VzIGZvcj8nLCAnRGl2aW5nJywg
+J1N3aW1taW5nJywgJ0d5bW5hc3RpY3MnLCAnQ3ljbGluZyddLAogIFsnU3BvcnQnLCAnV2hpY2ggR3JhbmQgU2xhbSB0ZW5uaXMg
+dGl0bGUgZGlkIEVtbWEgUmFkdWNhbnUgd2luIGluIDIwMjE/JywgJ1VTIE9wZW4nLCAnV2ltYmxlZG9uJywgJ0ZyZW5jaCBPcGVu
+JywgJ0F1c3RyYWxpYW4gT3BlbiddLAogIFsnU3BvcnQnLCAnV2hhdCBpcyB0aGUgdXN1YWwgbWF4aW11bSBicmVhayBpbiBzbm9v
+a2VyPycsICcxNDcnLCAnMTAwJywgJzE1NScsICcxODAnXSwKICBbJ1Nwb3J0JywgJ0luIHdoaWNoIGNvdW50cnkgaXMgdGhlIFRv
+dXIgZGUgRnJhbmNlIG1haW5seSBoZWxkPycsICdGcmFuY2UnLCAnSXRhbHknLCAnU3BhaW4nLCAnQmVsZ2l1bSddLAogIFsnU3Bv
+cnQnLCAnSG93IG1hbnkgcG9pbnRzIGlzIGEgdHJ5IHdvcnRoIGluIHJ1Z2J5IHVuaW9uPycsICc1JywgJzMnLCAnNCcsICc3J10s
+CiAgWydTcG9ydCcsICdJbiB3aGljaCBzcG9ydCBjb3VsZCB5b3Ugc2NvcmUgYSBob2xlIGluIG9uZT8nLCAnR29sZicsICdTbm9v
+a2VyJywgJ0NyaWNrZXQnLCAnQm93bHMnXSwKICBbJ1Nwb3J0JywgJ1doaWNoIEphbWFpY2FuIHNwcmludGVyIGhvbGRzIHRoZSAx
+MDAgbSB3b3JsZCByZWNvcmQ/JywgJ1VzYWluIEJvbHQnLCAnTW8gRmFyYWgnLCAnQ2FybCBMZXdpcycsICdMaW5mb3JkIENocmlz
+dGllJ10sCiAgWydTcG9ydCcsICdXaGljaCBCcml0aXNoIGF0aGxldGUgd29uIGhlcHRhdGhsb24gZ29sZCBhdCB0aGUgTG9uZG9u
+IDIwMTIgT2x5bXBpY3M/JywgJ0plc3NpY2EgRW5uaXMtSGlsbCcsICdQYXVsYSBSYWRjbGlmZmUnLCAnS2VsbHkgSG9sbWVzJywg
+J0RpbmEgQXNoZXItU21pdGgnXSwKICBbJ1Nwb3J0JywgJ1doYXQgY29sb3VyIGlzIHRoZSBjZW50cmUgb2YgYW4gYXJjaGVyeSB0
+YXJnZXQ/JywgJ0dvbGQnLCAnUmVkJywgJ0JsdWUnLCAnQmxhY2snXSwKICBbJ1Nwb3J0JywgJ1doaWNoIGZvb3RiYWxsIGNsdWIg
+cGxheXMgYXQgT2xkIFRyYWZmb3JkPycsICdNYW5jaGVzdGVyIFVuaXRlZCcsICdNYW5jaGVzdGVyIENpdHknLCAnTGl2ZXJwb29s
+JywgJ0Fyc2VuYWwnXSwKICBbJ1Nwb3J0JywgJ1doaWNoIGZvb3RiYWxsIGNsdWIgcGxheXMgYXQgQW5maWVsZD8nLCAnTGl2ZXJw
+b29sJywgJ0V2ZXJ0b24nLCAnQ2hlbHNlYScsICdMZWVkcyBVbml0ZWQnXSwKICBbJ1Nwb3J0JywgJ1doaWNoIG1hcnRpYWwgYXJ0
+4oCZcyBuYW1lIG1lYW5zIOKAnGVtcHR5IGhhbmTigJ0/JywgJ0thcmF0ZScsICdKdWRvJywgJ0t1bmcgZnUnLCAnVGFla3dvbmRv
+J10sCiAgWydTcG9ydCcsICdJbiB3aGljaCBzcG9ydCB3b3VsZCB5b3UgdGhyb3cgYSBqYWIgYW5kIGFuIHVwcGVyY3V0PycsICdC
+b3hpbmcnLCAnVGVubmlzJywgJ05ldGJhbGwnLCAnR29sZiddLAogIFsnU3BvcnQnLCAnV2hpY2ggbWVkYWwgaXMgZ2l2ZW4gZm9y
+IHRoaXJkIHBsYWNlIGF0IHRoZSBPbHltcGljcz8nLCAnQnJvbnplJywgJ1NpbHZlcicsICdDb3BwZXInLCAnR29sZCddLAogIFsn
+U3BvcnQnLCAnV2hhdCBpcyB0aGUgbmlja25hbWUgb2YgRW5nbGFuZOKAmXMgd29tZW7igJlzIGZvb3RiYWxsIHRlYW0/JywgJ1Ro
+ZSBMaW9uZXNzZXMnLCAnVGhlIFJlZCBSb3NlcycsICdUaGUgVGhyZWUgTGlvbnMnLCAnVGhlIFRpZ3Jlc3NlcyddLAogIFsnU3Bv
+cnQnLCAnV2hhdCBpcyB0aGUgbmlja25hbWUgb2YgRW5nbGFuZOKAmXMgd29tZW7igJlzIHJ1Z2J5IHRlYW0/JywgJ1RoZSBSZWQg
+Um9zZXMnLCAnVGhlIExpb25lc3NlcycsICdUaGUgV2hpdGUgU3dhbnMnLCAnVGhlIExpb25oZWFydHMnXSwKICBbJ1Nwb3J0Jywg
+J1doaWNoIGNvdW50cnkgd29uIHRoZSBtZW7igJlzIFJ1Z2J5IFdvcmxkIEN1cCBpbiAyMDAzPycsICdFbmdsYW5kJywgJ0F1c3Ry
+YWxpYScsICdOZXcgWmVhbGFuZCcsICdTb3V0aCBBZnJpY2EnXSwKICBbJ1Nwb3J0JywgJ1doaWNoIGNpdHkgaG9zdGVkIHRoZSAy
+MDI0IFN1bW1lciBPbHltcGljcz8nLCAnUGFyaXMnLCAnVG9reW8nLCAnTG9zIEFuZ2VsZXMnLCAnUm9tZSddLAogIFsnU3BvcnQn
+LCAnV2hpY2ggc3BvcnQgZG9lcyBSb25uaWUgT+KAmVN1bGxpdmFuIHBsYXk/JywgJ1Nub29rZXInLCAnRGFydHMnLCAnR29sZics
+ICdUZW5uaXMnXSwKICBbJ1Nwb3J0JywgJ0luIG1vdG9yIHJhY2luZywgd2hpY2ggZmxhZyBpcyB3YXZlZCB3aGVuIHRoZSByYWNl
+IGlzIG92ZXI/JywgJ1RoZSBjaGVxdWVyZWQgZmxhZycsICdUaGUgcmVkIGZsYWcnLCAnVGhlIHllbGxvdyBmbGFnJywgJ1RoZSBn
+cmVlbiBmbGFnJ10sCiAgWydTcG9ydCcsICdJbiB3aGljaCBzcG9ydCB3b3VsZCB5b3Ugc3dpbSBidXR0ZXJmbHk/JywgJ1N3aW1t
+aW5nJywgJ1Jvd2luZycsICdXYXRlciBwb2xvJywgJ0RpdmluZyddLAogIFsnU3BvcnQnLCAnV2hhdCBzaGFwZSBpcyBhIHJ1Z2J5
+IGJhbGw/JywgJ092YWwnLCAnUm91bmQnLCAnU3F1YXJlJywgJ1RyaWFuZ3VsYXInXSwKICBbJ1Nwb3J0JywgJ1doaWNoIHNwb3J0
+IHRha2VzIHBsYWNlIG9uIGEgdHJhY2sgaW4gYSB2ZWxvZHJvbWU/JywgJ0N5Y2xpbmcnLCAnUnVubmluZycsICdIb3JzZSByYWNp
+bmcnLCAnU2thdGluZyddLAoKICAvLyAtLS0tIEJyYWluIFRlYXNlcnMgLS0tLQogIFsnQnJhaW4gVGVhc2VycycsICdIb3cgbWFu
+eSBjb2xvdXJzIGFyZSBpbiBhIHJhaW5ib3c/JywgJzcnLCAnNScsICc2JywgJzgnXSwKICBbJ0JyYWluIFRlYXNlcnMnLCAnSG93
+IG1hbnkgc2lkZXMgZG9lcyBhIGhleGFnb24gaGF2ZT8nLCAnNicsICc1JywgJzcnLCAnOCddLAogIFsnQnJhaW4gVGVhc2Vycycs
+ICdXaGF0IGlzIDcgw5cgOD8nLCAnNTYnLCAnNTQnLCAnNDgnLCAnNjQnXSwKICBbJ0JyYWluIFRlYXNlcnMnLCAnSG93IG1hbnkg
+bWludXRlcyBhcmUgaW4gYSBkYXk/JywgJzEsNDQwJywgJzEsMjQwJywgJzEsNjAwJywgJzEsMDAwJ10sCiAgWydCcmFpbiBUZWFz
+ZXJzJywgJ1doaWNoIG9mIHRoZXNlIHdvcmRzIGlzIGEgcGFsaW5kcm9tZT8nLCAnUmFjZWNhcicsICdSb2NrZXQnLCAnTGFkZGVy
+JywgJ0NhcnBldCddLAogIFsnQnJhaW4gVGVhc2VycycsICdXaGljaCBtb250aCBoYXMgdGhlIGZld2VzdCBkYXlzPycsICdGZWJy
+dWFyeScsICdBcHJpbCcsICdKdW5lJywgJ05vdmVtYmVyJ10sCiAgWydCcmFpbiBUZWFzZXJzJywgJ1doYXQgaXMgdGhlIHNxdWFy
+ZSByb290IG9mIDgxPycsICc5JywgJzgnLCAnNycsICcxMSddLAogIFsnQnJhaW4gVGVhc2VycycsICdIb3cgbWFueSB6ZXJvcyBh
+cmUgaW4gb25lIG1pbGxpb24/JywgJzYnLCAnNScsICc3JywgJzknXSwKICBbJ0JyYWluIFRlYXNlcnMnLCAnSG93IG1hbnkgaG91
+cnMgYXJlIGluIGEgd2Vlaz8nLCAnMTY4JywgJzE0NCcsICcxNzInLCAnMTU2J10sCiAgWydCcmFpbiBUZWFzZXJzJywgJ1doYXQg
+ZG9lcyB0aGUgUm9tYW4gbnVtZXJhbCBYIHN0YW5kIGZvcj8nLCAnMTAnLCAnNScsICc1MCcsICcxMDAnXSwKICBbJ0JyYWluIFRl
+YXNlcnMnLCAnSWYgeW91IGhhdmUgMyBhcHBsZXMgYW5kIHRha2UgYXdheSAyLCBob3cgbWFueSBkbyBZT1UgaGF2ZT8nLCAnMics
+ICcxJywgJzMnLCAnMCddLAogIFsnQnJhaW4gVGVhc2VycycsICdXaGF0IGlzIDEyIMOXIDEyPycsICcxNDQnLCAnMTI0JywgJzE0
+MicsICcxMzInXSwKICBbJ0JyYWluIFRlYXNlcnMnLCAnSG93IG1hbnkgc2lkZXMgZG9lcyBhbiBvY3RhZ29uIGhhdmU/JywgJzgn
+LCAnNicsICc3JywgJzEwJ10sCiAgWydCcmFpbiBUZWFzZXJzJywgJ1doYXQgY29tZXMgbmV4dDogMiwgNCwgOCwgMTYsIOKApj8n
+LCAnMzInLCAnMjQnLCAnMjAnLCAnMTgnXSwKICBbJ0JyYWluIFRlYXNlcnMnLCAnSG93IG1hbnkgc2Vjb25kcyBhcmUgaW4gYW4g
+aG91cj8nLCAnMyw2MDAnLCAnMzYwJywgJzYsMDAwJywgJzEsMjAwJ10sCiAgWydCcmFpbiBUZWFzZXJzJywgJ1doYXQgaXMgaGFs
+ZiBvZiAxNTA/JywgJzc1JywgJzUwJywgJzY1JywgJzgwJ10sCiAgWydCcmFpbiBUZWFzZXJzJywgJ1doaWNoIG9mIHRoZXNlIGlz
+IGEgcHJpbWUgbnVtYmVyPycsICc3JywgJzknLCAnMTUnLCAnMjEnXSwKICBbJ0JyYWluIFRlYXNlcnMnLCAnSG93IG1hbnkgZGF5
+cyBhcmUgaW4gYSBsZWFwIHllYXI/JywgJzM2NicsICczNjUnLCAnMzY0JywgJzM2NyddLAogIFsnQnJhaW4gVGVhc2VycycsICdX
+aGF0IGRvZXMgdGhlIFJvbWFuIG51bWVyYWwgTCBzdGFuZCBmb3I/JywgJzUwJywgJzUnLCAnMTAwJywgJzUwMCddLAogIFsnQnJh
+aW4gVGVhc2VycycsICdBIGZhcm1lciBoYXMgMTAgc2hlZXAgYW5kIGFsbCBidXQgNCBydW4gYXdheS4gSG93IG1hbnkgYXJlIGxl
+ZnQ/JywgJzQnLCAnNicsICcxMCcsICcwJ10sCiAgWydCcmFpbiBUZWFzZXJzJywgJ0hvdyBtYW55IG1vbnRocyBvZiB0aGUgeWVh
+ciBoYXZlIDI4IGRheXM/JywgJ0FsbCAxMicsICcxJywgJzInLCAnNCddLAogIFsnQnJhaW4gVGVhc2VycycsICdXaGF0IGlzIDI1
+JSBvZiAyMDA/JywgJzUwJywgJzI1JywgJzc1JywgJzQwJ10sCiAgWydCcmFpbiBUZWFzZXJzJywgJ0hvdyBtYW55IGVkZ2VzIGRv
+ZXMgYSBjdWJlIGhhdmU/JywgJzEyJywgJzgnLCAnNicsICcxMCddLAogIFsnQnJhaW4gVGVhc2VycycsICdXaGF0IGNvbWVzIG5l
+eHQ6IDEsIDEsIDIsIDMsIDUsIDgsIOKApj8nLCAnMTMnLCAnMTEnLCAnMTAnLCAnMTUnXSwKICBbJ0JyYWluIFRlYXNlcnMnLCAn
+V2hpY2ggaXMgaGVhdmllcjogYSBraWxvZ3JhbSBvZiBmZWF0aGVycyBvciBhIGtpbG9ncmFtIG9mIGJyaWNrcz8nLCAnVGhleSB3
+ZWlnaCB0aGUgc2FtZScsICdUaGUgYnJpY2tzJywgJ1RoZSBmZWF0aGVycycsICdJdCBkZXBlbmRzIG9uIHRoZSB3ZWF0aGVyJ10s
+CiAgWydCcmFpbiBUZWFzZXJzJywgJ09uIGEgbm9ybWFsIGRpY2UsIHdoYXQgZG8gb3Bwb3NpdGUgZmFjZXMgYWx3YXlzIGFkZCB1
+cCB0bz8nLCAnNycsICc2JywgJzgnLCAnMTInXSwKICBbJ0JyYWluIFRlYXNlcnMnLCAnSG93IG1hbnkgbGVncyBkbyB0aHJlZSBz
+cGlkZXJzIGhhdmUgYWx0b2dldGhlcj8nLCAnMjQnLCAnMTgnLCAnMjEnLCAnMzInXSwKICBbJ0JyYWluIFRlYXNlcnMnLCAnSWYg
+dG9kYXkgaXMgTW9uZGF5LCB3aGF0IGRheSB3aWxsIGl0IGJlIGluIDEwIGRheXPigJkgdGltZT8nLCAnVGh1cnNkYXknLCAnV2Vk
+bmVzZGF5JywgJ0ZyaWRheScsICdUdWVzZGF5J10sCiAgWydCcmFpbiBUZWFzZXJzJywgJ1doaWNoIHdvcmQgZ2V0cyBzaG9ydGVy
+IHdoZW4geW91IGFkZCB0d28gbGV0dGVycyB0byBpdD8nLCAnU2hvcnQnLCAnTG9uZycsICdTbWFsbCcsICdUaW55J10sCiAgWydC
+cmFpbiBUZWFzZXJzJywgJ1doYXQgaXMgMSwwMDAgdGFrZSBhd2F5IDE/JywgJzk5OScsICc5MDAnLCAnOTkwJywgJzEsMDAxJ10s
+CiAgWydCcmFpbiBUZWFzZXJzJywgJ1doYXQgaXMgOSDDlyA5PycsICc4MScsICc3MicsICc5OScsICc4OSddLAogIFsnQnJhaW4g
+VGVhc2VycycsICdIb3cgbWFueSBzaWRlcyBkb2VzIGEgcGVudGFnb24gaGF2ZT8nLCAnNScsICc0JywgJzYnLCAnNyddLAogIFsn
+QnJhaW4gVGVhc2VycycsICdXaGF0IGlzIDEwMCBkaXZpZGVkIGJ5IDQ/JywgJzI1JywgJzIwJywgJzQwJywgJzUwJ10sCiAgWydC
+cmFpbiBUZWFzZXJzJywgJ0hvdyBtYW55IGRheXMgYXJlIHRoZXJlIGluIGZvdXIgd2Vla3M/JywgJzI4JywgJzMwJywgJzI0Jywg
+JzMyJ10sCiAgWydCcmFpbiBUZWFzZXJzJywgJ1doYXQgY29tZXMgbmV4dDogMywgNiwgOSwgMTIsIOKApj8nLCAnMTUnLCAnMTQn
+LCAnMTYnLCAnMTgnXSwKICBbJ0JyYWluIFRlYXNlcnMnLCAnV2hhdCBkb2VzIHRoZSBSb21hbiBudW1lcmFsIEQgc3RhbmQgZm9y
+PycsICc1MDAnLCAnMTAwJywgJzEsMDAwJywgJzUwJ10sCiAgWydCcmFpbiBUZWFzZXJzJywgJ1doYXQgaXMgYSB0aGlyZCBvZiA2
+MD8nLCAnMjAnLCAnMzAnLCAnMTUnLCAnMjUnXSwKICBbJ0JyYWluIFRlYXNlcnMnLCAnSG93IG1hbnkgbWludXRlcyBhcmUgaW4g
+dGhyZWUgaG91cnM/JywgJzE4MCcsICcxMjAnLCAnMzAwJywgJzE1MCddLAogIFsnQnJhaW4gVGVhc2VycycsICdXaGljaCBpcyB0
+aGUgb2RkIG9uZSBvdXQ6IDMsIDUsIDgsIDExPycsICc4JywgJzMnLCAnNScsICcxMSddLAogIFsnQnJhaW4gVGVhc2VycycsICdX
+aGF0IGlzIDE1ICsgMjc/JywgJzQyJywgJzMyJywgJzQxJywgJzQzJ10sCiAgWydCcmFpbiBUZWFzZXJzJywgJ0hvdyBtYW55IGNv
+cm5lcnMgZG9lcyBhIHRyaWFuZ2xlIGhhdmU/JywgJzMnLCAnNCcsICcyJywgJzYnXSwKICBbJ0JyYWluIFRlYXNlcnMnLCAnSW4g
+YSByYWNlLCB5b3Ugb3ZlcnRha2UgdGhlIHBlcnNvbiBpbiBzZWNvbmQgcGxhY2UuIFdoYXQgcGxhY2UgYXJlIHlvdSBpbiBub3c/
+JywgJ1NlY29uZCcsICdGaXJzdCcsICdUaGlyZCcsICdMYXN0J10sCiAgWydCcmFpbiBUZWFzZXJzJywgJ1doYXQgaGFzIGtleXMg
+YnV0IGNhbuKAmXQgb3BlbiBsb2Nrcz8nLCAnQSBwaWFubycsICdBIGRvb3InLCAnQSBjYXInLCAnQSBzYWZlJ10sCiAgWydCcmFp
+biBUZWFzZXJzJywgJ1doYXQgZ2V0cyB3ZXR0ZXIgdGhlIG1vcmUgaXQgZHJpZXM/JywgJ0EgdG93ZWwnLCAnQSBzcG9uZ2UnLCAn
+VGhlIHNlYScsICdBbiB1bWJyZWxsYSddLAogIFsnQnJhaW4gVGVhc2VycycsICdXaGF0IGhhcyBoYW5kcyBidXQgY2Fu4oCZdCBj
+bGFwPycsICdBIGNsb2NrJywgJ0EgZ2xvdmUnLCAnQSB0cmVlJywgJ0Egc3RhdHVlJ10sCiAgWydCcmFpbiBUZWFzZXJzJywgJ1do
+aWNoIG1vbnRoIGNvbWVzIHR3byBtb250aHMgYWZ0ZXIgT2N0b2Jlcj8nLCAnRGVjZW1iZXInLCAnTm92ZW1iZXInLCAnSmFudWFy
+eScsICdTZXB0ZW1iZXInXSwKICBbJ0JyYWluIFRlYXNlcnMnLCAnSG93IG1hbnkgZmFjZXMgZG9lcyBhIGN1YmUgaGF2ZT8nLCAn
+NicsICc0JywgJzgnLCAnMTInXSwKICBbJ0JyYWluIFRlYXNlcnMnLCAnV2hhdCBpcyBhIGhhbGYgcGx1cyBhIHF1YXJ0ZXI/Jywg
+J1RocmVlIHF1YXJ0ZXJzJywgJ1R3byBzaXh0aHMnLCAnT25lIHdob2xlJywgJ0EgdGhpcmQnXSwKICBbJ0JyYWluIFRlYXNlcnMn
+LCAnV2hhdCBjb21lcyBuZXh0OiBBLCBDLCBFLCBHLCDigKY/JywgJ0knLCAnSCcsICdKJywgJ0snXSwKICBbJ0JyYWluIFRlYXNl
+cnMnLCAnTWFyeeKAmXMgZGFkIGhhcyBmb3VyIGRhdWdodGVyczogTmFuYSwgTmVuZSwgTmluaSBhbmTigKYgd2hhdCBpcyB0aGUg
+Zm91cnRoIGNhbGxlZD8nLCAnTWFyeScsICdOb25vJywgJ051bnUnLCAnTmluYSddLAogIFsnQnJhaW4gVGVhc2VycycsICdIb3cg
+bWFueSBtb250aHMgb2YgdGhlIHllYXIgaGF2ZSAzMSBkYXlzPycsICc3JywgJzYnLCAnNScsICc4J10sCiAgWydCcmFpbiBUZWFz
+ZXJzJywgJ1doYXQgaXMgMTAlIG9mIDUwPycsICc1JywgJzEwJywgJzE1JywgJzAuNSddLAogIFsnQnJhaW4gVGVhc2VycycsICdI
+b3cgbWFueSAxMHAgY29pbnMgbWFrZSDCozE/JywgJzEwJywgJzUnLCAnMjAnLCAnMTAwJ10sCiAgWydCcmFpbiBUZWFzZXJzJywg
+J1doYXQgY2FuIHlvdSBjYXRjaCBidXQgbm90IHRocm93PycsICdBIGNvbGQnLCAnQSBiYWxsJywgJ0EgZmlzaCcsICdBIGJ1cydd
+LAogIFsnQnJhaW4gVGVhc2VycycsICdXaGF0IGlzIDYgc3F1YXJlZD8nLCAnMzYnLCAnMTInLCAnMjYnLCAnNjYnXSwKICBbJ0Jy
+YWluIFRlYXNlcnMnLCAnSG93IG1hbnkgeWVhcnMgYXJlIGluIGEgY2VudHVyeT8nLCAnMTAwJywgJzEwJywgJzUwJywgJzEsMDAw
+J10sCiAgWydCcmFpbiBUZWFzZXJzJywgJ1doYXQgZ29lcyB1cCBidXQgbmV2ZXIgY29tZXMgZG93bj8nLCAnWW91ciBhZ2UnLCAn
+QSBiYWxsJywgJ0Ega2l0ZScsICdBIGxpZnQnXSwKICBbJ0JyYWluIFRlYXNlcnMnLCAnV2hhdCBpcyAzIMOXIDMgw5cgMz8nLCAn
+MjcnLCAnOScsICcxOCcsICczMyddLAogIFsnQnJhaW4gVGVhc2VycycsICdXaGF0IGhhcyBhIG5lY2sgYnV0IG5vIGhlYWQ/Jywg
+J0EgYm90dGxlJywgJ0EgZ2lyYWZmZScsICdBIGd1aXRhciBjYXNlJywgJ0Egc25ha2UnXSwKICBbJ0JyYWluIFRlYXNlcnMnLCAn
+SG93IG1hbnkgc2lkZXMgZG8gdHdvIHNxdWFyZXMgYW5kIGEgdHJpYW5nbGUgaGF2ZSBhbHRvZ2V0aGVyPycsICcxMScsICcxMCcs
+ICcxMicsICc5J10sCgogIC8vIC0tLS0gVGVjaCAmIFdvcmRzIC0tLS0KICBbJ1RlY2ggJiBXb3JkcycsICdXaGF0IGRvZXMg4oCc
+d3d34oCdIHN0YW5kIGZvcj8nLCAnV29ybGQgV2lkZSBXZWInLCAnV29ybGQgV2ViIFdpZGUnLCAnV2lkZSBXb3JsZCBXZWInLCAn
+V2ViIFdvcmxkIFdpZGUnXSwKICBbJ1RlY2ggJiBXb3JkcycsICdXaGF0IGRvZXMg4oCcQ1BV4oCdIHN0YW5kIGZvcj8nLCAnQ2Vu
+dHJhbCBQcm9jZXNzaW5nIFVuaXQnLCAnQ29tcHV0ZXIgUG93ZXIgVW5pdCcsICdDZW50cmFsIFByb2dyYW0gVXRpbGl0eScsICdD
+b3JlIFByb2Nlc3NpbmcgVXBsb2FkJ10sCiAgWydUZWNoICYgV29yZHMnLCAnV2hvIGNvLWZvdW5kZWQgQXBwbGUgd2l0aCBTdGV2
+ZSBXb3puaWFrPycsICdTdGV2ZSBKb2JzJywgJ0JpbGwgR2F0ZXMnLCAnRWxvbiBNdXNrJywgJ0plZmYgQmV6b3MnXSwKICBbJ1Rl
+Y2ggJiBXb3JkcycsICdXaGljaCBsYW5ndWFnZSBoYXMgdGhlIG1vc3QgbmF0aXZlIHNwZWFrZXJzPycsICdNYW5kYXJpbiBDaGlu
+ZXNlJywgJ0VuZ2xpc2gnLCAnU3BhbmlzaCcsICdIaW5kaSddLAogIFsnVGVjaCAmIFdvcmRzJywgJ1doYXQgaXMgdGhlIG9wcG9z
+aXRlIG9mIOKAnGFuY2llbnTigJ0/JywgJ01vZGVybicsICdBbnRpcXVlJywgJ09sZCcsICdIaXN0b3JpYyddLAogIFsnVGVjaCAm
+IFdvcmRzJywgJ0hvdyBtYW55IGxldHRlcnMgYXJlIGluIHRoZSBFbmdsaXNoIGFscGhhYmV0PycsICcyNicsICcyNCcsICcyNScs
+ICcyOCddLAogIFsnVGVjaCAmIFdvcmRzJywgJ1doaWNoIGlzIHRoZSBtb3N0IGNvbW1vbiB2b3dlbCBpbiBFbmdsaXNoPycsICdF
+JywgJ0EnLCAnSScsICdPJ10sCiAgWydUZWNoICYgV29yZHMnLCAnV2hvIGludmVudGVkIHRoZSBXb3JsZCBXaWRlIFdlYj8nLCAn
+VGltIEJlcm5lcnMtTGVlJywgJ0JpbGwgR2F0ZXMnLCAnU3RldmUgSm9icycsICdBbGFuIFR1cmluZyddLAogIFsnVGVjaCAmIFdv
+cmRzJywgJ1doYXQgZG9lcyDigJxVU0LigJ0gc3RhbmQgZm9yPycsICdVbml2ZXJzYWwgU2VyaWFsIEJ1cycsICdVbml0ZWQgU3lz
+dGVtIEJvYXJkJywgJ1VuaXZlcnNhbCBTcGVlZCBCb3gnLCAnVXNlciBTZXJpYWwgQnV0dG9uJ10sCiAgWydUZWNoICYgV29yZHMn
+LCAnV2hhdCBpcyB0aGUgcGx1cmFsIG9mIOKAnG1vdXNl4oCdICh0aGUgYW5pbWFsKT8nLCAnTWljZScsICdNb3VzZXMnLCAnTWVl
+c2UnLCAnTW91c2VuJ10sCiAgWydUZWNoICYgV29yZHMnLCAnV2hpY2ggY29kZWJyZWFrZXIgd29ya2VkIGF0IEJsZXRjaGxleSBQ
+YXJrIGR1cmluZyBXb3JsZCBXYXIgSUk/JywgJ0FsYW4gVHVyaW5nJywgJ0NoYXJsZXMgQmFiYmFnZScsICdJc2FhYyBOZXd0b24n
+LCAnSmFtZXMgV2F0dCddLAogIFsnVGVjaCAmIFdvcmRzJywgJ1doYXQgZG8gd2UgY2FsbCBhIHdvcmQgdGhhdCBtZWFucyB0aGUg
+c2FtZSBhcyBhbm90aGVyIHdvcmQ/JywgJ0Egc3lub255bScsICdBbiBhbnRvbnltJywgJ0EgaG9tb3Bob25lJywgJ0FuIGFjcm9u
+eW0nXSwKICBbJ1RlY2ggJiBXb3JkcycsICdXaGF0IGRvIHdlIGNhbGwgYSB3b3JkIHRoYXQgbWVhbnMgdGhlIG9wcG9zaXRlIG9m
+IGFub3RoZXIgd29yZD8nLCAnQW4gYW50b255bScsICdBIHN5bm9ueW0nLCAnQSBwcm9ub3VuJywgJ0FuIGFuYWdyYW0nXSwKICBb
+J1RlY2ggJiBXb3JkcycsICdIb3cgbWFueSBiaXRzIGFyZSBpbiBhIGJ5dGU/JywgJzgnLCAnNCcsICcxMCcsICcxNiddLAogIFsn
+VGVjaCAmIFdvcmRzJywgJ1doYXQgZG9lcyBXaS1GaSBsZXQgeW91IGRvPycsICdDb25uZWN0IHRvIHRoZSBpbnRlcm5ldCB3aXRo
+b3V0IHdpcmVzJywgJ0NoYXJnZSBhIHBob25lJywgJ1ByaW50IGluIGNvbG91cicsICdNYWtlIGEgY29tcHV0ZXIgZmFzdGVyJ10s
+CiAgWydUZWNoICYgV29yZHMnLCAnV2hpY2ggY29tcGFueSBtYWtlcyB0aGUgaVBob25lPycsICdBcHBsZScsICdTYW1zdW5nJywg
+J0dvb2dsZScsICdTb255J10sCiAgWydUZWNoICYgV29yZHMnLCAnV2hpY2ggb2YgdGhlc2Ugd29yZHMgaXMgc3BlbHQgY29ycmVj
+dGx5PycsICdOZWNlc3NhcnknLCAnTmVjY2Vzc2FyeScsICdOZWNlc2FyeScsICdOZWNjZXNhcnknXSwKICBbJ1RlY2ggJiBXb3Jk
+cycsICdXaGF0IGRvIHdlIGNhbGwgYSB3b3JkIG1hZGUgZnJvbSB0aGUgZmlyc3QgbGV0dGVycyBvZiBvdGhlciB3b3JkcywgbGlr
+ZSBOQVNBPycsICdBbiBhY3JvbnltJywgJ0FuIGFuYWdyYW0nLCAnQSBzeW5vbnltJywgJ0EgcGFsaW5kcm9tZSddLAogIFsnVGVj
+aCAmIFdvcmRzJywgJ1doaWNoIHdvcmQgaXMgYW4gYW5hZ3JhbSBvZiDigJxsaXN0ZW7igJ0/JywgJ1NpbGVudCcsICdMZW50aWwn
+LCAnTGl0dGxlJywgJ0xpc3RzJ10sCiAgWydUZWNoICYgV29yZHMnLCAnV2hhdCBpcyB0aGUgbmFtZSBvZiBBbWF6b27igJlzIHZv
+aWNlIGFzc2lzdGFudD8nLCAnQWxleGEnLCAnU2lyaScsICdDb3J0YW5hJywgJ0JpeGJ5J10sCiAgWydUZWNoICYgV29yZHMnLCAn
+V2hhdCBkb2VzIOKAnFBJTuKAnSBzdGFuZCBmb3I/JywgJ1BlcnNvbmFsIElkZW50aWZpY2F0aW9uIE51bWJlcicsICdQcml2YXRl
+IEludGVybmV0IE51bWJlcicsICdQZXJzb25hbCBJbnRlcm5ldCBOYW1lJywgJ1ByaXZhdGUgSWRlbnRpdHkgTm90ZSddLAogIFsn
+VGVjaCAmIFdvcmRzJywgJ1doaWNoIGtleSBtYWtlcyBldmVyeSBsZXR0ZXIgeW91IHR5cGUgYSBjYXBpdGFsPycsICdDYXBzIExv
+Y2snLCAnVGFiJywgJ0N0cmwnLCAnQWx0J10sCiAgWydUZWNoICYgV29yZHMnLCAnV2hhdCBpcyB0aGUgcGFzdCB0ZW5zZSBvZiDi
+gJxzd2lt4oCdPycsICdTd2FtJywgJ1N3aW1tZWQnLCAnU3d1bScsICdTd2ltbWluZyddLAogIFsnVGVjaCAmIFdvcmRzJywgJ1do
+aWNoIGxhbmd1YWdlIGlzIG1haW5seSBzcG9rZW4gaW4gQnJhemlsPycsICdQb3J0dWd1ZXNlJywgJ1NwYW5pc2gnLCAnQnJhemls
+aWFuJywgJ0ZyZW5jaCddLAogIFsnVGVjaCAmIFdvcmRzJywgJ1dobyBkZXNpZ25lZCB0aGUgRGlmZmVyZW5jZSBFbmdpbmUsIGFu
+IGVhcmx5IG1lY2hhbmljYWwgY29tcHV0ZXI/JywgJ0NoYXJsZXMgQmFiYmFnZScsICdBbGFuIFR1cmluZycsICdJc2FhYyBOZXd0
+b24nLCAnSmFtZXMgV2F0dCddLAogIFsnVGVjaCAmIFdvcmRzJywgJ1doYXQgZG9lcyB0aGUg4oCcZeKAnSBpbiDigJxlbWFpbOKA
+nSBzdGFuZCBmb3I/JywgJ0VsZWN0cm9uaWMnLCAnRWFzeScsICdFeHByZXNzJywgJ0V4dGVybmFsJ10sCiAgWydUZWNoICYgV29y
+ZHMnLCAnSG93IG1hbnkgbGV0dGVycyBhcmUgaW4gdGhlIHdvcmQg4oCcYWxwaGFiZXTigJ0/JywgJzgnLCAnNycsICc5JywgJzEw
+J10sCiAgWydUZWNoICYgV29yZHMnLCAnV2hpY2ggb2YgdGhlc2Ugd29yZHMgaXMgYSBub3VuPycsICdUYWJsZScsICdRdWlja2x5
+JywgJ0hhcHB5JywgJ0JlYXV0aWZ1bCddLAogIFsnVGVjaCAmIFdvcmRzJywgJ1doYXQgaXMgdGhlIG9wcG9zaXRlIG9mIOKAnGdl
+bmVyb3Vz4oCdPycsICdNZWFuJywgJ0tpbmQnLCAnUmljaCcsICdQb2xpdGUnXSwKICBbJ1RlY2ggJiBXb3JkcycsICdXaGF0IGlz
+IHRoZSBuYW1lIG9mIEdvb2dsZeKAmXMgd2ViIGJyb3dzZXI/JywgJ0Nocm9tZScsICdTYWZhcmknLCAnRmlyZWZveCcsICdFZGdl
+J10sCiAgWydUZWNoICYgV29yZHMnLCAnV2hhdCBkb2VzIOKAnEhUTUzigJ0gc3RhbmQgZm9yPycsICdIeXBlclRleHQgTWFya3Vw
+IExhbmd1YWdlJywgJ0hpZ2ggVGVjaCBNb2Rlcm4gTGFuZ3VhZ2UnLCAnSG9tZSBUb29sIE1ha2luZyBMYW5ndWFnZScsICdIeXBl
+cmxpbmsgVGV4dCBNb2RlIExpbmUnXSwKICBbJ1RlY2ggJiBXb3JkcycsICdXaGF0IGlzIHRoZSBwbHVyYWwgb2Yg4oCcY2hpbGTi
+gJ0/JywgJ0NoaWxkcmVuJywgJ0NoaWxkcycsICdDaGlsZGVzJywgJ0NoaWxkcmVucyddLAogIFsnVGVjaCAmIFdvcmRzJywgJ0lu
+IGEgdGV4dCBtZXNzYWdlLCB3aGF0IGRvZXMg4oCcTE9M4oCdIHVzdWFsbHkgbWVhbj8nLCAnTGF1Z2ggb3V0IGxvdWQnLCAnTG90
+cyBvZiBsb3ZlJywgJ0xvc3Qgb3IgbGF0ZScsICdMb29rIG92ZXIgbGVmdCddLAogIFsnVGVjaCAmIFdvcmRzJywgJ1doaWNoIGNv
+bXBhbnkgbWFrZXMgV2luZG93cz8nLCAnTWljcm9zb2Z0JywgJ0FwcGxlJywgJ0dvb2dsZScsICdBbWF6b24nXSwKICBbJ1RlY2gg
+JiBXb3JkcycsICdXaGF0IGlzIHRoZSBvcHBvc2l0ZSBvZiDigJxicmF2ZeKAnT8nLCAnQ293YXJkbHknLCAnQm9sZCcsICdTdHJv
+bmcnLCAnRmVhcmxlc3MnXSwKICBbJ1RlY2ggJiBXb3JkcycsICdXaGF0IGRvIHdlIGNhbGwgd29yZHMgdGhhdCBzb3VuZCB0aGUg
+c2FtZSBidXQgbWVhbiBkaWZmZXJlbnQgdGhpbmdzLCBsaWtlIOKAnGJlYXLigJ0gYW5kIOKAnGJhcmXigJ0/JywgJ0hvbW9waG9u
+ZXMnLCAnU3lub255bXMnLCAnQW50b255bXMnLCAnQWNyb255bXMnXSwKICBbJ1RlY2ggJiBXb3JkcycsICdXaGljaCB3b3JkIGlz
+IGFuIGFuYWdyYW0gb2Yg4oCcaGVhcnTigJ0/JywgJ0VhcnRoJywgJ0hhdGVyJywgJ0hlYXJkJywgJ1RoZWF0cmUnXSwKICBbJ1Rl
+Y2ggJiBXb3JkcycsICdXaGF0IGRvZXMgR1BTIG9uIGEgcGhvbmUgaGVscCB5b3UgZG8/JywgJ0ZpbmQgd2hlcmUgeW91IGFyZScs
+ICdUYWtlIHBob3RvcycsICdDaGFyZ2UgZmFzdGVyJywgJ1BsYXkgbXVzaWMnXSwKICBbJ1RlY2ggJiBXb3JkcycsICdXaGF0IGlz
+IHRoZSBwYXN0IHRlbnNlIG9mIOKAnHJ1buKAnT8nLCAnUmFuJywgJ1J1bm5lZCcsICdSdW5uaW5nJywgJ1J1bnMnXSwKICBbJ1Rl
+Y2ggJiBXb3JkcycsICdXaGljaCBjb21wYW55IG93bnMgWW91VHViZT8nLCAnR29vZ2xlJywgJ0FwcGxlJywgJ01pY3Jvc29mdCcs
+ICdBbWF6b24nXSwKICBbJ1RlY2ggJiBXb3JkcycsICdXaGF0IGRvIHdlIGNhbGwgdGhlIGxpdHRsZSBwaWN0dXJlcyBwZW9wbGUg
+YWRkIHRvIG1lc3NhZ2VzLCBsaWtlIPCfmIA/JywgJ0Vtb2ppcycsICdJY29ucycsICdQaXhlbHMnLCAnTG9nb3MnXSwKICBbJ1Rl
+Y2ggJiBXb3JkcycsICdOb3QgY291bnRpbmcgWSwgaG93IG1hbnkgdm93ZWxzIGFyZSBpbiB0aGUgRW5nbGlzaCBhbHBoYWJldD8n
+LCAnNScsICc0JywgJzYnLCAnNyddLAogIFsnVGVjaCAmIFdvcmRzJywgJ0luIHRlY2hub2xvZ3ksIHdoYXQgZG9lcyDigJxBSeKA
+nSBzdGFuZCBmb3I/JywgJ0FydGlmaWNpYWwgaW50ZWxsaWdlbmNlJywgJ0F1dG9tYXRpYyBpbnRlcm5ldCcsICdBZHZhbmNlZCBp
+bnB1dCcsICdBcHBsZSBpUGhvbmUnXSwKICBbJ1RlY2ggJiBXb3JkcycsICdXaGF0IGRvZXMg4oCcUkFN4oCdIHN0YW5kIGZvciBp
+biBhIGNvbXB1dGVyPycsICdSYW5kb20gQWNjZXNzIE1lbW9yeScsICdSZWFkIEFuZCBNb3ZlJywgJ1JhcGlkIEFjdGlvbiBNb2Rl
+JywgJ1JlYWwgQXVkaW8gTWFjaGluZSddLAogIFsnVGVjaCAmIFdvcmRzJywgJ1doYXQgaXMgdGhlIHBsdXJhbCBvZiDigJxzaGVl
+cOKAnT8nLCAnU2hlZXAnLCAnU2hlZXBzJywgJ1NoZWVwaWVzJywgJ1Nob29wJ10sCiAgWydUZWNoICYgV29yZHMnLCAnV2hhdCBp
+cyB0aGUgcHVuY3R1YXRpb24gbWFyayDigJwh4oCdIGNhbGxlZD8nLCAnQW4gZXhjbGFtYXRpb24gbWFyaycsICdBIHF1ZXN0aW9u
+IG1hcmsnLCAnQSBmdWxsIHN0b3AnLCAnQW4gYXBvc3Ryb3BoZSddLAogIFsnVGVjaCAmIFdvcmRzJywgJ1doaWNoIGxhbmd1YWdl
+IGlzIG1haW5seSBzcG9rZW4gaW4gTWV4aWNvPycsICdTcGFuaXNoJywgJ1BvcnR1Z3Vlc2UnLCAnRW5nbGlzaCcsICdNZXhpY2Fu
+J10sCiAgWydUZWNoICYgV29yZHMnLCAnV2hhdCBkbyB3ZSBjYWxsIGEgcGVyc29uIHdobyB3cml0ZXMgYm9va3M/JywgJ0FuIGF1
+dGhvcicsICdBbiBlZGl0b3InLCAnQSBsaWJyYXJpYW4nLCAnQW4gYWN0b3InXSwKICBbJ1RlY2ggJiBXb3JkcycsICdXaGF0IGlz
+IHRoZSBvcHBvc2l0ZSBvZiDigJxhbHdheXPigJ0/JywgJ05ldmVyJywgJ1NvbWV0aW1lcycsICdPZnRlbicsICdGb3JldmVyJ10s
+CiAgWydUZWNoICYgV29yZHMnLCAnV2hpY2ggaXMgdGhlIHJpZ2h0IHNwZWxsaW5nIG9mIHRoZSB3b3JkIHRoYXQgbWVhbnMg4oCc
+Zm9yIHN1cmXigJ0/JywgJ0RlZmluaXRlbHknLCAnRGVmaW5hdGVseScsICdEZWZlbml0ZWx5JywgJ0RlZmluaXRseSddLAogIFsn
+VGVjaCAmIFdvcmRzJywgJ1doYXQgZG9lcyB0aGUgRnJlbmNoIHdvcmQg4oCcYm9uam91cuKAnSBtZWFuPycsICdIZWxsbycsICdH
+b29kYnllJywgJ1RoYW5rIHlvdScsICdQbGVhc2UnXSwKICBbJ1RlY2ggJiBXb3JkcycsICdXaGF0IGRvZXMgdGhlIFNwYW5pc2gg
+d29yZCDigJxncmFjaWFz4oCdIG1lYW4/JywgJ1RoYW5rIHlvdScsICdIZWxsbycsICdTb3JyeScsICdHb29kbmlnaHQnXSwKICBb
+J1RlY2ggJiBXb3JkcycsICdXaGljaCBrZXkgZGVsZXRlcyB0aGUgbGV0dGVyIGp1c3QgYmVmb3JlIHRoZSBjdXJzb3I/JywgJ0Jh
+Y2tzcGFjZScsICdTaGlmdCcsICdFbnRlcicsICdUYWInXSwKICBbJ1RlY2ggJiBXb3JkcycsICdXaGljaCBsZXR0ZXIgaXMgc2ls
+ZW50IGluIHRoZSB3b3JkIOKAnGxhbWLigJ0/JywgJ0InLCAnTCcsICdBJywgJ00nXSwKICBbJ1RlY2ggJiBXb3JkcycsICdXaGF0
+IGRvIHdlIGNhbGwgYSBncm91cCBvZiBzZW50ZW5jZXMgYWJvdXQgb25lIGlkZWE/JywgJ0EgcGFyYWdyYXBoJywgJ0EgY2hhcHRl
+cicsICdBIHZlcnNlJywgJ0EgY2xhdXNlJ10sCiAgWydUZWNoICYgV29yZHMnLCAnV2hhdCBraW5kIG9mIHdvcmQgaXMg4oCcanVt
+cOKAnSwgd2hpY2ggZGVzY3JpYmVzIGFuIGFjdGlvbj8nLCAnQSB2ZXJiJywgJ0Egbm91bicsICdBbiBhZGplY3RpdmUnLCAnQSBw
+cm9ub3VuJ10sCiAgWydUZWNoICYgV29yZHMnLCAnV2hpY2ggY29tcGFueSBtYWtlcyB0aGUgUGxheVN0YXRpb24/JywgJ1Nvbnkn
+LCAnTmludGVuZG8nLCAnTWljcm9zb2Z0JywgJ1NlZ2EnXSwKICBbJ1RlY2ggJiBXb3JkcycsICdXaGljaCBjb21wYW55IG1ha2Vz
+IHRoZSBTd2l0Y2ggZ2FtZXMgY29uc29sZT8nLCAnTmludGVuZG8nLCAnU29ueScsICdNaWNyb3NvZnQnLCAnQXBwbGUnXSwKICBb
+J1RlY2ggJiBXb3JkcycsICdPbiBtb3N0IGNvbXB1dGVycywgd2hhdCBkb2VzIEN0cmwgKyBDIGRvPycsICdDb3BpZXMnLCAnQ2xv
+c2VzJywgJ0N1dHMnLCAnQ2FuY2VscyddLAogIFsnVGVjaCAmIFdvcmRzJywgJ1doYXQgaXMgdGhlIHN5bWJvbCAjIGNhbGxlZCBv
+biBzb2NpYWwgbWVkaWE/JywgJ0EgaGFzaHRhZycsICdBIHN0YXInLCAnQW4gYXQgc2lnbicsICdBIHRpbGRlJ10sCgogIC8vIC0t
+LS0gMjAyNiBpbiBSZXZpZXcgLS0tLQogIFsnMjAyNiBpbiBSZXZpZXcnLCAnV2hpY2ggY291bnRyeSB3b24gdGhlIDIwMjYgRklG
+QSBXb3JsZCBDdXA/JywgJ1NwYWluJywgJ0FyZ2VudGluYScsICdGcmFuY2UnLCAnRW5nbGFuZCddLAogIFsnMjAyNiBpbiBSZXZp
+ZXcnLCAnV2hpY2ggdGhyZWUgY291bnRyaWVzIGhvc3RlZCB0aGUgMjAyNiBXb3JsZCBDdXA/JywgJ1VTQSwgQ2FuYWRhIGFuZCBN
+ZXhpY28nLCAnVVNBLCBCcmF6aWwgYW5kIE1leGljbycsICdTcGFpbiwgUG9ydHVnYWwgYW5kIE1vcm9jY28nLCAnQ2FuYWRhLCBN
+ZXhpY28gYW5kIEFyZ2VudGluYSddLAogIFsnMjAyNiBpbiBSZXZpZXcnLCAnSG93IG1hbnkgdGVhbXMgdG9vayBwYXJ0IGluIHRo
+ZSAyMDI2IFdvcmxkIEN1cCwgdGhlIG1vc3QgZXZlcj8nLCAnNDgnLCAnMzInLCAnMzYnLCAnNjQnXSwKICBbJzIwMjYgaW4gUmV2
+aWV3JywgJ1Njb3RsYW5kIHdvbiB0aGVpciBmaXJzdCBnYW1lIG9mIHRoZSAyMDI2IFdvcmxkIEN1cCAx4oCTMC4gV2hvIGRpZCB0
+aGV5IGJlYXQ/JywgJ0hhaXRpJywgJ0JyYXppbCcsICdNb3JvY2NvJywgJ0phcGFuJ10sCiAgWycyMDI2IGluIFJldmlldycsICdX
+aGljaCBjb3VudHJ5IGhvc3RlZCB0aGUgMjAyNiBXaW50ZXIgT2x5bXBpY3M/JywgJ0l0YWx5JywgJ0ZyYW5jZScsICdTd2l0emVy
+bGFuZCcsICdBdXN0cmlhJ10sCiAgWycyMDI2IGluIFJldmlldycsICdXaGljaCBTY290dGlzaCBjaXR5IGhvc3RlZCB0aGUgMjAy
+NiBDb21tb253ZWFsdGggR2FtZXM/JywgJ0dsYXNnb3cnLCAnRWRpbmJ1cmdoJywgJ0FiZXJkZWVuJywgJ0R1bmRlZSddLAogIFsn
+MjAyNiBpbiBSZXZpZXcnLCAnV2hvIGJlY2FtZSBVSyBQcmltZSBNaW5pc3RlciBpbiBKdWx5IDIwMjY/JywgJ0FuZHkgQnVybmhh
+bScsICdLZWlyIFN0YXJtZXInLCAnV2VzIFN0cmVldGluZycsICdBbmdlbGEgUmF5bmVyJ10sCiAgWycyMDI2IGluIFJldmlldycs
+ICdXaGljaCBjb3VudHJ5IHdvbiB0aGUgRXVyb3Zpc2lvbiBTb25nIENvbnRlc3QgaW4gMjAyNj8nLCAnQnVsZ2FyaWEnLCAnU3dl
+ZGVuJywgJ1VrcmFpbmUnLCAnVW5pdGVkIEtpbmdkb20nXSwKICBbJzIwMjYgaW4gUmV2aWV3JywgJ0luIHdoaWNoIGNpdHkgd2Fz
+IEV1cm92aXNpb24gMjAyNiBoZWxkPycsICdWaWVubmEnLCAnU3RvY2tob2xtJywgJ0xpdmVycG9vbCcsICdCYXNlbCddLAogIFsn
+MjAyNiBpbiBSZXZpZXcnLCAnV2hvIGJlY2FtZSB0aGUgeW91bmdlc3QgZXZlciBGb3JtdWxhIDEgd29ybGQgY2hhbXBpb24gaW4g
+MjAyNj8nLCAnS2ltaSBBbnRvbmVsbGknLCAnTGFuZG8gTm9ycmlzJywgJ01heCBWZXJzdGFwcGVuJywgJ09saXZlciBCZWFybWFu
+J10sCiAgWycyMDI2IGluIFJldmlldycsICdXaGljaCBob3JzZSB3b24gdGhlIEdyYW5kIE5hdGlvbmFsIGluIDIwMjYsIGl0cyBz
+ZWNvbmQgd2luPycsICdJIEFtIE1heGltdXMnLCAnVGlnZXIgUm9sbCcsICdSZWQgUnVtJywgJ0NvcmFjaCBSYW1ibGVyJ10sCiAg
+WycyMDI2IGluIFJldmlldycsICdJbiBBcHJpbCAyMDI2LCBOQVNB4oCZcyBBcnRlbWlzIElJIG1pc3Npb24gZmxldyBmb3VyIGFz
+dHJvbmF1dHMgYXJvdW5kIHdoYXQ/JywgJ1RoZSBNb29uJywgJ01hcnMnLCAnVGhlIFN1bicsICdKdXBpdGVyJ10sCiAgWycyMDI2
+IGluIFJldmlldycsICdXaGljaCBmYW1vdXMgbmF0dXJhbGlzdCBjZWxlYnJhdGVkIGhpcyAxMDB0aCBiaXJ0aGRheSBpbiBNYXkg
+MjAyNj8nLCAnU2lyIERhdmlkIEF0dGVuYm9yb3VnaCcsICdDaHJpcyBQYWNraGFtJywgJ1N0ZXZlIEJhY2tzaGFsbCcsICdCZWFy
+IEdyeWxscyddLAogIFsnMjAyNiBpbiBSZXZpZXcnLCAnQSBuZXcgc3BlY2llcyBuYW1lZCBhZnRlciBTaXIgRGF2aWQgQXR0ZW5i
+b3JvdWdoIGZvciBoaXMgMTAwdGggYmlydGhkYXkgd2FzIHdoYXQga2luZCBvZiBjcmVhdHVyZT8nLCAnQSB3YXNwJywgJ0EgZnJv
+ZycsICdBIGJlZXRsZScsICdBIHNwaWRlciddLAogIFsnMjAyNiBpbiBSZXZpZXcnLCAnV2hvIHdvbiB0aGUgUERDIFdvcmxkIERh
+cnRzIENoYW1waW9uc2hpcCBhZ2FpbiBpbiBKYW51YXJ5IDIwMjY/JywgJ0x1a2UgTGl0dGxlcicsICdMdWtlIEh1bXBocmllcycs
+ICdNaWNoYWVsIHZhbiBHZXJ3ZW4nLCAnR2lhbiB2YW4gVmVlbiddLAogIFsnMjAyNiBpbiBSZXZpZXcnLCAnV2hvIGJlY2FtZSB0
+aGUgZmlyc3Qgd29tYW4gQXJjaGJpc2hvcCBvZiBDYW50ZXJidXJ5PycsICdTYXJhaCBNdWxsYWxseScsICdMaWJieSBMYW5lJywg
+J1Jvc2UgSHVkc29uLVdpbGtpbicsICdHdWxpIEZyYW5jaXMtRGVocWFuaSddLAogIFsnMjAyNiBpbiBSZXZpZXcnLCAnV2hpY2gg
+Y291bnRyeSBzdGFydGVkIHVzaW5nIHRoZSBldXJvIG9uIDEgSmFudWFyeSAyMDI2PycsICdCdWxnYXJpYScsICdQb2xhbmQnLCAn
+U3dlZGVuJywgJ0Rlbm1hcmsnXSwKICBbJzIwMjYgaW4gUmV2aWV3JywgJ0luIDIwMjYgdGhlIEJSSVQgQXdhcmRzIHdlcmUgaGVs
+ZCBvdXRzaWRlIExvbmRvbiBmb3IgdGhlIGZpcnN0IHRpbWUuIEluIHdoaWNoIGNpdHk/JywgJ01hbmNoZXN0ZXInLCAnQmlybWlu
+Z2hhbScsICdHbGFzZ293JywgJ0xpdmVycG9vbCddLAogIFsnMjAyNiBpbiBSZXZpZXcnLCAnV2hpY2ggY291bnRyeSB3b24gdGhl
+IG1lbuKAmXMgVDIwIENyaWNrZXQgV29ybGQgQ3VwIGluIE1hcmNoIDIwMjY/JywgJ0luZGlhJywgJ0VuZ2xhbmQnLCAnQXVzdHJh
+bGlhJywgJ05ldyBaZWFsYW5kJ10sCiAgWycyMDI2IGluIFJldmlldycsICdTYWJhc3RpYW4gU2F3ZSBtYWRlIGhpc3RvcnkgYXQg
+dGhlIDIwMjYgTG9uZG9uIE1hcmF0aG9uIGJ5IHJ1bm5pbmcgaXQgaW4gdW5kZXIgaG93IGxvbmc/JywgJzIgaG91cnMnLCAnMSBo
+b3VyJywgJzMgaG91cnMnLCAnOTAgbWludXRlcyddLAogIFsnMjAyNiBpbiBSZXZpZXcnLCAnV2hvIHdvbiB0aGUgMjAyNiBXb3Js
+ZCBTbm9va2VyIENoYW1waW9uc2hpcCwgYmVhdGluZyBTaGF1biBNdXJwaHkgMTjigJMxNz8nLCAnV3UgWWl6ZScsICdKdWRkIFRy
+dW1wJywgJ1Jvbm5pZSBP4oCZU3VsbGl2YW4nLCAnWmhhbyBYaW50b25nJ10sCiAgWycyMDI2IGluIFJldmlldycsICdXaGljaCBF
+bmdsaXNoIGdvbGZlciB3b24gdGhlIFVTIFBHQSBDaGFtcGlvbnNoaXAgaW4gTWF5IDIwMjY/JywgJ0Fhcm9uIFJhaScsICdUb21t
+eSBGbGVldHdvb2QnLCAnSnVzdGluIFJvc2UnLCAnVHlycmVsbCBIYXR0b24nXSwKICBbJzIwMjYgaW4gUmV2aWV3JywgJ1Njb3R0
+aXNoIHJ1bm5lciBKb3NoIEtlcnIgYnJva2UgdGhlIHdvcmxkIHJlY29yZCBmb3Igd2hpY2ggcmFjZSBpbiBKdWx5IDIwMjY/Jywg
+J1RoZSBtaWxlJywgJ1RoZSAxMDAgbWV0cmVzJywgJ1RoZSBtYXJhdGhvbicsICdUaGUgNSwwMDAgbWV0cmVzJ10sCiAgWycyMDI2
+IGluIFJldmlldycsICdXaGljaCBTYW0gRmVuZGVyIGFuZCBPbGl2aWEgRGVhbiBkdWV0IHNwZW50IGEgcmVjb3JkLWJyZWFraW5n
+IHJ1biBhdCBOby4gMSBpbiAyMDI2PycsICdSZWluIE1lIEluJywgJ1NldmVudGVlbiBHb2luZyBVbmRlcicsICdEZWFyIExpZmUn
+LCAnTWFuIEkgTmVlZCddLAogIFsnMjAyNiBpbiBSZXZpZXcnLCAnV2hpY2ggUGFjaWZpYyBpc2xhbmQgY291bnRyeSBjaGFuZ2Vk
+IGl0cyBuYW1lIHRvIE5hb2VybyBpbiAyMDI2PycsICdOYXVydScsICdUb25nYScsICdGaWppJywgJ1NhbW9hJ10sCiAgWycyMDI2
+IGluIFJldmlldycsICdJbiBKYW51YXJ5IDIwMjYsIFdpbmcgQ29tbWFuZGVyIFNhc2hhIE5hc2ggYmVjYW1lIHRoZSBmaXJzdCB3
+b21hbiB0byBsZWFkIHdoaWNoIHRlYW0/JywgJ1RoZSBSZWQgQXJyb3dzJywgJ1RoZSBFbmdsYW5kIHJ1Z2J5IHRlYW0nLCAnVGhl
+IEhvdXNlaG9sZCBDYXZhbHJ5JywgJ1RlYW0gR0InXSwKICBbJzIwMjYgaW4gUmV2aWV3JywgJ1doaWNoIHRlYW0gd29uIFN1cGVy
+IEJvd2wgTFggaW4gRmVicnVhcnkgMjAyNj8nLCAnU2VhdHRsZSBTZWFoYXdrcycsICdOZXcgRW5nbGFuZCBQYXRyaW90cycsICdL
+YW5zYXMgQ2l0eSBDaGllZnMnLCAnUGhpbGFkZWxwaGlhIEVhZ2xlcyddLAogIFsnMjAyNiBpbiBSZXZpZXcnLCAnV2hvIGJlY2Ft
+ZSB0aGUgVUvigJlzIGZpcnN0IGJpbGxpb25haXJlIHNwb3J0c21hbiBpbiAyMDI2PycsICdEYXZpZCBCZWNraGFtJywgJ0xld2lz
+IEhhbWlsdG9uJywgJ0hhcnJ5IEthbmUnLCAnQW5keSBNdXJyYXknXSwKICBbJzIwMjYgaW4gUmV2aWV3JywgJ1RoZSAyMDI2IFdv
+bWVu4oCZcyBUMjAgQ3JpY2tldCBXb3JsZCBDdXAgd2FzIGhlbGQgaW4gRW5nbGFuZCBhbmQgV2FsZXMuIFdobyB3b24gaXQ/Jywg
+J0F1c3RyYWxpYScsICdFbmdsYW5kJywgJ0luZGlhJywgJ05ldyBaZWFsYW5kJ10sCiAgWycyMDI2IGluIFJldmlldycsICdJbiBO
+b3ZlbWJlciAyMDI2LCB3aGljaCBzcGFjZWNyYWZ0IGJlY2FtZSB0aGUgZmlyc3QgaHVtYW4tbWFkZSBvYmplY3QgdG8gdHJhdmVs
+IG9uZSDigJxsaWdodC1kYXnigJ0gZnJvbSBFYXJ0aD8nLCAnVm95YWdlciAxJywgJ1ZveWFnZXIgMicsICdOZXcgSG9yaXpvbnMn
+LCAnSHViYmxlJ10sCiAgWycyMDI2IGluIFJldmlldycsICdXaGljaCBjbHViIHdvbiB0aGUgMjAyNeKAkzI2IFByZW1pZXIgTGVh
+Z3VlIHRpdGxlPycsICdBcnNlbmFsJywgJ0xpdmVycG9vbCcsICdNYW5jaGVzdGVyIENpdHknLCAnQ2hlbHNlYSddLAogIFsnMjAy
+NiBpbiBSZXZpZXcnLCAnV2hpY2ggdGVhbSBiZWF0IEFyc2VuYWwgb24gcGVuYWx0aWVzIGluIHRoZSAyMDI2IENoYW1waW9ucyBM
+ZWFndWUgZmluYWw/JywgJ1BhcmlzIFNhaW50LUdlcm1haW4nLCAnUmVhbCBNYWRyaWQnLCAnQmF5ZXJuIE11bmljaCcsICdCYXJj
+ZWxvbmEnXSwKICBbJzIwMjYgaW4gUmV2aWV3JywgJ1doaWNoIEVuZ2xpc2ggY2x1YiB3b24gdGhlIDIwMjYgRXVyb3BhIExlYWd1
+ZSwgYmVhdGluZyBGcmVpYnVyZyAz4oCTMCBpbiB0aGUgZmluYWw/JywgJ0FzdG9uIFZpbGxhJywgJ1RvdHRlbmhhbSBIb3RzcHVy
+JywgJ01hbmNoZXN0ZXIgVW5pdGVkJywgJ05ld2Nhc3RsZSBVbml0ZWQnXSwKICBbJzIwMjYgaW4gUmV2aWV3JywgJ1doaWNoIGZp
+bG0gd29uIEJlc3QgUGljdHVyZSBhdCB0aGUgT3NjYXJzIGluIE1hcmNoIDIwMjY/JywgJ09uZSBCYXR0bGUgQWZ0ZXIgQW5vdGhl
+cicsICdIYW1uZXQnLCAnU2lubmVycycsICdGcmFua2Vuc3RlaW4nXSwKICBbJzIwMjYgaW4gUmV2aWV3JywgJ1doaWNoIGZpbG0g
+d29uIHRoZSBPc2NhciBmb3IgQmVzdCBBbmltYXRlZCBGZWF0dXJlIGluIDIwMjY/JywgJ0tQb3AgRGVtb24gSHVudGVycycsICda
+b290cm9wb2xpcyAyJywgJ0VsaW8nLCAnSW5zaWRlIE91dCAyJ10sCiAgWycyMDI2IGluIFJldmlldycsICdXaGljaCBLUG9wIERl
+bW9uIEh1bnRlcnMgc29uZyB3b24gYW4gT3NjYXIgYW5kIGJlY2FtZSB0aGUgZmlyc3QgSy1wb3Agc29uZyB0byB3aW4gYSBHcmFt
+bXk/JywgJ0dvbGRlbicsICdTb2RhIFBvcCcsICdZb3VyIElkb2wnLCAnVGFrZWRvd24nXSwKICBbJzIwMjYgaW4gUmV2aWV3Jywg
+J1dobyB3b24gQWxidW0gb2YgdGhlIFllYXIgYXQgdGhlIDIwMjYgR3JhbW15cyB3aXRoIHRoZSBmaXJzdCBTcGFuaXNoLWxhbmd1
+YWdlIGFsYnVtIHRvIHdpbiBpdD8nLCAnQmFkIEJ1bm55JywgJ1NoYWtpcmEnLCAnUm9zYWzDrWEnLCAnSiBCYWx2aW4nXSwKICBb
+JzIwMjYgaW4gUmV2aWV3JywgJ1dobyB3b24gdGhlIG1lbuKAmXMgc2luZ2xlcyB0aXRsZSBhdCBXaW1ibGVkb24gaW4gMjAyNj8n
+LCAnSmFubmlrIFNpbm5lcicsICdDYXJsb3MgQWxjYXJheicsICdBbGV4YW5kZXIgWnZlcmV2JywgJ05vdmFrIERqb2tvdmljJ10s
+CiAgWycyMDI2IGluIFJldmlldycsICdXaGljaCBDemVjaCBwbGF5ZXIgd29uIHRoZSB3b21lbuKAmXMgc2luZ2xlcyB0aXRsZSBh
+dCBXaW1ibGVkb24gaW4gMjAyNj8nLCAnTGluZGEgTm9za292w6EnLCAnS2Fyb2zDrW5hIE11Y2hvdsOhJywgJ0JhcmJvcmEgS3Jl
+asSNw61rb3bDoScsICdNYXJrw6l0YSBWb25kcm91xaFvdsOhJ10sCiAgWycyMDI2IGluIFJldmlldycsICdXaGljaCBnb2xmZXIg
+d29uIHRoZSBNYXN0ZXJzIGZvciB0aGUgc2Vjb25kIHllYXIgcnVubmluZyBpbiBBcHJpbCAyMDI2PycsICdSb3J5IE1jSWxyb3kn
+LCAnU2NvdHRpZSBTY2hlZmZsZXInLCAnVG9tbXkgRmxlZXR3b29kJywgJ0pvbiBSYWhtJ10sCiAgWycyMDI2IGluIFJldmlldycs
+ICdXaGljaCBjb3VudHJ5IHdvbiB0aGUgMjAyNiBTaXggTmF0aW9ucywgYmVhdGluZyBFbmdsYW5kIDQ44oCTNDYgd2l0aCB0aGUg
+bGFzdCBraWNrPycsICdGcmFuY2UnLCAnSXJlbGFuZCcsICdTY290bGFuZCcsICdXYWxlcyddLAogIFsnMjAyNiBpbiBSZXZpZXcn
+LCAnSW4gdGhlIDIwMjYgU2l4IE5hdGlvbnMsIHdoaWNoIGNvdW50cnkgYmVhdCBFbmdsYW5kIGF0IHJ1Z2J5IGZvciB0aGUgZmly
+c3QgdGltZSBldmVyPycsICdJdGFseScsICdXYWxlcycsICdTY290bGFuZCcsICdJcmVsYW5kJ10sCiAgWycyMDI2IGluIFJldmll
+dycsICdXaGljaCBFbmdsYW5kIGNhcHRhaW4gd29uIHRoZSAyMDI2IEJhbGxvbiBk4oCZT3I/JywgJ0hhcnJ5IEthbmUnLCAnSnVk
+ZSBCZWxsaW5naGFtJywgJ0J1a2F5byBTYWthJywgJ0RlY2xhbiBSaWNlJ10sCiAgWycyMDI2IGluIFJldmlldycsICdXaGljaCBo
+b3JzZSB3b24gdGhlIENoZWx0ZW5oYW0gR29sZCBDdXAgaW4gTWFyY2ggMjAyNj8nLCAnR2FlbGljIFdhcnJpb3InLCAnR2Fsb3Bp
+biBEZXMgQ2hhbXBzJywgJ0ZhY3QgVG8gRmlsZScsICdJbm90aGV3YXl1cnRoaW5raW4nXSwKICBbJzIwMjYgaW4gUmV2aWV3Jywg
+J0EgaG9yc2Ugd2l0aCBhIGZlc3RpdmUgbmFtZSB3b24gdGhlIDIwMjYgRXBzb20gRGVyYnkuIFdoYXQgd2FzIGl0IGNhbGxlZD8n
+LCAnQ2hyaXN0bWFzIERheScsICdSdWRvbHBoJywgJ1Nub3dtYW4nLCAnTWlzdGxldG9lJ10sCiAgWycyMDI2IGluIFJldmlldycs
+ICdXaG8gd29uIHRoZSBPcGVuIGdvbGYgY2hhbXBpb25zaGlwIGF0IFJveWFsIEJpcmtkYWxlIGluIEp1bHkgMjAyNj8nLCAnUnlh
+biBGb3gnLCAnQ2FtZXJvbiBZb3VuZycsICdSb3J5IE1jSWxyb3knLCAnU2hhbmUgTG93cnknXSwKICBbJzIwMjYgaW4gUmV2aWV3
+JywgJ01hdHQgV2VzdG9uIHdvbiB0d28gZ29sZCBtZWRhbHMgYXQgdGhlIDIwMjYgV2ludGVyIE9seW1waWNzIGluIHdoaWNoIHNw
+b3J0PycsICdTa2VsZXRvbicsICdCb2JzbGVpZ2gnLCAnQ3VybGluZycsICdTa2kganVtcGluZyddLAogIFsnMjAyNiBpbiBSZXZp
+ZXcnLCAnSW4gMjAyNiBHcmVhdCBCcml0YWluIHdvbiBpdHMgZmlyc3QgZXZlciBPbHltcGljIGdvbGQgbWVkYWwgb24gc25vdy4g
+SW4gd2hpY2ggZXZlbnQ/JywgJ1Nub3dib2FyZCBjcm9zcycsICdEb3duaGlsbCBza2lpbmcnLCAnU2tpIGp1bXBpbmcnLCAnQmlh
+dGhsb24nXSwKICBbJzIwMjYgaW4gUmV2aWV3JywgJ1dobyByZXBsYWNlZCBQcnVlIExlaXRoIGFzIGEganVkZ2Ugb24gVGhlIEdy
+ZWF0IEJyaXRpc2ggQmFrZSBPZmYgaW4gMjAyNj8nLCAnTmlnZWxsYSBMYXdzb24nLCAnTWFyeSBCZXJyeScsICdKYW1pZSBPbGl2
+ZXInLCAnTmFkaXlhIEh1c3NhaW4nXSwKICBbJzIwMjYgaW4gUmV2aWV3JywgJ1doaWNoIFBpeGFyIHNlcXVlbCBjYW1lIG91dCBp
+biBjaW5lbWFzIGluIEp1bmUgMjAyNj8nLCAnVG95IFN0b3J5IDUnLCAnRmluZGluZyBOZW1vIDMnLCAnQ2FycyA0JywgJ1VwIDIn
+XSwKICBbJzIwMjYgaW4gUmV2aWV3JywgJ1dobyBwbGF5ZWQgT2R5c3NldXMgaW4gQ2hyaXN0b3BoZXIgTm9sYW7igJlzIDIwMjYg
+ZmlsbSDigJxUaGUgT2R5c3NleeKAnT8nLCAnTWF0dCBEYW1vbicsICdUb20gSG9sbGFuZCcsICdDaWxsaWFuIE11cnBoeScsICdS
+b2JlcnQgUGF0dGluc29uJ10sCiAgWycyMDI2IGluIFJldmlldycsICdXaG8gcGxheWVkIHRoZSBzaW5nZXIgaW4gdGhlIDIwMjYg
+ZmlsbSDigJxNaWNoYWVs4oCdLCBhYm91dCBNaWNoYWVsIEphY2tzb24/JywgJ0phYWZhciBKYWNrc29uJywgJ0plcm1haW5lIEph
+Y2tzb24nLCAnQnJ1bm8gTWFycycsICdQcmluY2UgSmFja3NvbiddLAogIFsnMjAyNiBpbiBSZXZpZXcnLCAnRmlubmllLCB0aGUg
+bWFzY290IG9mIHRoZSAyMDI2IENvbW1vbndlYWx0aCBHYW1lcywgaXMgd2hhdCBraW5kIG9mIGNyZWF0dXJlPycsICdBIHVuaWNv
+cm4nLCAnQSBIaWdobGFuZCBjb3cnLCAnQSBMb2NoIE5lc3MgbW9uc3RlcicsICdBIHN0YWcnXSwKICBbJzIwMjYgaW4gUmV2aWV3
+JywgJ1doaWNoIGNvdW50cnkgdG9wcGVkIHRoZSBtZWRhbCB0YWJsZSBhdCB0aGUgMjAyNiBDb21tb253ZWFsdGggR2FtZXM/Jywg
+J0F1c3RyYWxpYScsICdFbmdsYW5kJywgJ1Njb3RsYW5kJywgJ0NhbmFkYSddLAogIFsnMjAyNiBpbiBSZXZpZXcnLCAnSW4gQXVn
+dXN0IDIwMjYsIGluIHdoaWNoIG9mIHRoZXNlIGNvdW50cmllcyBjb3VsZCB5b3Ugc2VlIGEgdG90YWwgZWNsaXBzZSBvZiB0aGUg
+U3VuPycsICdTcGFpbicsICdFbmdsYW5kJywgJ0lyZWxhbmQnLCAnSXRhbHknXSwKICBbJzIwMjYgaW4gUmV2aWV3JywgJ1dobyB3
+b24gdGhlIEdvbGRlbiBCb290IGFzIHRvcCBzY29yZXIgYXQgdGhlIDIwMjYgV29ybGQgQ3VwPycsICdLeWxpYW4gTWJhcHDDqScs
+ICdIYXJyeSBLYW5lJywgJ0xpb25lbCBNZXNzaScsICdFcmxpbmcgSGFhbGFuZCddLAogIFsnMjAyNiBpbiBSZXZpZXcnLCAnSG93
+IGRpZCBFbmdsYW5kIGZpbmlzaCBhdCB0aGUgMjAyNiBXb3JsZCBDdXA/JywgJ1RoaXJkIHBsYWNlJywgJ1dpbm5lcnMnLCAnUnVu
+bmVycy11cCcsICdPdXQgaW4gdGhlIGdyb3VwIHN0YWdlJ10sCiAgWycyMDI2IGluIFJldmlldycsICdXaGljaCBtdWNoLWxvdmVk
+IEJCQyBCcmVha2Zhc3Qgd2VhdGhlciBwcmVzZW50ZXIgbGVmdCB0aGUgQkJDIGluIEFwcmlsIDIwMjYgYWZ0ZXIgMjggeWVhcnM/
+JywgJ0Nhcm9sIEtpcmt3b29kJywgJ0xvdWlzZSBMZWFyJywgJ1RvbWFzeiBTY2hhZmVybmFrZXInLCAnU2lhbiBXZWxieSddLAog
+IFsnMjAyNiBpbiBSZXZpZXcnLCAnV2hvIGFubm91bmNlZCBpbiBNYXJjaCAyMDI2IHRoYXQgaGUgd2FzIHN0ZXBwaW5nIGRvd24g
+YXMgaG9zdCBvZiB0aGUgQkJDIHF1aXog4oCcSG91c2Ugb2YgR2FtZXPigJ0/JywgJ1JpY2hhcmQgT3NtYW4nLCAnQWxleGFuZGVy
+IEFybXN0cm9uZycsICdCcmFkbGV5IFdhbHNoJywgJ0JlbiBTaGVwaGFyZCddLAogIFsnMjAyNiBpbiBSZXZpZXcnLCAnSW4gTWFy
+Y2ggMjAyNiwgdHdvIGxvbmctbG9zdCBlcGlzb2RlcyBvZiB3aGljaCBjbGFzc2ljIEJCQyBzaG93IHdlcmUgZm91bmQ/JywgJ0Rv
+Y3RvciBXaG8nLCAnQmx1ZSBQZXRlcicsICdEYWTigJlzIEFybXknLCAnVG9wIG9mIHRoZSBQb3BzJ10sCl07Cg==
+`/*END-PACK*/);

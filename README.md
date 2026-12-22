@@ -24,7 +24,8 @@ change the look, rounds, timers and points.
 11. [Controls](#controls)
 12. [Buzzers: connecting and pairing](#buzzers-connecting-and-pairing)
 13. [Troubleshooting](#troubleshooting)
-14. [Files](#files)
+14. [Testing on a TV](#testing-on-a-tv)
+15. [Files](#files)
 
 ---
 
@@ -231,8 +232,9 @@ best friend, so he accidentally pushes him out of a window."* Everyone picks the
   Films** and uses the Christmas films first.
 - Films a household has seen recently are saved for later games.
 
-**Adding films:** add lines to `described-badly.js` in the form `['easy', 'Film title', year, 'Bad description'],`
-(the level is `easy`, `medium` or `sneaky`). The wrong answers are other films from the same list.
+**Adding films:** [decode the packs](#editing-the-built-in-packs), then add lines to
+`questions-src/described-badly.js` in the form `['easy', 'Film title', year, 'Bad description'],` (the level is
+`easy`, `medium` or `sneaky`) and encode them again. The wrong answers are other films from the same list.
 
 ## Christmas theme
 
@@ -274,7 +276,25 @@ Questions you've already played are kept aside, so new games use unseen ones fir
 ```
 
 Each question needs one correct answer and at least three wrong ones. The answers are shuffled during play.
-You can also add questions straight into `questions.js` or `christmas-questions.js` in the array format.
+You can also add questions to the built-in packs, as below.
+
+### Editing the built-in packs
+
+`questions.js`, `christmas-questions.js` and `described-badly.js` are stored base64-encoded, so nobody browsing
+the repo sees the answers by accident. The game decodes them when it loads. It only stops people reading the answers
+by accident: anyone who wants to can decode them. To edit them, from the game folder:
+
+```sh
+python3 tools/questions.py decode   # writes readable copies to questions-src/
+#   ...edit the files in questions-src/ (same format as before: [category, question, correct, wrong, wrong, wrong])
+python3 tools/questions.py encode   # writes the game's packs again
+python3 tools/questions.py status   # shows whether questions-src/ has changes not yet encoded
+```
+
+On Windows use `py` instead of `python3`. `questions-src/` is ignored by git, so the plain text is never committed.
+`decode` won't overwrite edits you haven't encoded yet (add `--force` to throw them away). If Node.js is installed,
+`encode` also checks each file for JavaScript mistakes first. `music-songs.js` is only song titles, so it stays
+as plain text.
 
 ## Controls
 
@@ -334,6 +354,27 @@ If you add a replacement buzzer, all four buzzers in that set must be paired aga
 | "Could not fetch online questions" | No internet, or Open Trivia DB is busy. The game falls back to the built-in questions automatically. |
 | Want a clean start | On the admin page, click **Reset everything to defaults**. |
 
+## Testing on a TV
+
+The game is built to be read from the sofa on a 1080p or 4K TV.
+
+- **Text grows with the screen.** Up to 1920×1080 the text is its normal size. On bigger screens it scales up, so a 4K TV shows the same layout as a 1080p TV, only sharper. You don't need to change any setting on the TV or computer.
+- **Sofa-sized labels.** At 1080p, questions and answers are about 37px tall, player names 22px, scores 28px and the timer number 17px.
+- **Tested at 1280×720, 1920×1080 and 3840×2160**, with 8 players, on every screen: lobby, round intro, question, reveal, Hit the Red, High Stakes, Described Badly, scoreboard, final scores and the Christmas theme. Nothing overflowed the screen at any size. All 1,080 built-in questions fit the High Stakes screens.
+- If your computer is set to scale its display (for example 200% on a 4K TV), the game looks just like it does at 1080p.
+
+**1080p (1920×1080)**
+
+![Hit the Red at 1080p](docs/screenshots/tv-1080p-buzz.png)
+
+![Scoreboard at 1080p](docs/screenshots/tv-1080p-scores.png)
+
+**4K (3840×2160)**
+
+![Hit the Red at 4K](docs/screenshots/tv-4k-buzz.jpg)
+
+![Scoreboard at 4K](docs/screenshots/tv-4k-scores.jpg)
+
 ## Files
 
 | File | What it is |
@@ -346,8 +387,9 @@ If you add a replacement buzzer, all four buzzers in that set must be paired aga
 | `game.js` | Game engine: buzzers (WebHID), lights, lobby, rounds, scoring, sounds, themes |
 | `admin.html` | The game admin page |
 | `config.js` | Round types, default timers and points, presets and the round line-up (shared by the game and admin page) |
-| `questions.js` | General question pack |
-| `christmas-questions.js` | Christmas question pack |
+| `questions.js` | General question pack (base64-encoded, see [Editing the built-in packs](#editing-the-built-in-packs)) |
+| `christmas-questions.js` | Christmas question pack (base64-encoded) |
 | `music-songs.js` | Songs for the music rounds (title, artist, year) |
-| `described-badly.js` | Films and their bad descriptions for the Described Badly round |
+| `described-badly.js` | Films and their bad descriptions for the Described Badly round (base64-encoded) |
+| `tools/questions.py` | Decodes the three packs into `questions-src/` for editing, and encodes them again |
 | `docs/screenshots/` | Images used in this README |

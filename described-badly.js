@@ -1,198 +1,367 @@
-// "Described Badly" round: family films summed up really badly. Players pick the film.
-// Format: [level, film title, year, bad description]. Level is 'easy', 'medium' or 'sneaky';
-// each round goes from easy to sneaky. The wrong answers are other films from the same list.
-window.DESCRIBED_BADLY = [
-  // ---- Easy ----
-  ['easy', 'Toy Story', 1995, 'A cowboy gets jealous when a delusional astronaut steals his best friend, so he accidentally pushes him out of a window.'],
-  ['easy', 'Finding Nemo', 2003, 'A dad crosses an entire ocean to find his son, helped by a fish who keeps forgetting why she’s there.'],
-  ['easy', 'Frozen', 2013, 'A queen would rather freeze her whole kingdom than talk about her feelings.'],
-  ['easy', 'The Lion King', 1994, 'A young prince runs away from home, lives on bugs with a meerkat and a warthog, then comes back to sort out his uncle.'],
-  ['easy', 'Shrek', 2001, 'A grumpy green man just wants his swamp back, and ends up with a talking donkey and a wife.'],
-  ['easy', 'Up', 2009, 'An old man refuses to move house, so he takes the house with him, plus a boy he didn’t invite.'],
-  ['easy', 'Cars', 2006, 'A show-off racer gets lost on the way to a big race and is made to fix a road in a tiny desert town.'],
-  ['easy', 'Despicable Me', 2010, 'A man plans to steal the Moon, but three orphan girls and an army of small yellow helpers soften him up.'],
-  ['easy', 'Beauty and the Beast', 1991, 'A girl falls for the hairy man who locked up her dad, mainly because he has a really big library.'],
-  ['easy', 'Aladdin', 1992, 'A street thief pretends to be a prince to impress a girl, with help from a big blue man who lives in a lamp.'],
-  ['easy', 'Paddington', 2014, 'A small bear from darkest Peru turns up at a London station with a suitcase and a love of marmalade sandwiches.'],
-  ['easy', 'Harry Potter and the Philosopher’s Stone', 2001, 'A boy who lives in a cupboard under the stairs goes to boarding school, where one teacher has a face on the back of his head.'],
-  ['easy', 'Moana', 2016, 'A girl sails off with a not-very-clever chicken to give a stone back to an island, helped by a big tattooed demigod.'],
-  ['easy', 'Monsters, Inc.', 2001, 'Two workers at an energy company get into big trouble when a little girl follows them home from the office.'],
-  ['easy', 'Mary Poppins', 1964, 'A nanny floats in on an umbrella, tidies the nursery by magic and teaches a banker to fly a kite.'],
-  ['easy', 'Jurassic Park', 1993, 'A rich man opens a theme park full of animals that would like to eat the visitors. Guess what happens.'],
-  ['easy', 'Inside Out', 2015, 'A girl moves to a new city, and her feelings have a huge argument about it inside her head.'],
-  ['easy', 'Zootropolis', 2016, 'A rabbit police officer and a fox con artist solve a case in a city where nobody eats anybody. Mostly.'],
-  ['easy', 'The Incredibles', 2004, 'A family of superheroes has to pretend to be normal, until Dad has a midlife crisis and squeezes back into a tight suit.'],
-  ['easy', 'Cinderella', 1950, 'A girl leaves a party early and loses a shoe, so a prince tries it on every foot in the kingdom.'],
-  ['easy', 'Toy Story 2', 1999, 'A cowboy is stolen by a greedy toy collector, so his friends cross a busy road dressed as traffic cones to get him back.'],
-  ['easy', 'Finding Dory', 2016, 'A fish who can’t remember anything suddenly remembers her parents and drags everyone across the ocean to find them.'],
-  ['easy', 'Frozen II', 2019, 'A queen keeps hearing a mysterious voice singing at her, so she follows it into a magical forest with her sister and a talking snowman.'],
-  ['easy', 'Monsters University', 2013, 'A small green monster with one eye is told he isn’t scary enough, so he joins a team of misfits to prove everyone wrong.'],
-  ['easy', 'Shrek 2', 2004, 'A green man meets his wife’s parents, and it goes so badly that her fairy godmother gets involved.'],
-  ['easy', 'Minions', 2015, 'Three small yellow henchmen travel the world looking for the most evil boss they can find.'],
-  ['easy', 'Sleeping Beauty', 1959, 'A princess pricks her finger and takes a very long nap, while three fairies argue about the colour of her dress.'],
-  ['easy', 'Peter Rabbit', 2018, 'A rabbit and his family declare war on the new man next door over his vegetable patch.'],
-  ['easy', 'Harry Potter and the Chamber of Secrets', 2002, 'A boy wizard hears voices in the walls, and a flying car ends up in a very angry tree.'],
-  ['easy', 'Dumbo', 1941, 'A baby elephant is laughed at for his huge ears, until he finds out he can use them to fly.'],
-  ['easy', 'Lilo & Stitch', 2002, 'A girl adopts what she thinks is a dog from a rescue centre. It is actually an alien built to cause chaos.'],
-  ['easy', 'Sing', 2016, 'A koala with money problems holds a singing contest and accidentally promises far too much prize money.'],
-  ['easy', 'Inside Out 2', 2024, 'A teenage girl’s head gets some new feelings, and Anxiety takes over the control desk.'],
-  ['easy', 'Incredibles 2', 2018, 'Mum goes off to save the world while Dad stays home with a baby who can burst into flames.'],
-  ['easy', 'The Super Mario Bros. Movie', 2023, 'A plumber falls down a pipe into a magical world and has to rescue his brother from a giant fire-breathing turtle.'],
-  ['easy', 'The Wild Robot', 2024, 'A robot washes up on a wild island and ends up raising a baby goose.'],
-  ['easy', 'Charlotte’s Web', 2006, 'A spider saves a pig from becoming dinner by writing nice words about him in her web.'],
-  ['easy', 'Lady and the Tramp', 1955, 'A posh dog and a scruffy dog share a plate of spaghetti behind a restaurant.'],
-  ['easy', 'Mulan', 1998, 'A girl pretends to be a boy to join the army in her father’s place, helped by a tiny talking dragon.'],
-  ['easy', 'Elemental', 2023, 'A girl made of fire falls for a boy made of water, and her dad is not happy about it.'],
-
-  // ---- Medium ----
-  ['medium', 'Ratatouille', 2007, 'A rat steers a clumsy young man by pulling his hair, and together they impress a very grumpy food critic.'],
-  ['medium', 'WALL-E', 2008, 'A lonely rubbish collector falls in love and follows her all the way to a spaceship full of people in floating armchairs.'],
-  ['medium', 'Coco', 2017, 'A boy who’s banned from playing music sneaks into the land of the dead and finds his family tree has a mistake in it.'],
-  ['medium', 'Encanto', 2021, 'A girl is the only one in her family without a special gift, so she has to fix the cracks in the house, and in the family.'],
-  ['medium', 'Matilda', 1996, 'A girl with a dreadful family discovers she can move things with her mind, and uses it on her headmistress.'],
-  ['medium', 'Charlie and the Chocolate Factory', 2005, 'Five children win a factory tour, and the rude ones are dealt with one by one by small singing workers.'],
-  ['medium', 'How to Train Your Dragon', 2010, 'A Viking boy who’s rubbish at fighting dragons makes friends with the most dangerous one and builds it a new tail.'],
-  ['medium', 'Ice Age', 2002, 'Three animals who shouldn’t be friends walk a human baby back to his dad, while a squirrel chases a nut.'],
-  ['medium', 'Babe', 1995, 'A pig grows up thinking he’s a sheepdog, and turns out to be better at it than the dogs.'],
-  ['medium', 'E.T. the Extra-Terrestrial', 1982, 'A boy hides a wrinkly visitor among his toys, then helps it call home and flies it off on his bike.'],
-  ['medium', 'Back to the Future', 1985, 'A teenager borrows his friend’s car, ends up in the 1950s and has to make sure his parents fall in love.'],
-  ['medium', 'The Jungle Book', 1967, 'A boy raised by wolves is walked out of the jungle by a panther, after a bear teaches him to relax.'],
-  ['medium', 'Chicken Run', 2000, 'A group of hens plan a great escape from their farm, helped by an American rooster who isn’t quite what he seems.'],
-  ['medium', 'Wallace & Gromit: The Curse of the Were-Rabbit', 2005, 'An inventor and his clever dog run a pest-control business, until something big starts eating the town’s vegetables.'],
-  ['medium', 'The Little Mermaid', 1989, 'A teenage girl swaps her voice for a pair of legs so she can marry a man she’s met once.'],
-  ['medium', 'Tangled', 2010, 'A girl with very long hair runs away from her overprotective “mum” with a thief, and fights everyone off with a frying pan.'],
-  ['medium', 'Kung Fu Panda', 2008, 'A clumsy noodle-shop worker is picked to save the valley, and only learns to fight when he’s bribed with dumplings.'],
-  ['medium', 'Brave', 2012, 'A princess doesn’t want to get married, so she buys a cake from a witch, and her mum turns into a bear.'],
-  ['medium', 'Madagascar', 2005, 'Four zoo animals escape from New York and end up on an island, where the lion starts seeing his best friend as a steak.'],
-  ['medium', 'The Sound of Music', 1965, 'A woman leaves a convent, makes clothes out of curtains and teaches seven children to sing their way out of the country.'],
-  ['medium', 'The BFG', 2016, 'A girl is snatched from her bed by a giant, and the two of them end up having breakfast with the Queen.'],
-  ['medium', 'Fantastic Mr. Fox', 2009, 'A dad can’t stop stealing chickens, so three angry farmers dig up an entire hill to catch him.'],
-  ['medium', 'Shaun the Sheep Movie', 2015, 'A farmer bumps his head and forgets who he is, so his animals go to the big city to bring him home.'],
-  ['medium', 'The Iron Giant', 1999, 'A boy makes friends with a huge metal man from space who eats cars and scrap metal.'],
-  ['medium', 'Flushed Away', 2006, 'A posh pet rat is flushed down the toilet and discovers a whole city in the sewers.'],
-  ['medium', 'A Bug’s Life', 1998, 'An ant hires a group of circus performers, thinking they are warriors, to fight off a gang of grasshoppers.'],
-  ['medium', 'Megamind', 2010, 'A blue villain with a huge head finally beats his hero, then gets really bored.'],
-  ['medium', 'Cloudy with a Chance of Meatballs', 2009, 'An inventor builds a machine that turns water into food, and then it starts raining burgers.'],
-  ['medium', 'The Princess and the Frog', 2009, 'A girl kisses a frog hoping to get a prince, and turns into a frog as well.'],
-  ['medium', 'Robin Hood', 1973, 'A fox steals from a greedy lion who sucks his thumb, and gives the money back to the poor.'],
-  ['medium', 'Rio', 2011, 'A pet bird who can’t fly is taken from Minnesota to Brazil to meet the last female of his kind.'],
-  ['medium', 'Happy Feet', 2006, 'A penguin can’t sing, so he tap-dances instead, and everyone thinks he is weird.'],
-  ['medium', 'Stuart Little', 1999, 'A family adopts a new son, who happens to be a mouse, and their cat is not pleased.'],
-  ['medium', 'Puss in Boots: The Last Wish', 2022, 'A cat in boots realises he has already used up eight of his nine lives.'],
-  ['medium', 'Wreck-It Ralph', 2012, 'A video game bad guy is fed up with being the bad guy, so he sneaks into another game to win a medal.'],
-  ['medium', 'Soul', 2020, 'A music teacher falls down a hole on the best day of his life and ends up stuck inside a cat.'],
-  ['medium', 'Onward', 2020, 'Two elf brothers use a magic staff to bring back their dad for one day, but only manage to bring back his legs.'],
-  ['medium', 'Sonic the Hedgehog', 2020, 'A very fast blue alien causes a power cut and has to escape from a scientist with an enormous moustache.'],
-  ['medium', 'Chitty Chitty Bang Bang', 1968, 'An inventor builds a car that can fly and float, and the family visit a country where children are banned.'],
-  ['medium', 'Nanny McPhee', 2005, 'Seven very naughty children get a very strict nanny whose face gets nicer every time they behave.'],
-
-  // ---- Sneaky ----
-  ['sneaky', 'The Wizard of Oz', 1939, 'A girl drops her house on a woman, takes her shoes, then teams up with three strangers to deal with the woman’s sister.'],
-  ['sneaky', 'Toy Story 3', 2010, 'A group of old friends escape from a nursery run by a bear who smells of strawberries.'],
-  ['sneaky', 'Bambi', 1942, 'A young deer has a very bad day in the woods, then grows up and gets some impressive headgear.'],
-  ['sneaky', 'Snow White and the Seven Dwarfs', 1937, 'A woman moves in with seven men, cleans their whole house, then falls asleep after accepting fruit from a stranger.'],
-  ['sneaky', 'Pinocchio', 1940, 'A boy takes career advice from an insect and ends up inside a whale.'],
-  ['sneaky', 'Peter Pan', 1953, 'A boy who won’t grow up flies three children to an island, where a man is very scared of anything that ticks.'],
-  ['sneaky', 'Night at the Museum', 2006, 'A new security guard on the night shift finds out the exhibits don’t stay put after closing time.'],
-  ['sneaky', 'Wonka', 2023, 'A young man arrives in town with a hat full of surprises, and has to deal with greedy businessmen and a tiny orange thief.'],
-  ['sneaky', 'Mamma Mia!', 2008, 'A girl invites three strangers to her wedding on a Greek island, hoping one of them is the right answer.'],
-  ['sneaky', 'Jumanji', 1995, 'Two children find an old board game, and losing a turn means a stampede through the living room.'],
-  ['sneaky', 'Paddington 2', 2017, 'A small, polite newcomer is wrongly sent to prison, and gets the whole jail hooked on marmalade.'],
-  ['sneaky', 'Bolt', 2008, 'A dog believes he has superpowers because nobody has told him it’s all a TV show.'],
-  ['sneaky', 'The Secret Life of Pets', 2016, 'What really goes on in a New York block of flats when everybody leaves for work.'],
-  ['sneaky', 'Big Hero 6', 2014, 'A boy and a big inflatable nurse go after a man in a mask.'],
-  ['sneaky', 'The Lego Movie', 2014, 'An ordinary builder is mistaken for the most important person in the universe, and it all turns out to be happening in a basement.'],
-  ['sneaky', 'Turning Red', 2022, 'A teenage girl turns into something big and fluffy whenever she gets too excited, which is a problem at a concert.'],
-  ['sneaky', 'Luca', 2021, 'Two sea creatures spend the summer pretending to be normal boys, because they really want a moped.'],
-  ['sneaky', 'Hotel Transylvania', 2012, 'An overprotective dad runs a hotel for guests who hate sunlight, and panics when a backpacker falls for his daughter.'],
-  ['sneaky', 'Star Wars', 1977, 'A farm boy leaves home with an old man and two robots, and blows up a giant round space station by switching off his computer.'],
-  ['sneaky', '101 Dalmatians', 1961, 'A woman with two-tone hair really, really wants a new coat.'],
-  ['sneaky', 'Alice in Wonderland', 1951, 'A girl chases someone who is running late, goes to a terrible tea party and is nearly sentenced by a pack of cards.'],
-  ['sneaky', 'Hercules', 1997, 'A teenager with a very famous dad is so strong that he keeps knocking things down, and has to beat a blue man with flaming hair.'],
-  ['sneaky', 'The Aristocats', 1970, 'A rich old lady leaves everything to her pets, so her butler takes them for a very long drive into the countryside.'],
-  ['sneaky', 'Tarzan', 1999, 'A man brought up by gorillas is amazed to find out that he is not a gorilla.'],
-  ['sneaky', 'The Emperor’s New Groove', 2000, 'A rude ruler is turned into a llama and needs help from the man whose house he wanted to knock down.'],
-  ['sneaky', 'Bee Movie', 2007, 'An insect fresh out of college takes the whole human race to court.'],
-  ['sneaky', 'Annie', 1982, 'A girl with a scruffy dog and a lot of hope gets a very rich, very bald new dad.'],
-  ['sneaky', 'The Croods', 2013, 'A family that never leaves home is forced out into the world when it starts falling apart around them.'],
-  ['sneaky', 'The Muppets', 2011, 'Two brothers, one of them made of felt, try to save an old theatre by getting the old gang back together.'],
-  ['sneaky', 'The Sword in the Stone', 1963, 'A scruffy boy borrows something that wasn’t his and accidentally becomes king.'],
-  ['sneaky', 'Spirited Away', 2001, 'A girl’s parents eat too much and turn into pigs, so she gets a job at a bathhouse for spirits.'],
-  ['sneaky', 'My Neighbour Totoro', 1988, 'Two sisters move to the countryside, make friends with a big furry forest creature and catch a bus that is also a cat.'],
-  ['sneaky', 'Wallace & Gromit: The Wrong Trousers', 1993, 'A dog is pushed out of his room by a penguin lodger with big plans for a pair of robotic trousers.'],
-  ['sneaky', 'Honey, I Shrunk the Kids', 1989, 'A dad’s invention makes his children so tiny that they get lost in their own back garden.'],
-  ['sneaky', 'The Goonies', 1985, 'A group of kids find an old pirate map, and a family of crooks follows them underground.'],
-  ['sneaky', 'Ghostbusters', 1984, 'Three scientists start a pest control business, and the biggest pest turns out to be a giant marshmallow man.'],
-  ['sneaky', 'Oliver!', 1968, 'A hungry orphan asks for a second helping and ends up joining a gang of pickpockets in London.'],
-  ['sneaky', 'Bedknobs and Broomsticks', 1971, 'A woman learning magic by post and three evacuee children fly about on a bed to help win the war.'],
-  ['sneaky', 'Hook', 1991, 'A busy dad who has forgotten how to have fun is dragged back to an island to fight a pirate with a missing hand.'],
-  ['sneaky', 'The Bad Guys', 2022, 'A gang of animal crooks pretend to turn good, and it gets more complicated than they planned.'],
-];
-
-window.DESCRIBED_BADLY_XMAS = [
-  // ---- Easy ----
-  ['easy', 'Home Alone', 1990, 'A boy’s family forgets him at Christmas, so he defends the house from two burglars with paint tins and toy cars.'],
-  ['easy', 'Elf', 2003, 'A very tall man raised at the North Pole goes to New York to find his dad, and puts syrup on his spaghetti.'],
-  ['easy', 'The Grinch', 2018, 'A green grump who hates Christmas dresses his dog up as a reindeer and steals everyone’s presents.'],
-  ['easy', 'The Snowman', 1982, 'A boy builds a friend out of snow, and they fly off together to a party at the North Pole.'],
-  ['easy', 'The Polar Express', 2004, 'A boy who isn’t sure about Santa jumps on a mysterious night train in his dressing gown.'],
-  ['easy', 'Arthur Christmas', 2011, 'Santa’s clumsy younger son has one night to deliver a single forgotten present to a girl in Cornwall.'],
-  ['easy', 'The Muppet Christmas Carol', 1992, 'A mean old moneylender is visited by three ghosts, and his clerk is a frog.'],
-  ['easy', 'Miracle on 34th Street', 1994, 'A department store hires a Santa who says he’s the real one, and it ends up in court.'],
-  ['easy', 'The Santa Clause', 1994, 'A dad startles Santa off his roof, puts on the suit, and finds there’s no returns policy.'],
-  ['easy', 'Nativity!', 2009, 'A teacher fibs that Hollywood is coming to see his school’s Christmas play, then has to make it true.'],
-  ['easy', 'The Santa Clause 2', 2002, 'The new Santa has to find a wife by Christmas Eve, while a plastic copy of him runs the North Pole like a strict headteacher.'],
-  ['easy', 'Get Santa', 2014, 'A dad fresh out of prison has to help Father Christmas escape from one, after the sleigh crash-lands in London.'],
-  ['easy', 'Rise of the Guardians', 2012, 'A boy who freezes everything he touches teams up with Santa, the Easter Bunny and the Tooth Fairy to fight off bad dreams.'],
-  ['easy', 'Shaun the Sheep: The Flight Before Christmas', 2021, 'The littlest lamb on the farm goes missing in town, and his flock has to find him before the farmer notices.'],
-  ['easy', 'Merry Christmas, Mr. Bean', 1992, 'A man plays with a shop’s nativity scene, gets a turkey stuck on his head, and gives his girlfriend a picture of a ring instead of a ring.'],
-  ['easy', 'Shrek the Halls', 2007, 'A green ogre who has never done Christmas reads a book about it, and his friends ruin his quiet night in.'],
-  ['easy', 'Mickey’s Christmas Carol', 1983, 'A very rich duck is visited by a cricket, a giant and a big cat, and decides to give his mouse a pay rise.'],
-  ['easy', 'Ice Age: A Mammoth Christmas', 2011, 'A clumsy sloth breaks a treasured family rock, lands on the naughty list and sets off to find Santa.'],
-  ['easy', 'Nativity 2: Danger in the Manger!', 2012, 'A new teacher and his class trek across Wales to a singing contest, with a real baby and a donkey along for the ride.'],
-  ['easy', 'The Christmas Chronicles: Part Two', 2020, 'A grumpy former elf attacks Santa’s village, and a teenage girl who is cross about her mum’s new boyfriend has to help.'],
-
-  // ---- Medium ----
-  ['medium', 'Klaus', 2019, 'A lazy postman is sent to a frozen, grumpy island and starts giving away toys just to get more letters.'],
-  ['medium', 'Jingle All the Way', 1996, 'A dad forgets to buy this year’s must-have toy and battles a postman for it on Christmas Eve.'],
-  ['medium', 'Stick Man', 2015, 'A dad keeps getting thrown for dogs and put on fires, and just wants to get back to the family tree.'],
-  ['medium', 'The Nightmare Before Christmas', 1993, 'The king of one holiday gets bored and tries to run another one, with some very scary presents.'],
-  ['medium', 'It’s a Wonderful Life', 1946, 'A man is shown what his town would be like without him, by an angel who still hasn’t earned his wings.'],
-  ['medium', 'The Christmas Chronicles', 2018, 'Two children try to film Santa on Christmas Eve, and end up crashing his sleigh in Chicago.'],
-  ['medium', 'Home Alone 2: Lost in New York', 1992, 'A boy gets on the wrong plane, checks into a posh hotel with his dad’s credit card and meets two old enemies.'],
-  ['medium', 'White Christmas', 1954, 'Two army pals turned singers put on a show to save their old general’s hotel, which badly needs some snow.'],
-  ['medium', 'The Snowman and the Snowdog', 2012, 'A boy finds an old box under the floorboards and builds a new frosty friend, plus a dog with socks for ears.'],
-  ['medium', 'Father Christmas', 1991, 'A grumpy old man with a seasonal job moans about the weather and goes on holiday to France and Las Vegas.'],
-  ['medium', 'Robbie the Reindeer: Hooves of Fire', 1999, 'The son of a very famous reindeer just wants to fit in, so he joins the sleigh team and trains for the big games.'],
-  ['medium', 'Home Alone 3', 1997, 'A boy with chickenpox is stuck at home, and spies come looking for a secret computer chip hidden in his toy car.'],
-  ['medium', 'Jingle Jangle: A Christmas Journey', 2020, 'A toymaker’s greatest invention is stolen by his apprentice, and years later his granddaughter helps him find his spark again.'],
-  ['medium', 'The Star', 2017, 'A small donkey longs for a more exciting life, and ends up giving a lift to the most famous couple in Bethlehem.'],
-  ['medium', 'Prancer', 1989, 'A farmer’s daughter finds an injured reindeer and is convinced it fell off Santa’s sleigh.'],
-  ['medium', 'The Man Who Invented Christmas', 2017, 'A Victorian writer is short of money and ideas, until a grumpy old man he made up starts arguing with him.'],
-  ['medium', '8-Bit Christmas', 2021, 'A boy in the 1980s will do almost anything to get a games console, because the only one in town belongs to a rich kid.'],
-  ['medium', 'The Nutcracker and the Four Realms', 2018, 'A girl hunts for a key her mother left her and ends up in a land of sweets, snowflakes and flowers.'],
-  ['medium', 'Santa Claus Is Comin’ to Town', 1970, 'A postman tells how a baby left on a doorstep grew up to deliver toys to a town where toys were banned.'],
-  ['medium', 'Saving Santa', 2013, 'A stable-cleaning elf uses a time machine to stop a businessman finding out how all the presents get delivered in one night.'],
-
-  // ---- Sneaky ----
-  ['sneaky', 'Frosty the Snowman', 1969, 'A magician wants his hat back, and a man made of snow has a very hot time in a greenhouse.'],
-  ['sneaky', 'Rudolph the Red-Nosed Reindeer', 1964, 'A young reindeer is teased about his looks, runs away with an elf who wants to be a dentist, then saves the night when the weather turns.'],
-  ['sneaky', 'Fred Claus', 2007, 'A man’s famous little brother runs a huge toy business, and he has to go and work for him.'],
-  ['sneaky', 'Jack Frost', 1998, 'A dad who’s always too busy comes back as a snowman to spend time with his son.'],
-  ['sneaky', 'Christmas with the Kranks', 2004, 'A couple try to skip Christmas and go on a cruise instead, and their whole street turns against them.'],
-  ['sneaky', 'The Chronicles of Narnia: The Lion, the Witch and the Wardrobe', 2005, 'Four evacuees find a land where it’s always winter but never Christmas, until a lion turns up.'],
-  ['sneaky', 'Olaf’s Frozen Adventure', 2017, 'A talking snowman goes door to door collecting other families’ traditions, because his own family hasn’t got any.'],
-  ['sneaky', 'A Boy Called Christmas', 2021, 'A Finnish boy goes looking for a hidden village to cheer up his dad, and ends up with a very important job.'],
-  ['sneaky', 'Noelle', 2019, 'A woman has to take over the family business when her brother runs off to Arizona.'],
-  ['sneaky', 'Santa Claus: The Movie', 1985, 'An inventive elf leaves his job up north and goes to work for a greedy toy boss in New York.'],
-  ['sneaky', 'Holiday Inn', 1942, 'A singer quits show business to run a farmhouse hotel that only opens on special days, and a famous snowy song is sung there for the first time.'],
-  ['sneaky', 'The Year Without a Santa Claus', 1974, 'A big man with a cold decides to take the year off work, and his wife has to sort things out with two brothers who argue about the weather.'],
-  ['sneaky', 'I’ll Be Home for Christmas', 1998, 'A student is left in the desert wearing a big white beard and has to get across the country by Christmas Eve to win a car.'],
-  ['sneaky', 'The Bishop’s Wife', 1947, 'A bishop prays for help building a cathedral, and the angel who turns up spends more time ice skating with his wife.'],
-  ['sneaky', 'Toy Story That Time Forgot', 2014, 'Some toys go to play at a friend’s house after Christmas and are taken prisoner by dinosaurs who think they are warriors.'],
-  ['sneaky', 'Prep & Landing', 2009, 'Two elves sneak into houses before the big man arrives, to check the children are asleep and the cookies are ready.'],
-  ['sneaky', 'Beauty and the Beast: The Enchanted Christmas', 1997, 'A young woman tries to throw a festive party in a castle whose owner hates the season, while the organ plots against her.'],
-  ['sneaky', 'Olive, the Other Reindeer', 1999, 'A dog mishears the words of a famous song and decides she is needed for a very important flight.'],
-  ['sneaky', 'Winnie the Pooh: A Very Merry Pooh Year', 2002, 'A bear chases a letter to Santa so his friends can change their wishes, then tries to deliver the presents himself.'],
-  ['sneaky', 'Frosty’s Winter Wonderland', 1976, 'A magical snowman gets lonely, so the children build him a wife, and a jealous fellow called Jack causes trouble.'],
-];
+// Sofa Showdown built-in pack: described-badly.js
+// Base64-encoded so the answers aren't spoiled for anyone browsing the repo. Don't edit it here:
+//   python3 tools/questions.py decode   ->  edit questions-src/described-badly.js
+//   python3 tools/questions.py encode   ->  writes this file again
+(function (b64) {
+  const bytes = Uint8Array.from(atob(b64.replace(/\s+/g, '')), c => c.charCodeAt(0));
+  new Function(new TextDecoder().decode(bytes))();
+})(/*BEGIN-PACK*/`
+Ly8gIkRlc2NyaWJlZCBCYWRseSIgcm91bmQ6IGZhbWlseSBmaWxtcyBzdW1tZWQgdXAgcmVhbGx5IGJhZGx5LiBQbGF5ZXJzIHBp
+Y2sgdGhlIGZpbG0uCi8vIEZvcm1hdDogW2xldmVsLCBmaWxtIHRpdGxlLCB5ZWFyLCBiYWQgZGVzY3JpcHRpb25dLiBMZXZlbCBp
+cyAnZWFzeScsICdtZWRpdW0nIG9yICdzbmVha3knOwovLyBlYWNoIHJvdW5kIGdvZXMgZnJvbSBlYXN5IHRvIHNuZWFreS4gVGhl
+IHdyb25nIGFuc3dlcnMgYXJlIG90aGVyIGZpbG1zIGZyb20gdGhlIHNhbWUgbGlzdC4Kd2luZG93LkRFU0NSSUJFRF9CQURMWSA9
+IFsKICAvLyAtLS0tIEVhc3kgLS0tLQogIFsnZWFzeScsICdUb3kgU3RvcnknLCAxOTk1LCAnQSBjb3dib3kgZ2V0cyBqZWFsb3Vz
+IHdoZW4gYSBkZWx1c2lvbmFsIGFzdHJvbmF1dCBzdGVhbHMgaGlzIGJlc3QgZnJpZW5kLCBzbyBoZSBhY2NpZGVudGFsbHkgcHVz
+aGVzIGhpbSBvdXQgb2YgYSB3aW5kb3cuJ10sCiAgWydlYXN5JywgJ0ZpbmRpbmcgTmVtbycsIDIwMDMsICdBIGRhZCBjcm9zc2Vz
+IGFuIGVudGlyZSBvY2VhbiB0byBmaW5kIGhpcyBzb24sIGhlbHBlZCBieSBhIGZpc2ggd2hvIGtlZXBzIGZvcmdldHRpbmcgd2h5
+IHNoZeKAmXMgdGhlcmUuJ10sCiAgWydlYXN5JywgJ0Zyb3plbicsIDIwMTMsICdBIHF1ZWVuIHdvdWxkIHJhdGhlciBmcmVlemUg
+aGVyIHdob2xlIGtpbmdkb20gdGhhbiB0YWxrIGFib3V0IGhlciBmZWVsaW5ncy4nXSwKICBbJ2Vhc3knLCAnVGhlIExpb24gS2lu
+ZycsIDE5OTQsICdBIHlvdW5nIHByaW5jZSBydW5zIGF3YXkgZnJvbSBob21lLCBsaXZlcyBvbiBidWdzIHdpdGggYSBtZWVya2F0
+IGFuZCBhIHdhcnRob2csIHRoZW4gY29tZXMgYmFjayB0byBzb3J0IG91dCBoaXMgdW5jbGUuJ10sCiAgWydlYXN5JywgJ1NocmVr
+JywgMjAwMSwgJ0EgZ3J1bXB5IGdyZWVuIG1hbiBqdXN0IHdhbnRzIGhpcyBzd2FtcCBiYWNrLCBhbmQgZW5kcyB1cCB3aXRoIGEg
+dGFsa2luZyBkb25rZXkgYW5kIGEgd2lmZS4nXSwKICBbJ2Vhc3knLCAnVXAnLCAyMDA5LCAnQW4gb2xkIG1hbiByZWZ1c2VzIHRv
+IG1vdmUgaG91c2UsIHNvIGhlIHRha2VzIHRoZSBob3VzZSB3aXRoIGhpbSwgcGx1cyBhIGJveSBoZSBkaWRu4oCZdCBpbnZpdGUu
+J10sCiAgWydlYXN5JywgJ0NhcnMnLCAyMDA2LCAnQSBzaG93LW9mZiByYWNlciBnZXRzIGxvc3Qgb24gdGhlIHdheSB0byBhIGJp
+ZyByYWNlIGFuZCBpcyBtYWRlIHRvIGZpeCBhIHJvYWQgaW4gYSB0aW55IGRlc2VydCB0b3duLiddLAogIFsnZWFzeScsICdEZXNw
+aWNhYmxlIE1lJywgMjAxMCwgJ0EgbWFuIHBsYW5zIHRvIHN0ZWFsIHRoZSBNb29uLCBidXQgdGhyZWUgb3JwaGFuIGdpcmxzIGFu
+ZCBhbiBhcm15IG9mIHNtYWxsIHllbGxvdyBoZWxwZXJzIHNvZnRlbiBoaW0gdXAuJ10sCiAgWydlYXN5JywgJ0JlYXV0eSBhbmQg
+dGhlIEJlYXN0JywgMTk5MSwgJ0EgZ2lybCBmYWxscyBmb3IgdGhlIGhhaXJ5IG1hbiB3aG8gbG9ja2VkIHVwIGhlciBkYWQsIG1h
+aW5seSBiZWNhdXNlIGhlIGhhcyBhIHJlYWxseSBiaWcgbGlicmFyeS4nXSwKICBbJ2Vhc3knLCAnQWxhZGRpbicsIDE5OTIsICdB
+IHN0cmVldCB0aGllZiBwcmV0ZW5kcyB0byBiZSBhIHByaW5jZSB0byBpbXByZXNzIGEgZ2lybCwgd2l0aCBoZWxwIGZyb20gYSBi
+aWcgYmx1ZSBtYW4gd2hvIGxpdmVzIGluIGEgbGFtcC4nXSwKICBbJ2Vhc3knLCAnUGFkZGluZ3RvbicsIDIwMTQsICdBIHNtYWxs
+IGJlYXIgZnJvbSBkYXJrZXN0IFBlcnUgdHVybnMgdXAgYXQgYSBMb25kb24gc3RhdGlvbiB3aXRoIGEgc3VpdGNhc2UgYW5kIGEg
+bG92ZSBvZiBtYXJtYWxhZGUgc2FuZHdpY2hlcy4nXSwKICBbJ2Vhc3knLCAnSGFycnkgUG90dGVyIGFuZCB0aGUgUGhpbG9zb3Bo
+ZXLigJlzIFN0b25lJywgMjAwMSwgJ0EgYm95IHdobyBsaXZlcyBpbiBhIGN1cGJvYXJkIHVuZGVyIHRoZSBzdGFpcnMgZ29lcyB0
+byBib2FyZGluZyBzY2hvb2wsIHdoZXJlIG9uZSB0ZWFjaGVyIGhhcyBhIGZhY2Ugb24gdGhlIGJhY2sgb2YgaGlzIGhlYWQuJ10s
+CiAgWydlYXN5JywgJ01vYW5hJywgMjAxNiwgJ0EgZ2lybCBzYWlscyBvZmYgd2l0aCBhIG5vdC12ZXJ5LWNsZXZlciBjaGlja2Vu
+IHRvIGdpdmUgYSBzdG9uZSBiYWNrIHRvIGFuIGlzbGFuZCwgaGVscGVkIGJ5IGEgYmlnIHRhdHRvb2VkIGRlbWlnb2QuJ10sCiAg
+WydlYXN5JywgJ01vbnN0ZXJzLCBJbmMuJywgMjAwMSwgJ1R3byB3b3JrZXJzIGF0IGFuIGVuZXJneSBjb21wYW55IGdldCBpbnRv
+IGJpZyB0cm91YmxlIHdoZW4gYSBsaXR0bGUgZ2lybCBmb2xsb3dzIHRoZW0gaG9tZSBmcm9tIHRoZSBvZmZpY2UuJ10sCiAgWydl
+YXN5JywgJ01hcnkgUG9wcGlucycsIDE5NjQsICdBIG5hbm55IGZsb2F0cyBpbiBvbiBhbiB1bWJyZWxsYSwgdGlkaWVzIHRoZSBu
+dXJzZXJ5IGJ5IG1hZ2ljIGFuZCB0ZWFjaGVzIGEgYmFua2VyIHRvIGZseSBhIGtpdGUuJ10sCiAgWydlYXN5JywgJ0p1cmFzc2lj
+IFBhcmsnLCAxOTkzLCAnQSByaWNoIG1hbiBvcGVucyBhIHRoZW1lIHBhcmsgZnVsbCBvZiBhbmltYWxzIHRoYXQgd291bGQgbGlr
+ZSB0byBlYXQgdGhlIHZpc2l0b3JzLiBHdWVzcyB3aGF0IGhhcHBlbnMuJ10sCiAgWydlYXN5JywgJ0luc2lkZSBPdXQnLCAyMDE1
+LCAnQSBnaXJsIG1vdmVzIHRvIGEgbmV3IGNpdHksIGFuZCBoZXIgZmVlbGluZ3MgaGF2ZSBhIGh1Z2UgYXJndW1lbnQgYWJvdXQg
+aXQgaW5zaWRlIGhlciBoZWFkLiddLAogIFsnZWFzeScsICdab290cm9wb2xpcycsIDIwMTYsICdBIHJhYmJpdCBwb2xpY2Ugb2Zm
+aWNlciBhbmQgYSBmb3ggY29uIGFydGlzdCBzb2x2ZSBhIGNhc2UgaW4gYSBjaXR5IHdoZXJlIG5vYm9keSBlYXRzIGFueWJvZHku
+IE1vc3RseS4nXSwKICBbJ2Vhc3knLCAnVGhlIEluY3JlZGlibGVzJywgMjAwNCwgJ0EgZmFtaWx5IG9mIHN1cGVyaGVyb2VzIGhh
+cyB0byBwcmV0ZW5kIHRvIGJlIG5vcm1hbCwgdW50aWwgRGFkIGhhcyBhIG1pZGxpZmUgY3Jpc2lzIGFuZCBzcXVlZXplcyBiYWNr
+IGludG8gYSB0aWdodCBzdWl0LiddLAogIFsnZWFzeScsICdDaW5kZXJlbGxhJywgMTk1MCwgJ0EgZ2lybCBsZWF2ZXMgYSBwYXJ0
+eSBlYXJseSBhbmQgbG9zZXMgYSBzaG9lLCBzbyBhIHByaW5jZSB0cmllcyBpdCBvbiBldmVyeSBmb290IGluIHRoZSBraW5nZG9t
+LiddLAogIFsnZWFzeScsICdUb3kgU3RvcnkgMicsIDE5OTksICdBIGNvd2JveSBpcyBzdG9sZW4gYnkgYSBncmVlZHkgdG95IGNv
+bGxlY3Rvciwgc28gaGlzIGZyaWVuZHMgY3Jvc3MgYSBidXN5IHJvYWQgZHJlc3NlZCBhcyB0cmFmZmljIGNvbmVzIHRvIGdldCBo
+aW0gYmFjay4nXSwKICBbJ2Vhc3knLCAnRmluZGluZyBEb3J5JywgMjAxNiwgJ0EgZmlzaCB3aG8gY2Fu4oCZdCByZW1lbWJlciBh
+bnl0aGluZyBzdWRkZW5seSByZW1lbWJlcnMgaGVyIHBhcmVudHMgYW5kIGRyYWdzIGV2ZXJ5b25lIGFjcm9zcyB0aGUgb2NlYW4g
+dG8gZmluZCB0aGVtLiddLAogIFsnZWFzeScsICdGcm96ZW4gSUknLCAyMDE5LCAnQSBxdWVlbiBrZWVwcyBoZWFyaW5nIGEgbXlz
+dGVyaW91cyB2b2ljZSBzaW5naW5nIGF0IGhlciwgc28gc2hlIGZvbGxvd3MgaXQgaW50byBhIG1hZ2ljYWwgZm9yZXN0IHdpdGgg
+aGVyIHNpc3RlciBhbmQgYSB0YWxraW5nIHNub3dtYW4uJ10sCiAgWydlYXN5JywgJ01vbnN0ZXJzIFVuaXZlcnNpdHknLCAyMDEz
+LCAnQSBzbWFsbCBncmVlbiBtb25zdGVyIHdpdGggb25lIGV5ZSBpcyB0b2xkIGhlIGlzbuKAmXQgc2NhcnkgZW5vdWdoLCBzbyBo
+ZSBqb2lucyBhIHRlYW0gb2YgbWlzZml0cyB0byBwcm92ZSBldmVyeW9uZSB3cm9uZy4nXSwKICBbJ2Vhc3knLCAnU2hyZWsgMics
+IDIwMDQsICdBIGdyZWVuIG1hbiBtZWV0cyBoaXMgd2lmZeKAmXMgcGFyZW50cywgYW5kIGl0IGdvZXMgc28gYmFkbHkgdGhhdCBo
+ZXIgZmFpcnkgZ29kbW90aGVyIGdldHMgaW52b2x2ZWQuJ10sCiAgWydlYXN5JywgJ01pbmlvbnMnLCAyMDE1LCAnVGhyZWUgc21h
+bGwgeWVsbG93IGhlbmNobWVuIHRyYXZlbCB0aGUgd29ybGQgbG9va2luZyBmb3IgdGhlIG1vc3QgZXZpbCBib3NzIHRoZXkgY2Fu
+IGZpbmQuJ10sCiAgWydlYXN5JywgJ1NsZWVwaW5nIEJlYXV0eScsIDE5NTksICdBIHByaW5jZXNzIHByaWNrcyBoZXIgZmluZ2Vy
+IGFuZCB0YWtlcyBhIHZlcnkgbG9uZyBuYXAsIHdoaWxlIHRocmVlIGZhaXJpZXMgYXJndWUgYWJvdXQgdGhlIGNvbG91ciBvZiBo
+ZXIgZHJlc3MuJ10sCiAgWydlYXN5JywgJ1BldGVyIFJhYmJpdCcsIDIwMTgsICdBIHJhYmJpdCBhbmQgaGlzIGZhbWlseSBkZWNs
+YXJlIHdhciBvbiB0aGUgbmV3IG1hbiBuZXh0IGRvb3Igb3ZlciBoaXMgdmVnZXRhYmxlIHBhdGNoLiddLAogIFsnZWFzeScsICdI
+YXJyeSBQb3R0ZXIgYW5kIHRoZSBDaGFtYmVyIG9mIFNlY3JldHMnLCAyMDAyLCAnQSBib3kgd2l6YXJkIGhlYXJzIHZvaWNlcyBp
+biB0aGUgd2FsbHMsIGFuZCBhIGZseWluZyBjYXIgZW5kcyB1cCBpbiBhIHZlcnkgYW5ncnkgdHJlZS4nXSwKICBbJ2Vhc3knLCAn
+RHVtYm8nLCAxOTQxLCAnQSBiYWJ5IGVsZXBoYW50IGlzIGxhdWdoZWQgYXQgZm9yIGhpcyBodWdlIGVhcnMsIHVudGlsIGhlIGZp
+bmRzIG91dCBoZSBjYW4gdXNlIHRoZW0gdG8gZmx5LiddLAogIFsnZWFzeScsICdMaWxvICYgU3RpdGNoJywgMjAwMiwgJ0EgZ2ly
+bCBhZG9wdHMgd2hhdCBzaGUgdGhpbmtzIGlzIGEgZG9nIGZyb20gYSByZXNjdWUgY2VudHJlLiBJdCBpcyBhY3R1YWxseSBhbiBh
+bGllbiBidWlsdCB0byBjYXVzZSBjaGFvcy4nXSwKICBbJ2Vhc3knLCAnU2luZycsIDIwMTYsICdBIGtvYWxhIHdpdGggbW9uZXkg
+cHJvYmxlbXMgaG9sZHMgYSBzaW5naW5nIGNvbnRlc3QgYW5kIGFjY2lkZW50YWxseSBwcm9taXNlcyBmYXIgdG9vIG11Y2ggcHJp
+emUgbW9uZXkuJ10sCiAgWydlYXN5JywgJ0luc2lkZSBPdXQgMicsIDIwMjQsICdBIHRlZW5hZ2UgZ2lybOKAmXMgaGVhZCBnZXRz
+IHNvbWUgbmV3IGZlZWxpbmdzLCBhbmQgQW54aWV0eSB0YWtlcyBvdmVyIHRoZSBjb250cm9sIGRlc2suJ10sCiAgWydlYXN5Jywg
+J0luY3JlZGlibGVzIDInLCAyMDE4LCAnTXVtIGdvZXMgb2ZmIHRvIHNhdmUgdGhlIHdvcmxkIHdoaWxlIERhZCBzdGF5cyBob21l
+IHdpdGggYSBiYWJ5IHdobyBjYW4gYnVyc3QgaW50byBmbGFtZXMuJ10sCiAgWydlYXN5JywgJ1RoZSBTdXBlciBNYXJpbyBCcm9z
+LiBNb3ZpZScsIDIwMjMsICdBIHBsdW1iZXIgZmFsbHMgZG93biBhIHBpcGUgaW50byBhIG1hZ2ljYWwgd29ybGQgYW5kIGhhcyB0
+byByZXNjdWUgaGlzIGJyb3RoZXIgZnJvbSBhIGdpYW50IGZpcmUtYnJlYXRoaW5nIHR1cnRsZS4nXSwKICBbJ2Vhc3knLCAnVGhl
+IFdpbGQgUm9ib3QnLCAyMDI0LCAnQSByb2JvdCB3YXNoZXMgdXAgb24gYSB3aWxkIGlzbGFuZCBhbmQgZW5kcyB1cCByYWlzaW5n
+IGEgYmFieSBnb29zZS4nXSwKICBbJ2Vhc3knLCAnQ2hhcmxvdHRl4oCZcyBXZWInLCAyMDA2LCAnQSBzcGlkZXIgc2F2ZXMgYSBw
+aWcgZnJvbSBiZWNvbWluZyBkaW5uZXIgYnkgd3JpdGluZyBuaWNlIHdvcmRzIGFib3V0IGhpbSBpbiBoZXIgd2ViLiddLAogIFsn
+ZWFzeScsICdMYWR5IGFuZCB0aGUgVHJhbXAnLCAxOTU1LCAnQSBwb3NoIGRvZyBhbmQgYSBzY3J1ZmZ5IGRvZyBzaGFyZSBhIHBs
+YXRlIG9mIHNwYWdoZXR0aSBiZWhpbmQgYSByZXN0YXVyYW50LiddLAogIFsnZWFzeScsICdNdWxhbicsIDE5OTgsICdBIGdpcmwg
+cHJldGVuZHMgdG8gYmUgYSBib3kgdG8gam9pbiB0aGUgYXJteSBpbiBoZXIgZmF0aGVy4oCZcyBwbGFjZSwgaGVscGVkIGJ5IGEg
+dGlueSB0YWxraW5nIGRyYWdvbi4nXSwKICBbJ2Vhc3knLCAnRWxlbWVudGFsJywgMjAyMywgJ0EgZ2lybCBtYWRlIG9mIGZpcmUg
+ZmFsbHMgZm9yIGEgYm95IG1hZGUgb2Ygd2F0ZXIsIGFuZCBoZXIgZGFkIGlzIG5vdCBoYXBweSBhYm91dCBpdC4nXSwKCiAgLy8g
+LS0tLSBNZWRpdW0gLS0tLQogIFsnbWVkaXVtJywgJ1JhdGF0b3VpbGxlJywgMjAwNywgJ0EgcmF0IHN0ZWVycyBhIGNsdW1zeSB5
+b3VuZyBtYW4gYnkgcHVsbGluZyBoaXMgaGFpciwgYW5kIHRvZ2V0aGVyIHRoZXkgaW1wcmVzcyBhIHZlcnkgZ3J1bXB5IGZvb2Qg
+Y3JpdGljLiddLAogIFsnbWVkaXVtJywgJ1dBTEwtRScsIDIwMDgsICdBIGxvbmVseSBydWJiaXNoIGNvbGxlY3RvciBmYWxscyBp
+biBsb3ZlIGFuZCBmb2xsb3dzIGhlciBhbGwgdGhlIHdheSB0byBhIHNwYWNlc2hpcCBmdWxsIG9mIHBlb3BsZSBpbiBmbG9hdGlu
+ZyBhcm1jaGFpcnMuJ10sCiAgWydtZWRpdW0nLCAnQ29jbycsIDIwMTcsICdBIGJveSB3aG/igJlzIGJhbm5lZCBmcm9tIHBsYXlp
+bmcgbXVzaWMgc25lYWtzIGludG8gdGhlIGxhbmQgb2YgdGhlIGRlYWQgYW5kIGZpbmRzIGhpcyBmYW1pbHkgdHJlZSBoYXMgYSBt
+aXN0YWtlIGluIGl0LiddLAogIFsnbWVkaXVtJywgJ0VuY2FudG8nLCAyMDIxLCAnQSBnaXJsIGlzIHRoZSBvbmx5IG9uZSBpbiBo
+ZXIgZmFtaWx5IHdpdGhvdXQgYSBzcGVjaWFsIGdpZnQsIHNvIHNoZSBoYXMgdG8gZml4IHRoZSBjcmFja3MgaW4gdGhlIGhvdXNl
+LCBhbmQgaW4gdGhlIGZhbWlseS4nXSwKICBbJ21lZGl1bScsICdNYXRpbGRhJywgMTk5NiwgJ0EgZ2lybCB3aXRoIGEgZHJlYWRm
+dWwgZmFtaWx5IGRpc2NvdmVycyBzaGUgY2FuIG1vdmUgdGhpbmdzIHdpdGggaGVyIG1pbmQsIGFuZCB1c2VzIGl0IG9uIGhlciBo
+ZWFkbWlzdHJlc3MuJ10sCiAgWydtZWRpdW0nLCAnQ2hhcmxpZSBhbmQgdGhlIENob2NvbGF0ZSBGYWN0b3J5JywgMjAwNSwgJ0Zp
+dmUgY2hpbGRyZW4gd2luIGEgZmFjdG9yeSB0b3VyLCBhbmQgdGhlIHJ1ZGUgb25lcyBhcmUgZGVhbHQgd2l0aCBvbmUgYnkgb25l
+IGJ5IHNtYWxsIHNpbmdpbmcgd29ya2Vycy4nXSwKICBbJ21lZGl1bScsICdIb3cgdG8gVHJhaW4gWW91ciBEcmFnb24nLCAyMDEw
+LCAnQSBWaWtpbmcgYm95IHdob+KAmXMgcnViYmlzaCBhdCBmaWdodGluZyBkcmFnb25zIG1ha2VzIGZyaWVuZHMgd2l0aCB0aGUg
+bW9zdCBkYW5nZXJvdXMgb25lIGFuZCBidWlsZHMgaXQgYSBuZXcgdGFpbC4nXSwKICBbJ21lZGl1bScsICdJY2UgQWdlJywgMjAw
+MiwgJ1RocmVlIGFuaW1hbHMgd2hvIHNob3VsZG7igJl0IGJlIGZyaWVuZHMgd2FsayBhIGh1bWFuIGJhYnkgYmFjayB0byBoaXMg
+ZGFkLCB3aGlsZSBhIHNxdWlycmVsIGNoYXNlcyBhIG51dC4nXSwKICBbJ21lZGl1bScsICdCYWJlJywgMTk5NSwgJ0EgcGlnIGdy
+b3dzIHVwIHRoaW5raW5nIGhl4oCZcyBhIHNoZWVwZG9nLCBhbmQgdHVybnMgb3V0IHRvIGJlIGJldHRlciBhdCBpdCB0aGFuIHRo
+ZSBkb2dzLiddLAogIFsnbWVkaXVtJywgJ0UuVC4gdGhlIEV4dHJhLVRlcnJlc3RyaWFsJywgMTk4MiwgJ0EgYm95IGhpZGVzIGEg
+d3JpbmtseSB2aXNpdG9yIGFtb25nIGhpcyB0b3lzLCB0aGVuIGhlbHBzIGl0IGNhbGwgaG9tZSBhbmQgZmxpZXMgaXQgb2ZmIG9u
+IGhpcyBiaWtlLiddLAogIFsnbWVkaXVtJywgJ0JhY2sgdG8gdGhlIEZ1dHVyZScsIDE5ODUsICdBIHRlZW5hZ2VyIGJvcnJvd3Mg
+aGlzIGZyaWVuZOKAmXMgY2FyLCBlbmRzIHVwIGluIHRoZSAxOTUwcyBhbmQgaGFzIHRvIG1ha2Ugc3VyZSBoaXMgcGFyZW50cyBm
+YWxsIGluIGxvdmUuJ10sCiAgWydtZWRpdW0nLCAnVGhlIEp1bmdsZSBCb29rJywgMTk2NywgJ0EgYm95IHJhaXNlZCBieSB3b2x2
+ZXMgaXMgd2Fsa2VkIG91dCBvZiB0aGUganVuZ2xlIGJ5IGEgcGFudGhlciwgYWZ0ZXIgYSBiZWFyIHRlYWNoZXMgaGltIHRvIHJl
+bGF4LiddLAogIFsnbWVkaXVtJywgJ0NoaWNrZW4gUnVuJywgMjAwMCwgJ0EgZ3JvdXAgb2YgaGVucyBwbGFuIGEgZ3JlYXQgZXNj
+YXBlIGZyb20gdGhlaXIgZmFybSwgaGVscGVkIGJ5IGFuIEFtZXJpY2FuIHJvb3N0ZXIgd2hvIGlzbuKAmXQgcXVpdGUgd2hhdCBo
+ZSBzZWVtcy4nXSwKICBbJ21lZGl1bScsICdXYWxsYWNlICYgR3JvbWl0OiBUaGUgQ3Vyc2Ugb2YgdGhlIFdlcmUtUmFiYml0Jywg
+MjAwNSwgJ0FuIGludmVudG9yIGFuZCBoaXMgY2xldmVyIGRvZyBydW4gYSBwZXN0LWNvbnRyb2wgYnVzaW5lc3MsIHVudGlsIHNv
+bWV0aGluZyBiaWcgc3RhcnRzIGVhdGluZyB0aGUgdG93buKAmXMgdmVnZXRhYmxlcy4nXSwKICBbJ21lZGl1bScsICdUaGUgTGl0
+dGxlIE1lcm1haWQnLCAxOTg5LCAnQSB0ZWVuYWdlIGdpcmwgc3dhcHMgaGVyIHZvaWNlIGZvciBhIHBhaXIgb2YgbGVncyBzbyBz
+aGUgY2FuIG1hcnJ5IGEgbWFuIHNoZeKAmXMgbWV0IG9uY2UuJ10sCiAgWydtZWRpdW0nLCAnVGFuZ2xlZCcsIDIwMTAsICdBIGdp
+cmwgd2l0aCB2ZXJ5IGxvbmcgaGFpciBydW5zIGF3YXkgZnJvbSBoZXIgb3ZlcnByb3RlY3RpdmUg4oCcbXVt4oCdIHdpdGggYSB0
+aGllZiwgYW5kIGZpZ2h0cyBldmVyeW9uZSBvZmYgd2l0aCBhIGZyeWluZyBwYW4uJ10sCiAgWydtZWRpdW0nLCAnS3VuZyBGdSBQ
+YW5kYScsIDIwMDgsICdBIGNsdW1zeSBub29kbGUtc2hvcCB3b3JrZXIgaXMgcGlja2VkIHRvIHNhdmUgdGhlIHZhbGxleSwgYW5k
+IG9ubHkgbGVhcm5zIHRvIGZpZ2h0IHdoZW4gaGXigJlzIGJyaWJlZCB3aXRoIGR1bXBsaW5ncy4nXSwKICBbJ21lZGl1bScsICdC
+cmF2ZScsIDIwMTIsICdBIHByaW5jZXNzIGRvZXNu4oCZdCB3YW50IHRvIGdldCBtYXJyaWVkLCBzbyBzaGUgYnV5cyBhIGNha2Ug
+ZnJvbSBhIHdpdGNoLCBhbmQgaGVyIG11bSB0dXJucyBpbnRvIGEgYmVhci4nXSwKICBbJ21lZGl1bScsICdNYWRhZ2FzY2FyJywg
+MjAwNSwgJ0ZvdXIgem9vIGFuaW1hbHMgZXNjYXBlIGZyb20gTmV3IFlvcmsgYW5kIGVuZCB1cCBvbiBhbiBpc2xhbmQsIHdoZXJl
+IHRoZSBsaW9uIHN0YXJ0cyBzZWVpbmcgaGlzIGJlc3QgZnJpZW5kIGFzIGEgc3RlYWsuJ10sCiAgWydtZWRpdW0nLCAnVGhlIFNv
+dW5kIG9mIE11c2ljJywgMTk2NSwgJ0Egd29tYW4gbGVhdmVzIGEgY29udmVudCwgbWFrZXMgY2xvdGhlcyBvdXQgb2YgY3VydGFp
+bnMgYW5kIHRlYWNoZXMgc2V2ZW4gY2hpbGRyZW4gdG8gc2luZyB0aGVpciB3YXkgb3V0IG9mIHRoZSBjb3VudHJ5LiddLAogIFsn
+bWVkaXVtJywgJ1RoZSBCRkcnLCAyMDE2LCAnQSBnaXJsIGlzIHNuYXRjaGVkIGZyb20gaGVyIGJlZCBieSBhIGdpYW50LCBhbmQg
+dGhlIHR3byBvZiB0aGVtIGVuZCB1cCBoYXZpbmcgYnJlYWtmYXN0IHdpdGggdGhlIFF1ZWVuLiddLAogIFsnbWVkaXVtJywgJ0Zh
+bnRhc3RpYyBNci4gRm94JywgMjAwOSwgJ0EgZGFkIGNhbuKAmXQgc3RvcCBzdGVhbGluZyBjaGlja2Vucywgc28gdGhyZWUgYW5n
+cnkgZmFybWVycyBkaWcgdXAgYW4gZW50aXJlIGhpbGwgdG8gY2F0Y2ggaGltLiddLAogIFsnbWVkaXVtJywgJ1NoYXVuIHRoZSBT
+aGVlcCBNb3ZpZScsIDIwMTUsICdBIGZhcm1lciBidW1wcyBoaXMgaGVhZCBhbmQgZm9yZ2V0cyB3aG8gaGUgaXMsIHNvIGhpcyBh
+bmltYWxzIGdvIHRvIHRoZSBiaWcgY2l0eSB0byBicmluZyBoaW0gaG9tZS4nXSwKICBbJ21lZGl1bScsICdUaGUgSXJvbiBHaWFu
+dCcsIDE5OTksICdBIGJveSBtYWtlcyBmcmllbmRzIHdpdGggYSBodWdlIG1ldGFsIG1hbiBmcm9tIHNwYWNlIHdobyBlYXRzIGNh
+cnMgYW5kIHNjcmFwIG1ldGFsLiddLAogIFsnbWVkaXVtJywgJ0ZsdXNoZWQgQXdheScsIDIwMDYsICdBIHBvc2ggcGV0IHJhdCBp
+cyBmbHVzaGVkIGRvd24gdGhlIHRvaWxldCBhbmQgZGlzY292ZXJzIGEgd2hvbGUgY2l0eSBpbiB0aGUgc2V3ZXJzLiddLAogIFsn
+bWVkaXVtJywgJ0EgQnVn4oCZcyBMaWZlJywgMTk5OCwgJ0FuIGFudCBoaXJlcyBhIGdyb3VwIG9mIGNpcmN1cyBwZXJmb3JtZXJz
+LCB0aGlua2luZyB0aGV5IGFyZSB3YXJyaW9ycywgdG8gZmlnaHQgb2ZmIGEgZ2FuZyBvZiBncmFzc2hvcHBlcnMuJ10sCiAgWydt
+ZWRpdW0nLCAnTWVnYW1pbmQnLCAyMDEwLCAnQSBibHVlIHZpbGxhaW4gd2l0aCBhIGh1Z2UgaGVhZCBmaW5hbGx5IGJlYXRzIGhp
+cyBoZXJvLCB0aGVuIGdldHMgcmVhbGx5IGJvcmVkLiddLAogIFsnbWVkaXVtJywgJ0Nsb3VkeSB3aXRoIGEgQ2hhbmNlIG9mIE1l
+YXRiYWxscycsIDIwMDksICdBbiBpbnZlbnRvciBidWlsZHMgYSBtYWNoaW5lIHRoYXQgdHVybnMgd2F0ZXIgaW50byBmb29kLCBh
+bmQgdGhlbiBpdCBzdGFydHMgcmFpbmluZyBidXJnZXJzLiddLAogIFsnbWVkaXVtJywgJ1RoZSBQcmluY2VzcyBhbmQgdGhlIEZy
+b2cnLCAyMDA5LCAnQSBnaXJsIGtpc3NlcyBhIGZyb2cgaG9waW5nIHRvIGdldCBhIHByaW5jZSwgYW5kIHR1cm5zIGludG8gYSBm
+cm9nIGFzIHdlbGwuJ10sCiAgWydtZWRpdW0nLCAnUm9iaW4gSG9vZCcsIDE5NzMsICdBIGZveCBzdGVhbHMgZnJvbSBhIGdyZWVk
+eSBsaW9uIHdobyBzdWNrcyBoaXMgdGh1bWIsIGFuZCBnaXZlcyB0aGUgbW9uZXkgYmFjayB0byB0aGUgcG9vci4nXSwKICBbJ21l
+ZGl1bScsICdSaW8nLCAyMDExLCAnQSBwZXQgYmlyZCB3aG8gY2Fu4oCZdCBmbHkgaXMgdGFrZW4gZnJvbSBNaW5uZXNvdGEgdG8g
+QnJhemlsIHRvIG1lZXQgdGhlIGxhc3QgZmVtYWxlIG9mIGhpcyBraW5kLiddLAogIFsnbWVkaXVtJywgJ0hhcHB5IEZlZXQnLCAy
+MDA2LCAnQSBwZW5ndWluIGNhbuKAmXQgc2luZywgc28gaGUgdGFwLWRhbmNlcyBpbnN0ZWFkLCBhbmQgZXZlcnlvbmUgdGhpbmtz
+IGhlIGlzIHdlaXJkLiddLAogIFsnbWVkaXVtJywgJ1N0dWFydCBMaXR0bGUnLCAxOTk5LCAnQSBmYW1pbHkgYWRvcHRzIGEgbmV3
+IHNvbiwgd2hvIGhhcHBlbnMgdG8gYmUgYSBtb3VzZSwgYW5kIHRoZWlyIGNhdCBpcyBub3QgcGxlYXNlZC4nXSwKICBbJ21lZGl1
+bScsICdQdXNzIGluIEJvb3RzOiBUaGUgTGFzdCBXaXNoJywgMjAyMiwgJ0EgY2F0IGluIGJvb3RzIHJlYWxpc2VzIGhlIGhhcyBh
+bHJlYWR5IHVzZWQgdXAgZWlnaHQgb2YgaGlzIG5pbmUgbGl2ZXMuJ10sCiAgWydtZWRpdW0nLCAnV3JlY2stSXQgUmFscGgnLCAy
+MDEyLCAnQSB2aWRlbyBnYW1lIGJhZCBndXkgaXMgZmVkIHVwIHdpdGggYmVpbmcgdGhlIGJhZCBndXksIHNvIGhlIHNuZWFrcyBp
+bnRvIGFub3RoZXIgZ2FtZSB0byB3aW4gYSBtZWRhbC4nXSwKICBbJ21lZGl1bScsICdTb3VsJywgMjAyMCwgJ0EgbXVzaWMgdGVh
+Y2hlciBmYWxscyBkb3duIGEgaG9sZSBvbiB0aGUgYmVzdCBkYXkgb2YgaGlzIGxpZmUgYW5kIGVuZHMgdXAgc3R1Y2sgaW5zaWRl
+IGEgY2F0LiddLAogIFsnbWVkaXVtJywgJ09ud2FyZCcsIDIwMjAsICdUd28gZWxmIGJyb3RoZXJzIHVzZSBhIG1hZ2ljIHN0YWZm
+IHRvIGJyaW5nIGJhY2sgdGhlaXIgZGFkIGZvciBvbmUgZGF5LCBidXQgb25seSBtYW5hZ2UgdG8gYnJpbmcgYmFjayBoaXMgbGVn
+cy4nXSwKICBbJ21lZGl1bScsICdTb25pYyB0aGUgSGVkZ2Vob2cnLCAyMDIwLCAnQSB2ZXJ5IGZhc3QgYmx1ZSBhbGllbiBjYXVz
+ZXMgYSBwb3dlciBjdXQgYW5kIGhhcyB0byBlc2NhcGUgZnJvbSBhIHNjaWVudGlzdCB3aXRoIGFuIGVub3Jtb3VzIG1vdXN0YWNo
+ZS4nXSwKICBbJ21lZGl1bScsICdDaGl0dHkgQ2hpdHR5IEJhbmcgQmFuZycsIDE5NjgsICdBbiBpbnZlbnRvciBidWlsZHMgYSBj
+YXIgdGhhdCBjYW4gZmx5IGFuZCBmbG9hdCwgYW5kIHRoZSBmYW1pbHkgdmlzaXQgYSBjb3VudHJ5IHdoZXJlIGNoaWxkcmVuIGFy
+ZSBiYW5uZWQuJ10sCiAgWydtZWRpdW0nLCAnTmFubnkgTWNQaGVlJywgMjAwNSwgJ1NldmVuIHZlcnkgbmF1Z2h0eSBjaGlsZHJl
+biBnZXQgYSB2ZXJ5IHN0cmljdCBuYW5ueSB3aG9zZSBmYWNlIGdldHMgbmljZXIgZXZlcnkgdGltZSB0aGV5IGJlaGF2ZS4nXSwK
+CiAgLy8gLS0tLSBTbmVha3kgLS0tLQogIFsnc25lYWt5JywgJ1RoZSBXaXphcmQgb2YgT3onLCAxOTM5LCAnQSBnaXJsIGRyb3Bz
+IGhlciBob3VzZSBvbiBhIHdvbWFuLCB0YWtlcyBoZXIgc2hvZXMsIHRoZW4gdGVhbXMgdXAgd2l0aCB0aHJlZSBzdHJhbmdlcnMg
+dG8gZGVhbCB3aXRoIHRoZSB3b21hbuKAmXMgc2lzdGVyLiddLAogIFsnc25lYWt5JywgJ1RveSBTdG9yeSAzJywgMjAxMCwgJ0Eg
+Z3JvdXAgb2Ygb2xkIGZyaWVuZHMgZXNjYXBlIGZyb20gYSBudXJzZXJ5IHJ1biBieSBhIGJlYXIgd2hvIHNtZWxscyBvZiBzdHJh
+d2JlcnJpZXMuJ10sCiAgWydzbmVha3knLCAnQmFtYmknLCAxOTQyLCAnQSB5b3VuZyBkZWVyIGhhcyBhIHZlcnkgYmFkIGRheSBp
+biB0aGUgd29vZHMsIHRoZW4gZ3Jvd3MgdXAgYW5kIGdldHMgc29tZSBpbXByZXNzaXZlIGhlYWRnZWFyLiddLAogIFsnc25lYWt5
+JywgJ1Nub3cgV2hpdGUgYW5kIHRoZSBTZXZlbiBEd2FyZnMnLCAxOTM3LCAnQSB3b21hbiBtb3ZlcyBpbiB3aXRoIHNldmVuIG1l
+biwgY2xlYW5zIHRoZWlyIHdob2xlIGhvdXNlLCB0aGVuIGZhbGxzIGFzbGVlcCBhZnRlciBhY2NlcHRpbmcgZnJ1aXQgZnJvbSBh
+IHN0cmFuZ2VyLiddLAogIFsnc25lYWt5JywgJ1Bpbm9jY2hpbycsIDE5NDAsICdBIGJveSB0YWtlcyBjYXJlZXIgYWR2aWNlIGZy
+b20gYW4gaW5zZWN0IGFuZCBlbmRzIHVwIGluc2lkZSBhIHdoYWxlLiddLAogIFsnc25lYWt5JywgJ1BldGVyIFBhbicsIDE5NTMs
+ICdBIGJveSB3aG8gd29u4oCZdCBncm93IHVwIGZsaWVzIHRocmVlIGNoaWxkcmVuIHRvIGFuIGlzbGFuZCwgd2hlcmUgYSBtYW4g
+aXMgdmVyeSBzY2FyZWQgb2YgYW55dGhpbmcgdGhhdCB0aWNrcy4nXSwKICBbJ3NuZWFreScsICdOaWdodCBhdCB0aGUgTXVzZXVt
+JywgMjAwNiwgJ0EgbmV3IHNlY3VyaXR5IGd1YXJkIG9uIHRoZSBuaWdodCBzaGlmdCBmaW5kcyBvdXQgdGhlIGV4aGliaXRzIGRv
+buKAmXQgc3RheSBwdXQgYWZ0ZXIgY2xvc2luZyB0aW1lLiddLAogIFsnc25lYWt5JywgJ1dvbmthJywgMjAyMywgJ0EgeW91bmcg
+bWFuIGFycml2ZXMgaW4gdG93biB3aXRoIGEgaGF0IGZ1bGwgb2Ygc3VycHJpc2VzLCBhbmQgaGFzIHRvIGRlYWwgd2l0aCBncmVl
+ZHkgYnVzaW5lc3NtZW4gYW5kIGEgdGlueSBvcmFuZ2UgdGhpZWYuJ10sCiAgWydzbmVha3knLCAnTWFtbWEgTWlhIScsIDIwMDgs
+ICdBIGdpcmwgaW52aXRlcyB0aHJlZSBzdHJhbmdlcnMgdG8gaGVyIHdlZGRpbmcgb24gYSBHcmVlayBpc2xhbmQsIGhvcGluZyBv
+bmUgb2YgdGhlbSBpcyB0aGUgcmlnaHQgYW5zd2VyLiddLAogIFsnc25lYWt5JywgJ0p1bWFuamknLCAxOTk1LCAnVHdvIGNoaWxk
+cmVuIGZpbmQgYW4gb2xkIGJvYXJkIGdhbWUsIGFuZCBsb3NpbmcgYSB0dXJuIG1lYW5zIGEgc3RhbXBlZGUgdGhyb3VnaCB0aGUg
+bGl2aW5nIHJvb20uJ10sCiAgWydzbmVha3knLCAnUGFkZGluZ3RvbiAyJywgMjAxNywgJ0Egc21hbGwsIHBvbGl0ZSBuZXdjb21l
+ciBpcyB3cm9uZ2x5IHNlbnQgdG8gcHJpc29uLCBhbmQgZ2V0cyB0aGUgd2hvbGUgamFpbCBob29rZWQgb24gbWFybWFsYWRlLidd
+LAogIFsnc25lYWt5JywgJ0JvbHQnLCAyMDA4LCAnQSBkb2cgYmVsaWV2ZXMgaGUgaGFzIHN1cGVycG93ZXJzIGJlY2F1c2Ugbm9i
+b2R5IGhhcyB0b2xkIGhpbSBpdOKAmXMgYWxsIGEgVFYgc2hvdy4nXSwKICBbJ3NuZWFreScsICdUaGUgU2VjcmV0IExpZmUgb2Yg
+UGV0cycsIDIwMTYsICdXaGF0IHJlYWxseSBnb2VzIG9uIGluIGEgTmV3IFlvcmsgYmxvY2sgb2YgZmxhdHMgd2hlbiBldmVyeWJv
+ZHkgbGVhdmVzIGZvciB3b3JrLiddLAogIFsnc25lYWt5JywgJ0JpZyBIZXJvIDYnLCAyMDE0LCAnQSBib3kgYW5kIGEgYmlnIGlu
+ZmxhdGFibGUgbnVyc2UgZ28gYWZ0ZXIgYSBtYW4gaW4gYSBtYXNrLiddLAogIFsnc25lYWt5JywgJ1RoZSBMZWdvIE1vdmllJywg
+MjAxNCwgJ0FuIG9yZGluYXJ5IGJ1aWxkZXIgaXMgbWlzdGFrZW4gZm9yIHRoZSBtb3N0IGltcG9ydGFudCBwZXJzb24gaW4gdGhl
+IHVuaXZlcnNlLCBhbmQgaXQgYWxsIHR1cm5zIG91dCB0byBiZSBoYXBwZW5pbmcgaW4gYSBiYXNlbWVudC4nXSwKICBbJ3NuZWFr
+eScsICdUdXJuaW5nIFJlZCcsIDIwMjIsICdBIHRlZW5hZ2UgZ2lybCB0dXJucyBpbnRvIHNvbWV0aGluZyBiaWcgYW5kIGZsdWZm
+eSB3aGVuZXZlciBzaGUgZ2V0cyB0b28gZXhjaXRlZCwgd2hpY2ggaXMgYSBwcm9ibGVtIGF0IGEgY29uY2VydC4nXSwKICBbJ3Nu
+ZWFreScsICdMdWNhJywgMjAyMSwgJ1R3byBzZWEgY3JlYXR1cmVzIHNwZW5kIHRoZSBzdW1tZXIgcHJldGVuZGluZyB0byBiZSBu
+b3JtYWwgYm95cywgYmVjYXVzZSB0aGV5IHJlYWxseSB3YW50IGEgbW9wZWQuJ10sCiAgWydzbmVha3knLCAnSG90ZWwgVHJhbnN5
+bHZhbmlhJywgMjAxMiwgJ0FuIG92ZXJwcm90ZWN0aXZlIGRhZCBydW5zIGEgaG90ZWwgZm9yIGd1ZXN0cyB3aG8gaGF0ZSBzdW5s
+aWdodCwgYW5kIHBhbmljcyB3aGVuIGEgYmFja3BhY2tlciBmYWxscyBmb3IgaGlzIGRhdWdodGVyLiddLAogIFsnc25lYWt5Jywg
+J1N0YXIgV2FycycsIDE5NzcsICdBIGZhcm0gYm95IGxlYXZlcyBob21lIHdpdGggYW4gb2xkIG1hbiBhbmQgdHdvIHJvYm90cywg
+YW5kIGJsb3dzIHVwIGEgZ2lhbnQgcm91bmQgc3BhY2Ugc3RhdGlvbiBieSBzd2l0Y2hpbmcgb2ZmIGhpcyBjb21wdXRlci4nXSwK
+ICBbJ3NuZWFreScsICcxMDEgRGFsbWF0aWFucycsIDE5NjEsICdBIHdvbWFuIHdpdGggdHdvLXRvbmUgaGFpciByZWFsbHksIHJl
+YWxseSB3YW50cyBhIG5ldyBjb2F0LiddLAogIFsnc25lYWt5JywgJ0FsaWNlIGluIFdvbmRlcmxhbmQnLCAxOTUxLCAnQSBnaXJs
+IGNoYXNlcyBzb21lb25lIHdobyBpcyBydW5uaW5nIGxhdGUsIGdvZXMgdG8gYSB0ZXJyaWJsZSB0ZWEgcGFydHkgYW5kIGlzIG5l
+YXJseSBzZW50ZW5jZWQgYnkgYSBwYWNrIG9mIGNhcmRzLiddLAogIFsnc25lYWt5JywgJ0hlcmN1bGVzJywgMTk5NywgJ0EgdGVl
+bmFnZXIgd2l0aCBhIHZlcnkgZmFtb3VzIGRhZCBpcyBzbyBzdHJvbmcgdGhhdCBoZSBrZWVwcyBrbm9ja2luZyB0aGluZ3MgZG93
+biwgYW5kIGhhcyB0byBiZWF0IGEgYmx1ZSBtYW4gd2l0aCBmbGFtaW5nIGhhaXIuJ10sCiAgWydzbmVha3knLCAnVGhlIEFyaXN0
+b2NhdHMnLCAxOTcwLCAnQSByaWNoIG9sZCBsYWR5IGxlYXZlcyBldmVyeXRoaW5nIHRvIGhlciBwZXRzLCBzbyBoZXIgYnV0bGVy
+IHRha2VzIHRoZW0gZm9yIGEgdmVyeSBsb25nIGRyaXZlIGludG8gdGhlIGNvdW50cnlzaWRlLiddLAogIFsnc25lYWt5JywgJ1Rh
+cnphbicsIDE5OTksICdBIG1hbiBicm91Z2h0IHVwIGJ5IGdvcmlsbGFzIGlzIGFtYXplZCB0byBmaW5kIG91dCB0aGF0IGhlIGlz
+IG5vdCBhIGdvcmlsbGEuJ10sCiAgWydzbmVha3knLCAnVGhlIEVtcGVyb3LigJlzIE5ldyBHcm9vdmUnLCAyMDAwLCAnQSBydWRl
+IHJ1bGVyIGlzIHR1cm5lZCBpbnRvIGEgbGxhbWEgYW5kIG5lZWRzIGhlbHAgZnJvbSB0aGUgbWFuIHdob3NlIGhvdXNlIGhlIHdh
+bnRlZCB0byBrbm9jayBkb3duLiddLAogIFsnc25lYWt5JywgJ0JlZSBNb3ZpZScsIDIwMDcsICdBbiBpbnNlY3QgZnJlc2ggb3V0
+IG9mIGNvbGxlZ2UgdGFrZXMgdGhlIHdob2xlIGh1bWFuIHJhY2UgdG8gY291cnQuJ10sCiAgWydzbmVha3knLCAnQW5uaWUnLCAx
+OTgyLCAnQSBnaXJsIHdpdGggYSBzY3J1ZmZ5IGRvZyBhbmQgYSBsb3Qgb2YgaG9wZSBnZXRzIGEgdmVyeSByaWNoLCB2ZXJ5IGJh
+bGQgbmV3IGRhZC4nXSwKICBbJ3NuZWFreScsICdUaGUgQ3Jvb2RzJywgMjAxMywgJ0EgZmFtaWx5IHRoYXQgbmV2ZXIgbGVhdmVz
+IGhvbWUgaXMgZm9yY2VkIG91dCBpbnRvIHRoZSB3b3JsZCB3aGVuIGl0IHN0YXJ0cyBmYWxsaW5nIGFwYXJ0IGFyb3VuZCB0aGVt
+LiddLAogIFsnc25lYWt5JywgJ1RoZSBNdXBwZXRzJywgMjAxMSwgJ1R3byBicm90aGVycywgb25lIG9mIHRoZW0gbWFkZSBvZiBm
+ZWx0LCB0cnkgdG8gc2F2ZSBhbiBvbGQgdGhlYXRyZSBieSBnZXR0aW5nIHRoZSBvbGQgZ2FuZyBiYWNrIHRvZ2V0aGVyLiddLAog
+IFsnc25lYWt5JywgJ1RoZSBTd29yZCBpbiB0aGUgU3RvbmUnLCAxOTYzLCAnQSBzY3J1ZmZ5IGJveSBib3Jyb3dzIHNvbWV0aGlu
+ZyB0aGF0IHdhc27igJl0IGhpcyBhbmQgYWNjaWRlbnRhbGx5IGJlY29tZXMga2luZy4nXSwKICBbJ3NuZWFreScsICdTcGlyaXRl
+ZCBBd2F5JywgMjAwMSwgJ0EgZ2lybOKAmXMgcGFyZW50cyBlYXQgdG9vIG11Y2ggYW5kIHR1cm4gaW50byBwaWdzLCBzbyBzaGUg
+Z2V0cyBhIGpvYiBhdCBhIGJhdGhob3VzZSBmb3Igc3Bpcml0cy4nXSwKICBbJ3NuZWFreScsICdNeSBOZWlnaGJvdXIgVG90b3Jv
+JywgMTk4OCwgJ1R3byBzaXN0ZXJzIG1vdmUgdG8gdGhlIGNvdW50cnlzaWRlLCBtYWtlIGZyaWVuZHMgd2l0aCBhIGJpZyBmdXJy
+eSBmb3Jlc3QgY3JlYXR1cmUgYW5kIGNhdGNoIGEgYnVzIHRoYXQgaXMgYWxzbyBhIGNhdC4nXSwKICBbJ3NuZWFreScsICdXYWxs
+YWNlICYgR3JvbWl0OiBUaGUgV3JvbmcgVHJvdXNlcnMnLCAxOTkzLCAnQSBkb2cgaXMgcHVzaGVkIG91dCBvZiBoaXMgcm9vbSBi
+eSBhIHBlbmd1aW4gbG9kZ2VyIHdpdGggYmlnIHBsYW5zIGZvciBhIHBhaXIgb2Ygcm9ib3RpYyB0cm91c2Vycy4nXSwKICBbJ3Nu
+ZWFreScsICdIb25leSwgSSBTaHJ1bmsgdGhlIEtpZHMnLCAxOTg5LCAnQSBkYWTigJlzIGludmVudGlvbiBtYWtlcyBoaXMgY2hp
+bGRyZW4gc28gdGlueSB0aGF0IHRoZXkgZ2V0IGxvc3QgaW4gdGhlaXIgb3duIGJhY2sgZ2FyZGVuLiddLAogIFsnc25lYWt5Jywg
+J1RoZSBHb29uaWVzJywgMTk4NSwgJ0EgZ3JvdXAgb2Yga2lkcyBmaW5kIGFuIG9sZCBwaXJhdGUgbWFwLCBhbmQgYSBmYW1pbHkg
+b2YgY3Jvb2tzIGZvbGxvd3MgdGhlbSB1bmRlcmdyb3VuZC4nXSwKICBbJ3NuZWFreScsICdHaG9zdGJ1c3RlcnMnLCAxOTg0LCAn
+VGhyZWUgc2NpZW50aXN0cyBzdGFydCBhIHBlc3QgY29udHJvbCBidXNpbmVzcywgYW5kIHRoZSBiaWdnZXN0IHBlc3QgdHVybnMg
+b3V0IHRvIGJlIGEgZ2lhbnQgbWFyc2htYWxsb3cgbWFuLiddLAogIFsnc25lYWt5JywgJ09saXZlciEnLCAxOTY4LCAnQSBodW5n
+cnkgb3JwaGFuIGFza3MgZm9yIGEgc2Vjb25kIGhlbHBpbmcgYW5kIGVuZHMgdXAgam9pbmluZyBhIGdhbmcgb2YgcGlja3BvY2tl
+dHMgaW4gTG9uZG9uLiddLAogIFsnc25lYWt5JywgJ0JlZGtub2JzIGFuZCBCcm9vbXN0aWNrcycsIDE5NzEsICdBIHdvbWFuIGxl
+YXJuaW5nIG1hZ2ljIGJ5IHBvc3QgYW5kIHRocmVlIGV2YWN1ZWUgY2hpbGRyZW4gZmx5IGFib3V0IG9uIGEgYmVkIHRvIGhlbHAg
+d2luIHRoZSB3YXIuJ10sCiAgWydzbmVha3knLCAnSG9vaycsIDE5OTEsICdBIGJ1c3kgZGFkIHdobyBoYXMgZm9yZ290dGVuIGhv
+dyB0byBoYXZlIGZ1biBpcyBkcmFnZ2VkIGJhY2sgdG8gYW4gaXNsYW5kIHRvIGZpZ2h0IGEgcGlyYXRlIHdpdGggYSBtaXNzaW5n
+IGhhbmQuJ10sCiAgWydzbmVha3knLCAnVGhlIEJhZCBHdXlzJywgMjAyMiwgJ0EgZ2FuZyBvZiBhbmltYWwgY3Jvb2tzIHByZXRl
+bmQgdG8gdHVybiBnb29kLCBhbmQgaXQgZ2V0cyBtb3JlIGNvbXBsaWNhdGVkIHRoYW4gdGhleSBwbGFubmVkLiddLApdOwoKd2lu
+ZG93LkRFU0NSSUJFRF9CQURMWV9YTUFTID0gWwogIC8vIC0tLS0gRWFzeSAtLS0tCiAgWydlYXN5JywgJ0hvbWUgQWxvbmUnLCAx
+OTkwLCAnQSBib3nigJlzIGZhbWlseSBmb3JnZXRzIGhpbSBhdCBDaHJpc3RtYXMsIHNvIGhlIGRlZmVuZHMgdGhlIGhvdXNlIGZy
+b20gdHdvIGJ1cmdsYXJzIHdpdGggcGFpbnQgdGlucyBhbmQgdG95IGNhcnMuJ10sCiAgWydlYXN5JywgJ0VsZicsIDIwMDMsICdB
+IHZlcnkgdGFsbCBtYW4gcmFpc2VkIGF0IHRoZSBOb3J0aCBQb2xlIGdvZXMgdG8gTmV3IFlvcmsgdG8gZmluZCBoaXMgZGFkLCBh
+bmQgcHV0cyBzeXJ1cCBvbiBoaXMgc3BhZ2hldHRpLiddLAogIFsnZWFzeScsICdUaGUgR3JpbmNoJywgMjAxOCwgJ0EgZ3JlZW4g
+Z3J1bXAgd2hvIGhhdGVzIENocmlzdG1hcyBkcmVzc2VzIGhpcyBkb2cgdXAgYXMgYSByZWluZGVlciBhbmQgc3RlYWxzIGV2ZXJ5
+b25l4oCZcyBwcmVzZW50cy4nXSwKICBbJ2Vhc3knLCAnVGhlIFNub3dtYW4nLCAxOTgyLCAnQSBib3kgYnVpbGRzIGEgZnJpZW5k
+IG91dCBvZiBzbm93LCBhbmQgdGhleSBmbHkgb2ZmIHRvZ2V0aGVyIHRvIGEgcGFydHkgYXQgdGhlIE5vcnRoIFBvbGUuJ10sCiAg
+WydlYXN5JywgJ1RoZSBQb2xhciBFeHByZXNzJywgMjAwNCwgJ0EgYm95IHdobyBpc27igJl0IHN1cmUgYWJvdXQgU2FudGEganVt
+cHMgb24gYSBteXN0ZXJpb3VzIG5pZ2h0IHRyYWluIGluIGhpcyBkcmVzc2luZyBnb3duLiddLAogIFsnZWFzeScsICdBcnRodXIg
+Q2hyaXN0bWFzJywgMjAxMSwgJ1NhbnRh4oCZcyBjbHVtc3kgeW91bmdlciBzb24gaGFzIG9uZSBuaWdodCB0byBkZWxpdmVyIGEg
+c2luZ2xlIGZvcmdvdHRlbiBwcmVzZW50IHRvIGEgZ2lybCBpbiBDb3Jud2FsbC4nXSwKICBbJ2Vhc3knLCAnVGhlIE11cHBldCBD
+aHJpc3RtYXMgQ2Fyb2wnLCAxOTkyLCAnQSBtZWFuIG9sZCBtb25leWxlbmRlciBpcyB2aXNpdGVkIGJ5IHRocmVlIGdob3N0cywg
+YW5kIGhpcyBjbGVyayBpcyBhIGZyb2cuJ10sCiAgWydlYXN5JywgJ01pcmFjbGUgb24gMzR0aCBTdHJlZXQnLCAxOTk0LCAnQSBk
+ZXBhcnRtZW50IHN0b3JlIGhpcmVzIGEgU2FudGEgd2hvIHNheXMgaGXigJlzIHRoZSByZWFsIG9uZSwgYW5kIGl0IGVuZHMgdXAg
+aW4gY291cnQuJ10sCiAgWydlYXN5JywgJ1RoZSBTYW50YSBDbGF1c2UnLCAxOTk0LCAnQSBkYWQgc3RhcnRsZXMgU2FudGEgb2Zm
+IGhpcyByb29mLCBwdXRzIG9uIHRoZSBzdWl0LCBhbmQgZmluZHMgdGhlcmXigJlzIG5vIHJldHVybnMgcG9saWN5LiddLAogIFsn
+ZWFzeScsICdOYXRpdml0eSEnLCAyMDA5LCAnQSB0ZWFjaGVyIGZpYnMgdGhhdCBIb2xseXdvb2QgaXMgY29taW5nIHRvIHNlZSBo
+aXMgc2Nob29s4oCZcyBDaHJpc3RtYXMgcGxheSwgdGhlbiBoYXMgdG8gbWFrZSBpdCB0cnVlLiddLAogIFsnZWFzeScsICdUaGUg
+U2FudGEgQ2xhdXNlIDInLCAyMDAyLCAnVGhlIG5ldyBTYW50YSBoYXMgdG8gZmluZCBhIHdpZmUgYnkgQ2hyaXN0bWFzIEV2ZSwg
+d2hpbGUgYSBwbGFzdGljIGNvcHkgb2YgaGltIHJ1bnMgdGhlIE5vcnRoIFBvbGUgbGlrZSBhIHN0cmljdCBoZWFkdGVhY2hlci4n
+XSwKICBbJ2Vhc3knLCAnR2V0IFNhbnRhJywgMjAxNCwgJ0EgZGFkIGZyZXNoIG91dCBvZiBwcmlzb24gaGFzIHRvIGhlbHAgRmF0
+aGVyIENocmlzdG1hcyBlc2NhcGUgZnJvbSBvbmUsIGFmdGVyIHRoZSBzbGVpZ2ggY3Jhc2gtbGFuZHMgaW4gTG9uZG9uLiddLAog
+IFsnZWFzeScsICdSaXNlIG9mIHRoZSBHdWFyZGlhbnMnLCAyMDEyLCAnQSBib3kgd2hvIGZyZWV6ZXMgZXZlcnl0aGluZyBoZSB0
+b3VjaGVzIHRlYW1zIHVwIHdpdGggU2FudGEsIHRoZSBFYXN0ZXIgQnVubnkgYW5kIHRoZSBUb290aCBGYWlyeSB0byBmaWdodCBv
+ZmYgYmFkIGRyZWFtcy4nXSwKICBbJ2Vhc3knLCAnU2hhdW4gdGhlIFNoZWVwOiBUaGUgRmxpZ2h0IEJlZm9yZSBDaHJpc3RtYXMn
+LCAyMDIxLCAnVGhlIGxpdHRsZXN0IGxhbWIgb24gdGhlIGZhcm0gZ29lcyBtaXNzaW5nIGluIHRvd24sIGFuZCBoaXMgZmxvY2sg
+aGFzIHRvIGZpbmQgaGltIGJlZm9yZSB0aGUgZmFybWVyIG5vdGljZXMuJ10sCiAgWydlYXN5JywgJ01lcnJ5IENocmlzdG1hcywg
+TXIuIEJlYW4nLCAxOTkyLCAnQSBtYW4gcGxheXMgd2l0aCBhIHNob3DigJlzIG5hdGl2aXR5IHNjZW5lLCBnZXRzIGEgdHVya2V5
+IHN0dWNrIG9uIGhpcyBoZWFkLCBhbmQgZ2l2ZXMgaGlzIGdpcmxmcmllbmQgYSBwaWN0dXJlIG9mIGEgcmluZyBpbnN0ZWFkIG9m
+IGEgcmluZy4nXSwKICBbJ2Vhc3knLCAnU2hyZWsgdGhlIEhhbGxzJywgMjAwNywgJ0EgZ3JlZW4gb2dyZSB3aG8gaGFzIG5ldmVy
+IGRvbmUgQ2hyaXN0bWFzIHJlYWRzIGEgYm9vayBhYm91dCBpdCwgYW5kIGhpcyBmcmllbmRzIHJ1aW4gaGlzIHF1aWV0IG5pZ2h0
+IGluLiddLAogIFsnZWFzeScsICdNaWNrZXnigJlzIENocmlzdG1hcyBDYXJvbCcsIDE5ODMsICdBIHZlcnkgcmljaCBkdWNrIGlz
+IHZpc2l0ZWQgYnkgYSBjcmlja2V0LCBhIGdpYW50IGFuZCBhIGJpZyBjYXQsIGFuZCBkZWNpZGVzIHRvIGdpdmUgaGlzIG1vdXNl
+IGEgcGF5IHJpc2UuJ10sCiAgWydlYXN5JywgJ0ljZSBBZ2U6IEEgTWFtbW90aCBDaHJpc3RtYXMnLCAyMDExLCAnQSBjbHVtc3kg
+c2xvdGggYnJlYWtzIGEgdHJlYXN1cmVkIGZhbWlseSByb2NrLCBsYW5kcyBvbiB0aGUgbmF1Z2h0eSBsaXN0IGFuZCBzZXRzIG9m
+ZiB0byBmaW5kIFNhbnRhLiddLAogIFsnZWFzeScsICdOYXRpdml0eSAyOiBEYW5nZXIgaW4gdGhlIE1hbmdlciEnLCAyMDEyLCAn
+QSBuZXcgdGVhY2hlciBhbmQgaGlzIGNsYXNzIHRyZWsgYWNyb3NzIFdhbGVzIHRvIGEgc2luZ2luZyBjb250ZXN0LCB3aXRoIGEg
+cmVhbCBiYWJ5IGFuZCBhIGRvbmtleSBhbG9uZyBmb3IgdGhlIHJpZGUuJ10sCiAgWydlYXN5JywgJ1RoZSBDaHJpc3RtYXMgQ2hy
+b25pY2xlczogUGFydCBUd28nLCAyMDIwLCAnQSBncnVtcHkgZm9ybWVyIGVsZiBhdHRhY2tzIFNhbnRh4oCZcyB2aWxsYWdlLCBh
+bmQgYSB0ZWVuYWdlIGdpcmwgd2hvIGlzIGNyb3NzIGFib3V0IGhlciBtdW3igJlzIG5ldyBib3lmcmllbmQgaGFzIHRvIGhlbHAu
+J10sCgogIC8vIC0tLS0gTWVkaXVtIC0tLS0KICBbJ21lZGl1bScsICdLbGF1cycsIDIwMTksICdBIGxhenkgcG9zdG1hbiBpcyBz
+ZW50IHRvIGEgZnJvemVuLCBncnVtcHkgaXNsYW5kIGFuZCBzdGFydHMgZ2l2aW5nIGF3YXkgdG95cyBqdXN0IHRvIGdldCBtb3Jl
+IGxldHRlcnMuJ10sCiAgWydtZWRpdW0nLCAnSmluZ2xlIEFsbCB0aGUgV2F5JywgMTk5NiwgJ0EgZGFkIGZvcmdldHMgdG8gYnV5
+IHRoaXMgeWVhcuKAmXMgbXVzdC1oYXZlIHRveSBhbmQgYmF0dGxlcyBhIHBvc3RtYW4gZm9yIGl0IG9uIENocmlzdG1hcyBFdmUu
+J10sCiAgWydtZWRpdW0nLCAnU3RpY2sgTWFuJywgMjAxNSwgJ0EgZGFkIGtlZXBzIGdldHRpbmcgdGhyb3duIGZvciBkb2dzIGFu
+ZCBwdXQgb24gZmlyZXMsIGFuZCBqdXN0IHdhbnRzIHRvIGdldCBiYWNrIHRvIHRoZSBmYW1pbHkgdHJlZS4nXSwKICBbJ21lZGl1
+bScsICdUaGUgTmlnaHRtYXJlIEJlZm9yZSBDaHJpc3RtYXMnLCAxOTkzLCAnVGhlIGtpbmcgb2Ygb25lIGhvbGlkYXkgZ2V0cyBi
+b3JlZCBhbmQgdHJpZXMgdG8gcnVuIGFub3RoZXIgb25lLCB3aXRoIHNvbWUgdmVyeSBzY2FyeSBwcmVzZW50cy4nXSwKICBbJ21l
+ZGl1bScsICdJdOKAmXMgYSBXb25kZXJmdWwgTGlmZScsIDE5NDYsICdBIG1hbiBpcyBzaG93biB3aGF0IGhpcyB0b3duIHdvdWxk
+IGJlIGxpa2Ugd2l0aG91dCBoaW0sIGJ5IGFuIGFuZ2VsIHdobyBzdGlsbCBoYXNu4oCZdCBlYXJuZWQgaGlzIHdpbmdzLiddLAog
+IFsnbWVkaXVtJywgJ1RoZSBDaHJpc3RtYXMgQ2hyb25pY2xlcycsIDIwMTgsICdUd28gY2hpbGRyZW4gdHJ5IHRvIGZpbG0gU2Fu
+dGEgb24gQ2hyaXN0bWFzIEV2ZSwgYW5kIGVuZCB1cCBjcmFzaGluZyBoaXMgc2xlaWdoIGluIENoaWNhZ28uJ10sCiAgWydtZWRp
+dW0nLCAnSG9tZSBBbG9uZSAyOiBMb3N0IGluIE5ldyBZb3JrJywgMTk5MiwgJ0EgYm95IGdldHMgb24gdGhlIHdyb25nIHBsYW5l
+LCBjaGVja3MgaW50byBhIHBvc2ggaG90ZWwgd2l0aCBoaXMgZGFk4oCZcyBjcmVkaXQgY2FyZCBhbmQgbWVldHMgdHdvIG9sZCBl
+bmVtaWVzLiddLAogIFsnbWVkaXVtJywgJ1doaXRlIENocmlzdG1hcycsIDE5NTQsICdUd28gYXJteSBwYWxzIHR1cm5lZCBzaW5n
+ZXJzIHB1dCBvbiBhIHNob3cgdG8gc2F2ZSB0aGVpciBvbGQgZ2VuZXJhbOKAmXMgaG90ZWwsIHdoaWNoIGJhZGx5IG5lZWRzIHNv
+bWUgc25vdy4nXSwKICBbJ21lZGl1bScsICdUaGUgU25vd21hbiBhbmQgdGhlIFNub3dkb2cnLCAyMDEyLCAnQSBib3kgZmluZHMg
+YW4gb2xkIGJveCB1bmRlciB0aGUgZmxvb3Jib2FyZHMgYW5kIGJ1aWxkcyBhIG5ldyBmcm9zdHkgZnJpZW5kLCBwbHVzIGEgZG9n
+IHdpdGggc29ja3MgZm9yIGVhcnMuJ10sCiAgWydtZWRpdW0nLCAnRmF0aGVyIENocmlzdG1hcycsIDE5OTEsICdBIGdydW1weSBv
+bGQgbWFuIHdpdGggYSBzZWFzb25hbCBqb2IgbW9hbnMgYWJvdXQgdGhlIHdlYXRoZXIgYW5kIGdvZXMgb24gaG9saWRheSB0byBG
+cmFuY2UgYW5kIExhcyBWZWdhcy4nXSwKICBbJ21lZGl1bScsICdSb2JiaWUgdGhlIFJlaW5kZWVyOiBIb292ZXMgb2YgRmlyZScs
+IDE5OTksICdUaGUgc29uIG9mIGEgdmVyeSBmYW1vdXMgcmVpbmRlZXIganVzdCB3YW50cyB0byBmaXQgaW4sIHNvIGhlIGpvaW5z
+IHRoZSBzbGVpZ2ggdGVhbSBhbmQgdHJhaW5zIGZvciB0aGUgYmlnIGdhbWVzLiddLAogIFsnbWVkaXVtJywgJ0hvbWUgQWxvbmUg
+MycsIDE5OTcsICdBIGJveSB3aXRoIGNoaWNrZW5wb3ggaXMgc3R1Y2sgYXQgaG9tZSwgYW5kIHNwaWVzIGNvbWUgbG9va2luZyBm
+b3IgYSBzZWNyZXQgY29tcHV0ZXIgY2hpcCBoaWRkZW4gaW4gaGlzIHRveSBjYXIuJ10sCiAgWydtZWRpdW0nLCAnSmluZ2xlIEph
+bmdsZTogQSBDaHJpc3RtYXMgSm91cm5leScsIDIwMjAsICdBIHRveW1ha2Vy4oCZcyBncmVhdGVzdCBpbnZlbnRpb24gaXMgc3Rv
+bGVuIGJ5IGhpcyBhcHByZW50aWNlLCBhbmQgeWVhcnMgbGF0ZXIgaGlzIGdyYW5kZGF1Z2h0ZXIgaGVscHMgaGltIGZpbmQgaGlz
+IHNwYXJrIGFnYWluLiddLAogIFsnbWVkaXVtJywgJ1RoZSBTdGFyJywgMjAxNywgJ0Egc21hbGwgZG9ua2V5IGxvbmdzIGZvciBh
+IG1vcmUgZXhjaXRpbmcgbGlmZSwgYW5kIGVuZHMgdXAgZ2l2aW5nIGEgbGlmdCB0byB0aGUgbW9zdCBmYW1vdXMgY291cGxlIGlu
+IEJldGhsZWhlbS4nXSwKICBbJ21lZGl1bScsICdQcmFuY2VyJywgMTk4OSwgJ0EgZmFybWVy4oCZcyBkYXVnaHRlciBmaW5kcyBh
+biBpbmp1cmVkIHJlaW5kZWVyIGFuZCBpcyBjb252aW5jZWQgaXQgZmVsbCBvZmYgU2FudGHigJlzIHNsZWlnaC4nXSwKICBbJ21l
+ZGl1bScsICdUaGUgTWFuIFdobyBJbnZlbnRlZCBDaHJpc3RtYXMnLCAyMDE3LCAnQSBWaWN0b3JpYW4gd3JpdGVyIGlzIHNob3J0
+IG9mIG1vbmV5IGFuZCBpZGVhcywgdW50aWwgYSBncnVtcHkgb2xkIG1hbiBoZSBtYWRlIHVwIHN0YXJ0cyBhcmd1aW5nIHdpdGgg
+aGltLiddLAogIFsnbWVkaXVtJywgJzgtQml0IENocmlzdG1hcycsIDIwMjEsICdBIGJveSBpbiB0aGUgMTk4MHMgd2lsbCBkbyBh
+bG1vc3QgYW55dGhpbmcgdG8gZ2V0IGEgZ2FtZXMgY29uc29sZSwgYmVjYXVzZSB0aGUgb25seSBvbmUgaW4gdG93biBiZWxvbmdz
+IHRvIGEgcmljaCBraWQuJ10sCiAgWydtZWRpdW0nLCAnVGhlIE51dGNyYWNrZXIgYW5kIHRoZSBGb3VyIFJlYWxtcycsIDIwMTgs
+ICdBIGdpcmwgaHVudHMgZm9yIGEga2V5IGhlciBtb3RoZXIgbGVmdCBoZXIgYW5kIGVuZHMgdXAgaW4gYSBsYW5kIG9mIHN3ZWV0
+cywgc25vd2ZsYWtlcyBhbmQgZmxvd2Vycy4nXSwKICBbJ21lZGl1bScsICdTYW50YSBDbGF1cyBJcyBDb21pbuKAmSB0byBUb3du
+JywgMTk3MCwgJ0EgcG9zdG1hbiB0ZWxscyBob3cgYSBiYWJ5IGxlZnQgb24gYSBkb29yc3RlcCBncmV3IHVwIHRvIGRlbGl2ZXIg
+dG95cyB0byBhIHRvd24gd2hlcmUgdG95cyB3ZXJlIGJhbm5lZC4nXSwKICBbJ21lZGl1bScsICdTYXZpbmcgU2FudGEnLCAyMDEz
+LCAnQSBzdGFibGUtY2xlYW5pbmcgZWxmIHVzZXMgYSB0aW1lIG1hY2hpbmUgdG8gc3RvcCBhIGJ1c2luZXNzbWFuIGZpbmRpbmcg
+b3V0IGhvdyBhbGwgdGhlIHByZXNlbnRzIGdldCBkZWxpdmVyZWQgaW4gb25lIG5pZ2h0LiddLAoKICAvLyAtLS0tIFNuZWFreSAt
+LS0tCiAgWydzbmVha3knLCAnRnJvc3R5IHRoZSBTbm93bWFuJywgMTk2OSwgJ0EgbWFnaWNpYW4gd2FudHMgaGlzIGhhdCBiYWNr
+LCBhbmQgYSBtYW4gbWFkZSBvZiBzbm93IGhhcyBhIHZlcnkgaG90IHRpbWUgaW4gYSBncmVlbmhvdXNlLiddLAogIFsnc25lYWt5
+JywgJ1J1ZG9scGggdGhlIFJlZC1Ob3NlZCBSZWluZGVlcicsIDE5NjQsICdBIHlvdW5nIHJlaW5kZWVyIGlzIHRlYXNlZCBhYm91
+dCBoaXMgbG9va3MsIHJ1bnMgYXdheSB3aXRoIGFuIGVsZiB3aG8gd2FudHMgdG8gYmUgYSBkZW50aXN0LCB0aGVuIHNhdmVzIHRo
+ZSBuaWdodCB3aGVuIHRoZSB3ZWF0aGVyIHR1cm5zLiddLAogIFsnc25lYWt5JywgJ0ZyZWQgQ2xhdXMnLCAyMDA3LCAnQSBtYW7i
+gJlzIGZhbW91cyBsaXR0bGUgYnJvdGhlciBydW5zIGEgaHVnZSB0b3kgYnVzaW5lc3MsIGFuZCBoZSBoYXMgdG8gZ28gYW5kIHdv
+cmsgZm9yIGhpbS4nXSwKICBbJ3NuZWFreScsICdKYWNrIEZyb3N0JywgMTk5OCwgJ0EgZGFkIHdob+KAmXMgYWx3YXlzIHRvbyBi
+dXN5IGNvbWVzIGJhY2sgYXMgYSBzbm93bWFuIHRvIHNwZW5kIHRpbWUgd2l0aCBoaXMgc29uLiddLAogIFsnc25lYWt5JywgJ0No
+cmlzdG1hcyB3aXRoIHRoZSBLcmFua3MnLCAyMDA0LCAnQSBjb3VwbGUgdHJ5IHRvIHNraXAgQ2hyaXN0bWFzIGFuZCBnbyBvbiBh
+IGNydWlzZSBpbnN0ZWFkLCBhbmQgdGhlaXIgd2hvbGUgc3RyZWV0IHR1cm5zIGFnYWluc3QgdGhlbS4nXSwKICBbJ3NuZWFreScs
+ICdUaGUgQ2hyb25pY2xlcyBvZiBOYXJuaWE6IFRoZSBMaW9uLCB0aGUgV2l0Y2ggYW5kIHRoZSBXYXJkcm9iZScsIDIwMDUsICdG
+b3VyIGV2YWN1ZWVzIGZpbmQgYSBsYW5kIHdoZXJlIGl04oCZcyBhbHdheXMgd2ludGVyIGJ1dCBuZXZlciBDaHJpc3RtYXMsIHVu
+dGlsIGEgbGlvbiB0dXJucyB1cC4nXSwKICBbJ3NuZWFreScsICdPbGFm4oCZcyBGcm96ZW4gQWR2ZW50dXJlJywgMjAxNywgJ0Eg
+dGFsa2luZyBzbm93bWFuIGdvZXMgZG9vciB0byBkb29yIGNvbGxlY3Rpbmcgb3RoZXIgZmFtaWxpZXPigJkgdHJhZGl0aW9ucywg
+YmVjYXVzZSBoaXMgb3duIGZhbWlseSBoYXNu4oCZdCBnb3QgYW55LiddLAogIFsnc25lYWt5JywgJ0EgQm95IENhbGxlZCBDaHJp
+c3RtYXMnLCAyMDIxLCAnQSBGaW5uaXNoIGJveSBnb2VzIGxvb2tpbmcgZm9yIGEgaGlkZGVuIHZpbGxhZ2UgdG8gY2hlZXIgdXAg
+aGlzIGRhZCwgYW5kIGVuZHMgdXAgd2l0aCBhIHZlcnkgaW1wb3J0YW50IGpvYi4nXSwKICBbJ3NuZWFreScsICdOb2VsbGUnLCAy
+MDE5LCAnQSB3b21hbiBoYXMgdG8gdGFrZSBvdmVyIHRoZSBmYW1pbHkgYnVzaW5lc3Mgd2hlbiBoZXIgYnJvdGhlciBydW5zIG9m
+ZiB0byBBcml6b25hLiddLAogIFsnc25lYWt5JywgJ1NhbnRhIENsYXVzOiBUaGUgTW92aWUnLCAxOTg1LCAnQW4gaW52ZW50aXZl
+IGVsZiBsZWF2ZXMgaGlzIGpvYiB1cCBub3J0aCBhbmQgZ29lcyB0byB3b3JrIGZvciBhIGdyZWVkeSB0b3kgYm9zcyBpbiBOZXcg
+WW9yay4nXSwKICBbJ3NuZWFreScsICdIb2xpZGF5IElubicsIDE5NDIsICdBIHNpbmdlciBxdWl0cyBzaG93IGJ1c2luZXNzIHRv
+IHJ1biBhIGZhcm1ob3VzZSBob3RlbCB0aGF0IG9ubHkgb3BlbnMgb24gc3BlY2lhbCBkYXlzLCBhbmQgYSBmYW1vdXMgc25vd3kg
+c29uZyBpcyBzdW5nIHRoZXJlIGZvciB0aGUgZmlyc3QgdGltZS4nXSwKICBbJ3NuZWFreScsICdUaGUgWWVhciBXaXRob3V0IGEg
+U2FudGEgQ2xhdXMnLCAxOTc0LCAnQSBiaWcgbWFuIHdpdGggYSBjb2xkIGRlY2lkZXMgdG8gdGFrZSB0aGUgeWVhciBvZmYgd29y
+aywgYW5kIGhpcyB3aWZlIGhhcyB0byBzb3J0IHRoaW5ncyBvdXQgd2l0aCB0d28gYnJvdGhlcnMgd2hvIGFyZ3VlIGFib3V0IHRo
+ZSB3ZWF0aGVyLiddLAogIFsnc25lYWt5JywgJ0nigJlsbCBCZSBIb21lIGZvciBDaHJpc3RtYXMnLCAxOTk4LCAnQSBzdHVkZW50
+IGlzIGxlZnQgaW4gdGhlIGRlc2VydCB3ZWFyaW5nIGEgYmlnIHdoaXRlIGJlYXJkIGFuZCBoYXMgdG8gZ2V0IGFjcm9zcyB0aGUg
+Y291bnRyeSBieSBDaHJpc3RtYXMgRXZlIHRvIHdpbiBhIGNhci4nXSwKICBbJ3NuZWFreScsICdUaGUgQmlzaG9w4oCZcyBXaWZl
+JywgMTk0NywgJ0EgYmlzaG9wIHByYXlzIGZvciBoZWxwIGJ1aWxkaW5nIGEgY2F0aGVkcmFsLCBhbmQgdGhlIGFuZ2VsIHdobyB0
+dXJucyB1cCBzcGVuZHMgbW9yZSB0aW1lIGljZSBza2F0aW5nIHdpdGggaGlzIHdpZmUuJ10sCiAgWydzbmVha3knLCAnVG95IFN0
+b3J5IFRoYXQgVGltZSBGb3Jnb3QnLCAyMDE0LCAnU29tZSB0b3lzIGdvIHRvIHBsYXkgYXQgYSBmcmllbmTigJlzIGhvdXNlIGFm
+dGVyIENocmlzdG1hcyBhbmQgYXJlIHRha2VuIHByaXNvbmVyIGJ5IGRpbm9zYXVycyB3aG8gdGhpbmsgdGhleSBhcmUgd2Fycmlv
+cnMuJ10sCiAgWydzbmVha3knLCAnUHJlcCAmIExhbmRpbmcnLCAyMDA5LCAnVHdvIGVsdmVzIHNuZWFrIGludG8gaG91c2VzIGJl
+Zm9yZSB0aGUgYmlnIG1hbiBhcnJpdmVzLCB0byBjaGVjayB0aGUgY2hpbGRyZW4gYXJlIGFzbGVlcCBhbmQgdGhlIGNvb2tpZXMg
+YXJlIHJlYWR5LiddLAogIFsnc25lYWt5JywgJ0JlYXV0eSBhbmQgdGhlIEJlYXN0OiBUaGUgRW5jaGFudGVkIENocmlzdG1hcycs
+IDE5OTcsICdBIHlvdW5nIHdvbWFuIHRyaWVzIHRvIHRocm93IGEgZmVzdGl2ZSBwYXJ0eSBpbiBhIGNhc3RsZSB3aG9zZSBvd25l
+ciBoYXRlcyB0aGUgc2Vhc29uLCB3aGlsZSB0aGUgb3JnYW4gcGxvdHMgYWdhaW5zdCBoZXIuJ10sCiAgWydzbmVha3knLCAnT2xp
+dmUsIHRoZSBPdGhlciBSZWluZGVlcicsIDE5OTksICdBIGRvZyBtaXNoZWFycyB0aGUgd29yZHMgb2YgYSBmYW1vdXMgc29uZyBh
+bmQgZGVjaWRlcyBzaGUgaXMgbmVlZGVkIGZvciBhIHZlcnkgaW1wb3J0YW50IGZsaWdodC4nXSwKICBbJ3NuZWFreScsICdXaW5u
+aWUgdGhlIFBvb2g6IEEgVmVyeSBNZXJyeSBQb29oIFllYXInLCAyMDAyLCAnQSBiZWFyIGNoYXNlcyBhIGxldHRlciB0byBTYW50
+YSBzbyBoaXMgZnJpZW5kcyBjYW4gY2hhbmdlIHRoZWlyIHdpc2hlcywgdGhlbiB0cmllcyB0byBkZWxpdmVyIHRoZSBwcmVzZW50
+cyBoaW1zZWxmLiddLAogIFsnc25lYWt5JywgJ0Zyb3N0eeKAmXMgV2ludGVyIFdvbmRlcmxhbmQnLCAxOTc2LCAnQSBtYWdpY2Fs
+IHNub3dtYW4gZ2V0cyBsb25lbHksIHNvIHRoZSBjaGlsZHJlbiBidWlsZCBoaW0gYSB3aWZlLCBhbmQgYSBqZWFsb3VzIGZlbGxv
+dyBjYWxsZWQgSmFjayBjYXVzZXMgdHJvdWJsZS4nXSwKXTsK
+`/*END-PACK*/);

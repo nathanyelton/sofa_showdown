@@ -1,437 +1,804 @@
-// Christmas question pack.
-// Format: [category, question, correct answer, wrong 1, wrong 2, wrong 3]
-window.CHRISTMAS_QUESTIONS = [
-  // ---- Santa & Reindeer ----
-  ['Santa & Reindeer', 'Which of these is NOT one of Santa’s reindeer in “The Night Before Christmas” poem?', 'Rudolph', 'Comet', 'Cupid', 'Blitzen'],
-  ['Santa & Reindeer', 'Which saint is Santa Claus based on?', 'Saint Nicholas', 'Saint Patrick', 'Saint George', 'Saint Christopher'],
-  ['Santa & Reindeer', 'Where does Santa traditionally live?', 'The North Pole', 'The South Pole', 'Iceland', 'Greenland'],
-  ['Santa & Reindeer', 'Which reindeer has a very shiny red nose?', 'Rudolph', 'Dasher', 'Prancer', 'Donner'],
-  ['Santa & Reindeer', 'Which vegetable is traditionally left out for Santa’s reindeer?', 'Carrot', 'Potato', 'Cabbage', 'Sprout'],
-  ['Santa & Reindeer', 'What do children hang up on Christmas Eve for Santa to fill?', 'Stockings', 'Hats', 'Gloves', 'Scarves'],
-  ['Santa & Reindeer', 'In “The Night Before Christmas”, how many reindeer pull Santa’s sleigh?', '8', '6', '9', '12'],
-  ['Santa & Reindeer', 'Which reindeer’s name means “thunder” in German?', 'Donner', 'Blitzen', 'Comet', 'Dasher'],
-  ['Santa & Reindeer', 'Which of Santa’s reindeer is named after a female fox?', 'Vixen', 'Dancer', 'Cupid', 'Comet'],
-  ['Santa & Reindeer', 'Which reindeer shares its name with the Roman god of love?', 'Cupid', 'Comet', 'Dasher', 'Donner'],
-  ['Santa & Reindeer', 'What does Santa say when he laughs?', 'Ho ho ho!', 'Ha ha ha!', 'Hee hee hee!', 'Tee hee!'],
-  ['Santa & Reindeer', 'What do Santa’s elves do in his workshop?', 'Make toys', 'Bake bread', 'Fix cars', 'Grow vegetables'],
-  ['Santa & Reindeer', 'What is Santa’s wife usually called?', 'Mrs Claus', 'Mrs Christmas', 'Mrs Frost', 'Mrs Holly'],
-  ['Santa & Reindeer', 'In the UK, Santa is also known as what?', 'Father Christmas', 'Grandpa Frost', 'Papa Noël', 'Uncle Yule'],
-  ['Santa & Reindeer', 'How does Santa traditionally get into the house?', 'Down the chimney', 'Through the front door', 'Through a window', 'Through the cat flap'],
-  ['Santa & Reindeer', 'In which country is Santa called “Père Noël”?', 'France', 'Spain', 'Italy', 'Germany'],
-  ['Santa & Reindeer', 'What is traditionally left out for Father Christmas in the UK?', 'A mince pie', 'A slice of pizza', 'A bowl of soup', 'A sandwich'],
-  ['Santa & Reindeer', 'What do children in America often leave out for Santa?', 'Milk and cookies', 'Tea and cake', 'Juice and crisps', 'Hot soup'],
-  ['Santa & Reindeer', 'Rovaniemi, Santa’s “official hometown”, is in which country?', 'Finland', 'Norway', 'Sweden', 'Iceland'],
-  ['Santa & Reindeer', 'What colour is Santa’s suit usually?', 'Red and white', 'Green and gold', 'Blue and silver', 'Purple and black'],
-  ['Santa & Reindeer', 'What does Santa ride across the sky?', 'A sleigh', 'A carriage', 'A hot-air balloon', 'A broomstick'],
-  ['Santa & Reindeer', 'In the song, what wouldn’t the other reindeer let Rudolph join in?', 'Any reindeer games', 'Flying the sleigh', 'Eating carrots', 'Singing carols'],
-  ['Santa & Reindeer', 'On which night does Santa deliver presents?', 'Christmas Eve', 'Boxing Day', 'New Year’s Eve', '1 December'],
-  ['Santa & Reindeer', 'What do wild reindeer mainly eat?', 'Lichen (reindeer moss)', 'Carrots', 'Fish', 'Berries'],
-  ['Santa & Reindeer', 'Which do both male and female reindeer grow?', 'Antlers', 'Tusks', 'Wings', 'Manes'],
-  ['Santa & Reindeer', 'What are Santa’s helpers called?', 'Elves', 'Pixies', 'Gnomes', 'Fairies'],
-  ['Santa & Reindeer', 'In the song, what is Santa “checking twice”?', 'His list', 'His sleigh', 'His sack', 'His watch'],
-  ['Santa & Reindeer', 'What does Santa carry the presents in?', 'A sack', 'A suitcase', 'A basket', 'A wheelbarrow'],
-  ['Santa & Reindeer', 'What are naughty children jokingly said to get from Santa?', 'A lump of coal', 'A sprout', 'An odd sock', 'A turnip'],
-  ['Santa & Reindeer', 'What are you on if Santa thinks you’ve been good?', 'The nice list', 'The kind list', 'The gold list', 'The happy list'],
-  ['Santa & Reindeer', 'In “The Night Before Christmas”, which reindeer is named first?', 'Dasher', 'Dancer', 'Comet', 'Blitzen'],
-  ['Santa & Reindeer', 'Which North American air defence organisation tracks Santa every Christmas Eve?', 'NORAD', 'NASA', 'The RAF', 'The Met Office'],
-  ['Santa & Reindeer', 'In which country is Santa called “Babbo Natale”?', 'Italy', 'Spain', 'Brazil', 'Greece'],
-  ['Santa & Reindeer', '“The Night Before Christmas” is also known by which title?', 'A Visit from St. Nicholas', 'The Sleigh Ride', 'Santa’s Big Night', 'The Christmas Chimney'],
-  ['Santa & Reindeer', 'What is the name of the toy elf that “watches” children in the run-up to Christmas?', 'The Elf on the Shelf', 'The Elf in the Hall', 'The Peeping Pixie', 'The Watching Gnome'],
-  ['Santa & Reindeer', 'Which drinks company’s adverts helped make Santa’s red suit famous?', 'Coca-Cola', 'Pepsi', 'Tango', 'Ribena'],
-  ['Santa & Reindeer', 'The real Saint Nicholas was a bishop in a town in which modern-day country?', 'Turkey', 'Finland', 'Italy', 'Norway'],
-  ['Santa & Reindeer', 'On which date is St Nicholas’ Day?', '6 December', '1 December', '24 December', '6 January'],
-  ['Santa & Reindeer', 'What is a group of reindeer called?', 'A herd', 'A flock', 'A pack', 'A pride'],
-  ['Santa & Reindeer', 'Which of Santa’s reindeer shares its name with an icy space object with a tail?', 'Comet', 'Cupid', 'Dasher', 'Prancer'],
-  ['Santa & Reindeer', 'Which of Santa’s reindeer has a name that means “lightning” in German?', 'Blitzen', 'Donner', 'Dancer', 'Vixen'],
-  ['Santa & Reindeer', 'Which of Santa’s reindeer has a name that means walking or jumping about proudly?', 'Prancer', 'Dasher', 'Comet', 'Cupid'],
-  ['Santa & Reindeer', 'In the song, what does Santa ask Rudolph to do on that foggy night?', 'Guide his sleigh', 'Wake the elves', 'Find the chimney', 'Carry the sack'],
-  ['Santa & Reindeer', 'What is the special postcode for letters to Father Christmas from the UK?', 'XM4 5HQ', 'NP1 2LE', 'SA1 7TA', 'RD3 3ER'],
-  ['Santa & Reindeer', 'What is the place in a shop where children visit Santa called?', 'A grotto', 'A cavern', 'A chalet', 'A den'],
-  ['Santa & Reindeer', 'Male reindeer usually lose their antlers before Christmas. So Santa’s reindeer, with antlers, are probably what?', 'Female', 'Male', 'Babies', 'Elves in costume'],
-  ['Santa & Reindeer', 'What are reindeer called in North America?', 'Caribou', 'Moose', 'Elk', 'Antelope'],
-  ['Santa & Reindeer', 'Who brings presents to children in Russia at New Year?', 'Ded Moroz (Grandfather Frost)', 'Père Noël', 'Sinterklaas', 'La Befana'],
-  ['Santa & Reindeer', 'Who is Grandfather Frost’s helper in Russian stories?', 'The Snow Maiden', 'The Ice Queen', 'Jack Frost', 'The Snow Owl'],
-  ['Santa & Reindeer', 'In Finland, Santa is called “Joulupukki”. What does it mean?', 'Yule goat', 'Snow king', 'Present man', 'Christmas grandfather'],
-  ['Santa & Reindeer', 'Including Rudolph, how many reindeer pull Santa’s sleigh?', '9', '8', '10', '12'],
-  ['Santa & Reindeer', 'Rudolph first appeared in 1939 in a booklet given away by what kind of business?', 'A department store', 'A bank', 'A railway', 'A chocolate factory'],
-  ['Santa & Reindeer', 'Which small fruit is traditionally found in the toe of a Christmas stocking?', 'A satsuma', 'A banana', 'A pear', 'A plum'],
-  ['Santa & Reindeer', 'In “The Night Before Christmas”, Santa’s belly shook like a bowl full of what?', 'Jelly', 'Custard', 'Porridge', 'Soup'],
-  ['Santa & Reindeer', 'In “The Night Before Christmas”, visions of what danced in the children’s heads?', 'Sugar plums', 'Toy soldiers', 'Candy canes', 'Snowflakes'],
-  ['Santa & Reindeer', 'Which Liverpool department store opened the UK’s first Christmas grotto, in 1879?', 'Lewis’s', 'Harrods', 'Selfridges', 'John Lewis'],
-  ['Santa & Reindeer', 'In Austrian folklore, which horned creature visits naughty children alongside St Nicholas?', 'Krampus', 'The Grinch', 'Jack Frost', 'The Bogeyman'],
-  ['Santa & Reindeer', 'What colour is Santa’s beard?', 'White', 'Brown', 'Ginger', 'Black'],
-  ['Santa & Reindeer', 'What is a baby reindeer called?', 'A calf', 'A kid', 'A foal', 'A cub'],
-  ['Santa & Reindeer', 'In winter, reindeer eyes change colour to help them see in the dark. What colour do they turn?', 'Blue', 'Red', 'Green', 'Black'],
-
-  // ---- Songs & Carols ----
-  ['Songs & Carols', 'In “The Twelve Days of Christmas”, what is given on the fifth day?', 'Gold rings', 'Calling birds', 'French hens', 'Turtle doves'],
-  ['Songs & Carols', 'In “The Twelve Days of Christmas”, what is given on the first day?', 'A partridge in a pear tree', 'Two turtle doves', 'A golden goose', 'A robin in a holly bush'],
-  ['Songs & Carols', 'How many gifts are given in total across “The Twelve Days of Christmas”?', '364', '78', '144', '365'],
-  ['Songs & Carols', 'Which Christmas song begins “Dashing through the snow”?', 'Jingle Bells', 'Let It Snow', 'Winter Wonderland', 'Sleigh Ride'],
-  ['Songs & Carols', 'Who sang the 1994 hit “All I Want for Christmas Is You”?', 'Mariah Carey', 'Whitney Houston', 'Celine Dion', 'Madonna'],
-  ['Songs & Carols', 'Which singer made “White Christmas” famous?', 'Bing Crosby', 'Frank Sinatra', 'Elvis Presley', 'Dean Martin'],
-  ['Songs & Carols', 'In the song, what did Frosty the Snowman have for a nose?', 'A button', 'A carrot', 'A lump of coal', 'A pine cone'],
-  ['Songs & Carols', 'Who composed the music for the ballet “The Nutcracker”?', 'Tchaikovsky', 'Mozart', 'Beethoven', 'Bach'],
-  ['Songs & Carols', 'In the song, what brought Frosty the Snowman to life?', 'An old silk hat', 'A carrot nose', 'A magic snowflake', 'A wish on a star'],
-  ['Songs & Carols', 'Which band had the 1973 hit “Merry Xmas Everybody”?', 'Slade', 'Wizzard', 'Mud', 'The Wombles'],
-  ['Songs & Carols', 'Who sang “Last Christmas”?', 'Wham!', 'Duran Duran', 'Spandau Ballet', 'Erasure'],
-  ['Songs & Carols', 'Which group of stars recorded “Do They Know It’s Christmas?” in 1984?', 'Band Aid', 'Live Aid', 'Comic Relief', 'Children in Need'],
-  ['Songs & Carols', 'Wizzard wished it could be Christmas when?', 'Every day', 'In July', 'Twice a year', 'Forever'],
-  ['Songs & Carols', 'In “The Twelve Days of Christmas”, how many lords are a-leaping?', '10', '9', '11', '12'],
-  ['Songs & Carols', 'In “The Twelve Days of Christmas”, how many swans are a-swimming?', '7', '6', '8', '5'],
-  ['Songs & Carols', 'In “The Twelve Days of Christmas”, what are the six geese doing?', 'Laying', 'Swimming', 'Leaping', 'Dancing'],
-  ['Songs & Carols', 'Finish the carol title: “O Little Town of …”', 'Bethlehem', 'Nazareth', 'Jerusalem', 'Galilee'],
-  ['Songs & Carols', 'Which carol is about a king who looked out “on the Feast of Stephen”?', 'Good King Wenceslas', 'We Three Kings', 'The Holly and the Ivy', 'Silent Night'],
-  ['Songs & Carols', 'Which carol was first sung in Austria in 1818 as “Stille Nacht”?', 'Silent Night', 'O Christmas Tree', 'Away in a Manger', 'Joy to the World'],
-  ['Songs & Carols', 'Who sang “Mistletoe and Wine” in 1988?', 'Cliff Richard', 'Elton John', 'Shakin’ Stevens', 'Rod Stewart'],
-  ['Songs & Carols', 'Finish the Shakin’ Stevens song title: “Merry Christmas …”', 'Everyone', 'Everybody', 'To You', 'Darling'],
-  ['Songs & Carols', 'In “Deck the Halls”, what do we deck the halls with?', 'Boughs of holly', 'Strings of tinsel', 'Mistletoe', 'Fairy lights'],
-  ['Songs & Carols', 'In “Jingle Bells”, how many horses pull the open sleigh?', 'One', 'Two', 'Four', 'Eight'],
-  ['Songs & Carols', 'Which animated film features the song “Walking in the Air”?', 'The Snowman', 'Frozen', 'The Polar Express', 'Arthur Christmas'],
-  ['Songs & Carols', 'Which family had five Christmas number ones in a row with songs about sausage rolls?', 'LadBaby', 'The Osbournes', 'The Wombles', 'The Tweenies'],
-  ['Songs & Carols', 'Which song begins “Chestnuts roasting on an open fire”?', 'The Christmas Song', 'White Christmas', 'Winter Wonderland', 'Silver Bells'],
-  ['Songs & Carols', 'In “We Wish You a Merry Christmas”, which pudding do the singers ask for?', 'Figgy pudding', 'Rice pudding', 'Sticky toffee pudding', 'Bread and butter pudding'],
-  ['Songs & Carols', 'Who sang “Step into Christmas” in 1973?', 'Elton John', 'Cliff Richard', 'David Essex', 'Rod Stewart'],
-  ['Songs & Carols', 'Finish the carol title: “Hark! The Herald Angels …”', 'Sing', 'Fly', 'Play', 'Shine'],
-  ['Songs & Carols', 'In “Rudolph the Red-Nosed Reindeer”, which night was foggy?', 'Christmas Eve', 'Boxing Day', 'New Year’s Eve', 'Bonfire Night'],
-  ['Songs & Carols', 'Who sang the 2014 hit “Santa Tell Me”?', 'Ariana Grande', 'Taylor Swift', 'Dua Lipa', 'Little Mix'],
-  ['Songs & Carols', 'Which band sang “Fairytale of New York” with Kirsty MacColl?', 'The Pogues', 'The Clash', 'U2', 'The Proclaimers'],
-  ['Songs & Carols', 'Which carol includes the line “Born is the King of Israel”?', 'The First Noel', 'Silent Night', 'Away in a Manger', 'Jingle Bells'],
-  ['Songs & Carols', 'Which carol traditionally opens the Christmas Eve service of carols at King’s College, Cambridge?', 'Once in Royal David’s City', 'O Come, All Ye Faithful', 'Silent Night', 'Joy to the World'],
-  ['Songs & Carols', 'In “The Twelve Days of Christmas”, how many drummers are drumming?', '12', '10', '11', '9'],
-  ['Songs & Carols', 'In “The Twelve Days of Christmas”, how many maids are a-milking?', '8', '6', '7', '9'],
-  ['Songs & Carols', 'In “The Twelve Days of Christmas”, what does my true love give on the second day?', 'Two turtle doves', 'Two French hens', 'Two calling birds', 'Two gold rings'],
-  ['Songs & Carols', 'In “The Twelve Days of Christmas”, what are the three gifts on the third day?', 'French hens', 'Turtle doves', 'Calling birds', 'Geese'],
-  ['Songs & Carols', 'In “The Twelve Days of Christmas”, what are the four gifts on the fourth day?', 'Calling birds', 'French hens', 'Swans', 'Gold rings'],
-  ['Songs & Carols', 'Who sang “Driving Home for Christmas”?', 'Chris Rea', 'Elton John', 'Phil Collins', 'Rod Stewart'],
-  ['Songs & Carols', 'Which glam rock band had a 1974 Christmas No. 1 with “Lonely This Christmas”?', 'Mud', 'Slade', 'Wizzard', 'Sweet'],
-  ['Songs & Carols', 'Which former Beatle sang “Wonderful Christmastime”?', 'Paul McCartney', 'John Lennon', 'Ringo Starr', 'George Harrison'],
-  ['Songs & Carols', 'Which boy band had the 1994 Christmas No. 1 “Stay Another Day”?', 'East 17', 'Take That', 'Boyzone', 'Westlife'],
-  ['Songs & Carols', 'Which two plants does a famous carol say are “both full grown”?', 'The holly and the ivy', 'The rose and the lily', 'The fir and the pine', 'The oak and the ash'],
-  ['Songs & Carols', 'Who first sang “Rockin’ Around the Christmas Tree”, in 1958?', 'Brenda Lee', 'Doris Day', 'Dolly Parton', 'Bing Crosby'],
-  ['Songs & Carols', 'Who first sang “Jingle Bell Rock”, in 1957?', 'Bobby Helms', 'Elvis Presley', 'Chuck Berry', 'Buddy Holly'],
-  ['Songs & Carols', 'Which Canadian singer’s Christmas album climbs back up the charts every December?', 'Michael Bublé', 'Justin Bieber', 'Shania Twain', 'Celine Dion'],
-  ['Songs & Carols', '“Adeste Fideles” is the Latin title of which carol?', 'O Come, All Ye Faithful', 'Silent Night', 'Good King Wenceslas', 'Ding Dong Merrily on High'],
-  ['Songs & Carols', 'In the song, what were Frosty the Snowman’s two eyes made of?', 'Coal', 'Buttons', 'Pebbles', 'Raisins'],
-  ['Songs & Carols', 'Finish the carol title: “We Three Kings of …”', 'Orient Are', 'Bethlehem', 'Far Away', 'Israel'],
-  ['Songs & Carols', 'In “Away in a Manger”, what did the little Lord Jesus lay down?', 'His sweet head', 'His little toys', 'His tiny feet', 'His golden crown'],
-  ['Songs & Carols', 'Which Wham! song finally became the UK’s Christmas No. 1 in 2023, 39 years after it came out?', 'Last Christmas', 'Club Tropicana', 'Wake Me Up Before You Go-Go', 'Freedom'],
-  ['Songs & Carols', 'Who sang the 2021 duet “Merry Christmas” with Elton John?', 'Ed Sheeran', 'Harry Styles', 'Lewis Capaldi', 'Sam Smith'],
-  ['Songs & Carols', 'In “Winter Wonderland”, what do they build in the meadow?', 'A snowman', 'An igloo', 'A sleigh', 'A fire'],
-  ['Songs & Carols', 'Finish the lyric: “Oh, the weather outside is …”', 'Frightful', 'Freezing', 'Snowy', 'Dreadful'],
-  ['Songs & Carols', 'In “Santa Claus Is Comin’ to Town”, Santa sees you when you’re doing what?', 'Sleeping', 'Eating', 'Singing', 'Shopping'],
-  ['Songs & Carols', 'In “The Little Drummer Boy”, what sound does the drum make?', 'Pa rum pum pum pum', 'Ding dong ding', 'Boom chicka boom', 'Rat-a-tat-tat'],
-  ['Songs & Carols', 'Which work by Handel, with its famous “Hallelujah” chorus, is often sung at Christmas?', 'Messiah', 'The Nutcracker', 'The Four Seasons', 'The Planets'],
-  ['Songs & Carols', 'Who sang the 2013 Christmas song “Underneath the Tree”?', 'Kelly Clarkson', 'Mariah Carey', 'Leona Lewis', 'Kylie Minogue'],
-  ['Songs & Carols', 'In the late 2000s, the winner of which TV talent show often had the Christmas No. 1?', 'The X Factor', 'Britain’s Got Talent', 'Strictly Come Dancing', 'The Voice'],
-
-  // ---- Christmas Films ----
-  ['Christmas Films', 'In “Home Alone”, where are the McCallister family flying to?', 'Paris', 'London', 'Rome', 'New York'],
-  ['Christmas Films', 'Who plays Buddy in the film “Elf”?', 'Will Ferrell', 'Jim Carrey', 'Adam Sandler', 'Ben Stiller'],
-  ['Christmas Films', 'What is the name of the Grinch’s dog?', 'Max', 'Rex', 'Buddy', 'Spot'],
-  ['Christmas Films', 'In “How the Grinch Stole Christmas!”, how many sizes does the Grinch’s heart grow?', 'Three', 'Two', 'Five', 'Ten'],
-  ['Christmas Films', 'What is the name of the town where the Whos live?', 'Whoville', 'Whotown', 'Snowville', 'Christmastown'],
-  ['Christmas Films', 'What is the name of the snowman in “Frozen”?', 'Olaf', 'Sven', 'Kristoff', 'Hans'],
-  ['Christmas Films', 'In “The Polar Express”, what is the first gift of Christmas?', 'A sleigh bell', 'A train ticket', 'A snow globe', 'A teddy bear'],
-  ['Christmas Films', 'Which Christmas film features Kevin McCallister?', 'Home Alone', 'Elf', 'The Santa Clause', 'Jingle All the Way'],
-  ['Christmas Films', 'In “Elf”, which city does Buddy travel to, to find his dad?', 'New York', 'Chicago', 'London', 'Los Angeles'],
-  ['Christmas Films', 'In “Elf”, what does Buddy pour on his spaghetti?', 'Maple syrup', 'Ketchup', 'Custard', 'Gravy'],
-  ['Christmas Films', 'In “Home Alone 2”, which city does Kevin end up in?', 'New York', 'Miami', 'Paris', 'Chicago'],
-  ['Christmas Films', 'In the first “Home Alone” film, what do the burglars call themselves?', 'The Wet Bandits', 'The Sticky Bandits', 'The Snow Bandits', 'The Night Raiders'],
-  ['Christmas Films', 'In “The Snowman”, where does the snowman fly the boy to?', 'The North Pole', 'The Moon', 'London', 'Paris'],
-  ['Christmas Films', 'Who wrote and drew the book “The Snowman”?', 'Raymond Briggs', 'Roald Dahl', 'Julia Donaldson', 'Michael Morpurgo'],
-  ['Christmas Films', 'In “Arthur Christmas”, Arthur is the son of whom?', 'Santa', 'An elf', 'The Snowman', 'Jack Frost'],
-  ['Christmas Films', 'Which Muppet plays Bob Cratchit in “The Muppet Christmas Carol”?', 'Kermit the Frog', 'Fozzie Bear', 'Gonzo', 'Animal'],
-  ['Christmas Films', 'Who plays Scrooge in “The Muppet Christmas Carol”?', 'Michael Caine', 'Patrick Stewart', 'Jim Carrey', 'Bill Murray'],
-  ['Christmas Films', 'In “The Polar Express”, where does the train take the children?', 'The North Pole', 'The South Pole', 'Lapland', 'Iceland'],
-  ['Christmas Films', 'In “Miracle on 34th Street”, which department store does Kris Kringle work at?', 'Macy’s', 'Harrods', 'Selfridges', 'Hamleys'],
-  ['Christmas Films', 'What colour is the Grinch?', 'Green', 'Blue', 'Red', 'Purple'],
-  ['Christmas Films', 'In “The Grinch”, what does the Grinch dress up as to steal Christmas?', 'Santa Claus', 'A snowman', 'An elf', 'A reindeer'],
-  ['Christmas Films', 'In “The Nightmare Before Christmas”, who is the Pumpkin King?', 'Jack Skellington', 'Oogie Boogie', 'Sally', 'Zero'],
-  ['Christmas Films', 'In “Frozen”, what kind of animal is Sven?', 'A reindeer', 'A moose', 'A horse', 'A dog'],
-  ['Christmas Films', 'In “Elf”, which of these is one of the four main elf food groups?', 'Syrup', 'Pizza', 'Biscuits', 'Ice cream'],
-  ['Christmas Films', 'In “Stick Man”, who helps Stick Man get home for Christmas?', 'Santa', 'The Gruffalo', 'A dog', 'A swan'],
-  ['Christmas Films', 'In “Jingle All the Way”, which toy is everyone trying to buy?', 'Turbo-Man', 'Buzz Lightyear', 'Robo-Man', 'Action Man'],
-  ['Christmas Films', 'In “It’s a Wonderful Life”, what happens every time a bell rings?', 'An angel gets its wings', 'A child gets a present', 'It starts to snow', 'A star appears'],
-  ['Christmas Films', 'In the film “Klaus”, what is Jesper’s job?', 'Postman', 'Toymaker', 'Teacher', 'Baker'],
-  ['Christmas Films', 'In “The Santa Clause”, who becomes the new Santa?', 'Scott Calvin', 'Buddy', 'Kevin', 'Kris Kringle'],
-  ['Christmas Films', 'In “Nativity!” (2009), which city is the school in?', 'Coventry', 'Birmingham', 'Leeds', 'Bristol'],
-  ['Christmas Films', 'Who played Kevin McCallister in “Home Alone”?', 'Macaulay Culkin', 'Elijah Wood', 'Daniel Radcliffe', 'Jonathan Taylor Thomas'],
-  ['Christmas Films', 'In “Home Alone”, what is the name of Kevin’s big brother, who has a pet tarantula?', 'Buzz', 'Fuller', 'Jeff', 'Frank'],
-  ['Christmas Films', 'In “Elf”, who plays Buddy’s real dad, Walter Hobbs?', 'James Caan', 'Bob Newhart', 'Robert De Niro', 'Danny DeVito'],
-  ['Christmas Films', 'In “Elf”, which New York department store does Buddy work in?', 'Gimbels', 'Macy’s', 'Bloomingdale’s', 'Harrods'],
-  ['Christmas Films', 'Which actor voices the conductor and several other characters in “The Polar Express”?', 'Tom Hanks', 'Tim Allen', 'Jim Carrey', 'Robin Williams'],
-  ['Christmas Films', 'In “The Muppet Christmas Carol”, which Muppet narrates the story as Charles Dickens?', 'Gonzo', 'Kermit', 'Fozzie Bear', 'Animal'],
-  ['Christmas Films', 'In “Arthur Christmas”, what is the name of Arthur’s older brother?', 'Steve', 'Grandsanta', 'Bryony', 'Peter'],
-  ['Christmas Films', 'Which British studio made “Arthur Christmas”?', 'Aardman', 'Pixar', 'DreamWorks', 'Disney'],
-  ['Christmas Films', 'Who voices the Grinch in the 2018 animated film “The Grinch”?', 'Benedict Cumberbatch', 'Eddie Redmayne', 'Hugh Grant', 'Tom Hiddleston'],
-  ['Christmas Films', 'Who plays the Grinch in the 2000 film “How the Grinch Stole Christmas”?', 'Jim Carrey', 'Will Ferrell', 'Steve Martin', 'Eddie Murphy'],
-  ['Christmas Films', 'In “The Nightmare Before Christmas”, which town is Jack Skellington from?', 'Halloween Town', 'Christmas Town', 'Spooky Town', 'Pumpkin Town'],
-  ['Christmas Films', 'In “The Snowman and the Snowdog”, what are the Snowdog’s ears made from?', 'Odd socks', 'Leaves', 'Gloves', 'Biscuits'],
-  ['Christmas Films', 'In the film “Klaus”, which frozen island town is Jesper sent to?', 'Smeerensburg', 'Whoville', 'Arendelle', 'Bedford Falls'],
-  ['Christmas Films', 'In “Home Alone”, what is the made-up gangster film Kevin uses to scare people?', 'Angels with Filthy Souls', 'Gangsters at Christmas', 'The Tommy Gun Kid', 'Bad Guys in the Snow'],
-  ['Christmas Films', 'In “Home Alone 2”, which famous New York hotel does Kevin stay in?', 'The Plaza', 'The Ritz', 'The Savoy', 'The Waldorf'],
-  ['Christmas Films', 'In “Home Alone 2”, who becomes Kevin’s friend in Central Park?', 'The Pigeon Lady', 'Old Man Marley', 'The Toy Shop Owner', 'The Hotel Concierge'],
-  ['Christmas Films', 'In “Elf”, who plays Jovie, the girl Buddy falls for?', 'Zooey Deschanel', 'Emma Stone', 'Anne Hathaway', 'Kristen Bell'],
-  ['Christmas Films', 'In “It’s a Wonderful Life”, what is the name of George Bailey’s guardian angel?', 'Clarence', 'Gabriel', 'Harry', 'Henry'],
-  ['Christmas Films', 'Which actor plays the dad desperate for a Turbo-Man toy in “Jingle All the Way”?', 'Arnold Schwarzenegger', 'Sylvester Stallone', 'Bruce Willis', 'Tom Hanks'],
-  ['Christmas Films', 'Who plays Scott Calvin, the man who becomes Santa, in “The Santa Clause”?', 'Tim Allen', 'Tom Hanks', 'Steve Martin', 'Billy Crystal'],
-  ['Christmas Films', 'Who plays Santa in Netflix’s “The Christmas Chronicles”?', 'Kurt Russell', 'Richard Attenborough', 'Mel Gibson', 'Jeff Bridges'],
-  ['Christmas Films', 'Who plays the teacher Mr Maddens in “Nativity!” (2009)?', 'Martin Freeman', 'David Tennant', 'Hugh Grant', 'Colin Firth'],
-  ['Christmas Films', 'In “Stick Man”, where does Stick Man live with his family?', 'The family tree', 'A bird’s nest', 'A log pile', 'A garden shed'],
-  ['Christmas Films', 'Who wrote the book “Stick Man”?', 'Julia Donaldson', 'Roald Dahl', 'David Walliams', 'Raymond Briggs'],
-  ['Christmas Films', 'In “How the Grinch Stole Christmas!”, which little girl is kind to the Grinch?', 'Cindy Lou Who', 'Mary Lou Who', 'Annie Who', 'Betty Who'],
-  ['Christmas Films', 'In “Home Alone”, which scary-looking neighbour turns out to be kind?', 'Old Man Marley', 'Mr Duncan', 'Uncle Frank', 'Harry'],
-  ['Christmas Films', 'In the film “A Boy Called Christmas”, what is the boy’s name?', 'Nikolas', 'Noel', 'Jesper', 'Arthur'],
-  ['Christmas Films', 'In “Elf”, what does Buddy say is his favourite?', 'Smiling', 'Singing', 'Snowball fights', 'Spaghetti'],
-  ['Christmas Films', 'In “Frozen”, which kingdom do Elsa and Anna live in?', 'Arendelle', 'Corona', 'Agrabah', 'Far Far Away'],
-  ['Christmas Films', 'Who starred with Danny Kaye in the 1954 film “White Christmas”?', 'Bing Crosby', 'Frank Sinatra', 'Gene Kelly', 'Fred Astaire'],
-
-  // ---- A Christmas Carol ----
-  ['A Christmas Carol', 'Who wrote “A Christmas Carol”?', 'Charles Dickens', 'William Shakespeare', 'Jane Austen', 'Roald Dahl'],
-  ['A Christmas Carol', 'What is Scrooge’s first name?', 'Ebenezer', 'Jacob', 'Bob', 'Tiny'],
-  ['A Christmas Carol', 'Including Marley, how many ghosts visit Scrooge?', '4', '3', '2', '5'],
-  ['A Christmas Carol', 'What is the name of Scrooge’s clerk?', 'Bob Cratchit', 'Jacob Marley', 'Fred Fezziwig', 'Tiny Tim'],
-  ['A Christmas Carol', 'What is the name of Scrooge’s dead business partner?', 'Jacob Marley', 'Bob Cratchit', 'Mr Fezziwig', 'Fred'],
-  ['A Christmas Carol', 'What is the name of Bob Cratchit’s youngest son?', 'Tiny Tim', 'Little Tom', 'Small Sam', 'Wee Will'],
-  ['A Christmas Carol', 'What does Scrooge famously say about Christmas?', 'Bah! Humbug!', 'Ho ho ho!', 'Fiddlesticks!', 'Good grief!'],
-  ['A Christmas Carol', 'What is Marley’s ghost wrapped in?', 'Chains', 'Bandages', 'Ribbons', 'Seaweed'],
-  ['A Christmas Carol', 'Which ghost visits Scrooge first, after Marley?', 'The Ghost of Christmas Past', 'The Ghost of Christmas Present', 'The Ghost of Christmas Yet to Come', 'The Ghost of New Year'],
-  ['A Christmas Carol', 'Which ghost visits Scrooge last?', 'The Ghost of Christmas Yet to Come', 'The Ghost of Christmas Past', 'The Ghost of Christmas Present', 'Jacob Marley'],
-  ['A Christmas Carol', 'What is the name of Scrooge’s cheerful nephew?', 'Fred', 'Tim', 'Bob', 'Jacob'],
-  ['A Christmas Carol', 'Who was Scrooge’s kind, jolly boss when he was young?', 'Mr Fezziwig', 'Mr Marley', 'Mr Cratchit', 'Mr Pickwick'],
-  ['A Christmas Carol', 'In which city is “A Christmas Carol” set?', 'London', 'Manchester', 'Edinburgh', 'Bath'],
-  ['A Christmas Carol', 'In which year was “A Christmas Carol” first published?', '1843', '1743', '1903', '1812'],
-  ['A Christmas Carol', 'What does Scrooge send to the Cratchits on Christmas morning?', 'A prize turkey', 'A goose', 'A ham', 'A Christmas pudding'],
-  ['A Christmas Carol', 'What does the Ghost of Christmas Yet to Come show Scrooge?', 'His own gravestone', 'His childhood', 'A Christmas party', 'His money box'],
-  ['A Christmas Carol', 'What was the name of the young woman Scrooge once loved?', 'Belle', 'Fan', 'Martha', 'Mary'],
-  ['A Christmas Carol', 'What was the name of Scrooge’s little sister?', 'Fan', 'Belle', 'Martha', 'Emily'],
-  ['A Christmas Carol', 'What is Tiny Tim’s famous line?', 'God bless us, every one!', 'Merry Christmas to all!', 'Humbug!', 'Peace on Earth!'],
-  ['A Christmas Carol', 'What do the Cratchits eat for their Christmas dinner while Scrooge watches with the Ghost?', 'A goose', 'A turkey', 'Roast beef', 'A ham'],
-  ['A Christmas Carol', 'When the bell tolls what time does Marley say the first spirit will come?', 'One o’clock', 'Midnight', 'Six o’clock', 'Three o’clock'],
-  ['A Christmas Carol', 'At the start of the story, how many years has Marley been dead?', '7', '1', '10', '3'],
-  ['A Christmas Carol', 'How does “A Christmas Carol” begin?', 'Marley was dead: to begin with.', 'It was a dark and stormy night.', 'Once upon a time…', 'It was the best of times…'],
-  ['A Christmas Carol', 'What does Scrooge’s door knocker turn into?', 'Marley’s face', 'A lion', 'A skull', 'A snowflake'],
-  ['A Christmas Carol', 'What does Scrooge promise Bob Cratchit at the end of the story?', 'A pay rise', 'A new coat', 'A horse', 'A house'],
-  ['A Christmas Carol', 'What is Scrooge eating when Marley’s ghost arrives?', 'Gruel', 'Roast beef', 'Christmas cake', 'Fish and chips'],
-  ['A Christmas Carol', 'The book is split into five chapters. What are they called?', 'Staves', 'Carols', 'Verses', 'Ghosts'],
-  ['A Christmas Carol', 'What does the Ghost of Christmas Present look like?', 'A jolly giant in a green robe', 'A tiny child', 'A hooded figure in black', 'A talking candle'],
-  ['A Christmas Carol', 'Which of these books did Charles Dickens also write?', 'Oliver Twist', 'Alice’s Adventures in Wonderland', 'Treasure Island', 'Black Beauty'],
-  ['A Christmas Carol', 'If someone is mean with money, people might call them what, after the story?', 'A Scrooge', 'A Cratchit', 'A Marley', 'A Fezziwig'],
-  ['A Christmas Carol', 'What is the name of Scrooge’s business?', 'Scrooge and Marley', 'Scrooge and Son', 'Cratchit and Co.', 'Fezziwig’s'],
-  ['A Christmas Carol', 'What is the name of the eldest Cratchit daughter?', 'Martha', 'Belinda', 'Fan', 'Belle'],
-  ['A Christmas Carol', 'How much does Bob Cratchit earn a week?', 'Fifteen shillings', 'Five pounds', 'One penny', 'Ten guineas'],
-  ['A Christmas Carol', 'When asked to give to the poor, which question does Scrooge reply with?', '“Are there no prisons?”', '“Who are the poor?”', '“What is Christmas?”', '“Where is my money?”'],
-  ['A Christmas Carol', 'Where does Scrooge live?', 'In rooms that belonged to Marley', 'Above his office', 'With his nephew Fred', 'In a grand country house'],
-  ['A Christmas Carol', 'When Scrooge wakes up a changed man, what day is it?', 'Christmas Day', 'Christmas Eve', 'Boxing Day', 'New Year’s Day'],
-  ['A Christmas Carol', 'Who does Scrooge send to buy the prize turkey?', 'A boy in the street', 'Bob Cratchit', 'His nephew Fred', 'His housekeeper'],
-  ['A Christmas Carol', 'What shines from the head of the Ghost of Christmas Past?', 'A bright light', 'A crown of holly', 'A ring of stars', 'A golden halo of coins'],
-  ['A Christmas Carol', 'What are the two children hiding under the robe of the Ghost of Christmas Present?', 'Ignorance and Want', 'Hope and Joy', 'Peace and Love', 'Past and Future'],
-  ['A Christmas Carol', 'Where does the Ghost of Christmas Past first take Scrooge?', 'To the place where he grew up', 'To Marley’s grave', 'To the Cratchits’ house', 'To the North Pole'],
-  ['A Christmas Carol', 'Why did Belle end her engagement to Scrooge?', 'He loved money more than her', 'He moved away', 'He forgot her birthday', 'He was too poor'],
-  ['A Christmas Carol', 'What does Tiny Tim carry?', 'A little crutch', 'A teddy bear', 'A lantern', 'A Christmas stocking'],
-  ['A Christmas Carol', 'In “The Muppet Christmas Carol”, which character does Miss Piggy play?', 'Emily Cratchit', 'Belle', 'The Ghost of Christmas Past', 'Fan'],
-  ['A Christmas Carol', 'In “The Muppet Christmas Carol”, which two Muppets play the ghosts of the Marley brothers?', 'Statler and Waldorf', 'Bert and Ernie', 'Gonzo and Rizzo', 'Fozzie and Animal'],
-  ['A Christmas Carol', 'What kind of business does Scrooge run?', 'A counting-house', 'A bakery', 'A toy shop', 'A school'],
-  ['A Christmas Carol', 'What does Scrooge only let Bob Cratchit have a tiny bit of to keep warm?', 'Coal', 'Soup', 'Blankets', 'Tea'],
-  ['A Christmas Carol', 'What does Scrooge’s nephew Fred invite him to at the start of the story?', 'Christmas dinner', 'A carol concert', 'A pantomime', 'A wedding'],
-  ['A Christmas Carol', 'At Fred’s party, the guests play a guessing game whose answer is “Uncle Scrooge”. What is it called?', 'Yes and No', 'Charades', 'Hide and Seek', 'Twenty Questions'],
-  ['A Christmas Carol', 'What are Marley’s chains made from?', 'Cash-boxes, keys and purses', 'Holly and ivy', 'Gold rings', 'Bones and teeth'],
-  ['A Christmas Carol', 'On Christmas morning, Scrooge says he is as light as what?', 'A feather', 'A snowflake', 'A cloud', 'A bubble'],
-  ['A Christmas Carol', 'At the end of the story, what does Scrooge become to Tiny Tim?', 'A second father', 'A teacher', 'A doctor', 'A neighbour'],
-  ['A Christmas Carol', 'How does the Ghost of Christmas Yet to Come speak to Scrooge?', 'It never speaks, it only points', 'It whispers', 'It sings', 'It shouts'],
-  ['A Christmas Carol', 'Dickens wrote the story partly to make readers care about whom?', 'Poor families and children', 'Kings and queens', 'Soldiers', 'Animals'],
-  ['A Christmas Carol', 'The book came out on 19 December 1843. When had the first 6,000 copies sold out?', 'By Christmas Eve', 'By New Year', 'By Easter', 'A year later'],
-  ['A Christmas Carol', 'Who played Scrooge in the classic 1951 British film “Scrooge”?', 'Alastair Sim', 'Michael Caine', 'Laurence Olivier', 'Alec Guinness'],
-  ['A Christmas Carol', 'In “The Muppet Christmas Carol”, who plays Tiny Tim?', 'Robin the Frog', 'Kermit the Frog', 'Rizzo the Rat', 'Beaker'],
-  ['A Christmas Carol', 'When Scrooge says “Humbug!”, what does he mean?', 'Nonsense', 'Hello', 'Thank you', 'Happy Christmas'],
-  ['A Christmas Carol', 'Who voiced Scrooge in Disney’s 2009 animated film of “A Christmas Carol”?', 'Jim Carrey', 'Tom Hanks', 'Robin Williams', 'Steve Carell'],
-  ['A Christmas Carol', 'Which Cratchit son proudly wears his father’s shirt collar at Christmas dinner?', 'Peter', 'Tim', 'Fred', 'Jacob'],
-  ['A Christmas Carol', 'What does Marley’s ghost have tied around his head and chin?', 'A folded handkerchief', 'A scarf', 'A crown', 'A chain'],
-
-  // ---- Food & Feasts ----
-  ['Food & Feasts', 'Which British Christmas dessert is traditionally set on fire before serving?', 'Christmas pudding', 'Trifle', 'Mince pie', 'Yule log'],
-  ['Food & Feasts', 'What flavour is a traditional candy cane?', 'Peppermint', 'Strawberry', 'Cinnamon', 'Lemon'],
-  ['Food & Feasts', 'A chocolate Yule log is made to look like what?', 'A log of wood', 'A snowman', 'A reindeer', 'A Christmas tree'],
-  ['Food & Feasts', 'In which country is a KFC bucket a popular Christmas dinner?', 'Japan', 'USA', 'Brazil', 'Australia'],
-  ['Food & Feasts', 'Which bird is most often eaten for Christmas dinner in the UK and USA?', 'Turkey', 'Duck', 'Chicken', 'Pheasant'],
-  ['Food & Feasts', 'What is traditionally inside a Christmas cracker?', 'A paper hat, a joke and a small toy', 'A candle and a card', 'Sweets and a balloon', 'A mince pie'],
-  ['Food & Feasts', 'Which small green vegetable divides people at Christmas dinner?', 'Brussels sprouts', 'Peas', 'Broccoli', 'Green beans'],
-  ['Food & Feasts', 'What is the filling of a mince pie usually made from today?', 'Dried fruit and spices', 'Minced beef', 'Chocolate', 'Cheese'],
-  ['Food & Feasts', 'What usually goes on top of a Christmas cake?', 'Marzipan and icing', 'Whipped cream', 'Custard', 'Jelly'],
-  ['Food & Feasts', 'What is traditionally hidden in a Christmas pudding for luck?', 'A silver coin', 'A walnut', 'A sprout', 'A key'],
-  ['Food & Feasts', 'On which Sunday do families traditionally stir the Christmas pudding?', 'Stir-up Sunday', 'Mothering Sunday', 'Palm Sunday', 'Easter Sunday'],
-  ['Food & Feasts', 'Which German fruit bread is dusted with icing sugar?', 'Stollen', 'Panettone', 'Brioche', 'Focaccia'],
-  ['Food & Feasts', 'Panettone is a Christmas bread from which country?', 'Italy', 'Spain', 'France', 'Germany'],
-  ['Food & Feasts', 'What are “pigs in blankets”?', 'Sausages wrapped in bacon', 'Sausage rolls', 'Ham sandwiches', 'Pork pies'],
-  ['Food & Feasts', 'Which sauce is traditionally served with turkey?', 'Cranberry sauce', 'Mint sauce', 'Tartare sauce', 'Soy sauce'],
-  ['Food & Feasts', 'Which fairy tale has a house made of gingerbread and sweets?', 'Hansel and Gretel', 'Cinderella', 'Snow White', 'Rapunzel'],
-  ['Food & Feasts', 'Which nuts are roasted on an open fire at Christmas?', 'Chestnuts', 'Peanuts', 'Walnuts', 'Almonds'],
-  ['Food & Feasts', 'What is a chocolate Yule log called in France?', 'Bûche de Noël', 'Galette des Rois', 'Croque-monsieur', 'Tarte Tatin'],
-  ['Food & Feasts', 'What makes the bang in a Christmas cracker?', 'A thin strip called a snap', 'A tiny balloon', 'A firework', 'A spring'],
-  ['Food & Feasts', 'A traditional British Christmas cake is what kind of cake?', 'Fruit cake', 'Sponge cake', 'Cheesecake', 'Carrot cake'],
-  ['Food & Feasts', 'Which pudding has layers of sponge, fruit, custard and cream?', 'Trifle', 'Crumble', 'Pavlova', 'Eton mess'],
-  ['Food & Feasts', 'Which spice gives gingerbread its flavour?', 'Ginger', 'Pepper', 'Paprika', 'Curry powder'],
-  ['Food & Feasts', 'Which tin of chocolates has “The Purple One”, with a hazelnut in caramel?', 'Quality Street', 'Celebrations', 'Heroes', 'Roses'],
-  ['Food & Feasts', 'Before turkey became popular, which bird did most Victorians eat at Christmas?', 'Goose', 'Chicken', 'Duck', 'Pheasant'],
-  ['Food & Feasts', 'Which queen is said to have served the first gingerbread men?', 'Elizabeth I', 'Victoria', 'Elizabeth II', 'Anne'],
-  ['Food & Feasts', 'What does “mulled” mean in drinks like mulled apple juice?', 'Warmed with spices', 'Chilled with ice', 'Mixed with milk', 'Made fizzy'],
-  ['Food & Feasts', 'What is bread sauce mainly made from?', 'Bread and milk', 'Cranberries', 'Onion gravy', 'Cream cheese'],
-  ['Food & Feasts', 'Which meringue pudding, named after a ballerina, is a Christmas favourite in Australia and New Zealand?', 'Pavlova', 'Trifle', 'Tiramisu', 'Crumble'],
-  ['Food & Feasts', 'What is a satsuma?', 'A small orange-like fruit', 'A sweet', 'A type of cake', 'A nut'],
-  ['Food & Feasts', 'What do we call the sweets shaped like a walking stick that hang on trees?', 'Candy canes', 'Lollipops', 'Humbugs', 'Toffee apples'],
-  ['Food & Feasts', 'Which chocolate treat do you tap and unwrap so it falls into segments?', 'Terry’s Chocolate Orange', 'A Toblerone', 'A Yule log', 'A Bounty'],
-  ['Food & Feasts', 'Which tub of chocolates contains mini Bounty, Twix and Milky Way bars?', 'Celebrations', 'Quality Street', 'Roses', 'After Eight'],
-  ['Food & Feasts', 'Long ago, what was the main filling of mince pies?', 'Meat', 'Cheese', 'Custard', 'Chocolate'],
-  ['Food & Feasts', 'What is eggnog mainly made from?', 'Milk, cream, sugar and eggs', 'Orange juice and ginger', 'Tea and lemon', 'Cocoa and water'],
-  ['Food & Feasts', 'Which cream-coloured root vegetable is often roasted with honey at Christmas?', 'Parsnip', 'Turnip', 'Radish', 'Beetroot'],
-  ['Food & Feasts', 'What are Lebkuchen?', 'German spiced gingerbread biscuits', 'Swiss cheeses', 'Polish dumplings', 'Danish pastries'],
-  ['Food & Feasts', 'Pandoro, a star-shaped Christmas cake, comes from which Italian city?', 'Verona', 'Rome', 'Naples', 'Venice'],
-  ['Food & Feasts', 'Which fish is the star of the Christmas Eve meal in Portugal?', 'Salt cod', 'Salmon', 'Tuna', 'Sardines'],
-  ['Food & Feasts', 'Which fish is traditionally eaten on Christmas Eve in Poland?', 'Carp', 'Cod', 'Haddock', 'Trout'],
-  ['Food & Feasts', 'In Denmark, what is hidden in the Christmas rice pudding, with a prize for whoever finds it?', 'A whole almond', 'A silver coin', 'A tiny toy', 'A cherry'],
-  ['Food & Feasts', 'Which flavour of stuffing is a British Christmas classic?', 'Sage and onion', 'Mint and pea', 'Cheese and tomato', 'Banana and honey'],
-  ['Food & Feasts', 'Which part of a tree does cinnamon come from?', 'The bark', 'The leaves', 'The roots', 'The flowers'],
-  ['Food & Feasts', 'Which Scottish fruit cake is decorated with whole almonds on top?', 'Dundee cake', 'Battenberg', 'Eccles cake', 'Madeira cake'],
-  ['Food & Feasts', 'In “The Nutcracker” there is a Sugar Plum Fairy. What is a sugar plum?', 'A small round sweet', 'A purple fruit', 'A kind of cake', 'A fizzy drink'],
-  ['Food & Feasts', 'What is another name for Christmas pudding?', 'Plum pudding', 'Bread pudding', 'Sticky toffee pudding', 'Rice pudding'],
-  ['Food & Feasts', 'What do two people do with a turkey’s wishbone?', 'Pull it and make a wish', 'Hang it on the tree', 'Bury it in the garden', 'Put it in the pudding'],
-  ['Food & Feasts', 'What are chocolate coins usually wrapped in?', 'Gold foil', 'Paper', 'Cling film', 'Tinsel'],
-  ['Food & Feasts', 'Which grand bird was sometimes served in its own feathers at Tudor Christmas feasts?', 'Peacock', 'Pigeon', 'Chicken', 'Duck'],
-  ['Food & Feasts', 'Which purple vegetable is often braised with apple at Christmas?', 'Red cabbage', 'Aubergine', 'Beetroot', 'Purple sprouting broccoli'],
-  ['Food & Feasts', 'Which nougat sweet made with almonds and honey is a Christmas favourite in Spain?', 'Turrón', 'Churros', 'Paella', 'Flan'],
-  ['Food & Feasts', 'In Provence, France, how many desserts are traditionally served at Christmas?', '13', '3', '7', '24'],
-  ['Food & Feasts', 'Which drink’s TV adverts feature a lit-up truck and “Holidays are coming”?', 'Coca-Cola', 'Pepsi', 'Irn-Bru', 'Lucozade'],
-  ['Food & Feasts', 'Which supermarket’s Christmas adverts star a carrot called Kevin?', 'Aldi', 'Tesco', 'Sainsbury’s', 'Lidl'],
-  ['Food & Feasts', 'Which store’s Christmas adverts are famous for characters like Monty the Penguin?', 'John Lewis', 'Marks & Spencer', 'Boots', 'Asda'],
-  ['Food & Feasts', 'What shape is the paper hat in a Christmas cracker?', 'A crown', 'A cone', 'A top hat', 'A cap'],
-  ['Food & Feasts', 'Which crumbly blue cheese is a British Christmas favourite?', 'Stilton', 'Cheddar', 'Brie', 'Edam'],
-  ['Food & Feasts', 'Which meat is a Christmas gammon?', 'Pork', 'Beef', 'Lamb', 'Chicken'],
-  ['Food & Feasts', 'Which nut is in the middle of a Ferrero Rocher?', 'Hazelnut', 'Almond', 'Peanut', 'Walnut'],
-  ['Food & Feasts', 'What shape is often cut out of the lid of a mince pie?', 'A star', 'A heart', 'A circle', 'A tree'],
-  ['Food & Feasts', 'What flavour is the filling of an After Eight?', 'Mint', 'Orange', 'Strawberry', 'Coffee'],
-
-  // ---- Traditions ----
-  ['Traditions', 'What do people traditionally kiss under at Christmas?', 'Mistletoe', 'Holly', 'Ivy', 'A pine branch'],
-  ['Traditions', 'What colour are mistletoe berries?', 'White', 'Red', 'Green', 'Purple'],
-  ['Traditions', 'Which plant with bright red leaves is popular at Christmas?', 'Poinsettia', 'Tulip', 'Lavender', 'Daisy'],
-  ['Traditions', 'Which country is usually credited with starting the Christmas tree tradition?', 'Germany', 'England', 'USA', 'Norway'],
-  ['Traditions', 'Which country sends London a Christmas tree for Trafalgar Square every year?', 'Norway', 'Sweden', 'Canada', 'Finland'],
-  ['Traditions', 'On which date is Boxing Day?', '26 December', '24 December', '27 December', '1 January'],
-  ['Traditions', 'How many doors does a traditional advent calendar have?', '24', '25', '12', '31'],
-  ['Traditions', 'In Australia, Christmas falls in which season?', 'Summer', 'Winter', 'Autumn', 'Spring'],
-  ['Traditions', 'Which of these was NOT a gift from the Three Wise Men?', 'Silver', 'Gold', 'Frankincense', 'Myrrh'],
-  ['Traditions', 'Which prince helped make Christmas trees popular in Britain in the 1840s?', 'Prince Albert', 'Prince Charles', 'Prince William', 'Prince Philip'],
-  ['Traditions', 'In Italy, which kind witch brings children presents on 6 January?', 'La Befana', 'Baba Yaga', 'Mother Frost', 'Old Mother Hubbard'],
-  ['Traditions', 'Who gives a Christmas Day message on TV in the UK at 3 pm?', 'The King', 'The Prime Minister', 'The Archbishop of Canterbury', 'The Mayor of London'],
-  ['Traditions', 'What is the period of about four weeks before Christmas called?', 'Advent', 'Lent', 'Epiphany', 'Easter'],
-  ['Traditions', 'Which prickly-leaved plant with red berries is used for Christmas decorations?', 'Holly', 'Ivy', 'Mistletoe', 'Fern'],
-  ['Traditions', 'What goes on top of the Christmas tree?', 'A star or an angel', 'A snowman', 'A stocking', 'A cracker'],
-  ['Traditions', 'What are the shiny balls hung on a Christmas tree called?', 'Baubles', 'Bangles', 'Bobbles', 'Bubbles'],
-  ['Traditions', 'What is the sparkly decoration draped over trees called?', 'Tinsel', 'Glitter', 'Ribbon', 'Lace'],
-  ['Traditions', 'What is the date of Christmas Eve?', '24 December', '23 December', '25 December', '31 December'],
-  ['Traditions', 'In which country do people roller-skate to church on Christmas morning?', 'Venezuela', 'Brazil', 'Spain', 'Mexico'],
-  ['Traditions', 'In Iceland, the 13 Yule Lads leave small gifts where?', 'In shoes on the windowsill', 'In stockings', 'Under the pillow', 'In the fridge'],
-  ['Traditions', 'In which country were the first Christmas cards sent, in 1843?', 'England', 'Germany', 'USA', 'France'],
-  ['Traditions', 'What was “Yule” originally?', 'A midwinter festival', 'A type of log', 'A carol', 'A cake'],
-  ['Traditions', 'In the nativity story, in which town was Jesus born?', 'Bethlehem', 'Nazareth', 'Jerusalem', 'Rome'],
-  ['Traditions', 'Which animals are often shown beside the manger in a nativity scene?', 'An ox and a donkey', 'A lion and a lamb', 'A horse and a dog', 'A goat and a pig'],
-  ['Traditions', 'In a Secret Santa, what is kept secret?', 'Who gave each present', 'What the presents cost', 'When presents are opened', 'Where Santa lives'],
-  ['Traditions', 'In the Netherlands, how does Sinterklaas arrive?', 'By steamboat', 'By sleigh', 'By train', 'By bicycle'],
-  ['Traditions', 'Which pantomime character is played by a man dressed as a woman?', 'The Dame', 'The Principal Boy', 'The Fairy Godmother', 'The Villain'],
-  ['Traditions', 'What do pantomime audiences shout when the villain sneaks up?', 'He’s behind you!', 'Over there!', 'Run away!', 'Boo-hoo!'],
-  ['Traditions', 'In which country was the Christmas cracker invented?', 'England', 'France', 'Germany', 'USA'],
-  ['Traditions', 'What is 26 December called in Ireland?', 'St Stephen’s Day', 'St Patrick’s Day', 'St Andrew’s Day', 'St David’s Day'],
-  ['Traditions', 'What do we call going from house to house singing Christmas songs?', 'Carolling', 'Mumming', 'Busking', 'Trick or treating'],
-  ['Traditions', 'By when are Christmas decorations traditionally taken down?', 'Twelfth Night', 'Boxing Day', 'New Year’s Eve', 'Valentine’s Day'],
-  ['Traditions', 'How many days of Christmas are there in the traditional Christian calendar?', '12', '7', '10', '24'],
-  ['Traditions', 'On 13 December in Sweden, girls wear crowns of candles to celebrate which saint?', 'St Lucia', 'St Nicholas', 'St Stephen', 'St Andrew'],
-  ['Traditions', 'In Spain, who traditionally bring children presents on 6 January?', 'The Three Kings', 'Father Christmas', 'The Snow Queen', 'Elves'],
-  ['Traditions', 'In Mexico, what are the nine nights of Christmas processions called?', 'Las Posadas', 'Las Fiestas', 'Los Reyes', 'La Navidad'],
-  ['Traditions', 'In Ukraine, which decoration is hidden on Christmas trees for luck?', 'A spider’s web', 'A pickle', 'A key', 'A coin'],
-  ['Traditions', 'What is the giant Christmas goat in the Swedish town of Gävle made of?', 'Straw', 'Wood', 'Ice', 'Paper'],
-  ['Traditions', 'A Christingle is made with which fruit, with a candle in the top?', 'An orange', 'An apple', 'A lemon', 'A grapefruit'],
-  ['Traditions', 'What did the Wise Men follow to find baby Jesus?', 'A star', 'A river', 'A shepherd', 'A comet’s tail'],
-  ['Traditions', 'Which king gave the first royal Christmas broadcast, on the radio in 1932?', 'George V', 'Edward VII', 'George VI', 'Victoria'],
-  ['Traditions', 'In which country do people eat 12 grapes at midnight on New Year’s Eve?', 'Spain', 'Sweden', 'Germany', 'Greece'],
-  ['Traditions', 'In France, which cake with a tiny figure hidden inside is eaten at Epiphany?', 'Galette des rois', 'Bûche de Noël', 'Croquembouche', 'Madeleine'],
-  ['Traditions', 'Which city has a famous giant Christmas tree at the Rockefeller Center?', 'New York', 'London', 'Paris', 'Toronto'],
-  ['Traditions', 'In England, which sport traditionally has a full day of matches on Boxing Day?', 'Football', 'Tennis', 'Cricket', 'Golf'],
-  ['Traditions', 'In Scotland, what is “first-footing”?', 'Being the first visitor of the New Year', 'The first walk in the snow', 'The first dance at a party', 'Opening the first advent door'],
-  ['Traditions', 'In Greece, which saint brings children presents on 1 January?', 'St Basil', 'St George', 'St Patrick', 'St David'],
-  ['Traditions', 'In Ireland, what is traditionally put in the window on Christmas Eve?', 'A lit candle', 'A stocking', 'A mince pie', 'A wreath of ivy'],
-  ['Traditions', 'What do many brave people do in the cold sea on Christmas morning?', 'Go for a swim', 'Go fishing', 'Build sandcastles', 'Go surfing'],
-  ['Traditions', 'Before electric fairy lights, what was used to light up Christmas trees?', 'Candles', 'Torches', 'Glow worms', 'Oil lamps on the floor'],
-  ['Traditions', 'Who sent the first commercial Christmas cards in 1843?', 'Sir Henry Cole', 'Charles Dickens', 'Prince Albert', 'Queen Victoria'],
-  ['Traditions', 'What is the church service late on Christmas Eve called?', 'Midnight Mass', 'Evensong', 'Harvest Festival', 'Matins'],
-  ['Traditions', 'How many candles are usually around the ring of an Advent wreath?', '4', '3', '7', '12'],
-  ['Traditions', 'In the Philippines, what is a “parol”?', 'A star-shaped lantern', 'A Christmas cake', 'A carol', 'A reindeer'],
-  ['Traditions', 'In Norway, what do some people hide on Christmas Eve, because of an old tale about witches?', 'Brooms', 'Shoes', 'Spoons', 'Hats'],
-  ['Traditions', 'Which fir tree is the UK’s most popular real Christmas tree?', 'Nordmann fir', 'Scots pine', 'Monkey puzzle', 'Oak'],
-  ['Traditions', 'What was the name of the ancient Roman festival held in December?', 'Saturnalia', 'Hogmanay', 'Diwali', 'Halloween'],
-  ['Traditions', 'In the Christmas truce of 1914, what did some soldiers do?', 'Stopped fighting and played football', 'Built snowmen', 'Went home for dinner', 'Sang to the king'],
-  ['Traditions', 'Christmas Jumper Day raises money for which charity?', 'Save the Children', 'Comic Relief', 'Children in Need', 'Oxfam'],
-  ['Traditions', 'What do we call a ring of evergreen leaves hung on a front door?', 'A wreath', 'A garland', 'A bauble', 'A bunting'],
-
-  // ---- Merry Words ----
-  ['Merry Words', '“Noël” is the word for Christmas in which language?', 'French', 'Spanish', 'Italian', 'German'],
-  ['Merry Words', 'How do you say “Merry Christmas” in Spanish?', 'Feliz Navidad', 'Joyeux Noël', 'Frohe Weihnachten', 'Buon Natale'],
-  ['Merry Words', 'How do you say “Merry Christmas” in German?', 'Frohe Weihnachten', 'Feliz Navidad', 'God Jul', 'Vrolijk Kerstfeest'],
-  ['Merry Words', 'What does the “X” in “Xmas” come from?', 'The Greek letter chi', 'A kiss', 'The Roman numeral 10', 'A crossed-out word'],
-  ['Merry Words', 'How do you say “Merry Christmas” in Italian?', 'Buon Natale', 'Feliz Navidad', 'Joyeux Noël', 'God Jul'],
-  ['Merry Words', 'How do you say “Merry Christmas” in French?', 'Joyeux Noël', 'Buon Natale', 'Feliz Natal', 'Vrolijk Kerstfeest'],
-  ['Merry Words', 'How do you say “Merry Christmas” in Welsh?', 'Nadolig Llawen', 'Nollaig Shona', 'Feliz Natal', 'God Jul'],
-  ['Merry Words', 'How do you say “Merry Christmas” in Irish?', 'Nollaig Shona', 'Nadolig Llawen', 'God Jul', 'Buon Natale'],
-  ['Merry Words', 'How do you say “Merry Christmas” in Dutch?', 'Vrolijk Kerstfeest', 'Frohe Weihnachten', 'God Jul', 'Feliz Navidad'],
-  ['Merry Words', '“God Jul” means Merry Christmas in which of these languages?', 'Swedish', 'Dutch', 'German', 'Polish'],
-  ['Merry Words', '“Feliz Natal” means Merry Christmas in which language?', 'Portuguese', 'Spanish', 'Italian', 'Romanian'],
-  ['Merry Words', '“Mele Kalikimaka” means Merry Christmas in which language?', 'Hawaiian', 'Māori', 'Samoan', 'Tongan'],
-  ['Merry Words', 'What does the word “Advent” mean?', 'Arrival', 'Waiting', 'Candle', 'Calendar'],
-  ['Merry Words', 'Which word is another name for the Christmas season?', 'Yuletide', 'Springtide', 'Harvest', 'Midsummer'],
-  ['Merry Words', 'What is the plural of “reindeer”?', 'Reindeer', 'Reindeers', 'Reindeeren', 'Raindeer'],
-  ['Merry Words', 'Which spelling is correct?', 'Poinsettia', 'Poinsetta', 'Pointsettia', 'Poinsetia'],
-  ['Merry Words', 'The name “Kris Kringle” comes from which German word?', 'Christkind (Christ child)', 'Kringel (a pretzel)', 'Kristall (crystal)', 'Krone (crown)'],
-  ['Merry Words', '“Santa Claus” comes from which Dutch name?', 'Sinterklaas', 'Kerstman', 'Sint Piet', 'Klaas Vaak'],
-  ['Merry Words', 'What is “wassailing”?', 'Going door to door singing good wishes', 'Ice skating', 'Building snowmen', 'Wrapping presents'],
-  ['Merry Words', 'Which body part is hidden in the word “mistletoe”?', 'Toe', 'Arm', 'Leg', 'Ear'],
-  ['Merry Words', 'How many letters are in the word “Christmas”?', '9', '8', '10', '7'],
-  ['Merry Words', 'What does the word “nativity” mean?', 'Birth', 'Star', 'Stable', 'Gift'],
-  ['Merry Words', 'Santa’s list sorts children into “naughty” or what?', 'Nice', 'Kind', 'Polite', 'Quiet'],
-  ['Merry Words', 'What do the Scots call New Year’s Eve?', 'Hogmanay', 'Burns Night', 'Ceilidh', 'Up Helly Aa'],
-  ['Merry Words', 'What does “Hallelujah” mean?', 'Praise the Lord', 'Happy holidays', 'Peace on Earth', 'Good night'],
-  ['Merry Words', '“Gloria in excelsis Deo” is in which language?', 'Latin', 'Greek', 'Italian', 'Hebrew'],
-  ['Merry Words', 'What does “merry” mean?', 'Happy', 'Busy', 'Snowy', 'Sleepy'],
-  ['Merry Words', 'What is a “stocking filler”?', 'A small present', 'A pair of socks', 'A carrot', 'A Christmas pudding'],
-  ['Merry Words', 'What does Epiphany on 6 January remember?', 'The Wise Men visiting baby Jesus', 'The first snowfall', 'Santa’s birthday', 'The start of winter'],
-  ['Merry Words', 'What does the “Boxing” in Boxing Day come from?', 'Christmas boxes of gifts for workers', 'Boxing matches', 'Packing away decorations', 'Boxes of chocolates'],
-  ['Merry Words', '“Wesołych Świąt” means Merry Christmas in which language?', 'Polish', 'Russian', 'Czech', 'Hungarian'],
-  ['Merry Words', 'How do you say “Merry Christmas” in Scottish Gaelic?', 'Nollaig Chridheil', 'Nadolig Llawen', 'Nollaig Shona', 'God Jul'],
-  ['Merry Words', '“Merii Kurisumasu” means Merry Christmas in which language?', 'Japanese', 'Chinese', 'Korean', 'Thai'],
-  ['Merry Words', '“Hyvää joulua” means Merry Christmas in which language?', 'Finnish', 'Swedish', 'Norwegian', 'Icelandic'],
-  ['Merry Words', '“Glædelig jul” means Merry Christmas in which language?', 'Danish', 'Dutch', 'German', 'Finnish'],
-  ['Merry Words', '“Kala Christougenna” means Merry Christmas in which language?', 'Greek', 'Italian', 'Turkish', 'Spanish'],
-  ['Merry Words', 'How do you say “Merry Christmas” in Cornish?', 'Nadelik Lowen', 'Nadolig Llawen', 'Nollaig Shona', 'Joyeux Noël'],
-  ['Merry Words', 'The word “carol” first meant what?', 'A dance in a circle', 'A church bell', 'A winter coat', 'A Christmas cake'],
-  ['Merry Words', 'What is the plural of “goose”?', 'Geese', 'Gooses', 'Geeses', 'Goosen'],
-  ['Merry Words', 'If you call someone a “Grinch”, what do you mean?', 'They spoil the fun of Christmas', 'They are very kind', 'They eat too much', 'They sing loudly'],
-  ['Merry Words', 'The word “tinsel” comes from an old French word meaning what?', 'Sparkle', 'Silver', 'String', 'Tree'],
-  ['Merry Words', 'How many vowels are in the word “Christmas”?', '2', '1', '3', '4'],
-  ['Merry Words', 'Which word can go before “tree”, “card” and “cracker”?', 'Christmas', 'Snow', 'Gift', 'Fairy'],
-  ['Merry Words', 'Which word can go before “flake”, “man” and “ball”?', 'Snow', 'Ice', 'Christmas', 'Star'],
-  ['Merry Words', 'Unscramble “LYLOH” to find a Christmas plant.', 'Holly', 'Lolly', 'Hollow', 'Holy'],
-  ['Merry Words', 'Unscramble “SLETNI” to find a Christmas decoration.', 'Tinsel', 'Listen', 'Silent', 'Inlets'],
-  ['Merry Words', 'Unscramble “LUBEAB” to find a Christmas decoration.', 'Bauble', 'Bubble', 'Babble', 'Label'],
-  ['Merry Words', '“Krismasi Njema” means Merry Christmas in which language?', 'Swahili', 'Hindi', 'Arabic', 'Zulu'],
-  ['Merry Words', 'What does “Feliz Navidad” mean word for word?', 'Happy Nativity', 'Happy New Year', 'Merry Santa', 'Good Night'],
-  ['Merry Words', 'What is a humbug sweet?', 'A striped mint sweet', 'A chocolate bug', 'A jelly snake', 'A toffee apple'],
-  ['Merry Words', 'What is Boxing Day called in Welsh?', 'Gŵyl San Steffan', 'Nadolig', 'Calan', 'Dydd Gŵyl Dewi'],
-  ['Merry Words', 'What does the Latin word “gloria” mean?', 'Glory', 'Angel', 'Song', 'Night'],
-  ['Merry Words', 'Which letter is silent in the word “Christmas”?', 'T', 'C', 'S', 'M'],
-  ['Merry Words', 'In the carol “O Come, O Come, Emmanuel”, what does “Emmanuel” mean?', 'God with us', 'Born today', 'Bright star', 'Little king'],
-  ['Merry Words', '“Shèngdàn kuàilè” means Merry Christmas in which language?', 'Mandarin Chinese', 'Japanese', 'Vietnamese', 'Korean'],
-  ['Merry Words', 'What do Americans often call a Christmas jumper?', 'An ugly Christmas sweater', 'A holiday vest', 'A winter cardigan', 'A Santa shirt'],
-  ['Merry Words', 'How many letters are in the word “reindeer”?', '8', '7', '9', '6'],
-  ['Merry Words', 'What is a “jingle”?', 'A light ringing sound', 'A kind of sleigh', 'A Christmas biscuit', 'A small elf'],
-  ['Merry Words', 'Which Christmas word sounds exactly like “slay”?', 'Sleigh', 'Sleet', 'Sled', 'Slide'],
-  ['Merry Words', 'Which Christmas animal’s name sounds exactly like “dear”?', 'Deer', 'Donkey', 'Dove', 'Duck'],
-];
+// Sofa Showdown built-in pack: christmas-questions.js
+// Base64-encoded so the answers aren't spoiled for anyone browsing the repo. Don't edit it here:
+//   python3 tools/questions.py decode   ->  edit questions-src/christmas-questions.js
+//   python3 tools/questions.py encode   ->  writes this file again
+(function (b64) {
+  const bytes = Uint8Array.from(atob(b64.replace(/\s+/g, '')), c => c.charCodeAt(0));
+  new Function(new TextDecoder().decode(bytes))();
+})(/*BEGIN-PACK*/`
+Ly8gQ2hyaXN0bWFzIHF1ZXN0aW9uIHBhY2suCi8vIEZvcm1hdDogW2NhdGVnb3J5LCBxdWVzdGlvbiwgY29ycmVjdCBhbnN3ZXIs
+IHdyb25nIDEsIHdyb25nIDIsIHdyb25nIDNdCndpbmRvdy5DSFJJU1RNQVNfUVVFU1RJT05TID0gWwogIC8vIC0tLS0gU2FudGEg
+JiBSZWluZGVlciAtLS0tCiAgWydTYW50YSAmIFJlaW5kZWVyJywgJ1doaWNoIG9mIHRoZXNlIGlzIE5PVCBvbmUgb2YgU2FudGHi
+gJlzIHJlaW5kZWVyIGluIOKAnFRoZSBOaWdodCBCZWZvcmUgQ2hyaXN0bWFz4oCdIHBvZW0/JywgJ1J1ZG9scGgnLCAnQ29tZXQn
+LCAnQ3VwaWQnLCAnQmxpdHplbiddLAogIFsnU2FudGEgJiBSZWluZGVlcicsICdXaGljaCBzYWludCBpcyBTYW50YSBDbGF1cyBi
+YXNlZCBvbj8nLCAnU2FpbnQgTmljaG9sYXMnLCAnU2FpbnQgUGF0cmljaycsICdTYWludCBHZW9yZ2UnLCAnU2FpbnQgQ2hyaXN0
+b3BoZXInXSwKICBbJ1NhbnRhICYgUmVpbmRlZXInLCAnV2hlcmUgZG9lcyBTYW50YSB0cmFkaXRpb25hbGx5IGxpdmU/JywgJ1Ro
+ZSBOb3J0aCBQb2xlJywgJ1RoZSBTb3V0aCBQb2xlJywgJ0ljZWxhbmQnLCAnR3JlZW5sYW5kJ10sCiAgWydTYW50YSAmIFJlaW5k
+ZWVyJywgJ1doaWNoIHJlaW5kZWVyIGhhcyBhIHZlcnkgc2hpbnkgcmVkIG5vc2U/JywgJ1J1ZG9scGgnLCAnRGFzaGVyJywgJ1By
+YW5jZXInLCAnRG9ubmVyJ10sCiAgWydTYW50YSAmIFJlaW5kZWVyJywgJ1doaWNoIHZlZ2V0YWJsZSBpcyB0cmFkaXRpb25hbGx5
+IGxlZnQgb3V0IGZvciBTYW50YeKAmXMgcmVpbmRlZXI/JywgJ0NhcnJvdCcsICdQb3RhdG8nLCAnQ2FiYmFnZScsICdTcHJvdXQn
+XSwKICBbJ1NhbnRhICYgUmVpbmRlZXInLCAnV2hhdCBkbyBjaGlsZHJlbiBoYW5nIHVwIG9uIENocmlzdG1hcyBFdmUgZm9yIFNh
+bnRhIHRvIGZpbGw/JywgJ1N0b2NraW5ncycsICdIYXRzJywgJ0dsb3ZlcycsICdTY2FydmVzJ10sCiAgWydTYW50YSAmIFJlaW5k
+ZWVyJywgJ0luIOKAnFRoZSBOaWdodCBCZWZvcmUgQ2hyaXN0bWFz4oCdLCBob3cgbWFueSByZWluZGVlciBwdWxsIFNhbnRh4oCZ
+cyBzbGVpZ2g/JywgJzgnLCAnNicsICc5JywgJzEyJ10sCiAgWydTYW50YSAmIFJlaW5kZWVyJywgJ1doaWNoIHJlaW5kZWVy4oCZ
+cyBuYW1lIG1lYW5zIOKAnHRodW5kZXLigJ0gaW4gR2VybWFuPycsICdEb25uZXInLCAnQmxpdHplbicsICdDb21ldCcsICdEYXNo
+ZXInXSwKICBbJ1NhbnRhICYgUmVpbmRlZXInLCAnV2hpY2ggb2YgU2FudGHigJlzIHJlaW5kZWVyIGlzIG5hbWVkIGFmdGVyIGEg
+ZmVtYWxlIGZveD8nLCAnVml4ZW4nLCAnRGFuY2VyJywgJ0N1cGlkJywgJ0NvbWV0J10sCiAgWydTYW50YSAmIFJlaW5kZWVyJywg
+J1doaWNoIHJlaW5kZWVyIHNoYXJlcyBpdHMgbmFtZSB3aXRoIHRoZSBSb21hbiBnb2Qgb2YgbG92ZT8nLCAnQ3VwaWQnLCAnQ29t
+ZXQnLCAnRGFzaGVyJywgJ0Rvbm5lciddLAogIFsnU2FudGEgJiBSZWluZGVlcicsICdXaGF0IGRvZXMgU2FudGEgc2F5IHdoZW4g
+aGUgbGF1Z2hzPycsICdIbyBobyBobyEnLCAnSGEgaGEgaGEhJywgJ0hlZSBoZWUgaGVlIScsICdUZWUgaGVlISddLAogIFsnU2Fu
+dGEgJiBSZWluZGVlcicsICdXaGF0IGRvIFNhbnRh4oCZcyBlbHZlcyBkbyBpbiBoaXMgd29ya3Nob3A/JywgJ01ha2UgdG95cycs
+ICdCYWtlIGJyZWFkJywgJ0ZpeCBjYXJzJywgJ0dyb3cgdmVnZXRhYmxlcyddLAogIFsnU2FudGEgJiBSZWluZGVlcicsICdXaGF0
+IGlzIFNhbnRh4oCZcyB3aWZlIHVzdWFsbHkgY2FsbGVkPycsICdNcnMgQ2xhdXMnLCAnTXJzIENocmlzdG1hcycsICdNcnMgRnJv
+c3QnLCAnTXJzIEhvbGx5J10sCiAgWydTYW50YSAmIFJlaW5kZWVyJywgJ0luIHRoZSBVSywgU2FudGEgaXMgYWxzbyBrbm93biBh
+cyB3aGF0PycsICdGYXRoZXIgQ2hyaXN0bWFzJywgJ0dyYW5kcGEgRnJvc3QnLCAnUGFwYSBOb8OrbCcsICdVbmNsZSBZdWxlJ10s
+CiAgWydTYW50YSAmIFJlaW5kZWVyJywgJ0hvdyBkb2VzIFNhbnRhIHRyYWRpdGlvbmFsbHkgZ2V0IGludG8gdGhlIGhvdXNlPycs
+ICdEb3duIHRoZSBjaGltbmV5JywgJ1Rocm91Z2ggdGhlIGZyb250IGRvb3InLCAnVGhyb3VnaCBhIHdpbmRvdycsICdUaHJvdWdo
+IHRoZSBjYXQgZmxhcCddLAogIFsnU2FudGEgJiBSZWluZGVlcicsICdJbiB3aGljaCBjb3VudHJ5IGlzIFNhbnRhIGNhbGxlZCDi
+gJxQw6hyZSBOb8OrbOKAnT8nLCAnRnJhbmNlJywgJ1NwYWluJywgJ0l0YWx5JywgJ0dlcm1hbnknXSwKICBbJ1NhbnRhICYgUmVp
+bmRlZXInLCAnV2hhdCBpcyB0cmFkaXRpb25hbGx5IGxlZnQgb3V0IGZvciBGYXRoZXIgQ2hyaXN0bWFzIGluIHRoZSBVSz8nLCAn
+QSBtaW5jZSBwaWUnLCAnQSBzbGljZSBvZiBwaXp6YScsICdBIGJvd2wgb2Ygc291cCcsICdBIHNhbmR3aWNoJ10sCiAgWydTYW50
+YSAmIFJlaW5kZWVyJywgJ1doYXQgZG8gY2hpbGRyZW4gaW4gQW1lcmljYSBvZnRlbiBsZWF2ZSBvdXQgZm9yIFNhbnRhPycsICdN
+aWxrIGFuZCBjb29raWVzJywgJ1RlYSBhbmQgY2FrZScsICdKdWljZSBhbmQgY3Jpc3BzJywgJ0hvdCBzb3VwJ10sCiAgWydTYW50
+YSAmIFJlaW5kZWVyJywgJ1JvdmFuaWVtaSwgU2FudGHigJlzIOKAnG9mZmljaWFsIGhvbWV0b3du4oCdLCBpcyBpbiB3aGljaCBj
+b3VudHJ5PycsICdGaW5sYW5kJywgJ05vcndheScsICdTd2VkZW4nLCAnSWNlbGFuZCddLAogIFsnU2FudGEgJiBSZWluZGVlcics
+ICdXaGF0IGNvbG91ciBpcyBTYW50YeKAmXMgc3VpdCB1c3VhbGx5PycsICdSZWQgYW5kIHdoaXRlJywgJ0dyZWVuIGFuZCBnb2xk
+JywgJ0JsdWUgYW5kIHNpbHZlcicsICdQdXJwbGUgYW5kIGJsYWNrJ10sCiAgWydTYW50YSAmIFJlaW5kZWVyJywgJ1doYXQgZG9l
+cyBTYW50YSByaWRlIGFjcm9zcyB0aGUgc2t5PycsICdBIHNsZWlnaCcsICdBIGNhcnJpYWdlJywgJ0EgaG90LWFpciBiYWxsb29u
+JywgJ0EgYnJvb21zdGljayddLAogIFsnU2FudGEgJiBSZWluZGVlcicsICdJbiB0aGUgc29uZywgd2hhdCB3b3VsZG7igJl0IHRo
+ZSBvdGhlciByZWluZGVlciBsZXQgUnVkb2xwaCBqb2luIGluPycsICdBbnkgcmVpbmRlZXIgZ2FtZXMnLCAnRmx5aW5nIHRoZSBz
+bGVpZ2gnLCAnRWF0aW5nIGNhcnJvdHMnLCAnU2luZ2luZyBjYXJvbHMnXSwKICBbJ1NhbnRhICYgUmVpbmRlZXInLCAnT24gd2hp
+Y2ggbmlnaHQgZG9lcyBTYW50YSBkZWxpdmVyIHByZXNlbnRzPycsICdDaHJpc3RtYXMgRXZlJywgJ0JveGluZyBEYXknLCAnTmV3
+IFllYXLigJlzIEV2ZScsICcxIERlY2VtYmVyJ10sCiAgWydTYW50YSAmIFJlaW5kZWVyJywgJ1doYXQgZG8gd2lsZCByZWluZGVl
+ciBtYWlubHkgZWF0PycsICdMaWNoZW4gKHJlaW5kZWVyIG1vc3MpJywgJ0NhcnJvdHMnLCAnRmlzaCcsICdCZXJyaWVzJ10sCiAg
+WydTYW50YSAmIFJlaW5kZWVyJywgJ1doaWNoIGRvIGJvdGggbWFsZSBhbmQgZmVtYWxlIHJlaW5kZWVyIGdyb3c/JywgJ0FudGxl
+cnMnLCAnVHVza3MnLCAnV2luZ3MnLCAnTWFuZXMnXSwKICBbJ1NhbnRhICYgUmVpbmRlZXInLCAnV2hhdCBhcmUgU2FudGHigJlz
+IGhlbHBlcnMgY2FsbGVkPycsICdFbHZlcycsICdQaXhpZXMnLCAnR25vbWVzJywgJ0ZhaXJpZXMnXSwKICBbJ1NhbnRhICYgUmVp
+bmRlZXInLCAnSW4gdGhlIHNvbmcsIHdoYXQgaXMgU2FudGEg4oCcY2hlY2tpbmcgdHdpY2XigJ0/JywgJ0hpcyBsaXN0JywgJ0hp
+cyBzbGVpZ2gnLCAnSGlzIHNhY2snLCAnSGlzIHdhdGNoJ10sCiAgWydTYW50YSAmIFJlaW5kZWVyJywgJ1doYXQgZG9lcyBTYW50
+YSBjYXJyeSB0aGUgcHJlc2VudHMgaW4/JywgJ0Egc2FjaycsICdBIHN1aXRjYXNlJywgJ0EgYmFza2V0JywgJ0Egd2hlZWxiYXJy
+b3cnXSwKICBbJ1NhbnRhICYgUmVpbmRlZXInLCAnV2hhdCBhcmUgbmF1Z2h0eSBjaGlsZHJlbiBqb2tpbmdseSBzYWlkIHRvIGdl
+dCBmcm9tIFNhbnRhPycsICdBIGx1bXAgb2YgY29hbCcsICdBIHNwcm91dCcsICdBbiBvZGQgc29jaycsICdBIHR1cm5pcCddLAog
+IFsnU2FudGEgJiBSZWluZGVlcicsICdXaGF0IGFyZSB5b3Ugb24gaWYgU2FudGEgdGhpbmtzIHlvdeKAmXZlIGJlZW4gZ29vZD8n
+LCAnVGhlIG5pY2UgbGlzdCcsICdUaGUga2luZCBsaXN0JywgJ1RoZSBnb2xkIGxpc3QnLCAnVGhlIGhhcHB5IGxpc3QnXSwKICBb
+J1NhbnRhICYgUmVpbmRlZXInLCAnSW4g4oCcVGhlIE5pZ2h0IEJlZm9yZSBDaHJpc3RtYXPigJ0sIHdoaWNoIHJlaW5kZWVyIGlz
+IG5hbWVkIGZpcnN0PycsICdEYXNoZXInLCAnRGFuY2VyJywgJ0NvbWV0JywgJ0JsaXR6ZW4nXSwKICBbJ1NhbnRhICYgUmVpbmRl
+ZXInLCAnV2hpY2ggTm9ydGggQW1lcmljYW4gYWlyIGRlZmVuY2Ugb3JnYW5pc2F0aW9uIHRyYWNrcyBTYW50YSBldmVyeSBDaHJp
+c3RtYXMgRXZlPycsICdOT1JBRCcsICdOQVNBJywgJ1RoZSBSQUYnLCAnVGhlIE1ldCBPZmZpY2UnXSwKICBbJ1NhbnRhICYgUmVp
+bmRlZXInLCAnSW4gd2hpY2ggY291bnRyeSBpcyBTYW50YSBjYWxsZWQg4oCcQmFiYm8gTmF0YWxl4oCdPycsICdJdGFseScsICdT
+cGFpbicsICdCcmF6aWwnLCAnR3JlZWNlJ10sCiAgWydTYW50YSAmIFJlaW5kZWVyJywgJ+KAnFRoZSBOaWdodCBCZWZvcmUgQ2hy
+aXN0bWFz4oCdIGlzIGFsc28ga25vd24gYnkgd2hpY2ggdGl0bGU/JywgJ0EgVmlzaXQgZnJvbSBTdC4gTmljaG9sYXMnLCAnVGhl
+IFNsZWlnaCBSaWRlJywgJ1NhbnRh4oCZcyBCaWcgTmlnaHQnLCAnVGhlIENocmlzdG1hcyBDaGltbmV5J10sCiAgWydTYW50YSAm
+IFJlaW5kZWVyJywgJ1doYXQgaXMgdGhlIG5hbWUgb2YgdGhlIHRveSBlbGYgdGhhdCDigJx3YXRjaGVz4oCdIGNoaWxkcmVuIGlu
+IHRoZSBydW4tdXAgdG8gQ2hyaXN0bWFzPycsICdUaGUgRWxmIG9uIHRoZSBTaGVsZicsICdUaGUgRWxmIGluIHRoZSBIYWxsJywg
+J1RoZSBQZWVwaW5nIFBpeGllJywgJ1RoZSBXYXRjaGluZyBHbm9tZSddLAogIFsnU2FudGEgJiBSZWluZGVlcicsICdXaGljaCBk
+cmlua3MgY29tcGFueeKAmXMgYWR2ZXJ0cyBoZWxwZWQgbWFrZSBTYW50YeKAmXMgcmVkIHN1aXQgZmFtb3VzPycsICdDb2NhLUNv
+bGEnLCAnUGVwc2knLCAnVGFuZ28nLCAnUmliZW5hJ10sCiAgWydTYW50YSAmIFJlaW5kZWVyJywgJ1RoZSByZWFsIFNhaW50IE5p
+Y2hvbGFzIHdhcyBhIGJpc2hvcCBpbiBhIHRvd24gaW4gd2hpY2ggbW9kZXJuLWRheSBjb3VudHJ5PycsICdUdXJrZXknLCAnRmlu
+bGFuZCcsICdJdGFseScsICdOb3J3YXknXSwKICBbJ1NhbnRhICYgUmVpbmRlZXInLCAnT24gd2hpY2ggZGF0ZSBpcyBTdCBOaWNo
+b2xhc+KAmSBEYXk/JywgJzYgRGVjZW1iZXInLCAnMSBEZWNlbWJlcicsICcyNCBEZWNlbWJlcicsICc2IEphbnVhcnknXSwKICBb
+J1NhbnRhICYgUmVpbmRlZXInLCAnV2hhdCBpcyBhIGdyb3VwIG9mIHJlaW5kZWVyIGNhbGxlZD8nLCAnQSBoZXJkJywgJ0EgZmxv
+Y2snLCAnQSBwYWNrJywgJ0EgcHJpZGUnXSwKICBbJ1NhbnRhICYgUmVpbmRlZXInLCAnV2hpY2ggb2YgU2FudGHigJlzIHJlaW5k
+ZWVyIHNoYXJlcyBpdHMgbmFtZSB3aXRoIGFuIGljeSBzcGFjZSBvYmplY3Qgd2l0aCBhIHRhaWw/JywgJ0NvbWV0JywgJ0N1cGlk
+JywgJ0Rhc2hlcicsICdQcmFuY2VyJ10sCiAgWydTYW50YSAmIFJlaW5kZWVyJywgJ1doaWNoIG9mIFNhbnRh4oCZcyByZWluZGVl
+ciBoYXMgYSBuYW1lIHRoYXQgbWVhbnMg4oCcbGlnaHRuaW5n4oCdIGluIEdlcm1hbj8nLCAnQmxpdHplbicsICdEb25uZXInLCAn
+RGFuY2VyJywgJ1ZpeGVuJ10sCiAgWydTYW50YSAmIFJlaW5kZWVyJywgJ1doaWNoIG9mIFNhbnRh4oCZcyByZWluZGVlciBoYXMg
+YSBuYW1lIHRoYXQgbWVhbnMgd2Fsa2luZyBvciBqdW1waW5nIGFib3V0IHByb3VkbHk/JywgJ1ByYW5jZXInLCAnRGFzaGVyJywg
+J0NvbWV0JywgJ0N1cGlkJ10sCiAgWydTYW50YSAmIFJlaW5kZWVyJywgJ0luIHRoZSBzb25nLCB3aGF0IGRvZXMgU2FudGEgYXNr
+IFJ1ZG9scGggdG8gZG8gb24gdGhhdCBmb2dneSBuaWdodD8nLCAnR3VpZGUgaGlzIHNsZWlnaCcsICdXYWtlIHRoZSBlbHZlcycs
+ICdGaW5kIHRoZSBjaGltbmV5JywgJ0NhcnJ5IHRoZSBzYWNrJ10sCiAgWydTYW50YSAmIFJlaW5kZWVyJywgJ1doYXQgaXMgdGhl
+IHNwZWNpYWwgcG9zdGNvZGUgZm9yIGxldHRlcnMgdG8gRmF0aGVyIENocmlzdG1hcyBmcm9tIHRoZSBVSz8nLCAnWE00IDVIUScs
+ICdOUDEgMkxFJywgJ1NBMSA3VEEnLCAnUkQzIDNFUiddLAogIFsnU2FudGEgJiBSZWluZGVlcicsICdXaGF0IGlzIHRoZSBwbGFj
+ZSBpbiBhIHNob3Agd2hlcmUgY2hpbGRyZW4gdmlzaXQgU2FudGEgY2FsbGVkPycsICdBIGdyb3R0bycsICdBIGNhdmVybicsICdB
+IGNoYWxldCcsICdBIGRlbiddLAogIFsnU2FudGEgJiBSZWluZGVlcicsICdNYWxlIHJlaW5kZWVyIHVzdWFsbHkgbG9zZSB0aGVp
+ciBhbnRsZXJzIGJlZm9yZSBDaHJpc3RtYXMuIFNvIFNhbnRh4oCZcyByZWluZGVlciwgd2l0aCBhbnRsZXJzLCBhcmUgcHJvYmFi
+bHkgd2hhdD8nLCAnRmVtYWxlJywgJ01hbGUnLCAnQmFiaWVzJywgJ0VsdmVzIGluIGNvc3R1bWUnXSwKICBbJ1NhbnRhICYgUmVp
+bmRlZXInLCAnV2hhdCBhcmUgcmVpbmRlZXIgY2FsbGVkIGluIE5vcnRoIEFtZXJpY2E/JywgJ0Nhcmlib3UnLCAnTW9vc2UnLCAn
+RWxrJywgJ0FudGVsb3BlJ10sCiAgWydTYW50YSAmIFJlaW5kZWVyJywgJ1dobyBicmluZ3MgcHJlc2VudHMgdG8gY2hpbGRyZW4g
+aW4gUnVzc2lhIGF0IE5ldyBZZWFyPycsICdEZWQgTW9yb3ogKEdyYW5kZmF0aGVyIEZyb3N0KScsICdQw6hyZSBOb8OrbCcsICdT
+aW50ZXJrbGFhcycsICdMYSBCZWZhbmEnXSwKICBbJ1NhbnRhICYgUmVpbmRlZXInLCAnV2hvIGlzIEdyYW5kZmF0aGVyIEZyb3N0
+4oCZcyBoZWxwZXIgaW4gUnVzc2lhbiBzdG9yaWVzPycsICdUaGUgU25vdyBNYWlkZW4nLCAnVGhlIEljZSBRdWVlbicsICdKYWNr
+IEZyb3N0JywgJ1RoZSBTbm93IE93bCddLAogIFsnU2FudGEgJiBSZWluZGVlcicsICdJbiBGaW5sYW5kLCBTYW50YSBpcyBjYWxs
+ZWQg4oCcSm91bHVwdWtraeKAnS4gV2hhdCBkb2VzIGl0IG1lYW4/JywgJ1l1bGUgZ29hdCcsICdTbm93IGtpbmcnLCAnUHJlc2Vu
+dCBtYW4nLCAnQ2hyaXN0bWFzIGdyYW5kZmF0aGVyJ10sCiAgWydTYW50YSAmIFJlaW5kZWVyJywgJ0luY2x1ZGluZyBSdWRvbHBo
+LCBob3cgbWFueSByZWluZGVlciBwdWxsIFNhbnRh4oCZcyBzbGVpZ2g/JywgJzknLCAnOCcsICcxMCcsICcxMiddLAogIFsnU2Fu
+dGEgJiBSZWluZGVlcicsICdSdWRvbHBoIGZpcnN0IGFwcGVhcmVkIGluIDE5MzkgaW4gYSBib29rbGV0IGdpdmVuIGF3YXkgYnkg
+d2hhdCBraW5kIG9mIGJ1c2luZXNzPycsICdBIGRlcGFydG1lbnQgc3RvcmUnLCAnQSBiYW5rJywgJ0EgcmFpbHdheScsICdBIGNo
+b2NvbGF0ZSBmYWN0b3J5J10sCiAgWydTYW50YSAmIFJlaW5kZWVyJywgJ1doaWNoIHNtYWxsIGZydWl0IGlzIHRyYWRpdGlvbmFs
+bHkgZm91bmQgaW4gdGhlIHRvZSBvZiBhIENocmlzdG1hcyBzdG9ja2luZz8nLCAnQSBzYXRzdW1hJywgJ0EgYmFuYW5hJywgJ0Eg
+cGVhcicsICdBIHBsdW0nXSwKICBbJ1NhbnRhICYgUmVpbmRlZXInLCAnSW4g4oCcVGhlIE5pZ2h0IEJlZm9yZSBDaHJpc3RtYXPi
+gJ0sIFNhbnRh4oCZcyBiZWxseSBzaG9vayBsaWtlIGEgYm93bCBmdWxsIG9mIHdoYXQ/JywgJ0plbGx5JywgJ0N1c3RhcmQnLCAn
+UG9ycmlkZ2UnLCAnU291cCddLAogIFsnU2FudGEgJiBSZWluZGVlcicsICdJbiDigJxUaGUgTmlnaHQgQmVmb3JlIENocmlzdG1h
+c+KAnSwgdmlzaW9ucyBvZiB3aGF0IGRhbmNlZCBpbiB0aGUgY2hpbGRyZW7igJlzIGhlYWRzPycsICdTdWdhciBwbHVtcycsICdU
+b3kgc29sZGllcnMnLCAnQ2FuZHkgY2FuZXMnLCAnU25vd2ZsYWtlcyddLAogIFsnU2FudGEgJiBSZWluZGVlcicsICdXaGljaCBM
+aXZlcnBvb2wgZGVwYXJ0bWVudCBzdG9yZSBvcGVuZWQgdGhlIFVL4oCZcyBmaXJzdCBDaHJpc3RtYXMgZ3JvdHRvLCBpbiAxODc5
+PycsICdMZXdpc+KAmXMnLCAnSGFycm9kcycsICdTZWxmcmlkZ2VzJywgJ0pvaG4gTGV3aXMnXSwKICBbJ1NhbnRhICYgUmVpbmRl
+ZXInLCAnSW4gQXVzdHJpYW4gZm9sa2xvcmUsIHdoaWNoIGhvcm5lZCBjcmVhdHVyZSB2aXNpdHMgbmF1Z2h0eSBjaGlsZHJlbiBh
+bG9uZ3NpZGUgU3QgTmljaG9sYXM/JywgJ0tyYW1wdXMnLCAnVGhlIEdyaW5jaCcsICdKYWNrIEZyb3N0JywgJ1RoZSBCb2dleW1h
+biddLAogIFsnU2FudGEgJiBSZWluZGVlcicsICdXaGF0IGNvbG91ciBpcyBTYW50YeKAmXMgYmVhcmQ/JywgJ1doaXRlJywgJ0Jy
+b3duJywgJ0dpbmdlcicsICdCbGFjayddLAogIFsnU2FudGEgJiBSZWluZGVlcicsICdXaGF0IGlzIGEgYmFieSByZWluZGVlciBj
+YWxsZWQ/JywgJ0EgY2FsZicsICdBIGtpZCcsICdBIGZvYWwnLCAnQSBjdWInXSwKICBbJ1NhbnRhICYgUmVpbmRlZXInLCAnSW4g
+d2ludGVyLCByZWluZGVlciBleWVzIGNoYW5nZSBjb2xvdXIgdG8gaGVscCB0aGVtIHNlZSBpbiB0aGUgZGFyay4gV2hhdCBjb2xv
+dXIgZG8gdGhleSB0dXJuPycsICdCbHVlJywgJ1JlZCcsICdHcmVlbicsICdCbGFjayddLAoKICAvLyAtLS0tIFNvbmdzICYgQ2Fy
+b2xzIC0tLS0KICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ0luIOKAnFRoZSBUd2VsdmUgRGF5cyBvZiBDaHJpc3RtYXPigJ0sIHdoYXQg
+aXMgZ2l2ZW4gb24gdGhlIGZpZnRoIGRheT8nLCAnR29sZCByaW5ncycsICdDYWxsaW5nIGJpcmRzJywgJ0ZyZW5jaCBoZW5zJywg
+J1R1cnRsZSBkb3ZlcyddLAogIFsnU29uZ3MgJiBDYXJvbHMnLCAnSW4g4oCcVGhlIFR3ZWx2ZSBEYXlzIG9mIENocmlzdG1hc+KA
+nSwgd2hhdCBpcyBnaXZlbiBvbiB0aGUgZmlyc3QgZGF5PycsICdBIHBhcnRyaWRnZSBpbiBhIHBlYXIgdHJlZScsICdUd28gdHVy
+dGxlIGRvdmVzJywgJ0EgZ29sZGVuIGdvb3NlJywgJ0Egcm9iaW4gaW4gYSBob2xseSBidXNoJ10sCiAgWydTb25ncyAmIENhcm9s
+cycsICdIb3cgbWFueSBnaWZ0cyBhcmUgZ2l2ZW4gaW4gdG90YWwgYWNyb3NzIOKAnFRoZSBUd2VsdmUgRGF5cyBvZiBDaHJpc3Rt
+YXPigJ0/JywgJzM2NCcsICc3OCcsICcxNDQnLCAnMzY1J10sCiAgWydTb25ncyAmIENhcm9scycsICdXaGljaCBDaHJpc3RtYXMg
+c29uZyBiZWdpbnMg4oCcRGFzaGluZyB0aHJvdWdoIHRoZSBzbm934oCdPycsICdKaW5nbGUgQmVsbHMnLCAnTGV0IEl0IFNub3cn
+LCAnV2ludGVyIFdvbmRlcmxhbmQnLCAnU2xlaWdoIFJpZGUnXSwKICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ1dobyBzYW5nIHRoZSAx
+OTk0IGhpdCDigJxBbGwgSSBXYW50IGZvciBDaHJpc3RtYXMgSXMgWW914oCdPycsICdNYXJpYWggQ2FyZXknLCAnV2hpdG5leSBI
+b3VzdG9uJywgJ0NlbGluZSBEaW9uJywgJ01hZG9ubmEnXSwKICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ1doaWNoIHNpbmdlciBtYWRl
+IOKAnFdoaXRlIENocmlzdG1hc+KAnSBmYW1vdXM/JywgJ0JpbmcgQ3Jvc2J5JywgJ0ZyYW5rIFNpbmF0cmEnLCAnRWx2aXMgUHJl
+c2xleScsICdEZWFuIE1hcnRpbiddLAogIFsnU29uZ3MgJiBDYXJvbHMnLCAnSW4gdGhlIHNvbmcsIHdoYXQgZGlkIEZyb3N0eSB0
+aGUgU25vd21hbiBoYXZlIGZvciBhIG5vc2U/JywgJ0EgYnV0dG9uJywgJ0EgY2Fycm90JywgJ0EgbHVtcCBvZiBjb2FsJywgJ0Eg
+cGluZSBjb25lJ10sCiAgWydTb25ncyAmIENhcm9scycsICdXaG8gY29tcG9zZWQgdGhlIG11c2ljIGZvciB0aGUgYmFsbGV0IOKA
+nFRoZSBOdXRjcmFja2Vy4oCdPycsICdUY2hhaWtvdnNreScsICdNb3phcnQnLCAnQmVldGhvdmVuJywgJ0JhY2gnXSwKICBbJ1Nv
+bmdzICYgQ2Fyb2xzJywgJ0luIHRoZSBzb25nLCB3aGF0IGJyb3VnaHQgRnJvc3R5IHRoZSBTbm93bWFuIHRvIGxpZmU/JywgJ0Fu
+IG9sZCBzaWxrIGhhdCcsICdBIGNhcnJvdCBub3NlJywgJ0EgbWFnaWMgc25vd2ZsYWtlJywgJ0Egd2lzaCBvbiBhIHN0YXInXSwK
+ICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ1doaWNoIGJhbmQgaGFkIHRoZSAxOTczIGhpdCDigJxNZXJyeSBYbWFzIEV2ZXJ5Ym9keeKA
+nT8nLCAnU2xhZGUnLCAnV2l6emFyZCcsICdNdWQnLCAnVGhlIFdvbWJsZXMnXSwKICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ1dobyBz
+YW5nIOKAnExhc3QgQ2hyaXN0bWFz4oCdPycsICdXaGFtIScsICdEdXJhbiBEdXJhbicsICdTcGFuZGF1IEJhbGxldCcsICdFcmFz
+dXJlJ10sCiAgWydTb25ncyAmIENhcm9scycsICdXaGljaCBncm91cCBvZiBzdGFycyByZWNvcmRlZCDigJxEbyBUaGV5IEtub3cg
+SXTigJlzIENocmlzdG1hcz/igJ0gaW4gMTk4ND8nLCAnQmFuZCBBaWQnLCAnTGl2ZSBBaWQnLCAnQ29taWMgUmVsaWVmJywgJ0No
+aWxkcmVuIGluIE5lZWQnXSwKICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ1dpenphcmQgd2lzaGVkIGl0IGNvdWxkIGJlIENocmlzdG1h
+cyB3aGVuPycsICdFdmVyeSBkYXknLCAnSW4gSnVseScsICdUd2ljZSBhIHllYXInLCAnRm9yZXZlciddLAogIFsnU29uZ3MgJiBD
+YXJvbHMnLCAnSW4g4oCcVGhlIFR3ZWx2ZSBEYXlzIG9mIENocmlzdG1hc+KAnSwgaG93IG1hbnkgbG9yZHMgYXJlIGEtbGVhcGlu
+Zz8nLCAnMTAnLCAnOScsICcxMScsICcxMiddLAogIFsnU29uZ3MgJiBDYXJvbHMnLCAnSW4g4oCcVGhlIFR3ZWx2ZSBEYXlzIG9m
+IENocmlzdG1hc+KAnSwgaG93IG1hbnkgc3dhbnMgYXJlIGEtc3dpbW1pbmc/JywgJzcnLCAnNicsICc4JywgJzUnXSwKICBbJ1Nv
+bmdzICYgQ2Fyb2xzJywgJ0luIOKAnFRoZSBUd2VsdmUgRGF5cyBvZiBDaHJpc3RtYXPigJ0sIHdoYXQgYXJlIHRoZSBzaXggZ2Vl
+c2UgZG9pbmc/JywgJ0xheWluZycsICdTd2ltbWluZycsICdMZWFwaW5nJywgJ0RhbmNpbmcnXSwKICBbJ1NvbmdzICYgQ2Fyb2xz
+JywgJ0ZpbmlzaCB0aGUgY2Fyb2wgdGl0bGU6IOKAnE8gTGl0dGxlIFRvd24gb2Yg4oCm4oCdJywgJ0JldGhsZWhlbScsICdOYXph
+cmV0aCcsICdKZXJ1c2FsZW0nLCAnR2FsaWxlZSddLAogIFsnU29uZ3MgJiBDYXJvbHMnLCAnV2hpY2ggY2Fyb2wgaXMgYWJvdXQg
+YSBraW5nIHdobyBsb29rZWQgb3V0IOKAnG9uIHRoZSBGZWFzdCBvZiBTdGVwaGVu4oCdPycsICdHb29kIEtpbmcgV2VuY2VzbGFz
+JywgJ1dlIFRocmVlIEtpbmdzJywgJ1RoZSBIb2xseSBhbmQgdGhlIEl2eScsICdTaWxlbnQgTmlnaHQnXSwKICBbJ1NvbmdzICYg
+Q2Fyb2xzJywgJ1doaWNoIGNhcm9sIHdhcyBmaXJzdCBzdW5nIGluIEF1c3RyaWEgaW4gMTgxOCBhcyDigJxTdGlsbGUgTmFjaHTi
+gJ0/JywgJ1NpbGVudCBOaWdodCcsICdPIENocmlzdG1hcyBUcmVlJywgJ0F3YXkgaW4gYSBNYW5nZXInLCAnSm95IHRvIHRoZSBX
+b3JsZCddLAogIFsnU29uZ3MgJiBDYXJvbHMnLCAnV2hvIHNhbmcg4oCcTWlzdGxldG9lIGFuZCBXaW5l4oCdIGluIDE5ODg/Jywg
+J0NsaWZmIFJpY2hhcmQnLCAnRWx0b24gSm9obicsICdTaGFraW7igJkgU3RldmVucycsICdSb2QgU3Rld2FydCddLAogIFsnU29u
+Z3MgJiBDYXJvbHMnLCAnRmluaXNoIHRoZSBTaGFraW7igJkgU3RldmVucyBzb25nIHRpdGxlOiDigJxNZXJyeSBDaHJpc3RtYXMg
+4oCm4oCdJywgJ0V2ZXJ5b25lJywgJ0V2ZXJ5Ym9keScsICdUbyBZb3UnLCAnRGFybGluZyddLAogIFsnU29uZ3MgJiBDYXJvbHMn
+LCAnSW4g4oCcRGVjayB0aGUgSGFsbHPigJ0sIHdoYXQgZG8gd2UgZGVjayB0aGUgaGFsbHMgd2l0aD8nLCAnQm91Z2hzIG9mIGhv
+bGx5JywgJ1N0cmluZ3Mgb2YgdGluc2VsJywgJ01pc3RsZXRvZScsICdGYWlyeSBsaWdodHMnXSwKICBbJ1NvbmdzICYgQ2Fyb2xz
+JywgJ0luIOKAnEppbmdsZSBCZWxsc+KAnSwgaG93IG1hbnkgaG9yc2VzIHB1bGwgdGhlIG9wZW4gc2xlaWdoPycsICdPbmUnLCAn
+VHdvJywgJ0ZvdXInLCAnRWlnaHQnXSwKICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ1doaWNoIGFuaW1hdGVkIGZpbG0gZmVhdHVyZXMg
+dGhlIHNvbmcg4oCcV2Fsa2luZyBpbiB0aGUgQWly4oCdPycsICdUaGUgU25vd21hbicsICdGcm96ZW4nLCAnVGhlIFBvbGFyIEV4
+cHJlc3MnLCAnQXJ0aHVyIENocmlzdG1hcyddLAogIFsnU29uZ3MgJiBDYXJvbHMnLCAnV2hpY2ggZmFtaWx5IGhhZCBmaXZlIENo
+cmlzdG1hcyBudW1iZXIgb25lcyBpbiBhIHJvdyB3aXRoIHNvbmdzIGFib3V0IHNhdXNhZ2Ugcm9sbHM/JywgJ0xhZEJhYnknLCAn
+VGhlIE9zYm91cm5lcycsICdUaGUgV29tYmxlcycsICdUaGUgVHdlZW5pZXMnXSwKICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ1doaWNo
+IHNvbmcgYmVnaW5zIOKAnENoZXN0bnV0cyByb2FzdGluZyBvbiBhbiBvcGVuIGZpcmXigJ0/JywgJ1RoZSBDaHJpc3RtYXMgU29u
+ZycsICdXaGl0ZSBDaHJpc3RtYXMnLCAnV2ludGVyIFdvbmRlcmxhbmQnLCAnU2lsdmVyIEJlbGxzJ10sCiAgWydTb25ncyAmIENh
+cm9scycsICdJbiDigJxXZSBXaXNoIFlvdSBhIE1lcnJ5IENocmlzdG1hc+KAnSwgd2hpY2ggcHVkZGluZyBkbyB0aGUgc2luZ2Vy
+cyBhc2sgZm9yPycsICdGaWdneSBwdWRkaW5nJywgJ1JpY2UgcHVkZGluZycsICdTdGlja3kgdG9mZmVlIHB1ZGRpbmcnLCAnQnJl
+YWQgYW5kIGJ1dHRlciBwdWRkaW5nJ10sCiAgWydTb25ncyAmIENhcm9scycsICdXaG8gc2FuZyDigJxTdGVwIGludG8gQ2hyaXN0
+bWFz4oCdIGluIDE5NzM/JywgJ0VsdG9uIEpvaG4nLCAnQ2xpZmYgUmljaGFyZCcsICdEYXZpZCBFc3NleCcsICdSb2QgU3Rld2Fy
+dCddLAogIFsnU29uZ3MgJiBDYXJvbHMnLCAnRmluaXNoIHRoZSBjYXJvbCB0aXRsZTog4oCcSGFyayEgVGhlIEhlcmFsZCBBbmdl
+bHMg4oCm4oCdJywgJ1NpbmcnLCAnRmx5JywgJ1BsYXknLCAnU2hpbmUnXSwKICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ0luIOKAnFJ1
+ZG9scGggdGhlIFJlZC1Ob3NlZCBSZWluZGVlcuKAnSwgd2hpY2ggbmlnaHQgd2FzIGZvZ2d5PycsICdDaHJpc3RtYXMgRXZlJywg
+J0JveGluZyBEYXknLCAnTmV3IFllYXLigJlzIEV2ZScsICdCb25maXJlIE5pZ2h0J10sCiAgWydTb25ncyAmIENhcm9scycsICdX
+aG8gc2FuZyB0aGUgMjAxNCBoaXQg4oCcU2FudGEgVGVsbCBNZeKAnT8nLCAnQXJpYW5hIEdyYW5kZScsICdUYXlsb3IgU3dpZnQn
+LCAnRHVhIExpcGEnLCAnTGl0dGxlIE1peCddLAogIFsnU29uZ3MgJiBDYXJvbHMnLCAnV2hpY2ggYmFuZCBzYW5nIOKAnEZhaXJ5
+dGFsZSBvZiBOZXcgWW9ya+KAnSB3aXRoIEtpcnN0eSBNYWNDb2xsPycsICdUaGUgUG9ndWVzJywgJ1RoZSBDbGFzaCcsICdVMics
+ICdUaGUgUHJvY2xhaW1lcnMnXSwKICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ1doaWNoIGNhcm9sIGluY2x1ZGVzIHRoZSBsaW5lIOKA
+nEJvcm4gaXMgdGhlIEtpbmcgb2YgSXNyYWVs4oCdPycsICdUaGUgRmlyc3QgTm9lbCcsICdTaWxlbnQgTmlnaHQnLCAnQXdheSBp
+biBhIE1hbmdlcicsICdKaW5nbGUgQmVsbHMnXSwKICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ1doaWNoIGNhcm9sIHRyYWRpdGlvbmFs
+bHkgb3BlbnMgdGhlIENocmlzdG1hcyBFdmUgc2VydmljZSBvZiBjYXJvbHMgYXQgS2luZ+KAmXMgQ29sbGVnZSwgQ2FtYnJpZGdl
+PycsICdPbmNlIGluIFJveWFsIERhdmlk4oCZcyBDaXR5JywgJ08gQ29tZSwgQWxsIFllIEZhaXRoZnVsJywgJ1NpbGVudCBOaWdo
+dCcsICdKb3kgdG8gdGhlIFdvcmxkJ10sCiAgWydTb25ncyAmIENhcm9scycsICdJbiDigJxUaGUgVHdlbHZlIERheXMgb2YgQ2hy
+aXN0bWFz4oCdLCBob3cgbWFueSBkcnVtbWVycyBhcmUgZHJ1bW1pbmc/JywgJzEyJywgJzEwJywgJzExJywgJzknXSwKICBbJ1Nv
+bmdzICYgQ2Fyb2xzJywgJ0luIOKAnFRoZSBUd2VsdmUgRGF5cyBvZiBDaHJpc3RtYXPigJ0sIGhvdyBtYW55IG1haWRzIGFyZSBh
+LW1pbGtpbmc/JywgJzgnLCAnNicsICc3JywgJzknXSwKICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ0luIOKAnFRoZSBUd2VsdmUgRGF5
+cyBvZiBDaHJpc3RtYXPigJ0sIHdoYXQgZG9lcyBteSB0cnVlIGxvdmUgZ2l2ZSBvbiB0aGUgc2Vjb25kIGRheT8nLCAnVHdvIHR1
+cnRsZSBkb3ZlcycsICdUd28gRnJlbmNoIGhlbnMnLCAnVHdvIGNhbGxpbmcgYmlyZHMnLCAnVHdvIGdvbGQgcmluZ3MnXSwKICBb
+J1NvbmdzICYgQ2Fyb2xzJywgJ0luIOKAnFRoZSBUd2VsdmUgRGF5cyBvZiBDaHJpc3RtYXPigJ0sIHdoYXQgYXJlIHRoZSB0aHJl
+ZSBnaWZ0cyBvbiB0aGUgdGhpcmQgZGF5PycsICdGcmVuY2ggaGVucycsICdUdXJ0bGUgZG92ZXMnLCAnQ2FsbGluZyBiaXJkcycs
+ICdHZWVzZSddLAogIFsnU29uZ3MgJiBDYXJvbHMnLCAnSW4g4oCcVGhlIFR3ZWx2ZSBEYXlzIG9mIENocmlzdG1hc+KAnSwgd2hh
+dCBhcmUgdGhlIGZvdXIgZ2lmdHMgb24gdGhlIGZvdXJ0aCBkYXk/JywgJ0NhbGxpbmcgYmlyZHMnLCAnRnJlbmNoIGhlbnMnLCAn
+U3dhbnMnLCAnR29sZCByaW5ncyddLAogIFsnU29uZ3MgJiBDYXJvbHMnLCAnV2hvIHNhbmcg4oCcRHJpdmluZyBIb21lIGZvciBD
+aHJpc3RtYXPigJ0/JywgJ0NocmlzIFJlYScsICdFbHRvbiBKb2huJywgJ1BoaWwgQ29sbGlucycsICdSb2QgU3Rld2FydCddLAog
+IFsnU29uZ3MgJiBDYXJvbHMnLCAnV2hpY2ggZ2xhbSByb2NrIGJhbmQgaGFkIGEgMTk3NCBDaHJpc3RtYXMgTm8uIDEgd2l0aCDi
+gJxMb25lbHkgVGhpcyBDaHJpc3RtYXPigJ0/JywgJ011ZCcsICdTbGFkZScsICdXaXp6YXJkJywgJ1N3ZWV0J10sCiAgWydTb25n
+cyAmIENhcm9scycsICdXaGljaCBmb3JtZXIgQmVhdGxlIHNhbmcg4oCcV29uZGVyZnVsIENocmlzdG1hc3RpbWXigJ0/JywgJ1Bh
+dWwgTWNDYXJ0bmV5JywgJ0pvaG4gTGVubm9uJywgJ1JpbmdvIFN0YXJyJywgJ0dlb3JnZSBIYXJyaXNvbiddLAogIFsnU29uZ3Mg
+JiBDYXJvbHMnLCAnV2hpY2ggYm95IGJhbmQgaGFkIHRoZSAxOTk0IENocmlzdG1hcyBOby4gMSDigJxTdGF5IEFub3RoZXIgRGF5
+4oCdPycsICdFYXN0IDE3JywgJ1Rha2UgVGhhdCcsICdCb3l6b25lJywgJ1dlc3RsaWZlJ10sCiAgWydTb25ncyAmIENhcm9scycs
+ICdXaGljaCB0d28gcGxhbnRzIGRvZXMgYSBmYW1vdXMgY2Fyb2wgc2F5IGFyZSDigJxib3RoIGZ1bGwgZ3Jvd27igJ0/JywgJ1Ro
+ZSBob2xseSBhbmQgdGhlIGl2eScsICdUaGUgcm9zZSBhbmQgdGhlIGxpbHknLCAnVGhlIGZpciBhbmQgdGhlIHBpbmUnLCAnVGhl
+IG9hayBhbmQgdGhlIGFzaCddLAogIFsnU29uZ3MgJiBDYXJvbHMnLCAnV2hvIGZpcnN0IHNhbmcg4oCcUm9ja2lu4oCZIEFyb3Vu
+ZCB0aGUgQ2hyaXN0bWFzIFRyZWXigJ0sIGluIDE5NTg/JywgJ0JyZW5kYSBMZWUnLCAnRG9yaXMgRGF5JywgJ0RvbGx5IFBhcnRv
+bicsICdCaW5nIENyb3NieSddLAogIFsnU29uZ3MgJiBDYXJvbHMnLCAnV2hvIGZpcnN0IHNhbmcg4oCcSmluZ2xlIEJlbGwgUm9j
+a+KAnSwgaW4gMTk1Nz8nLCAnQm9iYnkgSGVsbXMnLCAnRWx2aXMgUHJlc2xleScsICdDaHVjayBCZXJyeScsICdCdWRkeSBIb2xs
+eSddLAogIFsnU29uZ3MgJiBDYXJvbHMnLCAnV2hpY2ggQ2FuYWRpYW4gc2luZ2Vy4oCZcyBDaHJpc3RtYXMgYWxidW0gY2xpbWJz
+IGJhY2sgdXAgdGhlIGNoYXJ0cyBldmVyeSBEZWNlbWJlcj8nLCAnTWljaGFlbCBCdWJsw6knLCAnSnVzdGluIEJpZWJlcicsICdT
+aGFuaWEgVHdhaW4nLCAnQ2VsaW5lIERpb24nXSwKICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ+KAnEFkZXN0ZSBGaWRlbGVz4oCdIGlz
+IHRoZSBMYXRpbiB0aXRsZSBvZiB3aGljaCBjYXJvbD8nLCAnTyBDb21lLCBBbGwgWWUgRmFpdGhmdWwnLCAnU2lsZW50IE5pZ2h0
+JywgJ0dvb2QgS2luZyBXZW5jZXNsYXMnLCAnRGluZyBEb25nIE1lcnJpbHkgb24gSGlnaCddLAogIFsnU29uZ3MgJiBDYXJvbHMn
+LCAnSW4gdGhlIHNvbmcsIHdoYXQgd2VyZSBGcm9zdHkgdGhlIFNub3dtYW7igJlzIHR3byBleWVzIG1hZGUgb2Y/JywgJ0NvYWwn
+LCAnQnV0dG9ucycsICdQZWJibGVzJywgJ1JhaXNpbnMnXSwKICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ0ZpbmlzaCB0aGUgY2Fyb2wg
+dGl0bGU6IOKAnFdlIFRocmVlIEtpbmdzIG9mIOKApuKAnScsICdPcmllbnQgQXJlJywgJ0JldGhsZWhlbScsICdGYXIgQXdheScs
+ICdJc3JhZWwnXSwKICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ0luIOKAnEF3YXkgaW4gYSBNYW5nZXLigJ0sIHdoYXQgZGlkIHRoZSBs
+aXR0bGUgTG9yZCBKZXN1cyBsYXkgZG93bj8nLCAnSGlzIHN3ZWV0IGhlYWQnLCAnSGlzIGxpdHRsZSB0b3lzJywgJ0hpcyB0aW55
+IGZlZXQnLCAnSGlzIGdvbGRlbiBjcm93biddLAogIFsnU29uZ3MgJiBDYXJvbHMnLCAnV2hpY2ggV2hhbSEgc29uZyBmaW5hbGx5
+IGJlY2FtZSB0aGUgVUvigJlzIENocmlzdG1hcyBOby4gMSBpbiAyMDIzLCAzOSB5ZWFycyBhZnRlciBpdCBjYW1lIG91dD8nLCAn
+TGFzdCBDaHJpc3RtYXMnLCAnQ2x1YiBUcm9waWNhbmEnLCAnV2FrZSBNZSBVcCBCZWZvcmUgWW91IEdvLUdvJywgJ0ZyZWVkb20n
+XSwKICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ1dobyBzYW5nIHRoZSAyMDIxIGR1ZXQg4oCcTWVycnkgQ2hyaXN0bWFz4oCdIHdpdGgg
+RWx0b24gSm9obj8nLCAnRWQgU2hlZXJhbicsICdIYXJyeSBTdHlsZXMnLCAnTGV3aXMgQ2FwYWxkaScsICdTYW0gU21pdGgnXSwK
+ICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ0luIOKAnFdpbnRlciBXb25kZXJsYW5k4oCdLCB3aGF0IGRvIHRoZXkgYnVpbGQgaW4gdGhl
+IG1lYWRvdz8nLCAnQSBzbm93bWFuJywgJ0FuIGlnbG9vJywgJ0Egc2xlaWdoJywgJ0EgZmlyZSddLAogIFsnU29uZ3MgJiBDYXJv
+bHMnLCAnRmluaXNoIHRoZSBseXJpYzog4oCcT2gsIHRoZSB3ZWF0aGVyIG91dHNpZGUgaXMg4oCm4oCdJywgJ0ZyaWdodGZ1bCcs
+ICdGcmVlemluZycsICdTbm93eScsICdEcmVhZGZ1bCddLAogIFsnU29uZ3MgJiBDYXJvbHMnLCAnSW4g4oCcU2FudGEgQ2xhdXMg
+SXMgQ29taW7igJkgdG8gVG93buKAnSwgU2FudGEgc2VlcyB5b3Ugd2hlbiB5b3XigJlyZSBkb2luZyB3aGF0PycsICdTbGVlcGlu
+ZycsICdFYXRpbmcnLCAnU2luZ2luZycsICdTaG9wcGluZyddLAogIFsnU29uZ3MgJiBDYXJvbHMnLCAnSW4g4oCcVGhlIExpdHRs
+ZSBEcnVtbWVyIEJveeKAnSwgd2hhdCBzb3VuZCBkb2VzIHRoZSBkcnVtIG1ha2U/JywgJ1BhIHJ1bSBwdW0gcHVtIHB1bScsICdE
+aW5nIGRvbmcgZGluZycsICdCb29tIGNoaWNrYSBib29tJywgJ1JhdC1hLXRhdC10YXQnXSwKICBbJ1NvbmdzICYgQ2Fyb2xzJywg
+J1doaWNoIHdvcmsgYnkgSGFuZGVsLCB3aXRoIGl0cyBmYW1vdXMg4oCcSGFsbGVsdWphaOKAnSBjaG9ydXMsIGlzIG9mdGVuIHN1
+bmcgYXQgQ2hyaXN0bWFzPycsICdNZXNzaWFoJywgJ1RoZSBOdXRjcmFja2VyJywgJ1RoZSBGb3VyIFNlYXNvbnMnLCAnVGhlIFBs
+YW5ldHMnXSwKICBbJ1NvbmdzICYgQ2Fyb2xzJywgJ1dobyBzYW5nIHRoZSAyMDEzIENocmlzdG1hcyBzb25nIOKAnFVuZGVybmVh
+dGggdGhlIFRyZWXigJ0/JywgJ0tlbGx5IENsYXJrc29uJywgJ01hcmlhaCBDYXJleScsICdMZW9uYSBMZXdpcycsICdLeWxpZSBN
+aW5vZ3VlJ10sCiAgWydTb25ncyAmIENhcm9scycsICdJbiB0aGUgbGF0ZSAyMDAwcywgdGhlIHdpbm5lciBvZiB3aGljaCBUViB0
+YWxlbnQgc2hvdyBvZnRlbiBoYWQgdGhlIENocmlzdG1hcyBOby4gMT8nLCAnVGhlIFggRmFjdG9yJywgJ0JyaXRhaW7igJlzIEdv
+dCBUYWxlbnQnLCAnU3RyaWN0bHkgQ29tZSBEYW5jaW5nJywgJ1RoZSBWb2ljZSddLAoKICAvLyAtLS0tIENocmlzdG1hcyBGaWxt
+cyAtLS0tCiAgWydDaHJpc3RtYXMgRmlsbXMnLCAnSW4g4oCcSG9tZSBBbG9uZeKAnSwgd2hlcmUgYXJlIHRoZSBNY0NhbGxpc3Rl
+ciBmYW1pbHkgZmx5aW5nIHRvPycsICdQYXJpcycsICdMb25kb24nLCAnUm9tZScsICdOZXcgWW9yayddLAogIFsnQ2hyaXN0bWFz
+IEZpbG1zJywgJ1dobyBwbGF5cyBCdWRkeSBpbiB0aGUgZmlsbSDigJxFbGbigJ0/JywgJ1dpbGwgRmVycmVsbCcsICdKaW0gQ2Fy
+cmV5JywgJ0FkYW0gU2FuZGxlcicsICdCZW4gU3RpbGxlciddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ1doYXQgaXMgdGhlIG5h
+bWUgb2YgdGhlIEdyaW5jaOKAmXMgZG9nPycsICdNYXgnLCAnUmV4JywgJ0J1ZGR5JywgJ1Nwb3QnXSwKICBbJ0NocmlzdG1hcyBG
+aWxtcycsICdJbiDigJxIb3cgdGhlIEdyaW5jaCBTdG9sZSBDaHJpc3RtYXMh4oCdLCBob3cgbWFueSBzaXplcyBkb2VzIHRoZSBH
+cmluY2jigJlzIGhlYXJ0IGdyb3c/JywgJ1RocmVlJywgJ1R3bycsICdGaXZlJywgJ1RlbiddLAogIFsnQ2hyaXN0bWFzIEZpbG1z
+JywgJ1doYXQgaXMgdGhlIG5hbWUgb2YgdGhlIHRvd24gd2hlcmUgdGhlIFdob3MgbGl2ZT8nLCAnV2hvdmlsbGUnLCAnV2hvdG93
+bicsICdTbm93dmlsbGUnLCAnQ2hyaXN0bWFzdG93biddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ1doYXQgaXMgdGhlIG5hbWUg
+b2YgdGhlIHNub3dtYW4gaW4g4oCcRnJvemVu4oCdPycsICdPbGFmJywgJ1N2ZW4nLCAnS3Jpc3RvZmYnLCAnSGFucyddLAogIFsn
+Q2hyaXN0bWFzIEZpbG1zJywgJ0luIOKAnFRoZSBQb2xhciBFeHByZXNz4oCdLCB3aGF0IGlzIHRoZSBmaXJzdCBnaWZ0IG9mIENo
+cmlzdG1hcz8nLCAnQSBzbGVpZ2ggYmVsbCcsICdBIHRyYWluIHRpY2tldCcsICdBIHNub3cgZ2xvYmUnLCAnQSB0ZWRkeSBiZWFy
+J10sCiAgWydDaHJpc3RtYXMgRmlsbXMnLCAnV2hpY2ggQ2hyaXN0bWFzIGZpbG0gZmVhdHVyZXMgS2V2aW4gTWNDYWxsaXN0ZXI/
+JywgJ0hvbWUgQWxvbmUnLCAnRWxmJywgJ1RoZSBTYW50YSBDbGF1c2UnLCAnSmluZ2xlIEFsbCB0aGUgV2F5J10sCiAgWydDaHJp
+c3RtYXMgRmlsbXMnLCAnSW4g4oCcRWxm4oCdLCB3aGljaCBjaXR5IGRvZXMgQnVkZHkgdHJhdmVsIHRvLCB0byBmaW5kIGhpcyBk
+YWQ/JywgJ05ldyBZb3JrJywgJ0NoaWNhZ28nLCAnTG9uZG9uJywgJ0xvcyBBbmdlbGVzJ10sCiAgWydDaHJpc3RtYXMgRmlsbXMn
+LCAnSW4g4oCcRWxm4oCdLCB3aGF0IGRvZXMgQnVkZHkgcG91ciBvbiBoaXMgc3BhZ2hldHRpPycsICdNYXBsZSBzeXJ1cCcsICdL
+ZXRjaHVwJywgJ0N1c3RhcmQnLCAnR3JhdnknXSwKICBbJ0NocmlzdG1hcyBGaWxtcycsICdJbiDigJxIb21lIEFsb25lIDLigJ0s
+IHdoaWNoIGNpdHkgZG9lcyBLZXZpbiBlbmQgdXAgaW4/JywgJ05ldyBZb3JrJywgJ01pYW1pJywgJ1BhcmlzJywgJ0NoaWNhZ28n
+XSwKICBbJ0NocmlzdG1hcyBGaWxtcycsICdJbiB0aGUgZmlyc3Qg4oCcSG9tZSBBbG9uZeKAnSBmaWxtLCB3aGF0IGRvIHRoZSBi
+dXJnbGFycyBjYWxsIHRoZW1zZWx2ZXM/JywgJ1RoZSBXZXQgQmFuZGl0cycsICdUaGUgU3RpY2t5IEJhbmRpdHMnLCAnVGhlIFNu
+b3cgQmFuZGl0cycsICdUaGUgTmlnaHQgUmFpZGVycyddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ0luIOKAnFRoZSBTbm93bWFu
+4oCdLCB3aGVyZSBkb2VzIHRoZSBzbm93bWFuIGZseSB0aGUgYm95IHRvPycsICdUaGUgTm9ydGggUG9sZScsICdUaGUgTW9vbics
+ICdMb25kb24nLCAnUGFyaXMnXSwKICBbJ0NocmlzdG1hcyBGaWxtcycsICdXaG8gd3JvdGUgYW5kIGRyZXcgdGhlIGJvb2sg4oCc
+VGhlIFNub3dtYW7igJ0/JywgJ1JheW1vbmQgQnJpZ2dzJywgJ1JvYWxkIERhaGwnLCAnSnVsaWEgRG9uYWxkc29uJywgJ01pY2hh
+ZWwgTW9ycHVyZ28nXSwKICBbJ0NocmlzdG1hcyBGaWxtcycsICdJbiDigJxBcnRodXIgQ2hyaXN0bWFz4oCdLCBBcnRodXIgaXMg
+dGhlIHNvbiBvZiB3aG9tPycsICdTYW50YScsICdBbiBlbGYnLCAnVGhlIFNub3dtYW4nLCAnSmFjayBGcm9zdCddLAogIFsnQ2hy
+aXN0bWFzIEZpbG1zJywgJ1doaWNoIE11cHBldCBwbGF5cyBCb2IgQ3JhdGNoaXQgaW4g4oCcVGhlIE11cHBldCBDaHJpc3RtYXMg
+Q2Fyb2zigJ0/JywgJ0tlcm1pdCB0aGUgRnJvZycsICdGb3p6aWUgQmVhcicsICdHb256bycsICdBbmltYWwnXSwKICBbJ0Nocmlz
+dG1hcyBGaWxtcycsICdXaG8gcGxheXMgU2Nyb29nZSBpbiDigJxUaGUgTXVwcGV0IENocmlzdG1hcyBDYXJvbOKAnT8nLCAnTWlj
+aGFlbCBDYWluZScsICdQYXRyaWNrIFN0ZXdhcnQnLCAnSmltIENhcnJleScsICdCaWxsIE11cnJheSddLAogIFsnQ2hyaXN0bWFz
+IEZpbG1zJywgJ0luIOKAnFRoZSBQb2xhciBFeHByZXNz4oCdLCB3aGVyZSBkb2VzIHRoZSB0cmFpbiB0YWtlIHRoZSBjaGlsZHJl
+bj8nLCAnVGhlIE5vcnRoIFBvbGUnLCAnVGhlIFNvdXRoIFBvbGUnLCAnTGFwbGFuZCcsICdJY2VsYW5kJ10sCiAgWydDaHJpc3Rt
+YXMgRmlsbXMnLCAnSW4g4oCcTWlyYWNsZSBvbiAzNHRoIFN0cmVldOKAnSwgd2hpY2ggZGVwYXJ0bWVudCBzdG9yZSBkb2VzIEty
+aXMgS3JpbmdsZSB3b3JrIGF0PycsICdNYWN54oCZcycsICdIYXJyb2RzJywgJ1NlbGZyaWRnZXMnLCAnSGFtbGV5cyddLAogIFsn
+Q2hyaXN0bWFzIEZpbG1zJywgJ1doYXQgY29sb3VyIGlzIHRoZSBHcmluY2g/JywgJ0dyZWVuJywgJ0JsdWUnLCAnUmVkJywgJ1B1
+cnBsZSddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ0luIOKAnFRoZSBHcmluY2jigJ0sIHdoYXQgZG9lcyB0aGUgR3JpbmNoIGRy
+ZXNzIHVwIGFzIHRvIHN0ZWFsIENocmlzdG1hcz8nLCAnU2FudGEgQ2xhdXMnLCAnQSBzbm93bWFuJywgJ0FuIGVsZicsICdBIHJl
+aW5kZWVyJ10sCiAgWydDaHJpc3RtYXMgRmlsbXMnLCAnSW4g4oCcVGhlIE5pZ2h0bWFyZSBCZWZvcmUgQ2hyaXN0bWFz4oCdLCB3
+aG8gaXMgdGhlIFB1bXBraW4gS2luZz8nLCAnSmFjayBTa2VsbGluZ3RvbicsICdPb2dpZSBCb29naWUnLCAnU2FsbHknLCAnWmVy
+byddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ0luIOKAnEZyb3plbuKAnSwgd2hhdCBraW5kIG9mIGFuaW1hbCBpcyBTdmVuPycs
+ICdBIHJlaW5kZWVyJywgJ0EgbW9vc2UnLCAnQSBob3JzZScsICdBIGRvZyddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ0luIOKA
+nEVsZuKAnSwgd2hpY2ggb2YgdGhlc2UgaXMgb25lIG9mIHRoZSBmb3VyIG1haW4gZWxmIGZvb2QgZ3JvdXBzPycsICdTeXJ1cCcs
+ICdQaXp6YScsICdCaXNjdWl0cycsICdJY2UgY3JlYW0nXSwKICBbJ0NocmlzdG1hcyBGaWxtcycsICdJbiDigJxTdGljayBNYW7i
+gJ0sIHdobyBoZWxwcyBTdGljayBNYW4gZ2V0IGhvbWUgZm9yIENocmlzdG1hcz8nLCAnU2FudGEnLCAnVGhlIEdydWZmYWxvJywg
+J0EgZG9nJywgJ0Egc3dhbiddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ0luIOKAnEppbmdsZSBBbGwgdGhlIFdheeKAnSwgd2hp
+Y2ggdG95IGlzIGV2ZXJ5b25lIHRyeWluZyB0byBidXk/JywgJ1R1cmJvLU1hbicsICdCdXp6IExpZ2h0eWVhcicsICdSb2JvLU1h
+bicsICdBY3Rpb24gTWFuJ10sCiAgWydDaHJpc3RtYXMgRmlsbXMnLCAnSW4g4oCcSXTigJlzIGEgV29uZGVyZnVsIExpZmXigJ0s
+IHdoYXQgaGFwcGVucyBldmVyeSB0aW1lIGEgYmVsbCByaW5ncz8nLCAnQW4gYW5nZWwgZ2V0cyBpdHMgd2luZ3MnLCAnQSBjaGls
+ZCBnZXRzIGEgcHJlc2VudCcsICdJdCBzdGFydHMgdG8gc25vdycsICdBIHN0YXIgYXBwZWFycyddLAogIFsnQ2hyaXN0bWFzIEZp
+bG1zJywgJ0luIHRoZSBmaWxtIOKAnEtsYXVz4oCdLCB3aGF0IGlzIEplc3BlcuKAmXMgam9iPycsICdQb3N0bWFuJywgJ1RveW1h
+a2VyJywgJ1RlYWNoZXInLCAnQmFrZXInXSwKICBbJ0NocmlzdG1hcyBGaWxtcycsICdJbiDigJxUaGUgU2FudGEgQ2xhdXNl4oCd
+LCB3aG8gYmVjb21lcyB0aGUgbmV3IFNhbnRhPycsICdTY290dCBDYWx2aW4nLCAnQnVkZHknLCAnS2V2aW4nLCAnS3JpcyBLcmlu
+Z2xlJ10sCiAgWydDaHJpc3RtYXMgRmlsbXMnLCAnSW4g4oCcTmF0aXZpdHkh4oCdICgyMDA5KSwgd2hpY2ggY2l0eSBpcyB0aGUg
+c2Nob29sIGluPycsICdDb3ZlbnRyeScsICdCaXJtaW5naGFtJywgJ0xlZWRzJywgJ0JyaXN0b2wnXSwKICBbJ0NocmlzdG1hcyBG
+aWxtcycsICdXaG8gcGxheWVkIEtldmluIE1jQ2FsbGlzdGVyIGluIOKAnEhvbWUgQWxvbmXigJ0/JywgJ01hY2F1bGF5IEN1bGtp
+bicsICdFbGlqYWggV29vZCcsICdEYW5pZWwgUmFkY2xpZmZlJywgJ0pvbmF0aGFuIFRheWxvciBUaG9tYXMnXSwKICBbJ0Nocmlz
+dG1hcyBGaWxtcycsICdJbiDigJxIb21lIEFsb25l4oCdLCB3aGF0IGlzIHRoZSBuYW1lIG9mIEtldmlu4oCZcyBiaWcgYnJvdGhl
+ciwgd2hvIGhhcyBhIHBldCB0YXJhbnR1bGE/JywgJ0J1enonLCAnRnVsbGVyJywgJ0plZmYnLCAnRnJhbmsnXSwKICBbJ0Nocmlz
+dG1hcyBGaWxtcycsICdJbiDigJxFbGbigJ0sIHdobyBwbGF5cyBCdWRkeeKAmXMgcmVhbCBkYWQsIFdhbHRlciBIb2Jicz8nLCAn
+SmFtZXMgQ2FhbicsICdCb2IgTmV3aGFydCcsICdSb2JlcnQgRGUgTmlybycsICdEYW5ueSBEZVZpdG8nXSwKICBbJ0NocmlzdG1h
+cyBGaWxtcycsICdJbiDigJxFbGbigJ0sIHdoaWNoIE5ldyBZb3JrIGRlcGFydG1lbnQgc3RvcmUgZG9lcyBCdWRkeSB3b3JrIGlu
+PycsICdHaW1iZWxzJywgJ01hY3nigJlzJywgJ0Jsb29taW5nZGFsZeKAmXMnLCAnSGFycm9kcyddLAogIFsnQ2hyaXN0bWFzIEZp
+bG1zJywgJ1doaWNoIGFjdG9yIHZvaWNlcyB0aGUgY29uZHVjdG9yIGFuZCBzZXZlcmFsIG90aGVyIGNoYXJhY3RlcnMgaW4g4oCc
+VGhlIFBvbGFyIEV4cHJlc3PigJ0/JywgJ1RvbSBIYW5rcycsICdUaW0gQWxsZW4nLCAnSmltIENhcnJleScsICdSb2JpbiBXaWxs
+aWFtcyddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ0luIOKAnFRoZSBNdXBwZXQgQ2hyaXN0bWFzIENhcm9s4oCdLCB3aGljaCBN
+dXBwZXQgbmFycmF0ZXMgdGhlIHN0b3J5IGFzIENoYXJsZXMgRGlja2Vucz8nLCAnR29uem8nLCAnS2VybWl0JywgJ0ZvenppZSBC
+ZWFyJywgJ0FuaW1hbCddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ0luIOKAnEFydGh1ciBDaHJpc3RtYXPigJ0sIHdoYXQgaXMg
+dGhlIG5hbWUgb2YgQXJ0aHVy4oCZcyBvbGRlciBicm90aGVyPycsICdTdGV2ZScsICdHcmFuZHNhbnRhJywgJ0JyeW9ueScsICdQ
+ZXRlciddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ1doaWNoIEJyaXRpc2ggc3R1ZGlvIG1hZGUg4oCcQXJ0aHVyIENocmlzdG1h
+c+KAnT8nLCAnQWFyZG1hbicsICdQaXhhcicsICdEcmVhbVdvcmtzJywgJ0Rpc25leSddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywg
+J1dobyB2b2ljZXMgdGhlIEdyaW5jaCBpbiB0aGUgMjAxOCBhbmltYXRlZCBmaWxtIOKAnFRoZSBHcmluY2jigJ0/JywgJ0JlbmVk
+aWN0IEN1bWJlcmJhdGNoJywgJ0VkZGllIFJlZG1heW5lJywgJ0h1Z2ggR3JhbnQnLCAnVG9tIEhpZGRsZXN0b24nXSwKICBbJ0No
+cmlzdG1hcyBGaWxtcycsICdXaG8gcGxheXMgdGhlIEdyaW5jaCBpbiB0aGUgMjAwMCBmaWxtIOKAnEhvdyB0aGUgR3JpbmNoIFN0
+b2xlIENocmlzdG1hc+KAnT8nLCAnSmltIENhcnJleScsICdXaWxsIEZlcnJlbGwnLCAnU3RldmUgTWFydGluJywgJ0VkZGllIE11
+cnBoeSddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ0luIOKAnFRoZSBOaWdodG1hcmUgQmVmb3JlIENocmlzdG1hc+KAnSwgd2hp
+Y2ggdG93biBpcyBKYWNrIFNrZWxsaW5ndG9uIGZyb20/JywgJ0hhbGxvd2VlbiBUb3duJywgJ0NocmlzdG1hcyBUb3duJywgJ1Nw
+b29reSBUb3duJywgJ1B1bXBraW4gVG93biddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ0luIOKAnFRoZSBTbm93bWFuIGFuZCB0
+aGUgU25vd2RvZ+KAnSwgd2hhdCBhcmUgdGhlIFNub3dkb2figJlzIGVhcnMgbWFkZSBmcm9tPycsICdPZGQgc29ja3MnLCAnTGVh
+dmVzJywgJ0dsb3ZlcycsICdCaXNjdWl0cyddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ0luIHRoZSBmaWxtIOKAnEtsYXVz4oCd
+LCB3aGljaCBmcm96ZW4gaXNsYW5kIHRvd24gaXMgSmVzcGVyIHNlbnQgdG8/JywgJ1NtZWVyZW5zYnVyZycsICdXaG92aWxsZScs
+ICdBcmVuZGVsbGUnLCAnQmVkZm9yZCBGYWxscyddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ0luIOKAnEhvbWUgQWxvbmXigJ0s
+IHdoYXQgaXMgdGhlIG1hZGUtdXAgZ2FuZ3N0ZXIgZmlsbSBLZXZpbiB1c2VzIHRvIHNjYXJlIHBlb3BsZT8nLCAnQW5nZWxzIHdp
+dGggRmlsdGh5IFNvdWxzJywgJ0dhbmdzdGVycyBhdCBDaHJpc3RtYXMnLCAnVGhlIFRvbW15IEd1biBLaWQnLCAnQmFkIEd1eXMg
+aW4gdGhlIFNub3cnXSwKICBbJ0NocmlzdG1hcyBGaWxtcycsICdJbiDigJxIb21lIEFsb25lIDLigJ0sIHdoaWNoIGZhbW91cyBO
+ZXcgWW9yayBob3RlbCBkb2VzIEtldmluIHN0YXkgaW4/JywgJ1RoZSBQbGF6YScsICdUaGUgUml0eicsICdUaGUgU2F2b3knLCAn
+VGhlIFdhbGRvcmYnXSwKICBbJ0NocmlzdG1hcyBGaWxtcycsICdJbiDigJxIb21lIEFsb25lIDLigJ0sIHdobyBiZWNvbWVzIEtl
+dmlu4oCZcyBmcmllbmQgaW4gQ2VudHJhbCBQYXJrPycsICdUaGUgUGlnZW9uIExhZHknLCAnT2xkIE1hbiBNYXJsZXknLCAnVGhl
+IFRveSBTaG9wIE93bmVyJywgJ1RoZSBIb3RlbCBDb25jaWVyZ2UnXSwKICBbJ0NocmlzdG1hcyBGaWxtcycsICdJbiDigJxFbGbi
+gJ0sIHdobyBwbGF5cyBKb3ZpZSwgdGhlIGdpcmwgQnVkZHkgZmFsbHMgZm9yPycsICdab29leSBEZXNjaGFuZWwnLCAnRW1tYSBT
+dG9uZScsICdBbm5lIEhhdGhhd2F5JywgJ0tyaXN0ZW4gQmVsbCddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ0luIOKAnEl04oCZ
+cyBhIFdvbmRlcmZ1bCBMaWZl4oCdLCB3aGF0IGlzIHRoZSBuYW1lIG9mIEdlb3JnZSBCYWlsZXnigJlzIGd1YXJkaWFuIGFuZ2Vs
+PycsICdDbGFyZW5jZScsICdHYWJyaWVsJywgJ0hhcnJ5JywgJ0hlbnJ5J10sCiAgWydDaHJpc3RtYXMgRmlsbXMnLCAnV2hpY2gg
+YWN0b3IgcGxheXMgdGhlIGRhZCBkZXNwZXJhdGUgZm9yIGEgVHVyYm8tTWFuIHRveSBpbiDigJxKaW5nbGUgQWxsIHRoZSBXYXni
+gJ0/JywgJ0Fybm9sZCBTY2h3YXJ6ZW5lZ2dlcicsICdTeWx2ZXN0ZXIgU3RhbGxvbmUnLCAnQnJ1Y2UgV2lsbGlzJywgJ1RvbSBI
+YW5rcyddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ1dobyBwbGF5cyBTY290dCBDYWx2aW4sIHRoZSBtYW4gd2hvIGJlY29tZXMg
+U2FudGEsIGluIOKAnFRoZSBTYW50YSBDbGF1c2XigJ0/JywgJ1RpbSBBbGxlbicsICdUb20gSGFua3MnLCAnU3RldmUgTWFydGlu
+JywgJ0JpbGx5IENyeXN0YWwnXSwKICBbJ0NocmlzdG1hcyBGaWxtcycsICdXaG8gcGxheXMgU2FudGEgaW4gTmV0ZmxpeOKAmXMg
+4oCcVGhlIENocmlzdG1hcyBDaHJvbmljbGVz4oCdPycsICdLdXJ0IFJ1c3NlbGwnLCAnUmljaGFyZCBBdHRlbmJvcm91Z2gnLCAn
+TWVsIEdpYnNvbicsICdKZWZmIEJyaWRnZXMnXSwKICBbJ0NocmlzdG1hcyBGaWxtcycsICdXaG8gcGxheXMgdGhlIHRlYWNoZXIg
+TXIgTWFkZGVucyBpbiDigJxOYXRpdml0eSHigJ0gKDIwMDkpPycsICdNYXJ0aW4gRnJlZW1hbicsICdEYXZpZCBUZW5uYW50Jywg
+J0h1Z2ggR3JhbnQnLCAnQ29saW4gRmlydGgnXSwKICBbJ0NocmlzdG1hcyBGaWxtcycsICdJbiDigJxTdGljayBNYW7igJ0sIHdo
+ZXJlIGRvZXMgU3RpY2sgTWFuIGxpdmUgd2l0aCBoaXMgZmFtaWx5PycsICdUaGUgZmFtaWx5IHRyZWUnLCAnQSBiaXJk4oCZcyBu
+ZXN0JywgJ0EgbG9nIHBpbGUnLCAnQSBnYXJkZW4gc2hlZCddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ1dobyB3cm90ZSB0aGUg
+Ym9vayDigJxTdGljayBNYW7igJ0/JywgJ0p1bGlhIERvbmFsZHNvbicsICdSb2FsZCBEYWhsJywgJ0RhdmlkIFdhbGxpYW1zJywg
+J1JheW1vbmQgQnJpZ2dzJ10sCiAgWydDaHJpc3RtYXMgRmlsbXMnLCAnSW4g4oCcSG93IHRoZSBHcmluY2ggU3RvbGUgQ2hyaXN0
+bWFzIeKAnSwgd2hpY2ggbGl0dGxlIGdpcmwgaXMga2luZCB0byB0aGUgR3JpbmNoPycsICdDaW5keSBMb3UgV2hvJywgJ01hcnkg
+TG91IFdobycsICdBbm5pZSBXaG8nLCAnQmV0dHkgV2hvJ10sCiAgWydDaHJpc3RtYXMgRmlsbXMnLCAnSW4g4oCcSG9tZSBBbG9u
+ZeKAnSwgd2hpY2ggc2NhcnktbG9va2luZyBuZWlnaGJvdXIgdHVybnMgb3V0IHRvIGJlIGtpbmQ/JywgJ09sZCBNYW4gTWFybGV5
+JywgJ01yIER1bmNhbicsICdVbmNsZSBGcmFuaycsICdIYXJyeSddLAogIFsnQ2hyaXN0bWFzIEZpbG1zJywgJ0luIHRoZSBmaWxt
+IOKAnEEgQm95IENhbGxlZCBDaHJpc3RtYXPigJ0sIHdoYXQgaXMgdGhlIGJveeKAmXMgbmFtZT8nLCAnTmlrb2xhcycsICdOb2Vs
+JywgJ0plc3BlcicsICdBcnRodXInXSwKICBbJ0NocmlzdG1hcyBGaWxtcycsICdJbiDigJxFbGbigJ0sIHdoYXQgZG9lcyBCdWRk
+eSBzYXkgaXMgaGlzIGZhdm91cml0ZT8nLCAnU21pbGluZycsICdTaW5naW5nJywgJ1Nub3diYWxsIGZpZ2h0cycsICdTcGFnaGV0
+dGknXSwKICBbJ0NocmlzdG1hcyBGaWxtcycsICdJbiDigJxGcm96ZW7igJ0sIHdoaWNoIGtpbmdkb20gZG8gRWxzYSBhbmQgQW5u
+YSBsaXZlIGluPycsICdBcmVuZGVsbGUnLCAnQ29yb25hJywgJ0FncmFiYWgnLCAnRmFyIEZhciBBd2F5J10sCiAgWydDaHJpc3Rt
+YXMgRmlsbXMnLCAnV2hvIHN0YXJyZWQgd2l0aCBEYW5ueSBLYXllIGluIHRoZSAxOTU0IGZpbG0g4oCcV2hpdGUgQ2hyaXN0bWFz
+4oCdPycsICdCaW5nIENyb3NieScsICdGcmFuayBTaW5hdHJhJywgJ0dlbmUgS2VsbHknLCAnRnJlZCBBc3RhaXJlJ10sCgogIC8v
+IC0tLS0gQSBDaHJpc3RtYXMgQ2Fyb2wgLS0tLQogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnV2hvIHdyb3RlIOKAnEEgQ2hyaXN0
+bWFzIENhcm9s4oCdPycsICdDaGFybGVzIERpY2tlbnMnLCAnV2lsbGlhbSBTaGFrZXNwZWFyZScsICdKYW5lIEF1c3RlbicsICdS
+b2FsZCBEYWhsJ10sCiAgWydBIENocmlzdG1hcyBDYXJvbCcsICdXaGF0IGlzIFNjcm9vZ2XigJlzIGZpcnN0IG5hbWU/JywgJ0Vi
+ZW5lemVyJywgJ0phY29iJywgJ0JvYicsICdUaW55J10sCiAgWydBIENocmlzdG1hcyBDYXJvbCcsICdJbmNsdWRpbmcgTWFybGV5
+LCBob3cgbWFueSBnaG9zdHMgdmlzaXQgU2Nyb29nZT8nLCAnNCcsICczJywgJzInLCAnNSddLAogIFsnQSBDaHJpc3RtYXMgQ2Fy
+b2wnLCAnV2hhdCBpcyB0aGUgbmFtZSBvZiBTY3Jvb2dl4oCZcyBjbGVyaz8nLCAnQm9iIENyYXRjaGl0JywgJ0phY29iIE1hcmxl
+eScsICdGcmVkIEZlenppd2lnJywgJ1RpbnkgVGltJ10sCiAgWydBIENocmlzdG1hcyBDYXJvbCcsICdXaGF0IGlzIHRoZSBuYW1l
+IG9mIFNjcm9vZ2XigJlzIGRlYWQgYnVzaW5lc3MgcGFydG5lcj8nLCAnSmFjb2IgTWFybGV5JywgJ0JvYiBDcmF0Y2hpdCcsICdN
+ciBGZXp6aXdpZycsICdGcmVkJ10sCiAgWydBIENocmlzdG1hcyBDYXJvbCcsICdXaGF0IGlzIHRoZSBuYW1lIG9mIEJvYiBDcmF0
+Y2hpdOKAmXMgeW91bmdlc3Qgc29uPycsICdUaW55IFRpbScsICdMaXR0bGUgVG9tJywgJ1NtYWxsIFNhbScsICdXZWUgV2lsbCdd
+LAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnV2hhdCBkb2VzIFNjcm9vZ2UgZmFtb3VzbHkgc2F5IGFib3V0IENocmlzdG1hcz8n
+LCAnQmFoISBIdW1idWchJywgJ0hvIGhvIGhvIScsICdGaWRkbGVzdGlja3MhJywgJ0dvb2QgZ3JpZWYhJ10sCiAgWydBIENocmlz
+dG1hcyBDYXJvbCcsICdXaGF0IGlzIE1hcmxleeKAmXMgZ2hvc3Qgd3JhcHBlZCBpbj8nLCAnQ2hhaW5zJywgJ0JhbmRhZ2VzJywg
+J1JpYmJvbnMnLCAnU2Vhd2VlZCddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnV2hpY2ggZ2hvc3QgdmlzaXRzIFNjcm9vZ2Ug
+Zmlyc3QsIGFmdGVyIE1hcmxleT8nLCAnVGhlIEdob3N0IG9mIENocmlzdG1hcyBQYXN0JywgJ1RoZSBHaG9zdCBvZiBDaHJpc3Rt
+YXMgUHJlc2VudCcsICdUaGUgR2hvc3Qgb2YgQ2hyaXN0bWFzIFlldCB0byBDb21lJywgJ1RoZSBHaG9zdCBvZiBOZXcgWWVhcidd
+LAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnV2hpY2ggZ2hvc3QgdmlzaXRzIFNjcm9vZ2UgbGFzdD8nLCAnVGhlIEdob3N0IG9m
+IENocmlzdG1hcyBZZXQgdG8gQ29tZScsICdUaGUgR2hvc3Qgb2YgQ2hyaXN0bWFzIFBhc3QnLCAnVGhlIEdob3N0IG9mIENocmlz
+dG1hcyBQcmVzZW50JywgJ0phY29iIE1hcmxleSddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnV2hhdCBpcyB0aGUgbmFtZSBv
+ZiBTY3Jvb2dl4oCZcyBjaGVlcmZ1bCBuZXBoZXc/JywgJ0ZyZWQnLCAnVGltJywgJ0JvYicsICdKYWNvYiddLAogIFsnQSBDaHJp
+c3RtYXMgQ2Fyb2wnLCAnV2hvIHdhcyBTY3Jvb2dl4oCZcyBraW5kLCBqb2xseSBib3NzIHdoZW4gaGUgd2FzIHlvdW5nPycsICdN
+ciBGZXp6aXdpZycsICdNciBNYXJsZXknLCAnTXIgQ3JhdGNoaXQnLCAnTXIgUGlja3dpY2snXSwKICBbJ0EgQ2hyaXN0bWFzIENh
+cm9sJywgJ0luIHdoaWNoIGNpdHkgaXMg4oCcQSBDaHJpc3RtYXMgQ2Fyb2zigJ0gc2V0PycsICdMb25kb24nLCAnTWFuY2hlc3Rl
+cicsICdFZGluYnVyZ2gnLCAnQmF0aCddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnSW4gd2hpY2ggeWVhciB3YXMg4oCcQSBD
+aHJpc3RtYXMgQ2Fyb2zigJ0gZmlyc3QgcHVibGlzaGVkPycsICcxODQzJywgJzE3NDMnLCAnMTkwMycsICcxODEyJ10sCiAgWydB
+IENocmlzdG1hcyBDYXJvbCcsICdXaGF0IGRvZXMgU2Nyb29nZSBzZW5kIHRvIHRoZSBDcmF0Y2hpdHMgb24gQ2hyaXN0bWFzIG1v
+cm5pbmc/JywgJ0EgcHJpemUgdHVya2V5JywgJ0EgZ29vc2UnLCAnQSBoYW0nLCAnQSBDaHJpc3RtYXMgcHVkZGluZyddLAogIFsn
+QSBDaHJpc3RtYXMgQ2Fyb2wnLCAnV2hhdCBkb2VzIHRoZSBHaG9zdCBvZiBDaHJpc3RtYXMgWWV0IHRvIENvbWUgc2hvdyBTY3Jv
+b2dlPycsICdIaXMgb3duIGdyYXZlc3RvbmUnLCAnSGlzIGNoaWxkaG9vZCcsICdBIENocmlzdG1hcyBwYXJ0eScsICdIaXMgbW9u
+ZXkgYm94J10sCiAgWydBIENocmlzdG1hcyBDYXJvbCcsICdXaGF0IHdhcyB0aGUgbmFtZSBvZiB0aGUgeW91bmcgd29tYW4gU2Ny
+b29nZSBvbmNlIGxvdmVkPycsICdCZWxsZScsICdGYW4nLCAnTWFydGhhJywgJ01hcnknXSwKICBbJ0EgQ2hyaXN0bWFzIENhcm9s
+JywgJ1doYXQgd2FzIHRoZSBuYW1lIG9mIFNjcm9vZ2XigJlzIGxpdHRsZSBzaXN0ZXI/JywgJ0ZhbicsICdCZWxsZScsICdNYXJ0
+aGEnLCAnRW1pbHknXSwKICBbJ0EgQ2hyaXN0bWFzIENhcm9sJywgJ1doYXQgaXMgVGlueSBUaW3igJlzIGZhbW91cyBsaW5lPycs
+ICdHb2QgYmxlc3MgdXMsIGV2ZXJ5IG9uZSEnLCAnTWVycnkgQ2hyaXN0bWFzIHRvIGFsbCEnLCAnSHVtYnVnIScsICdQZWFjZSBv
+biBFYXJ0aCEnXSwKICBbJ0EgQ2hyaXN0bWFzIENhcm9sJywgJ1doYXQgZG8gdGhlIENyYXRjaGl0cyBlYXQgZm9yIHRoZWlyIENo
+cmlzdG1hcyBkaW5uZXIgd2hpbGUgU2Nyb29nZSB3YXRjaGVzIHdpdGggdGhlIEdob3N0PycsICdBIGdvb3NlJywgJ0EgdHVya2V5
+JywgJ1JvYXN0IGJlZWYnLCAnQSBoYW0nXSwKICBbJ0EgQ2hyaXN0bWFzIENhcm9sJywgJ1doZW4gdGhlIGJlbGwgdG9sbHMgd2hh
+dCB0aW1lIGRvZXMgTWFybGV5IHNheSB0aGUgZmlyc3Qgc3Bpcml0IHdpbGwgY29tZT8nLCAnT25lIG/igJljbG9jaycsICdNaWRu
+aWdodCcsICdTaXggb+KAmWNsb2NrJywgJ1RocmVlIG/igJljbG9jayddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnQXQgdGhl
+IHN0YXJ0IG9mIHRoZSBzdG9yeSwgaG93IG1hbnkgeWVhcnMgaGFzIE1hcmxleSBiZWVuIGRlYWQ/JywgJzcnLCAnMScsICcxMCcs
+ICczJ10sCiAgWydBIENocmlzdG1hcyBDYXJvbCcsICdIb3cgZG9lcyDigJxBIENocmlzdG1hcyBDYXJvbOKAnSBiZWdpbj8nLCAn
+TWFybGV5IHdhcyBkZWFkOiB0byBiZWdpbiB3aXRoLicsICdJdCB3YXMgYSBkYXJrIGFuZCBzdG9ybXkgbmlnaHQuJywgJ09uY2Ug
+dXBvbiBhIHRpbWXigKYnLCAnSXQgd2FzIHRoZSBiZXN0IG9mIHRpbWVz4oCmJ10sCiAgWydBIENocmlzdG1hcyBDYXJvbCcsICdX
+aGF0IGRvZXMgU2Nyb29nZeKAmXMgZG9vciBrbm9ja2VyIHR1cm4gaW50bz8nLCAnTWFybGV54oCZcyBmYWNlJywgJ0EgbGlvbics
+ICdBIHNrdWxsJywgJ0Egc25vd2ZsYWtlJ10sCiAgWydBIENocmlzdG1hcyBDYXJvbCcsICdXaGF0IGRvZXMgU2Nyb29nZSBwcm9t
+aXNlIEJvYiBDcmF0Y2hpdCBhdCB0aGUgZW5kIG9mIHRoZSBzdG9yeT8nLCAnQSBwYXkgcmlzZScsICdBIG5ldyBjb2F0JywgJ0Eg
+aG9yc2UnLCAnQSBob3VzZSddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnV2hhdCBpcyBTY3Jvb2dlIGVhdGluZyB3aGVuIE1h
+cmxleeKAmXMgZ2hvc3QgYXJyaXZlcz8nLCAnR3J1ZWwnLCAnUm9hc3QgYmVlZicsICdDaHJpc3RtYXMgY2FrZScsICdGaXNoIGFu
+ZCBjaGlwcyddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnVGhlIGJvb2sgaXMgc3BsaXQgaW50byBmaXZlIGNoYXB0ZXJzLiBX
+aGF0IGFyZSB0aGV5IGNhbGxlZD8nLCAnU3RhdmVzJywgJ0Nhcm9scycsICdWZXJzZXMnLCAnR2hvc3RzJ10sCiAgWydBIENocmlz
+dG1hcyBDYXJvbCcsICdXaGF0IGRvZXMgdGhlIEdob3N0IG9mIENocmlzdG1hcyBQcmVzZW50IGxvb2sgbGlrZT8nLCAnQSBqb2xs
+eSBnaWFudCBpbiBhIGdyZWVuIHJvYmUnLCAnQSB0aW55IGNoaWxkJywgJ0EgaG9vZGVkIGZpZ3VyZSBpbiBibGFjaycsICdBIHRh
+bGtpbmcgY2FuZGxlJ10sCiAgWydBIENocmlzdG1hcyBDYXJvbCcsICdXaGljaCBvZiB0aGVzZSBib29rcyBkaWQgQ2hhcmxlcyBE
+aWNrZW5zIGFsc28gd3JpdGU/JywgJ09saXZlciBUd2lzdCcsICdBbGljZeKAmXMgQWR2ZW50dXJlcyBpbiBXb25kZXJsYW5kJywg
+J1RyZWFzdXJlIElzbGFuZCcsICdCbGFjayBCZWF1dHknXSwKICBbJ0EgQ2hyaXN0bWFzIENhcm9sJywgJ0lmIHNvbWVvbmUgaXMg
+bWVhbiB3aXRoIG1vbmV5LCBwZW9wbGUgbWlnaHQgY2FsbCB0aGVtIHdoYXQsIGFmdGVyIHRoZSBzdG9yeT8nLCAnQSBTY3Jvb2dl
+JywgJ0EgQ3JhdGNoaXQnLCAnQSBNYXJsZXknLCAnQSBGZXp6aXdpZyddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnV2hhdCBp
+cyB0aGUgbmFtZSBvZiBTY3Jvb2dl4oCZcyBidXNpbmVzcz8nLCAnU2Nyb29nZSBhbmQgTWFybGV5JywgJ1Njcm9vZ2UgYW5kIFNv
+bicsICdDcmF0Y2hpdCBhbmQgQ28uJywgJ0Zlenppd2ln4oCZcyddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnV2hhdCBpcyB0
+aGUgbmFtZSBvZiB0aGUgZWxkZXN0IENyYXRjaGl0IGRhdWdodGVyPycsICdNYXJ0aGEnLCAnQmVsaW5kYScsICdGYW4nLCAnQmVs
+bGUnXSwKICBbJ0EgQ2hyaXN0bWFzIENhcm9sJywgJ0hvdyBtdWNoIGRvZXMgQm9iIENyYXRjaGl0IGVhcm4gYSB3ZWVrPycsICdG
+aWZ0ZWVuIHNoaWxsaW5ncycsICdGaXZlIHBvdW5kcycsICdPbmUgcGVubnknLCAnVGVuIGd1aW5lYXMnXSwKICBbJ0EgQ2hyaXN0
+bWFzIENhcm9sJywgJ1doZW4gYXNrZWQgdG8gZ2l2ZSB0byB0aGUgcG9vciwgd2hpY2ggcXVlc3Rpb24gZG9lcyBTY3Jvb2dlIHJl
+cGx5IHdpdGg/JywgJ+KAnEFyZSB0aGVyZSBubyBwcmlzb25zP+KAnScsICfigJxXaG8gYXJlIHRoZSBwb29yP+KAnScsICfigJxX
+aGF0IGlzIENocmlzdG1hcz/igJ0nLCAn4oCcV2hlcmUgaXMgbXkgbW9uZXk/4oCdJ10sCiAgWydBIENocmlzdG1hcyBDYXJvbCcs
+ICdXaGVyZSBkb2VzIFNjcm9vZ2UgbGl2ZT8nLCAnSW4gcm9vbXMgdGhhdCBiZWxvbmdlZCB0byBNYXJsZXknLCAnQWJvdmUgaGlz
+IG9mZmljZScsICdXaXRoIGhpcyBuZXBoZXcgRnJlZCcsICdJbiBhIGdyYW5kIGNvdW50cnkgaG91c2UnXSwKICBbJ0EgQ2hyaXN0
+bWFzIENhcm9sJywgJ1doZW4gU2Nyb29nZSB3YWtlcyB1cCBhIGNoYW5nZWQgbWFuLCB3aGF0IGRheSBpcyBpdD8nLCAnQ2hyaXN0
+bWFzIERheScsICdDaHJpc3RtYXMgRXZlJywgJ0JveGluZyBEYXknLCAnTmV3IFllYXLigJlzIERheSddLAogIFsnQSBDaHJpc3Rt
+YXMgQ2Fyb2wnLCAnV2hvIGRvZXMgU2Nyb29nZSBzZW5kIHRvIGJ1eSB0aGUgcHJpemUgdHVya2V5PycsICdBIGJveSBpbiB0aGUg
+c3RyZWV0JywgJ0JvYiBDcmF0Y2hpdCcsICdIaXMgbmVwaGV3IEZyZWQnLCAnSGlzIGhvdXNla2VlcGVyJ10sCiAgWydBIENocmlz
+dG1hcyBDYXJvbCcsICdXaGF0IHNoaW5lcyBmcm9tIHRoZSBoZWFkIG9mIHRoZSBHaG9zdCBvZiBDaHJpc3RtYXMgUGFzdD8nLCAn
+QSBicmlnaHQgbGlnaHQnLCAnQSBjcm93biBvZiBob2xseScsICdBIHJpbmcgb2Ygc3RhcnMnLCAnQSBnb2xkZW4gaGFsbyBvZiBj
+b2lucyddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnV2hhdCBhcmUgdGhlIHR3byBjaGlsZHJlbiBoaWRpbmcgdW5kZXIgdGhl
+IHJvYmUgb2YgdGhlIEdob3N0IG9mIENocmlzdG1hcyBQcmVzZW50PycsICdJZ25vcmFuY2UgYW5kIFdhbnQnLCAnSG9wZSBhbmQg
+Sm95JywgJ1BlYWNlIGFuZCBMb3ZlJywgJ1Bhc3QgYW5kIEZ1dHVyZSddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnV2hlcmUg
+ZG9lcyB0aGUgR2hvc3Qgb2YgQ2hyaXN0bWFzIFBhc3QgZmlyc3QgdGFrZSBTY3Jvb2dlPycsICdUbyB0aGUgcGxhY2Ugd2hlcmUg
+aGUgZ3JldyB1cCcsICdUbyBNYXJsZXnigJlzIGdyYXZlJywgJ1RvIHRoZSBDcmF0Y2hpdHPigJkgaG91c2UnLCAnVG8gdGhlIE5v
+cnRoIFBvbGUnXSwKICBbJ0EgQ2hyaXN0bWFzIENhcm9sJywgJ1doeSBkaWQgQmVsbGUgZW5kIGhlciBlbmdhZ2VtZW50IHRvIFNj
+cm9vZ2U/JywgJ0hlIGxvdmVkIG1vbmV5IG1vcmUgdGhhbiBoZXInLCAnSGUgbW92ZWQgYXdheScsICdIZSBmb3Jnb3QgaGVyIGJp
+cnRoZGF5JywgJ0hlIHdhcyB0b28gcG9vciddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnV2hhdCBkb2VzIFRpbnkgVGltIGNh
+cnJ5PycsICdBIGxpdHRsZSBjcnV0Y2gnLCAnQSB0ZWRkeSBiZWFyJywgJ0EgbGFudGVybicsICdBIENocmlzdG1hcyBzdG9ja2lu
+ZyddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnSW4g4oCcVGhlIE11cHBldCBDaHJpc3RtYXMgQ2Fyb2zigJ0sIHdoaWNoIGNo
+YXJhY3RlciBkb2VzIE1pc3MgUGlnZ3kgcGxheT8nLCAnRW1pbHkgQ3JhdGNoaXQnLCAnQmVsbGUnLCAnVGhlIEdob3N0IG9mIENo
+cmlzdG1hcyBQYXN0JywgJ0ZhbiddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnSW4g4oCcVGhlIE11cHBldCBDaHJpc3RtYXMg
+Q2Fyb2zigJ0sIHdoaWNoIHR3byBNdXBwZXRzIHBsYXkgdGhlIGdob3N0cyBvZiB0aGUgTWFybGV5IGJyb3RoZXJzPycsICdTdGF0
+bGVyIGFuZCBXYWxkb3JmJywgJ0JlcnQgYW5kIEVybmllJywgJ0dvbnpvIGFuZCBSaXp6bycsICdGb3p6aWUgYW5kIEFuaW1hbCdd
+LAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnV2hhdCBraW5kIG9mIGJ1c2luZXNzIGRvZXMgU2Nyb29nZSBydW4/JywgJ0EgY291
+bnRpbmctaG91c2UnLCAnQSBiYWtlcnknLCAnQSB0b3kgc2hvcCcsICdBIHNjaG9vbCddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wn
+LCAnV2hhdCBkb2VzIFNjcm9vZ2Ugb25seSBsZXQgQm9iIENyYXRjaGl0IGhhdmUgYSB0aW55IGJpdCBvZiB0byBrZWVwIHdhcm0/
+JywgJ0NvYWwnLCAnU291cCcsICdCbGFua2V0cycsICdUZWEnXSwKICBbJ0EgQ2hyaXN0bWFzIENhcm9sJywgJ1doYXQgZG9lcyBT
+Y3Jvb2dl4oCZcyBuZXBoZXcgRnJlZCBpbnZpdGUgaGltIHRvIGF0IHRoZSBzdGFydCBvZiB0aGUgc3Rvcnk/JywgJ0NocmlzdG1h
+cyBkaW5uZXInLCAnQSBjYXJvbCBjb25jZXJ0JywgJ0EgcGFudG9taW1lJywgJ0Egd2VkZGluZyddLAogIFsnQSBDaHJpc3RtYXMg
+Q2Fyb2wnLCAnQXQgRnJlZOKAmXMgcGFydHksIHRoZSBndWVzdHMgcGxheSBhIGd1ZXNzaW5nIGdhbWUgd2hvc2UgYW5zd2VyIGlz
+IOKAnFVuY2xlIFNjcm9vZ2XigJ0uIFdoYXQgaXMgaXQgY2FsbGVkPycsICdZZXMgYW5kIE5vJywgJ0NoYXJhZGVzJywgJ0hpZGUg
+YW5kIFNlZWsnLCAnVHdlbnR5IFF1ZXN0aW9ucyddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnV2hhdCBhcmUgTWFybGV54oCZ
+cyBjaGFpbnMgbWFkZSBmcm9tPycsICdDYXNoLWJveGVzLCBrZXlzIGFuZCBwdXJzZXMnLCAnSG9sbHkgYW5kIGl2eScsICdHb2xk
+IHJpbmdzJywgJ0JvbmVzIGFuZCB0ZWV0aCddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnT24gQ2hyaXN0bWFzIG1vcm5pbmcs
+IFNjcm9vZ2Ugc2F5cyBoZSBpcyBhcyBsaWdodCBhcyB3aGF0PycsICdBIGZlYXRoZXInLCAnQSBzbm93Zmxha2UnLCAnQSBjbG91
+ZCcsICdBIGJ1YmJsZSddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnQXQgdGhlIGVuZCBvZiB0aGUgc3RvcnksIHdoYXQgZG9l
+cyBTY3Jvb2dlIGJlY29tZSB0byBUaW55IFRpbT8nLCAnQSBzZWNvbmQgZmF0aGVyJywgJ0EgdGVhY2hlcicsICdBIGRvY3Rvcics
+ICdBIG5laWdoYm91ciddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnSG93IGRvZXMgdGhlIEdob3N0IG9mIENocmlzdG1hcyBZ
+ZXQgdG8gQ29tZSBzcGVhayB0byBTY3Jvb2dlPycsICdJdCBuZXZlciBzcGVha3MsIGl0IG9ubHkgcG9pbnRzJywgJ0l0IHdoaXNw
+ZXJzJywgJ0l0IHNpbmdzJywgJ0l0IHNob3V0cyddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnRGlja2VucyB3cm90ZSB0aGUg
+c3RvcnkgcGFydGx5IHRvIG1ha2UgcmVhZGVycyBjYXJlIGFib3V0IHdob20/JywgJ1Bvb3IgZmFtaWxpZXMgYW5kIGNoaWxkcmVu
+JywgJ0tpbmdzIGFuZCBxdWVlbnMnLCAnU29sZGllcnMnLCAnQW5pbWFscyddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnVGhl
+IGJvb2sgY2FtZSBvdXQgb24gMTkgRGVjZW1iZXIgMTg0My4gV2hlbiBoYWQgdGhlIGZpcnN0IDYsMDAwIGNvcGllcyBzb2xkIG91
+dD8nLCAnQnkgQ2hyaXN0bWFzIEV2ZScsICdCeSBOZXcgWWVhcicsICdCeSBFYXN0ZXInLCAnQSB5ZWFyIGxhdGVyJ10sCiAgWydB
+IENocmlzdG1hcyBDYXJvbCcsICdXaG8gcGxheWVkIFNjcm9vZ2UgaW4gdGhlIGNsYXNzaWMgMTk1MSBCcml0aXNoIGZpbG0g4oCc
+U2Nyb29nZeKAnT8nLCAnQWxhc3RhaXIgU2ltJywgJ01pY2hhZWwgQ2FpbmUnLCAnTGF1cmVuY2UgT2xpdmllcicsICdBbGVjIEd1
+aW5uZXNzJ10sCiAgWydBIENocmlzdG1hcyBDYXJvbCcsICdJbiDigJxUaGUgTXVwcGV0IENocmlzdG1hcyBDYXJvbOKAnSwgd2hv
+IHBsYXlzIFRpbnkgVGltPycsICdSb2JpbiB0aGUgRnJvZycsICdLZXJtaXQgdGhlIEZyb2cnLCAnUml6em8gdGhlIFJhdCcsICdC
+ZWFrZXInXSwKICBbJ0EgQ2hyaXN0bWFzIENhcm9sJywgJ1doZW4gU2Nyb29nZSBzYXlzIOKAnEh1bWJ1ZyHigJ0sIHdoYXQgZG9l
+cyBoZSBtZWFuPycsICdOb25zZW5zZScsICdIZWxsbycsICdUaGFuayB5b3UnLCAnSGFwcHkgQ2hyaXN0bWFzJ10sCiAgWydBIENo
+cmlzdG1hcyBDYXJvbCcsICdXaG8gdm9pY2VkIFNjcm9vZ2UgaW4gRGlzbmV54oCZcyAyMDA5IGFuaW1hdGVkIGZpbG0gb2Yg4oCc
+QSBDaHJpc3RtYXMgQ2Fyb2zigJ0/JywgJ0ppbSBDYXJyZXknLCAnVG9tIEhhbmtzJywgJ1JvYmluIFdpbGxpYW1zJywgJ1N0ZXZl
+IENhcmVsbCddLAogIFsnQSBDaHJpc3RtYXMgQ2Fyb2wnLCAnV2hpY2ggQ3JhdGNoaXQgc29uIHByb3VkbHkgd2VhcnMgaGlzIGZh
+dGhlcuKAmXMgc2hpcnQgY29sbGFyIGF0IENocmlzdG1hcyBkaW5uZXI/JywgJ1BldGVyJywgJ1RpbScsICdGcmVkJywgJ0phY29i
+J10sCiAgWydBIENocmlzdG1hcyBDYXJvbCcsICdXaGF0IGRvZXMgTWFybGV54oCZcyBnaG9zdCBoYXZlIHRpZWQgYXJvdW5kIGhp
+cyBoZWFkIGFuZCBjaGluPycsICdBIGZvbGRlZCBoYW5ka2VyY2hpZWYnLCAnQSBzY2FyZicsICdBIGNyb3duJywgJ0EgY2hhaW4n
+XSwKCiAgLy8gLS0tLSBGb29kICYgRmVhc3RzIC0tLS0KICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hpY2ggQnJpdGlzaCBDaHJpc3Rt
+YXMgZGVzc2VydCBpcyB0cmFkaXRpb25hbGx5IHNldCBvbiBmaXJlIGJlZm9yZSBzZXJ2aW5nPycsICdDaHJpc3RtYXMgcHVkZGlu
+ZycsICdUcmlmbGUnLCAnTWluY2UgcGllJywgJ1l1bGUgbG9nJ10sCiAgWydGb29kICYgRmVhc3RzJywgJ1doYXQgZmxhdm91ciBp
+cyBhIHRyYWRpdGlvbmFsIGNhbmR5IGNhbmU/JywgJ1BlcHBlcm1pbnQnLCAnU3RyYXdiZXJyeScsICdDaW5uYW1vbicsICdMZW1v
+biddLAogIFsnRm9vZCAmIEZlYXN0cycsICdBIGNob2NvbGF0ZSBZdWxlIGxvZyBpcyBtYWRlIHRvIGxvb2sgbGlrZSB3aGF0Pycs
+ICdBIGxvZyBvZiB3b29kJywgJ0Egc25vd21hbicsICdBIHJlaW5kZWVyJywgJ0EgQ2hyaXN0bWFzIHRyZWUnXSwKICBbJ0Zvb2Qg
+JiBGZWFzdHMnLCAnSW4gd2hpY2ggY291bnRyeSBpcyBhIEtGQyBidWNrZXQgYSBwb3B1bGFyIENocmlzdG1hcyBkaW5uZXI/Jywg
+J0phcGFuJywgJ1VTQScsICdCcmF6aWwnLCAnQXVzdHJhbGlhJ10sCiAgWydGb29kICYgRmVhc3RzJywgJ1doaWNoIGJpcmQgaXMg
+bW9zdCBvZnRlbiBlYXRlbiBmb3IgQ2hyaXN0bWFzIGRpbm5lciBpbiB0aGUgVUsgYW5kIFVTQT8nLCAnVHVya2V5JywgJ0R1Y2sn
+LCAnQ2hpY2tlbicsICdQaGVhc2FudCddLAogIFsnRm9vZCAmIEZlYXN0cycsICdXaGF0IGlzIHRyYWRpdGlvbmFsbHkgaW5zaWRl
+IGEgQ2hyaXN0bWFzIGNyYWNrZXI/JywgJ0EgcGFwZXIgaGF0LCBhIGpva2UgYW5kIGEgc21hbGwgdG95JywgJ0EgY2FuZGxlIGFu
+ZCBhIGNhcmQnLCAnU3dlZXRzIGFuZCBhIGJhbGxvb24nLCAnQSBtaW5jZSBwaWUnXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hp
+Y2ggc21hbGwgZ3JlZW4gdmVnZXRhYmxlIGRpdmlkZXMgcGVvcGxlIGF0IENocmlzdG1hcyBkaW5uZXI/JywgJ0JydXNzZWxzIHNw
+cm91dHMnLCAnUGVhcycsICdCcm9jY29saScsICdHcmVlbiBiZWFucyddLAogIFsnRm9vZCAmIEZlYXN0cycsICdXaGF0IGlzIHRo
+ZSBmaWxsaW5nIG9mIGEgbWluY2UgcGllIHVzdWFsbHkgbWFkZSBmcm9tIHRvZGF5PycsICdEcmllZCBmcnVpdCBhbmQgc3BpY2Vz
+JywgJ01pbmNlZCBiZWVmJywgJ0Nob2NvbGF0ZScsICdDaGVlc2UnXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hhdCB1c3VhbGx5
+IGdvZXMgb24gdG9wIG9mIGEgQ2hyaXN0bWFzIGNha2U/JywgJ01hcnppcGFuIGFuZCBpY2luZycsICdXaGlwcGVkIGNyZWFtJywg
+J0N1c3RhcmQnLCAnSmVsbHknXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hhdCBpcyB0cmFkaXRpb25hbGx5IGhpZGRlbiBpbiBh
+IENocmlzdG1hcyBwdWRkaW5nIGZvciBsdWNrPycsICdBIHNpbHZlciBjb2luJywgJ0Egd2FsbnV0JywgJ0Egc3Byb3V0JywgJ0Eg
+a2V5J10sCiAgWydGb29kICYgRmVhc3RzJywgJ09uIHdoaWNoIFN1bmRheSBkbyBmYW1pbGllcyB0cmFkaXRpb25hbGx5IHN0aXIg
+dGhlIENocmlzdG1hcyBwdWRkaW5nPycsICdTdGlyLXVwIFN1bmRheScsICdNb3RoZXJpbmcgU3VuZGF5JywgJ1BhbG0gU3VuZGF5
+JywgJ0Vhc3RlciBTdW5kYXknXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hpY2ggR2VybWFuIGZydWl0IGJyZWFkIGlzIGR1c3Rl
+ZCB3aXRoIGljaW5nIHN1Z2FyPycsICdTdG9sbGVuJywgJ1BhbmV0dG9uZScsICdCcmlvY2hlJywgJ0ZvY2FjY2lhJ10sCiAgWydG
+b29kICYgRmVhc3RzJywgJ1BhbmV0dG9uZSBpcyBhIENocmlzdG1hcyBicmVhZCBmcm9tIHdoaWNoIGNvdW50cnk/JywgJ0l0YWx5
+JywgJ1NwYWluJywgJ0ZyYW5jZScsICdHZXJtYW55J10sCiAgWydGb29kICYgRmVhc3RzJywgJ1doYXQgYXJlIOKAnHBpZ3MgaW4g
+YmxhbmtldHPigJ0/JywgJ1NhdXNhZ2VzIHdyYXBwZWQgaW4gYmFjb24nLCAnU2F1c2FnZSByb2xscycsICdIYW0gc2FuZHdpY2hl
+cycsICdQb3JrIHBpZXMnXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hpY2ggc2F1Y2UgaXMgdHJhZGl0aW9uYWxseSBzZXJ2ZWQg
+d2l0aCB0dXJrZXk/JywgJ0NyYW5iZXJyeSBzYXVjZScsICdNaW50IHNhdWNlJywgJ1RhcnRhcmUgc2F1Y2UnLCAnU295IHNhdWNl
+J10sCiAgWydGb29kICYgRmVhc3RzJywgJ1doaWNoIGZhaXJ5IHRhbGUgaGFzIGEgaG91c2UgbWFkZSBvZiBnaW5nZXJicmVhZCBh
+bmQgc3dlZXRzPycsICdIYW5zZWwgYW5kIEdyZXRlbCcsICdDaW5kZXJlbGxhJywgJ1Nub3cgV2hpdGUnLCAnUmFwdW56ZWwnXSwK
+ICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hpY2ggbnV0cyBhcmUgcm9hc3RlZCBvbiBhbiBvcGVuIGZpcmUgYXQgQ2hyaXN0bWFzPycs
+ICdDaGVzdG51dHMnLCAnUGVhbnV0cycsICdXYWxudXRzJywgJ0FsbW9uZHMnXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hhdCBp
+cyBhIGNob2NvbGF0ZSBZdWxlIGxvZyBjYWxsZWQgaW4gRnJhbmNlPycsICdCw7tjaGUgZGUgTm/Dq2wnLCAnR2FsZXR0ZSBkZXMg
+Um9pcycsICdDcm9xdWUtbW9uc2lldXInLCAnVGFydGUgVGF0aW4nXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hhdCBtYWtlcyB0
+aGUgYmFuZyBpbiBhIENocmlzdG1hcyBjcmFja2VyPycsICdBIHRoaW4gc3RyaXAgY2FsbGVkIGEgc25hcCcsICdBIHRpbnkgYmFs
+bG9vbicsICdBIGZpcmV3b3JrJywgJ0Egc3ByaW5nJ10sCiAgWydGb29kICYgRmVhc3RzJywgJ0EgdHJhZGl0aW9uYWwgQnJpdGlz
+aCBDaHJpc3RtYXMgY2FrZSBpcyB3aGF0IGtpbmQgb2YgY2FrZT8nLCAnRnJ1aXQgY2FrZScsICdTcG9uZ2UgY2FrZScsICdDaGVl
+c2VjYWtlJywgJ0NhcnJvdCBjYWtlJ10sCiAgWydGb29kICYgRmVhc3RzJywgJ1doaWNoIHB1ZGRpbmcgaGFzIGxheWVycyBvZiBz
+cG9uZ2UsIGZydWl0LCBjdXN0YXJkIGFuZCBjcmVhbT8nLCAnVHJpZmxlJywgJ0NydW1ibGUnLCAnUGF2bG92YScsICdFdG9uIG1l
+c3MnXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hpY2ggc3BpY2UgZ2l2ZXMgZ2luZ2VyYnJlYWQgaXRzIGZsYXZvdXI/JywgJ0dp
+bmdlcicsICdQZXBwZXInLCAnUGFwcmlrYScsICdDdXJyeSBwb3dkZXInXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hpY2ggdGlu
+IG9mIGNob2NvbGF0ZXMgaGFzIOKAnFRoZSBQdXJwbGUgT25l4oCdLCB3aXRoIGEgaGF6ZWxudXQgaW4gY2FyYW1lbD8nLCAnUXVh
+bGl0eSBTdHJlZXQnLCAnQ2VsZWJyYXRpb25zJywgJ0hlcm9lcycsICdSb3NlcyddLAogIFsnRm9vZCAmIEZlYXN0cycsICdCZWZv
+cmUgdHVya2V5IGJlY2FtZSBwb3B1bGFyLCB3aGljaCBiaXJkIGRpZCBtb3N0IFZpY3RvcmlhbnMgZWF0IGF0IENocmlzdG1hcz8n
+LCAnR29vc2UnLCAnQ2hpY2tlbicsICdEdWNrJywgJ1BoZWFzYW50J10sCiAgWydGb29kICYgRmVhc3RzJywgJ1doaWNoIHF1ZWVu
+IGlzIHNhaWQgdG8gaGF2ZSBzZXJ2ZWQgdGhlIGZpcnN0IGdpbmdlcmJyZWFkIG1lbj8nLCAnRWxpemFiZXRoIEknLCAnVmljdG9y
+aWEnLCAnRWxpemFiZXRoIElJJywgJ0FubmUnXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hhdCBkb2VzIOKAnG11bGxlZOKAnSBt
+ZWFuIGluIGRyaW5rcyBsaWtlIG11bGxlZCBhcHBsZSBqdWljZT8nLCAnV2FybWVkIHdpdGggc3BpY2VzJywgJ0NoaWxsZWQgd2l0
+aCBpY2UnLCAnTWl4ZWQgd2l0aCBtaWxrJywgJ01hZGUgZml6enknXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hhdCBpcyBicmVh
+ZCBzYXVjZSBtYWlubHkgbWFkZSBmcm9tPycsICdCcmVhZCBhbmQgbWlsaycsICdDcmFuYmVycmllcycsICdPbmlvbiBncmF2eScs
+ICdDcmVhbSBjaGVlc2UnXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hpY2ggbWVyaW5ndWUgcHVkZGluZywgbmFtZWQgYWZ0ZXIg
+YSBiYWxsZXJpbmEsIGlzIGEgQ2hyaXN0bWFzIGZhdm91cml0ZSBpbiBBdXN0cmFsaWEgYW5kIE5ldyBaZWFsYW5kPycsICdQYXZs
+b3ZhJywgJ1RyaWZsZScsICdUaXJhbWlzdScsICdDcnVtYmxlJ10sCiAgWydGb29kICYgRmVhc3RzJywgJ1doYXQgaXMgYSBzYXRz
+dW1hPycsICdBIHNtYWxsIG9yYW5nZS1saWtlIGZydWl0JywgJ0Egc3dlZXQnLCAnQSB0eXBlIG9mIGNha2UnLCAnQSBudXQnXSwK
+ICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hhdCBkbyB3ZSBjYWxsIHRoZSBzd2VldHMgc2hhcGVkIGxpa2UgYSB3YWxraW5nIHN0aWNr
+IHRoYXQgaGFuZyBvbiB0cmVlcz8nLCAnQ2FuZHkgY2FuZXMnLCAnTG9sbGlwb3BzJywgJ0h1bWJ1Z3MnLCAnVG9mZmVlIGFwcGxl
+cyddLAogIFsnRm9vZCAmIEZlYXN0cycsICdXaGljaCBjaG9jb2xhdGUgdHJlYXQgZG8geW91IHRhcCBhbmQgdW53cmFwIHNvIGl0
+IGZhbGxzIGludG8gc2VnbWVudHM/JywgJ1RlcnJ54oCZcyBDaG9jb2xhdGUgT3JhbmdlJywgJ0EgVG9ibGVyb25lJywgJ0EgWXVs
+ZSBsb2cnLCAnQSBCb3VudHknXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hpY2ggdHViIG9mIGNob2NvbGF0ZXMgY29udGFpbnMg
+bWluaSBCb3VudHksIFR3aXggYW5kIE1pbGt5IFdheSBiYXJzPycsICdDZWxlYnJhdGlvbnMnLCAnUXVhbGl0eSBTdHJlZXQnLCAn
+Um9zZXMnLCAnQWZ0ZXIgRWlnaHQnXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnTG9uZyBhZ28sIHdoYXQgd2FzIHRoZSBtYWluIGZp
+bGxpbmcgb2YgbWluY2UgcGllcz8nLCAnTWVhdCcsICdDaGVlc2UnLCAnQ3VzdGFyZCcsICdDaG9jb2xhdGUnXSwKICBbJ0Zvb2Qg
+JiBGZWFzdHMnLCAnV2hhdCBpcyBlZ2dub2cgbWFpbmx5IG1hZGUgZnJvbT8nLCAnTWlsaywgY3JlYW0sIHN1Z2FyIGFuZCBlZ2dz
+JywgJ09yYW5nZSBqdWljZSBhbmQgZ2luZ2VyJywgJ1RlYSBhbmQgbGVtb24nLCAnQ29jb2EgYW5kIHdhdGVyJ10sCiAgWydGb29k
+ICYgRmVhc3RzJywgJ1doaWNoIGNyZWFtLWNvbG91cmVkIHJvb3QgdmVnZXRhYmxlIGlzIG9mdGVuIHJvYXN0ZWQgd2l0aCBob25l
+eSBhdCBDaHJpc3RtYXM/JywgJ1BhcnNuaXAnLCAnVHVybmlwJywgJ1JhZGlzaCcsICdCZWV0cm9vdCddLAogIFsnRm9vZCAmIEZl
+YXN0cycsICdXaGF0IGFyZSBMZWJrdWNoZW4/JywgJ0dlcm1hbiBzcGljZWQgZ2luZ2VyYnJlYWQgYmlzY3VpdHMnLCAnU3dpc3Mg
+Y2hlZXNlcycsICdQb2xpc2ggZHVtcGxpbmdzJywgJ0RhbmlzaCBwYXN0cmllcyddLAogIFsnRm9vZCAmIEZlYXN0cycsICdQYW5k
+b3JvLCBhIHN0YXItc2hhcGVkIENocmlzdG1hcyBjYWtlLCBjb21lcyBmcm9tIHdoaWNoIEl0YWxpYW4gY2l0eT8nLCAnVmVyb25h
+JywgJ1JvbWUnLCAnTmFwbGVzJywgJ1ZlbmljZSddLAogIFsnRm9vZCAmIEZlYXN0cycsICdXaGljaCBmaXNoIGlzIHRoZSBzdGFy
+IG9mIHRoZSBDaHJpc3RtYXMgRXZlIG1lYWwgaW4gUG9ydHVnYWw/JywgJ1NhbHQgY29kJywgJ1NhbG1vbicsICdUdW5hJywgJ1Nh
+cmRpbmVzJ10sCiAgWydGb29kICYgRmVhc3RzJywgJ1doaWNoIGZpc2ggaXMgdHJhZGl0aW9uYWxseSBlYXRlbiBvbiBDaHJpc3Rt
+YXMgRXZlIGluIFBvbGFuZD8nLCAnQ2FycCcsICdDb2QnLCAnSGFkZG9jaycsICdUcm91dCddLAogIFsnRm9vZCAmIEZlYXN0cycs
+ICdJbiBEZW5tYXJrLCB3aGF0IGlzIGhpZGRlbiBpbiB0aGUgQ2hyaXN0bWFzIHJpY2UgcHVkZGluZywgd2l0aCBhIHByaXplIGZv
+ciB3aG9ldmVyIGZpbmRzIGl0PycsICdBIHdob2xlIGFsbW9uZCcsICdBIHNpbHZlciBjb2luJywgJ0EgdGlueSB0b3knLCAnQSBj
+aGVycnknXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hpY2ggZmxhdm91ciBvZiBzdHVmZmluZyBpcyBhIEJyaXRpc2ggQ2hyaXN0
+bWFzIGNsYXNzaWM/JywgJ1NhZ2UgYW5kIG9uaW9uJywgJ01pbnQgYW5kIHBlYScsICdDaGVlc2UgYW5kIHRvbWF0bycsICdCYW5h
+bmEgYW5kIGhvbmV5J10sCiAgWydGb29kICYgRmVhc3RzJywgJ1doaWNoIHBhcnQgb2YgYSB0cmVlIGRvZXMgY2lubmFtb24gY29t
+ZSBmcm9tPycsICdUaGUgYmFyaycsICdUaGUgbGVhdmVzJywgJ1RoZSByb290cycsICdUaGUgZmxvd2VycyddLAogIFsnRm9vZCAm
+IEZlYXN0cycsICdXaGljaCBTY290dGlzaCBmcnVpdCBjYWtlIGlzIGRlY29yYXRlZCB3aXRoIHdob2xlIGFsbW9uZHMgb24gdG9w
+PycsICdEdW5kZWUgY2FrZScsICdCYXR0ZW5iZXJnJywgJ0VjY2xlcyBjYWtlJywgJ01hZGVpcmEgY2FrZSddLAogIFsnRm9vZCAm
+IEZlYXN0cycsICdJbiDigJxUaGUgTnV0Y3JhY2tlcuKAnSB0aGVyZSBpcyBhIFN1Z2FyIFBsdW0gRmFpcnkuIFdoYXQgaXMgYSBz
+dWdhciBwbHVtPycsICdBIHNtYWxsIHJvdW5kIHN3ZWV0JywgJ0EgcHVycGxlIGZydWl0JywgJ0Ega2luZCBvZiBjYWtlJywgJ0Eg
+Zml6enkgZHJpbmsnXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hhdCBpcyBhbm90aGVyIG5hbWUgZm9yIENocmlzdG1hcyBwdWRk
+aW5nPycsICdQbHVtIHB1ZGRpbmcnLCAnQnJlYWQgcHVkZGluZycsICdTdGlja3kgdG9mZmVlIHB1ZGRpbmcnLCAnUmljZSBwdWRk
+aW5nJ10sCiAgWydGb29kICYgRmVhc3RzJywgJ1doYXQgZG8gdHdvIHBlb3BsZSBkbyB3aXRoIGEgdHVya2V54oCZcyB3aXNoYm9u
+ZT8nLCAnUHVsbCBpdCBhbmQgbWFrZSBhIHdpc2gnLCAnSGFuZyBpdCBvbiB0aGUgdHJlZScsICdCdXJ5IGl0IGluIHRoZSBnYXJk
+ZW4nLCAnUHV0IGl0IGluIHRoZSBwdWRkaW5nJ10sCiAgWydGb29kICYgRmVhc3RzJywgJ1doYXQgYXJlIGNob2NvbGF0ZSBjb2lu
+cyB1c3VhbGx5IHdyYXBwZWQgaW4/JywgJ0dvbGQgZm9pbCcsICdQYXBlcicsICdDbGluZyBmaWxtJywgJ1RpbnNlbCddLAogIFsn
+Rm9vZCAmIEZlYXN0cycsICdXaGljaCBncmFuZCBiaXJkIHdhcyBzb21ldGltZXMgc2VydmVkIGluIGl0cyBvd24gZmVhdGhlcnMg
+YXQgVHVkb3IgQ2hyaXN0bWFzIGZlYXN0cz8nLCAnUGVhY29jaycsICdQaWdlb24nLCAnQ2hpY2tlbicsICdEdWNrJ10sCiAgWydG
+b29kICYgRmVhc3RzJywgJ1doaWNoIHB1cnBsZSB2ZWdldGFibGUgaXMgb2Z0ZW4gYnJhaXNlZCB3aXRoIGFwcGxlIGF0IENocmlz
+dG1hcz8nLCAnUmVkIGNhYmJhZ2UnLCAnQXViZXJnaW5lJywgJ0JlZXRyb290JywgJ1B1cnBsZSBzcHJvdXRpbmcgYnJvY2NvbGkn
+XSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hpY2ggbm91Z2F0IHN3ZWV0IG1hZGUgd2l0aCBhbG1vbmRzIGFuZCBob25leSBpcyBh
+IENocmlzdG1hcyBmYXZvdXJpdGUgaW4gU3BhaW4/JywgJ1R1cnLDs24nLCAnQ2h1cnJvcycsICdQYWVsbGEnLCAnRmxhbiddLAog
+IFsnRm9vZCAmIEZlYXN0cycsICdJbiBQcm92ZW5jZSwgRnJhbmNlLCBob3cgbWFueSBkZXNzZXJ0cyBhcmUgdHJhZGl0aW9uYWxs
+eSBzZXJ2ZWQgYXQgQ2hyaXN0bWFzPycsICcxMycsICczJywgJzcnLCAnMjQnXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hpY2gg
+ZHJpbmvigJlzIFRWIGFkdmVydHMgZmVhdHVyZSBhIGxpdC11cCB0cnVjayBhbmQg4oCcSG9saWRheXMgYXJlIGNvbWluZ+KAnT8n
+LCAnQ29jYS1Db2xhJywgJ1BlcHNpJywgJ0lybi1CcnUnLCAnTHVjb3phZGUnXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hpY2gg
+c3VwZXJtYXJrZXTigJlzIENocmlzdG1hcyBhZHZlcnRzIHN0YXIgYSBjYXJyb3QgY2FsbGVkIEtldmluPycsICdBbGRpJywgJ1Rl
+c2NvJywgJ1NhaW5zYnVyeeKAmXMnLCAnTGlkbCddLAogIFsnRm9vZCAmIEZlYXN0cycsICdXaGljaCBzdG9yZeKAmXMgQ2hyaXN0
+bWFzIGFkdmVydHMgYXJlIGZhbW91cyBmb3IgY2hhcmFjdGVycyBsaWtlIE1vbnR5IHRoZSBQZW5ndWluPycsICdKb2huIExld2lz
+JywgJ01hcmtzICYgU3BlbmNlcicsICdCb290cycsICdBc2RhJ10sCiAgWydGb29kICYgRmVhc3RzJywgJ1doYXQgc2hhcGUgaXMg
+dGhlIHBhcGVyIGhhdCBpbiBhIENocmlzdG1hcyBjcmFja2VyPycsICdBIGNyb3duJywgJ0EgY29uZScsICdBIHRvcCBoYXQnLCAn
+QSBjYXAnXSwKICBbJ0Zvb2QgJiBGZWFzdHMnLCAnV2hpY2ggY3J1bWJseSBibHVlIGNoZWVzZSBpcyBhIEJyaXRpc2ggQ2hyaXN0
+bWFzIGZhdm91cml0ZT8nLCAnU3RpbHRvbicsICdDaGVkZGFyJywgJ0JyaWUnLCAnRWRhbSddLAogIFsnRm9vZCAmIEZlYXN0cycs
+ICdXaGljaCBtZWF0IGlzIGEgQ2hyaXN0bWFzIGdhbW1vbj8nLCAnUG9yaycsICdCZWVmJywgJ0xhbWInLCAnQ2hpY2tlbiddLAog
+IFsnRm9vZCAmIEZlYXN0cycsICdXaGljaCBudXQgaXMgaW4gdGhlIG1pZGRsZSBvZiBhIEZlcnJlcm8gUm9jaGVyPycsICdIYXpl
+bG51dCcsICdBbG1vbmQnLCAnUGVhbnV0JywgJ1dhbG51dCddLAogIFsnRm9vZCAmIEZlYXN0cycsICdXaGF0IHNoYXBlIGlzIG9m
+dGVuIGN1dCBvdXQgb2YgdGhlIGxpZCBvZiBhIG1pbmNlIHBpZT8nLCAnQSBzdGFyJywgJ0EgaGVhcnQnLCAnQSBjaXJjbGUnLCAn
+QSB0cmVlJ10sCiAgWydGb29kICYgRmVhc3RzJywgJ1doYXQgZmxhdm91ciBpcyB0aGUgZmlsbGluZyBvZiBhbiBBZnRlciBFaWdo
+dD8nLCAnTWludCcsICdPcmFuZ2UnLCAnU3RyYXdiZXJyeScsICdDb2ZmZWUnXSwKCiAgLy8gLS0tLSBUcmFkaXRpb25zIC0tLS0K
+ICBbJ1RyYWRpdGlvbnMnLCAnV2hhdCBkbyBwZW9wbGUgdHJhZGl0aW9uYWxseSBraXNzIHVuZGVyIGF0IENocmlzdG1hcz8nLCAn
+TWlzdGxldG9lJywgJ0hvbGx5JywgJ0l2eScsICdBIHBpbmUgYnJhbmNoJ10sCiAgWydUcmFkaXRpb25zJywgJ1doYXQgY29sb3Vy
+IGFyZSBtaXN0bGV0b2UgYmVycmllcz8nLCAnV2hpdGUnLCAnUmVkJywgJ0dyZWVuJywgJ1B1cnBsZSddLAogIFsnVHJhZGl0aW9u
+cycsICdXaGljaCBwbGFudCB3aXRoIGJyaWdodCByZWQgbGVhdmVzIGlzIHBvcHVsYXIgYXQgQ2hyaXN0bWFzPycsICdQb2luc2V0
+dGlhJywgJ1R1bGlwJywgJ0xhdmVuZGVyJywgJ0RhaXN5J10sCiAgWydUcmFkaXRpb25zJywgJ1doaWNoIGNvdW50cnkgaXMgdXN1
+YWxseSBjcmVkaXRlZCB3aXRoIHN0YXJ0aW5nIHRoZSBDaHJpc3RtYXMgdHJlZSB0cmFkaXRpb24/JywgJ0dlcm1hbnknLCAnRW5n
+bGFuZCcsICdVU0EnLCAnTm9yd2F5J10sCiAgWydUcmFkaXRpb25zJywgJ1doaWNoIGNvdW50cnkgc2VuZHMgTG9uZG9uIGEgQ2hy
+aXN0bWFzIHRyZWUgZm9yIFRyYWZhbGdhciBTcXVhcmUgZXZlcnkgeWVhcj8nLCAnTm9yd2F5JywgJ1N3ZWRlbicsICdDYW5hZGEn
+LCAnRmlubGFuZCddLAogIFsnVHJhZGl0aW9ucycsICdPbiB3aGljaCBkYXRlIGlzIEJveGluZyBEYXk/JywgJzI2IERlY2VtYmVy
+JywgJzI0IERlY2VtYmVyJywgJzI3IERlY2VtYmVyJywgJzEgSmFudWFyeSddLAogIFsnVHJhZGl0aW9ucycsICdIb3cgbWFueSBk
+b29ycyBkb2VzIGEgdHJhZGl0aW9uYWwgYWR2ZW50IGNhbGVuZGFyIGhhdmU/JywgJzI0JywgJzI1JywgJzEyJywgJzMxJ10sCiAg
+WydUcmFkaXRpb25zJywgJ0luIEF1c3RyYWxpYSwgQ2hyaXN0bWFzIGZhbGxzIGluIHdoaWNoIHNlYXNvbj8nLCAnU3VtbWVyJywg
+J1dpbnRlcicsICdBdXR1bW4nLCAnU3ByaW5nJ10sCiAgWydUcmFkaXRpb25zJywgJ1doaWNoIG9mIHRoZXNlIHdhcyBOT1QgYSBn
+aWZ0IGZyb20gdGhlIFRocmVlIFdpc2UgTWVuPycsICdTaWx2ZXInLCAnR29sZCcsICdGcmFua2luY2Vuc2UnLCAnTXlycmgnXSwK
+ICBbJ1RyYWRpdGlvbnMnLCAnV2hpY2ggcHJpbmNlIGhlbHBlZCBtYWtlIENocmlzdG1hcyB0cmVlcyBwb3B1bGFyIGluIEJyaXRh
+aW4gaW4gdGhlIDE4NDBzPycsICdQcmluY2UgQWxiZXJ0JywgJ1ByaW5jZSBDaGFybGVzJywgJ1ByaW5jZSBXaWxsaWFtJywgJ1By
+aW5jZSBQaGlsaXAnXSwKICBbJ1RyYWRpdGlvbnMnLCAnSW4gSXRhbHksIHdoaWNoIGtpbmQgd2l0Y2ggYnJpbmdzIGNoaWxkcmVu
+IHByZXNlbnRzIG9uIDYgSmFudWFyeT8nLCAnTGEgQmVmYW5hJywgJ0JhYmEgWWFnYScsICdNb3RoZXIgRnJvc3QnLCAnT2xkIE1v
+dGhlciBIdWJiYXJkJ10sCiAgWydUcmFkaXRpb25zJywgJ1dobyBnaXZlcyBhIENocmlzdG1hcyBEYXkgbWVzc2FnZSBvbiBUViBp
+biB0aGUgVUsgYXQgMyBwbT8nLCAnVGhlIEtpbmcnLCAnVGhlIFByaW1lIE1pbmlzdGVyJywgJ1RoZSBBcmNoYmlzaG9wIG9mIENh
+bnRlcmJ1cnknLCAnVGhlIE1heW9yIG9mIExvbmRvbiddLAogIFsnVHJhZGl0aW9ucycsICdXaGF0IGlzIHRoZSBwZXJpb2Qgb2Yg
+YWJvdXQgZm91ciB3ZWVrcyBiZWZvcmUgQ2hyaXN0bWFzIGNhbGxlZD8nLCAnQWR2ZW50JywgJ0xlbnQnLCAnRXBpcGhhbnknLCAn
+RWFzdGVyJ10sCiAgWydUcmFkaXRpb25zJywgJ1doaWNoIHByaWNrbHktbGVhdmVkIHBsYW50IHdpdGggcmVkIGJlcnJpZXMgaXMg
+dXNlZCBmb3IgQ2hyaXN0bWFzIGRlY29yYXRpb25zPycsICdIb2xseScsICdJdnknLCAnTWlzdGxldG9lJywgJ0Zlcm4nXSwKICBb
+J1RyYWRpdGlvbnMnLCAnV2hhdCBnb2VzIG9uIHRvcCBvZiB0aGUgQ2hyaXN0bWFzIHRyZWU/JywgJ0Egc3RhciBvciBhbiBhbmdl
+bCcsICdBIHNub3dtYW4nLCAnQSBzdG9ja2luZycsICdBIGNyYWNrZXInXSwKICBbJ1RyYWRpdGlvbnMnLCAnV2hhdCBhcmUgdGhl
+IHNoaW55IGJhbGxzIGh1bmcgb24gYSBDaHJpc3RtYXMgdHJlZSBjYWxsZWQ/JywgJ0JhdWJsZXMnLCAnQmFuZ2xlcycsICdCb2Ji
+bGVzJywgJ0J1YmJsZXMnXSwKICBbJ1RyYWRpdGlvbnMnLCAnV2hhdCBpcyB0aGUgc3BhcmtseSBkZWNvcmF0aW9uIGRyYXBlZCBv
+dmVyIHRyZWVzIGNhbGxlZD8nLCAnVGluc2VsJywgJ0dsaXR0ZXInLCAnUmliYm9uJywgJ0xhY2UnXSwKICBbJ1RyYWRpdGlvbnMn
+LCAnV2hhdCBpcyB0aGUgZGF0ZSBvZiBDaHJpc3RtYXMgRXZlPycsICcyNCBEZWNlbWJlcicsICcyMyBEZWNlbWJlcicsICcyNSBE
+ZWNlbWJlcicsICczMSBEZWNlbWJlciddLAogIFsnVHJhZGl0aW9ucycsICdJbiB3aGljaCBjb3VudHJ5IGRvIHBlb3BsZSByb2xs
+ZXItc2thdGUgdG8gY2h1cmNoIG9uIENocmlzdG1hcyBtb3JuaW5nPycsICdWZW5lenVlbGEnLCAnQnJhemlsJywgJ1NwYWluJywg
+J01leGljbyddLAogIFsnVHJhZGl0aW9ucycsICdJbiBJY2VsYW5kLCB0aGUgMTMgWXVsZSBMYWRzIGxlYXZlIHNtYWxsIGdpZnRz
+IHdoZXJlPycsICdJbiBzaG9lcyBvbiB0aGUgd2luZG93c2lsbCcsICdJbiBzdG9ja2luZ3MnLCAnVW5kZXIgdGhlIHBpbGxvdycs
+ICdJbiB0aGUgZnJpZGdlJ10sCiAgWydUcmFkaXRpb25zJywgJ0luIHdoaWNoIGNvdW50cnkgd2VyZSB0aGUgZmlyc3QgQ2hyaXN0
+bWFzIGNhcmRzIHNlbnQsIGluIDE4NDM/JywgJ0VuZ2xhbmQnLCAnR2VybWFueScsICdVU0EnLCAnRnJhbmNlJ10sCiAgWydUcmFk
+aXRpb25zJywgJ1doYXQgd2FzIOKAnFl1bGXigJ0gb3JpZ2luYWxseT8nLCAnQSBtaWR3aW50ZXIgZmVzdGl2YWwnLCAnQSB0eXBl
+IG9mIGxvZycsICdBIGNhcm9sJywgJ0EgY2FrZSddLAogIFsnVHJhZGl0aW9ucycsICdJbiB0aGUgbmF0aXZpdHkgc3RvcnksIGlu
+IHdoaWNoIHRvd24gd2FzIEplc3VzIGJvcm4/JywgJ0JldGhsZWhlbScsICdOYXphcmV0aCcsICdKZXJ1c2FsZW0nLCAnUm9tZSdd
+LAogIFsnVHJhZGl0aW9ucycsICdXaGljaCBhbmltYWxzIGFyZSBvZnRlbiBzaG93biBiZXNpZGUgdGhlIG1hbmdlciBpbiBhIG5h
+dGl2aXR5IHNjZW5lPycsICdBbiBveCBhbmQgYSBkb25rZXknLCAnQSBsaW9uIGFuZCBhIGxhbWInLCAnQSBob3JzZSBhbmQgYSBk
+b2cnLCAnQSBnb2F0IGFuZCBhIHBpZyddLAogIFsnVHJhZGl0aW9ucycsICdJbiBhIFNlY3JldCBTYW50YSwgd2hhdCBpcyBrZXB0
+IHNlY3JldD8nLCAnV2hvIGdhdmUgZWFjaCBwcmVzZW50JywgJ1doYXQgdGhlIHByZXNlbnRzIGNvc3QnLCAnV2hlbiBwcmVzZW50
+cyBhcmUgb3BlbmVkJywgJ1doZXJlIFNhbnRhIGxpdmVzJ10sCiAgWydUcmFkaXRpb25zJywgJ0luIHRoZSBOZXRoZXJsYW5kcywg
+aG93IGRvZXMgU2ludGVya2xhYXMgYXJyaXZlPycsICdCeSBzdGVhbWJvYXQnLCAnQnkgc2xlaWdoJywgJ0J5IHRyYWluJywgJ0J5
+IGJpY3ljbGUnXSwKICBbJ1RyYWRpdGlvbnMnLCAnV2hpY2ggcGFudG9taW1lIGNoYXJhY3RlciBpcyBwbGF5ZWQgYnkgYSBtYW4g
+ZHJlc3NlZCBhcyBhIHdvbWFuPycsICdUaGUgRGFtZScsICdUaGUgUHJpbmNpcGFsIEJveScsICdUaGUgRmFpcnkgR29kbW90aGVy
+JywgJ1RoZSBWaWxsYWluJ10sCiAgWydUcmFkaXRpb25zJywgJ1doYXQgZG8gcGFudG9taW1lIGF1ZGllbmNlcyBzaG91dCB3aGVu
+IHRoZSB2aWxsYWluIHNuZWFrcyB1cD8nLCAnSGXigJlzIGJlaGluZCB5b3UhJywgJ092ZXIgdGhlcmUhJywgJ1J1biBhd2F5IScs
+ICdCb28taG9vISddLAogIFsnVHJhZGl0aW9ucycsICdJbiB3aGljaCBjb3VudHJ5IHdhcyB0aGUgQ2hyaXN0bWFzIGNyYWNrZXIg
+aW52ZW50ZWQ/JywgJ0VuZ2xhbmQnLCAnRnJhbmNlJywgJ0dlcm1hbnknLCAnVVNBJ10sCiAgWydUcmFkaXRpb25zJywgJ1doYXQg
+aXMgMjYgRGVjZW1iZXIgY2FsbGVkIGluIElyZWxhbmQ/JywgJ1N0IFN0ZXBoZW7igJlzIERheScsICdTdCBQYXRyaWNr4oCZcyBE
+YXknLCAnU3QgQW5kcmV34oCZcyBEYXknLCAnU3QgRGF2aWTigJlzIERheSddLAogIFsnVHJhZGl0aW9ucycsICdXaGF0IGRvIHdl
+IGNhbGwgZ29pbmcgZnJvbSBob3VzZSB0byBob3VzZSBzaW5naW5nIENocmlzdG1hcyBzb25ncz8nLCAnQ2Fyb2xsaW5nJywgJ011
+bW1pbmcnLCAnQnVza2luZycsICdUcmljayBvciB0cmVhdGluZyddLAogIFsnVHJhZGl0aW9ucycsICdCeSB3aGVuIGFyZSBDaHJp
+c3RtYXMgZGVjb3JhdGlvbnMgdHJhZGl0aW9uYWxseSB0YWtlbiBkb3duPycsICdUd2VsZnRoIE5pZ2h0JywgJ0JveGluZyBEYXkn
+LCAnTmV3IFllYXLigJlzIEV2ZScsICdWYWxlbnRpbmXigJlzIERheSddLAogIFsnVHJhZGl0aW9ucycsICdIb3cgbWFueSBkYXlz
+IG9mIENocmlzdG1hcyBhcmUgdGhlcmUgaW4gdGhlIHRyYWRpdGlvbmFsIENocmlzdGlhbiBjYWxlbmRhcj8nLCAnMTInLCAnNycs
+ICcxMCcsICcyNCddLAogIFsnVHJhZGl0aW9ucycsICdPbiAxMyBEZWNlbWJlciBpbiBTd2VkZW4sIGdpcmxzIHdlYXIgY3Jvd25z
+IG9mIGNhbmRsZXMgdG8gY2VsZWJyYXRlIHdoaWNoIHNhaW50PycsICdTdCBMdWNpYScsICdTdCBOaWNob2xhcycsICdTdCBTdGVw
+aGVuJywgJ1N0IEFuZHJldyddLAogIFsnVHJhZGl0aW9ucycsICdJbiBTcGFpbiwgd2hvIHRyYWRpdGlvbmFsbHkgYnJpbmcgY2hp
+bGRyZW4gcHJlc2VudHMgb24gNiBKYW51YXJ5PycsICdUaGUgVGhyZWUgS2luZ3MnLCAnRmF0aGVyIENocmlzdG1hcycsICdUaGUg
+U25vdyBRdWVlbicsICdFbHZlcyddLAogIFsnVHJhZGl0aW9ucycsICdJbiBNZXhpY28sIHdoYXQgYXJlIHRoZSBuaW5lIG5pZ2h0
+cyBvZiBDaHJpc3RtYXMgcHJvY2Vzc2lvbnMgY2FsbGVkPycsICdMYXMgUG9zYWRhcycsICdMYXMgRmllc3RhcycsICdMb3MgUmV5
+ZXMnLCAnTGEgTmF2aWRhZCddLAogIFsnVHJhZGl0aW9ucycsICdJbiBVa3JhaW5lLCB3aGljaCBkZWNvcmF0aW9uIGlzIGhpZGRl
+biBvbiBDaHJpc3RtYXMgdHJlZXMgZm9yIGx1Y2s/JywgJ0Egc3BpZGVy4oCZcyB3ZWInLCAnQSBwaWNrbGUnLCAnQSBrZXknLCAn
+QSBjb2luJ10sCiAgWydUcmFkaXRpb25zJywgJ1doYXQgaXMgdGhlIGdpYW50IENocmlzdG1hcyBnb2F0IGluIHRoZSBTd2VkaXNo
+IHRvd24gb2YgR8OkdmxlIG1hZGUgb2Y/JywgJ1N0cmF3JywgJ1dvb2QnLCAnSWNlJywgJ1BhcGVyJ10sCiAgWydUcmFkaXRpb25z
+JywgJ0EgQ2hyaXN0aW5nbGUgaXMgbWFkZSB3aXRoIHdoaWNoIGZydWl0LCB3aXRoIGEgY2FuZGxlIGluIHRoZSB0b3A/JywgJ0Fu
+IG9yYW5nZScsICdBbiBhcHBsZScsICdBIGxlbW9uJywgJ0EgZ3JhcGVmcnVpdCddLAogIFsnVHJhZGl0aW9ucycsICdXaGF0IGRp
+ZCB0aGUgV2lzZSBNZW4gZm9sbG93IHRvIGZpbmQgYmFieSBKZXN1cz8nLCAnQSBzdGFyJywgJ0Egcml2ZXInLCAnQSBzaGVwaGVy
+ZCcsICdBIGNvbWV04oCZcyB0YWlsJ10sCiAgWydUcmFkaXRpb25zJywgJ1doaWNoIGtpbmcgZ2F2ZSB0aGUgZmlyc3Qgcm95YWwg
+Q2hyaXN0bWFzIGJyb2FkY2FzdCwgb24gdGhlIHJhZGlvIGluIDE5MzI/JywgJ0dlb3JnZSBWJywgJ0Vkd2FyZCBWSUknLCAnR2Vv
+cmdlIFZJJywgJ1ZpY3RvcmlhJ10sCiAgWydUcmFkaXRpb25zJywgJ0luIHdoaWNoIGNvdW50cnkgZG8gcGVvcGxlIGVhdCAxMiBn
+cmFwZXMgYXQgbWlkbmlnaHQgb24gTmV3IFllYXLigJlzIEV2ZT8nLCAnU3BhaW4nLCAnU3dlZGVuJywgJ0dlcm1hbnknLCAnR3Jl
+ZWNlJ10sCiAgWydUcmFkaXRpb25zJywgJ0luIEZyYW5jZSwgd2hpY2ggY2FrZSB3aXRoIGEgdGlueSBmaWd1cmUgaGlkZGVuIGlu
+c2lkZSBpcyBlYXRlbiBhdCBFcGlwaGFueT8nLCAnR2FsZXR0ZSBkZXMgcm9pcycsICdCw7tjaGUgZGUgTm/Dq2wnLCAnQ3JvcXVl
+bWJvdWNoZScsICdNYWRlbGVpbmUnXSwKICBbJ1RyYWRpdGlvbnMnLCAnV2hpY2ggY2l0eSBoYXMgYSBmYW1vdXMgZ2lhbnQgQ2hy
+aXN0bWFzIHRyZWUgYXQgdGhlIFJvY2tlZmVsbGVyIENlbnRlcj8nLCAnTmV3IFlvcmsnLCAnTG9uZG9uJywgJ1BhcmlzJywgJ1Rv
+cm9udG8nXSwKICBbJ1RyYWRpdGlvbnMnLCAnSW4gRW5nbGFuZCwgd2hpY2ggc3BvcnQgdHJhZGl0aW9uYWxseSBoYXMgYSBmdWxs
+IGRheSBvZiBtYXRjaGVzIG9uIEJveGluZyBEYXk/JywgJ0Zvb3RiYWxsJywgJ1Rlbm5pcycsICdDcmlja2V0JywgJ0dvbGYnXSwK
+ICBbJ1RyYWRpdGlvbnMnLCAnSW4gU2NvdGxhbmQsIHdoYXQgaXMg4oCcZmlyc3QtZm9vdGluZ+KAnT8nLCAnQmVpbmcgdGhlIGZp
+cnN0IHZpc2l0b3Igb2YgdGhlIE5ldyBZZWFyJywgJ1RoZSBmaXJzdCB3YWxrIGluIHRoZSBzbm93JywgJ1RoZSBmaXJzdCBkYW5j
+ZSBhdCBhIHBhcnR5JywgJ09wZW5pbmcgdGhlIGZpcnN0IGFkdmVudCBkb29yJ10sCiAgWydUcmFkaXRpb25zJywgJ0luIEdyZWVj
+ZSwgd2hpY2ggc2FpbnQgYnJpbmdzIGNoaWxkcmVuIHByZXNlbnRzIG9uIDEgSmFudWFyeT8nLCAnU3QgQmFzaWwnLCAnU3QgR2Vv
+cmdlJywgJ1N0IFBhdHJpY2snLCAnU3QgRGF2aWQnXSwKICBbJ1RyYWRpdGlvbnMnLCAnSW4gSXJlbGFuZCwgd2hhdCBpcyB0cmFk
+aXRpb25hbGx5IHB1dCBpbiB0aGUgd2luZG93IG9uIENocmlzdG1hcyBFdmU/JywgJ0EgbGl0IGNhbmRsZScsICdBIHN0b2NraW5n
+JywgJ0EgbWluY2UgcGllJywgJ0Egd3JlYXRoIG9mIGl2eSddLAogIFsnVHJhZGl0aW9ucycsICdXaGF0IGRvIG1hbnkgYnJhdmUg
+cGVvcGxlIGRvIGluIHRoZSBjb2xkIHNlYSBvbiBDaHJpc3RtYXMgbW9ybmluZz8nLCAnR28gZm9yIGEgc3dpbScsICdHbyBmaXNo
+aW5nJywgJ0J1aWxkIHNhbmRjYXN0bGVzJywgJ0dvIHN1cmZpbmcnXSwKICBbJ1RyYWRpdGlvbnMnLCAnQmVmb3JlIGVsZWN0cmlj
+IGZhaXJ5IGxpZ2h0cywgd2hhdCB3YXMgdXNlZCB0byBsaWdodCB1cCBDaHJpc3RtYXMgdHJlZXM/JywgJ0NhbmRsZXMnLCAnVG9y
+Y2hlcycsICdHbG93IHdvcm1zJywgJ09pbCBsYW1wcyBvbiB0aGUgZmxvb3InXSwKICBbJ1RyYWRpdGlvbnMnLCAnV2hvIHNlbnQg
+dGhlIGZpcnN0IGNvbW1lcmNpYWwgQ2hyaXN0bWFzIGNhcmRzIGluIDE4NDM/JywgJ1NpciBIZW5yeSBDb2xlJywgJ0NoYXJsZXMg
+RGlja2VucycsICdQcmluY2UgQWxiZXJ0JywgJ1F1ZWVuIFZpY3RvcmlhJ10sCiAgWydUcmFkaXRpb25zJywgJ1doYXQgaXMgdGhl
+IGNodXJjaCBzZXJ2aWNlIGxhdGUgb24gQ2hyaXN0bWFzIEV2ZSBjYWxsZWQ/JywgJ01pZG5pZ2h0IE1hc3MnLCAnRXZlbnNvbmcn
+LCAnSGFydmVzdCBGZXN0aXZhbCcsICdNYXRpbnMnXSwKICBbJ1RyYWRpdGlvbnMnLCAnSG93IG1hbnkgY2FuZGxlcyBhcmUgdXN1
+YWxseSBhcm91bmQgdGhlIHJpbmcgb2YgYW4gQWR2ZW50IHdyZWF0aD8nLCAnNCcsICczJywgJzcnLCAnMTInXSwKICBbJ1RyYWRp
+dGlvbnMnLCAnSW4gdGhlIFBoaWxpcHBpbmVzLCB3aGF0IGlzIGEg4oCccGFyb2zigJ0/JywgJ0Egc3Rhci1zaGFwZWQgbGFudGVy
+bicsICdBIENocmlzdG1hcyBjYWtlJywgJ0EgY2Fyb2wnLCAnQSByZWluZGVlciddLAogIFsnVHJhZGl0aW9ucycsICdJbiBOb3J3
+YXksIHdoYXQgZG8gc29tZSBwZW9wbGUgaGlkZSBvbiBDaHJpc3RtYXMgRXZlLCBiZWNhdXNlIG9mIGFuIG9sZCB0YWxlIGFib3V0
+IHdpdGNoZXM/JywgJ0Jyb29tcycsICdTaG9lcycsICdTcG9vbnMnLCAnSGF0cyddLAogIFsnVHJhZGl0aW9ucycsICdXaGljaCBm
+aXIgdHJlZSBpcyB0aGUgVUvigJlzIG1vc3QgcG9wdWxhciByZWFsIENocmlzdG1hcyB0cmVlPycsICdOb3JkbWFubiBmaXInLCAn
+U2NvdHMgcGluZScsICdNb25rZXkgcHV6emxlJywgJ09hayddLAogIFsnVHJhZGl0aW9ucycsICdXaGF0IHdhcyB0aGUgbmFtZSBv
+ZiB0aGUgYW5jaWVudCBSb21hbiBmZXN0aXZhbCBoZWxkIGluIERlY2VtYmVyPycsICdTYXR1cm5hbGlhJywgJ0hvZ21hbmF5Jywg
+J0Rpd2FsaScsICdIYWxsb3dlZW4nXSwKICBbJ1RyYWRpdGlvbnMnLCAnSW4gdGhlIENocmlzdG1hcyB0cnVjZSBvZiAxOTE0LCB3
+aGF0IGRpZCBzb21lIHNvbGRpZXJzIGRvPycsICdTdG9wcGVkIGZpZ2h0aW5nIGFuZCBwbGF5ZWQgZm9vdGJhbGwnLCAnQnVpbHQg
+c25vd21lbicsICdXZW50IGhvbWUgZm9yIGRpbm5lcicsICdTYW5nIHRvIHRoZSBraW5nJ10sCiAgWydUcmFkaXRpb25zJywgJ0No
+cmlzdG1hcyBKdW1wZXIgRGF5IHJhaXNlcyBtb25leSBmb3Igd2hpY2ggY2hhcml0eT8nLCAnU2F2ZSB0aGUgQ2hpbGRyZW4nLCAn
+Q29taWMgUmVsaWVmJywgJ0NoaWxkcmVuIGluIE5lZWQnLCAnT3hmYW0nXSwKICBbJ1RyYWRpdGlvbnMnLCAnV2hhdCBkbyB3ZSBj
+YWxsIGEgcmluZyBvZiBldmVyZ3JlZW4gbGVhdmVzIGh1bmcgb24gYSBmcm9udCBkb29yPycsICdBIHdyZWF0aCcsICdBIGdhcmxh
+bmQnLCAnQSBiYXVibGUnLCAnQSBidW50aW5nJ10sCgogIC8vIC0tLS0gTWVycnkgV29yZHMgLS0tLQogIFsnTWVycnkgV29yZHMn
+LCAn4oCcTm/Dq2zigJ0gaXMgdGhlIHdvcmQgZm9yIENocmlzdG1hcyBpbiB3aGljaCBsYW5ndWFnZT8nLCAnRnJlbmNoJywgJ1Nw
+YW5pc2gnLCAnSXRhbGlhbicsICdHZXJtYW4nXSwKICBbJ01lcnJ5IFdvcmRzJywgJ0hvdyBkbyB5b3Ugc2F5IOKAnE1lcnJ5IENo
+cmlzdG1hc+KAnSBpbiBTcGFuaXNoPycsICdGZWxpeiBOYXZpZGFkJywgJ0pveWV1eCBOb8OrbCcsICdGcm9oZSBXZWlobmFjaHRl
+bicsICdCdW9uIE5hdGFsZSddLAogIFsnTWVycnkgV29yZHMnLCAnSG93IGRvIHlvdSBzYXkg4oCcTWVycnkgQ2hyaXN0bWFz4oCd
+IGluIEdlcm1hbj8nLCAnRnJvaGUgV2VpaG5hY2h0ZW4nLCAnRmVsaXogTmF2aWRhZCcsICdHb2QgSnVsJywgJ1Zyb2xpamsgS2Vy
+c3RmZWVzdCddLAogIFsnTWVycnkgV29yZHMnLCAnV2hhdCBkb2VzIHRoZSDigJxY4oCdIGluIOKAnFhtYXPigJ0gY29tZSBmcm9t
+PycsICdUaGUgR3JlZWsgbGV0dGVyIGNoaScsICdBIGtpc3MnLCAnVGhlIFJvbWFuIG51bWVyYWwgMTAnLCAnQSBjcm9zc2VkLW91
+dCB3b3JkJ10sCiAgWydNZXJyeSBXb3JkcycsICdIb3cgZG8geW91IHNheSDigJxNZXJyeSBDaHJpc3RtYXPigJ0gaW4gSXRhbGlh
+bj8nLCAnQnVvbiBOYXRhbGUnLCAnRmVsaXogTmF2aWRhZCcsICdKb3lldXggTm/Dq2wnLCAnR29kIEp1bCddLAogIFsnTWVycnkg
+V29yZHMnLCAnSG93IGRvIHlvdSBzYXkg4oCcTWVycnkgQ2hyaXN0bWFz4oCdIGluIEZyZW5jaD8nLCAnSm95ZXV4IE5vw6tsJywg
+J0J1b24gTmF0YWxlJywgJ0ZlbGl6IE5hdGFsJywgJ1Zyb2xpamsgS2Vyc3RmZWVzdCddLAogIFsnTWVycnkgV29yZHMnLCAnSG93
+IGRvIHlvdSBzYXkg4oCcTWVycnkgQ2hyaXN0bWFz4oCdIGluIFdlbHNoPycsICdOYWRvbGlnIExsYXdlbicsICdOb2xsYWlnIFNo
+b25hJywgJ0ZlbGl6IE5hdGFsJywgJ0dvZCBKdWwnXSwKICBbJ01lcnJ5IFdvcmRzJywgJ0hvdyBkbyB5b3Ugc2F5IOKAnE1lcnJ5
+IENocmlzdG1hc+KAnSBpbiBJcmlzaD8nLCAnTm9sbGFpZyBTaG9uYScsICdOYWRvbGlnIExsYXdlbicsICdHb2QgSnVsJywgJ0J1
+b24gTmF0YWxlJ10sCiAgWydNZXJyeSBXb3JkcycsICdIb3cgZG8geW91IHNheSDigJxNZXJyeSBDaHJpc3RtYXPigJ0gaW4gRHV0
+Y2g/JywgJ1Zyb2xpamsgS2Vyc3RmZWVzdCcsICdGcm9oZSBXZWlobmFjaHRlbicsICdHb2QgSnVsJywgJ0ZlbGl6IE5hdmlkYWQn
+XSwKICBbJ01lcnJ5IFdvcmRzJywgJ+KAnEdvZCBKdWzigJ0gbWVhbnMgTWVycnkgQ2hyaXN0bWFzIGluIHdoaWNoIG9mIHRoZXNl
+IGxhbmd1YWdlcz8nLCAnU3dlZGlzaCcsICdEdXRjaCcsICdHZXJtYW4nLCAnUG9saXNoJ10sCiAgWydNZXJyeSBXb3JkcycsICfi
+gJxGZWxpeiBOYXRhbOKAnSBtZWFucyBNZXJyeSBDaHJpc3RtYXMgaW4gd2hpY2ggbGFuZ3VhZ2U/JywgJ1BvcnR1Z3Vlc2UnLCAn
+U3BhbmlzaCcsICdJdGFsaWFuJywgJ1JvbWFuaWFuJ10sCiAgWydNZXJyeSBXb3JkcycsICfigJxNZWxlIEthbGlraW1ha2HigJ0g
+bWVhbnMgTWVycnkgQ2hyaXN0bWFzIGluIHdoaWNoIGxhbmd1YWdlPycsICdIYXdhaWlhbicsICdNxIFvcmknLCAnU2Ftb2FuJywg
+J1RvbmdhbiddLAogIFsnTWVycnkgV29yZHMnLCAnV2hhdCBkb2VzIHRoZSB3b3JkIOKAnEFkdmVudOKAnSBtZWFuPycsICdBcnJp
+dmFsJywgJ1dhaXRpbmcnLCAnQ2FuZGxlJywgJ0NhbGVuZGFyJ10sCiAgWydNZXJyeSBXb3JkcycsICdXaGljaCB3b3JkIGlzIGFu
+b3RoZXIgbmFtZSBmb3IgdGhlIENocmlzdG1hcyBzZWFzb24/JywgJ1l1bGV0aWRlJywgJ1NwcmluZ3RpZGUnLCAnSGFydmVzdCcs
+ICdNaWRzdW1tZXInXSwKICBbJ01lcnJ5IFdvcmRzJywgJ1doYXQgaXMgdGhlIHBsdXJhbCBvZiDigJxyZWluZGVlcuKAnT8nLCAn
+UmVpbmRlZXInLCAnUmVpbmRlZXJzJywgJ1JlaW5kZWVyZW4nLCAnUmFpbmRlZXInXSwKICBbJ01lcnJ5IFdvcmRzJywgJ1doaWNo
+IHNwZWxsaW5nIGlzIGNvcnJlY3Q/JywgJ1BvaW5zZXR0aWEnLCAnUG9pbnNldHRhJywgJ1BvaW50c2V0dGlhJywgJ1BvaW5zZXRp
+YSddLAogIFsnTWVycnkgV29yZHMnLCAnVGhlIG5hbWUg4oCcS3JpcyBLcmluZ2xl4oCdIGNvbWVzIGZyb20gd2hpY2ggR2VybWFu
+IHdvcmQ/JywgJ0NocmlzdGtpbmQgKENocmlzdCBjaGlsZCknLCAnS3JpbmdlbCAoYSBwcmV0emVsKScsICdLcmlzdGFsbCAoY3J5
+c3RhbCknLCAnS3JvbmUgKGNyb3duKSddLAogIFsnTWVycnkgV29yZHMnLCAn4oCcU2FudGEgQ2xhdXPigJ0gY29tZXMgZnJvbSB3
+aGljaCBEdXRjaCBuYW1lPycsICdTaW50ZXJrbGFhcycsICdLZXJzdG1hbicsICdTaW50IFBpZXQnLCAnS2xhYXMgVmFhayddLAog
+IFsnTWVycnkgV29yZHMnLCAnV2hhdCBpcyDigJx3YXNzYWlsaW5n4oCdPycsICdHb2luZyBkb29yIHRvIGRvb3Igc2luZ2luZyBn
+b29kIHdpc2hlcycsICdJY2Ugc2thdGluZycsICdCdWlsZGluZyBzbm93bWVuJywgJ1dyYXBwaW5nIHByZXNlbnRzJ10sCiAgWydN
+ZXJyeSBXb3JkcycsICdXaGljaCBib2R5IHBhcnQgaXMgaGlkZGVuIGluIHRoZSB3b3JkIOKAnG1pc3RsZXRvZeKAnT8nLCAnVG9l
+JywgJ0FybScsICdMZWcnLCAnRWFyJ10sCiAgWydNZXJyeSBXb3JkcycsICdIb3cgbWFueSBsZXR0ZXJzIGFyZSBpbiB0aGUgd29y
+ZCDigJxDaHJpc3RtYXPigJ0/JywgJzknLCAnOCcsICcxMCcsICc3J10sCiAgWydNZXJyeSBXb3JkcycsICdXaGF0IGRvZXMgdGhl
+IHdvcmQg4oCcbmF0aXZpdHnigJ0gbWVhbj8nLCAnQmlydGgnLCAnU3RhcicsICdTdGFibGUnLCAnR2lmdCddLAogIFsnTWVycnkg
+V29yZHMnLCAnU2FudGHigJlzIGxpc3Qgc29ydHMgY2hpbGRyZW4gaW50byDigJxuYXVnaHR54oCdIG9yIHdoYXQ/JywgJ05pY2Un
+LCAnS2luZCcsICdQb2xpdGUnLCAnUXVpZXQnXSwKICBbJ01lcnJ5IFdvcmRzJywgJ1doYXQgZG8gdGhlIFNjb3RzIGNhbGwgTmV3
+IFllYXLigJlzIEV2ZT8nLCAnSG9nbWFuYXknLCAnQnVybnMgTmlnaHQnLCAnQ2VpbGlkaCcsICdVcCBIZWxseSBBYSddLAogIFsn
+TWVycnkgV29yZHMnLCAnV2hhdCBkb2VzIOKAnEhhbGxlbHVqYWjigJ0gbWVhbj8nLCAnUHJhaXNlIHRoZSBMb3JkJywgJ0hhcHB5
+IGhvbGlkYXlzJywgJ1BlYWNlIG9uIEVhcnRoJywgJ0dvb2QgbmlnaHQnXSwKICBbJ01lcnJ5IFdvcmRzJywgJ+KAnEdsb3JpYSBp
+biBleGNlbHNpcyBEZW/igJ0gaXMgaW4gd2hpY2ggbGFuZ3VhZ2U/JywgJ0xhdGluJywgJ0dyZWVrJywgJ0l0YWxpYW4nLCAnSGVi
+cmV3J10sCiAgWydNZXJyeSBXb3JkcycsICdXaGF0IGRvZXMg4oCcbWVycnnigJ0gbWVhbj8nLCAnSGFwcHknLCAnQnVzeScsICdT
+bm93eScsICdTbGVlcHknXSwKICBbJ01lcnJ5IFdvcmRzJywgJ1doYXQgaXMgYSDigJxzdG9ja2luZyBmaWxsZXLigJ0/JywgJ0Eg
+c21hbGwgcHJlc2VudCcsICdBIHBhaXIgb2Ygc29ja3MnLCAnQSBjYXJyb3QnLCAnQSBDaHJpc3RtYXMgcHVkZGluZyddLAogIFsn
+TWVycnkgV29yZHMnLCAnV2hhdCBkb2VzIEVwaXBoYW55IG9uIDYgSmFudWFyeSByZW1lbWJlcj8nLCAnVGhlIFdpc2UgTWVuIHZp
+c2l0aW5nIGJhYnkgSmVzdXMnLCAnVGhlIGZpcnN0IHNub3dmYWxsJywgJ1NhbnRh4oCZcyBiaXJ0aGRheScsICdUaGUgc3RhcnQg
+b2Ygd2ludGVyJ10sCiAgWydNZXJyeSBXb3JkcycsICdXaGF0IGRvZXMgdGhlIOKAnEJveGluZ+KAnSBpbiBCb3hpbmcgRGF5IGNv
+bWUgZnJvbT8nLCAnQ2hyaXN0bWFzIGJveGVzIG9mIGdpZnRzIGZvciB3b3JrZXJzJywgJ0JveGluZyBtYXRjaGVzJywgJ1BhY2tp
+bmcgYXdheSBkZWNvcmF0aW9ucycsICdCb3hlcyBvZiBjaG9jb2xhdGVzJ10sCiAgWydNZXJyeSBXb3JkcycsICfigJxXZXNvxYJ5
+Y2ggxZp3acSFdOKAnSBtZWFucyBNZXJyeSBDaHJpc3RtYXMgaW4gd2hpY2ggbGFuZ3VhZ2U/JywgJ1BvbGlzaCcsICdSdXNzaWFu
+JywgJ0N6ZWNoJywgJ0h1bmdhcmlhbiddLAogIFsnTWVycnkgV29yZHMnLCAnSG93IGRvIHlvdSBzYXkg4oCcTWVycnkgQ2hyaXN0
+bWFz4oCdIGluIFNjb3R0aXNoIEdhZWxpYz8nLCAnTm9sbGFpZyBDaHJpZGhlaWwnLCAnTmFkb2xpZyBMbGF3ZW4nLCAnTm9sbGFp
+ZyBTaG9uYScsICdHb2QgSnVsJ10sCiAgWydNZXJyeSBXb3JkcycsICfigJxNZXJpaSBLdXJpc3VtYXN14oCdIG1lYW5zIE1lcnJ5
+IENocmlzdG1hcyBpbiB3aGljaCBsYW5ndWFnZT8nLCAnSmFwYW5lc2UnLCAnQ2hpbmVzZScsICdLb3JlYW4nLCAnVGhhaSddLAog
+IFsnTWVycnkgV29yZHMnLCAn4oCcSHl2w6TDpCBqb3VsdWHigJ0gbWVhbnMgTWVycnkgQ2hyaXN0bWFzIGluIHdoaWNoIGxhbmd1
+YWdlPycsICdGaW5uaXNoJywgJ1N3ZWRpc2gnLCAnTm9yd2VnaWFuJywgJ0ljZWxhbmRpYyddLAogIFsnTWVycnkgV29yZHMnLCAn
+4oCcR2zDpmRlbGlnIGp1bOKAnSBtZWFucyBNZXJyeSBDaHJpc3RtYXMgaW4gd2hpY2ggbGFuZ3VhZ2U/JywgJ0RhbmlzaCcsICdE
+dXRjaCcsICdHZXJtYW4nLCAnRmlubmlzaCddLAogIFsnTWVycnkgV29yZHMnLCAn4oCcS2FsYSBDaHJpc3RvdWdlbm5h4oCdIG1l
+YW5zIE1lcnJ5IENocmlzdG1hcyBpbiB3aGljaCBsYW5ndWFnZT8nLCAnR3JlZWsnLCAnSXRhbGlhbicsICdUdXJraXNoJywgJ1Nw
+YW5pc2gnXSwKICBbJ01lcnJ5IFdvcmRzJywgJ0hvdyBkbyB5b3Ugc2F5IOKAnE1lcnJ5IENocmlzdG1hc+KAnSBpbiBDb3JuaXNo
+PycsICdOYWRlbGlrIExvd2VuJywgJ05hZG9saWcgTGxhd2VuJywgJ05vbGxhaWcgU2hvbmEnLCAnSm95ZXV4IE5vw6tsJ10sCiAg
+WydNZXJyeSBXb3JkcycsICdUaGUgd29yZCDigJxjYXJvbOKAnSBmaXJzdCBtZWFudCB3aGF0PycsICdBIGRhbmNlIGluIGEgY2ly
+Y2xlJywgJ0EgY2h1cmNoIGJlbGwnLCAnQSB3aW50ZXIgY29hdCcsICdBIENocmlzdG1hcyBjYWtlJ10sCiAgWydNZXJyeSBXb3Jk
+cycsICdXaGF0IGlzIHRoZSBwbHVyYWwgb2Yg4oCcZ29vc2XigJ0/JywgJ0dlZXNlJywgJ0dvb3NlcycsICdHZWVzZXMnLCAnR29v
+c2VuJ10sCiAgWydNZXJyeSBXb3JkcycsICdJZiB5b3UgY2FsbCBzb21lb25lIGEg4oCcR3JpbmNo4oCdLCB3aGF0IGRvIHlvdSBt
+ZWFuPycsICdUaGV5IHNwb2lsIHRoZSBmdW4gb2YgQ2hyaXN0bWFzJywgJ1RoZXkgYXJlIHZlcnkga2luZCcsICdUaGV5IGVhdCB0
+b28gbXVjaCcsICdUaGV5IHNpbmcgbG91ZGx5J10sCiAgWydNZXJyeSBXb3JkcycsICdUaGUgd29yZCDigJx0aW5zZWzigJ0gY29t
+ZXMgZnJvbSBhbiBvbGQgRnJlbmNoIHdvcmQgbWVhbmluZyB3aGF0PycsICdTcGFya2xlJywgJ1NpbHZlcicsICdTdHJpbmcnLCAn
+VHJlZSddLAogIFsnTWVycnkgV29yZHMnLCAnSG93IG1hbnkgdm93ZWxzIGFyZSBpbiB0aGUgd29yZCDigJxDaHJpc3RtYXPigJ0/
+JywgJzInLCAnMScsICczJywgJzQnXSwKICBbJ01lcnJ5IFdvcmRzJywgJ1doaWNoIHdvcmQgY2FuIGdvIGJlZm9yZSDigJx0cmVl
+4oCdLCDigJxjYXJk4oCdIGFuZCDigJxjcmFja2Vy4oCdPycsICdDaHJpc3RtYXMnLCAnU25vdycsICdHaWZ0JywgJ0ZhaXJ5J10s
+CiAgWydNZXJyeSBXb3JkcycsICdXaGljaCB3b3JkIGNhbiBnbyBiZWZvcmUg4oCcZmxha2XigJ0sIOKAnG1hbuKAnSBhbmQg4oCc
+YmFsbOKAnT8nLCAnU25vdycsICdJY2UnLCAnQ2hyaXN0bWFzJywgJ1N0YXInXSwKICBbJ01lcnJ5IFdvcmRzJywgJ1Vuc2NyYW1i
+bGUg4oCcTFlMT0jigJ0gdG8gZmluZCBhIENocmlzdG1hcyBwbGFudC4nLCAnSG9sbHknLCAnTG9sbHknLCAnSG9sbG93JywgJ0hv
+bHknXSwKICBbJ01lcnJ5IFdvcmRzJywgJ1Vuc2NyYW1ibGUg4oCcU0xFVE5J4oCdIHRvIGZpbmQgYSBDaHJpc3RtYXMgZGVjb3Jh
+dGlvbi4nLCAnVGluc2VsJywgJ0xpc3RlbicsICdTaWxlbnQnLCAnSW5sZXRzJ10sCiAgWydNZXJyeSBXb3JkcycsICdVbnNjcmFt
+YmxlIOKAnExVQkVBQuKAnSB0byBmaW5kIGEgQ2hyaXN0bWFzIGRlY29yYXRpb24uJywgJ0JhdWJsZScsICdCdWJibGUnLCAnQmFi
+YmxlJywgJ0xhYmVsJ10sCiAgWydNZXJyeSBXb3JkcycsICfigJxLcmlzbWFzaSBOamVtYeKAnSBtZWFucyBNZXJyeSBDaHJpc3Rt
+YXMgaW4gd2hpY2ggbGFuZ3VhZ2U/JywgJ1N3YWhpbGknLCAnSGluZGknLCAnQXJhYmljJywgJ1p1bHUnXSwKICBbJ01lcnJ5IFdv
+cmRzJywgJ1doYXQgZG9lcyDigJxGZWxpeiBOYXZpZGFk4oCdIG1lYW4gd29yZCBmb3Igd29yZD8nLCAnSGFwcHkgTmF0aXZpdHkn
+LCAnSGFwcHkgTmV3IFllYXInLCAnTWVycnkgU2FudGEnLCAnR29vZCBOaWdodCddLAogIFsnTWVycnkgV29yZHMnLCAnV2hhdCBp
+cyBhIGh1bWJ1ZyBzd2VldD8nLCAnQSBzdHJpcGVkIG1pbnQgc3dlZXQnLCAnQSBjaG9jb2xhdGUgYnVnJywgJ0EgamVsbHkgc25h
+a2UnLCAnQSB0b2ZmZWUgYXBwbGUnXSwKICBbJ01lcnJ5IFdvcmRzJywgJ1doYXQgaXMgQm94aW5nIERheSBjYWxsZWQgaW4gV2Vs
+c2g/JywgJ0fFtXlsIFNhbiBTdGVmZmFuJywgJ05hZG9saWcnLCAnQ2FsYW4nLCAnRHlkZCBHxbV5bCBEZXdpJ10sCiAgWydNZXJy
+eSBXb3JkcycsICdXaGF0IGRvZXMgdGhlIExhdGluIHdvcmQg4oCcZ2xvcmlh4oCdIG1lYW4/JywgJ0dsb3J5JywgJ0FuZ2VsJywg
+J1NvbmcnLCAnTmlnaHQnXSwKICBbJ01lcnJ5IFdvcmRzJywgJ1doaWNoIGxldHRlciBpcyBzaWxlbnQgaW4gdGhlIHdvcmQg4oCc
+Q2hyaXN0bWFz4oCdPycsICdUJywgJ0MnLCAnUycsICdNJ10sCiAgWydNZXJyeSBXb3JkcycsICdJbiB0aGUgY2Fyb2wg4oCcTyBD
+b21lLCBPIENvbWUsIEVtbWFudWVs4oCdLCB3aGF0IGRvZXMg4oCcRW1tYW51ZWzigJ0gbWVhbj8nLCAnR29kIHdpdGggdXMnLCAn
+Qm9ybiB0b2RheScsICdCcmlnaHQgc3RhcicsICdMaXR0bGUga2luZyddLAogIFsnTWVycnkgV29yZHMnLCAn4oCcU2jDqG5nZMOg
+biBrdcOgaWzDqOKAnSBtZWFucyBNZXJyeSBDaHJpc3RtYXMgaW4gd2hpY2ggbGFuZ3VhZ2U/JywgJ01hbmRhcmluIENoaW5lc2Un
+LCAnSmFwYW5lc2UnLCAnVmlldG5hbWVzZScsICdLb3JlYW4nXSwKICBbJ01lcnJ5IFdvcmRzJywgJ1doYXQgZG8gQW1lcmljYW5z
+IG9mdGVuIGNhbGwgYSBDaHJpc3RtYXMganVtcGVyPycsICdBbiB1Z2x5IENocmlzdG1hcyBzd2VhdGVyJywgJ0EgaG9saWRheSB2
+ZXN0JywgJ0Egd2ludGVyIGNhcmRpZ2FuJywgJ0EgU2FudGEgc2hpcnQnXSwKICBbJ01lcnJ5IFdvcmRzJywgJ0hvdyBtYW55IGxl
+dHRlcnMgYXJlIGluIHRoZSB3b3JkIOKAnHJlaW5kZWVy4oCdPycsICc4JywgJzcnLCAnOScsICc2J10sCiAgWydNZXJyeSBXb3Jk
+cycsICdXaGF0IGlzIGEg4oCcamluZ2xl4oCdPycsICdBIGxpZ2h0IHJpbmdpbmcgc291bmQnLCAnQSBraW5kIG9mIHNsZWlnaCcs
+ICdBIENocmlzdG1hcyBiaXNjdWl0JywgJ0Egc21hbGwgZWxmJ10sCiAgWydNZXJyeSBXb3JkcycsICdXaGljaCBDaHJpc3RtYXMg
+d29yZCBzb3VuZHMgZXhhY3RseSBsaWtlIOKAnHNsYXnigJ0/JywgJ1NsZWlnaCcsICdTbGVldCcsICdTbGVkJywgJ1NsaWRlJ10s
+CiAgWydNZXJyeSBXb3JkcycsICdXaGljaCBDaHJpc3RtYXMgYW5pbWFs4oCZcyBuYW1lIHNvdW5kcyBleGFjdGx5IGxpa2Ug4oCc
+ZGVhcuKAnT8nLCAnRGVlcicsICdEb25rZXknLCAnRG92ZScsICdEdWNrJ10sCl07Cg==
+`/*END-PACK*/);

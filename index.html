@@ -12,6 +12,8 @@
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
+  /* TV scaling: 16px up to 1920×1080, then grows with the screen, so a 4K TV looks like a 1080p one, just sharper. */
+  html { font-size: max(16px, min(calc(100vw / 120), calc(100vh / 67.5))); }
   body {
     font-family: "Arial Rounded MT Bold", "Avenir Next", system-ui, sans-serif;
     color: var(--ink); overflow: hidden; user-select: none;
@@ -47,10 +49,10 @@
     transform: rotate(-2deg);
   }
   .logo p { margin: .6em 0 0; opacity: .8; font-size: 1.05rem; }
-  .lobby { flex: 1; display: grid; grid-template-columns: 1fr 340px; gap: 24px; padding: 0 28px 24px; min-height: 0; }
-  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px 20px; backdrop-filter: blur(6px); }
+  .lobby { flex: 1; display: grid; grid-template-columns: 1fr 22rem; gap: 1.5rem; padding: 0 1.75rem 1.5rem; min-height: 0; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 1.4rem; padding: 1.1rem 1.25rem; backdrop-filter: blur(6px); }
   .panel h2 { margin: 0 0 12px; font-size: 1.3rem; display: flex; justify-content: space-between; align-items: baseline; }
-  .panel h2 small { font-size: .85rem; opacity: .75; }
+  .panel h2 small { font-size: 1rem; opacity: .75; }
   .players { display: flex; flex-direction: column; min-height: 0; }
   .slots { display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; gap: 14px; overflow: auto; padding: 4px; }
   .pcard {
@@ -62,7 +64,7 @@
   .pcard.joined .pavatar { filter: none; }
   .pcard .pname { width: 100%; text-align: center; font-size: 1.1rem; margin-top: 6px; }
   .pcard:not(.joined) .pname { visibility: hidden; }
-  .pcard .plabel { font-size: .75rem; opacity: .6; margin-top: 6px; }
+  .pcard .plabel { font-size: .9rem; opacity: .6; margin-top: 6px; }
   .pcard .pjoin { position: absolute; inset: auto 0 44px; font-size: .95rem; }
   .pcard.joined .pjoin { display: none; }
   /* typing a name with the buzzer */
@@ -77,11 +79,11 @@
   .wheel span { opacity: .45; letter-spacing: .25em; min-width: 3em; }
   .wheel .wl { text-align: right; } .wheel .wr { text-align: left; }
   .wheel .wc { font-size: 1.9rem; color: #222; background: var(--gold); border-radius: 10px; min-width: 1.5em; padding: 0 .15em; line-height: 1.35; }
-  .whelp { font-size: .72rem; opacity: .8; margin-top: 8px; line-height: 1.5; }
+  .whelp { font-size: .85rem; opacity: .8; margin-top: 8px; line-height: 1.5; }
   .whelp .dot { width: .75em; height: .75em; }
   @keyframes blink { 50% { opacity: .25; } }
   .redDot { display: inline-block; width: .9em; height: .9em; border-radius: 50%; background: var(--red); vertical-align: -.1em; box-shadow: 0 0 8px var(--red); }
-  .help { font-size: .9rem; opacity: .8; margin-top: 12px; line-height: 1.6; }
+  .help { font-size: 1rem; opacity: .8; margin-top: 12px; line-height: 1.6; }
   .dot { display: inline-block; width: .85em; height: .85em; border-radius: 50%; vertical-align: -.08em; }
   .dot.red { background: var(--red);} .dot.blue { background: var(--blue);} .dot.orange { background: var(--orange);} .dot.green { background: var(--green);} .dot.yellow { background: var(--yellow);}
   .setup { display: flex; flex-direction: column; gap: 12px; overflow: auto; }
@@ -89,8 +91,8 @@
   .setup .row { display: flex; gap: 8px; align-items: center; }
   .devstatus { font-size: .95rem; padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,.25); }
   .devstatus.ok { border-left: 4px solid var(--green); } .devstatus.none { border-left: 4px solid var(--orange); }
-  .lineup { font-size: .85rem; opacity: .8; line-height: 1.5; }
-  .small { font-size: .8rem; opacity: .7; }
+  .lineup { font-size: .95rem; opacity: .8; line-height: 1.5; }
+  .small { font-size: .9rem; opacity: .7; }
   #raw { font-family: ui-monospace, monospace; font-size: .75rem; opacity: .7; display: none; }
   #raw.show { display: block; }
 
@@ -99,10 +101,10 @@
   .topbar { display: flex; justify-content: space-between; align-items: center; font-size: clamp(1rem, 1.8vw, 1.5rem); }
   .topbar .rname { color: var(--gold); }
   .topbar .cat { background: var(--card); border: 1px solid var(--line); padding: .25em .8em; border-radius: 99px; }
-  .timer { position: relative; height: 16px; border-radius: 99px; background: rgba(0,0,0,.35); overflow: hidden; }
+  .timer { position: relative; height: 1.4rem; border-radius: 99px; background: rgba(0,0,0,.35); overflow: hidden; }
   .tbar { position: absolute; inset: 0 auto 0 0; width: 100%; background: linear-gradient(90deg, var(--green), var(--yellow)); border-radius: 99px; }
   .tbar.low { background: linear-gradient(90deg, var(--red), var(--orange)); }
-  .tnum { position: absolute; right: 10px; top: -1px; font-size: 14px; }
+  .tnum { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); font-size: 1.05rem; font-weight: 700; }
   .qtext {
     font-size: clamp(1.6rem, 3.6vw, 3.2rem); text-align: center; line-height: 1.2; padding: 1.5vh 2vw;
     background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); border: 2px solid var(--line); border-radius: 26px;
@@ -144,10 +146,10 @@
     position: relative; min-width: 9vw; text-align: center; padding: .6vh .8vw; border-radius: 16px;
     background: rgba(0,0,0,.35); border: 3px solid color-mix(in srgb, var(--pc) 50%, transparent); transition: all .2s;
   }
-  .pchip .cav { font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.1; }
-  .pchip .cname { font-size: clamp(.8rem, 1.1vw, 1rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 12vw; }
-  .pchip .cscore { font-size: clamp(1rem, 1.6vw, 1.4rem); color: var(--gold); }
-  .pchip .badge { position: absolute; top: -10px; right: -8px; background: #fff; color: #222; border-radius: 99px; padding: 2px 7px; font-size: .8rem; animation: pop .25s; }
+  .pchip .cav { font-size: clamp(1.6rem, 3vw, 2.8rem); line-height: 1.1; }
+  .pchip .cname { font-size: clamp(.9rem, 1.4vw, 1.4rem); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 12vw; }
+  .pchip .cscore { font-size: clamp(1rem, 1.8vw, 1.75rem); font-weight: 700; color: var(--gold); }
+  .pchip .badge { position: absolute; top: -10px; right: -8px; background: #fff; color: #222; border-radius: 99px; padding: 2px 7px; font-size: 1rem; animation: pop .25s; }
   .pchip.locked { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 30%, rgba(0,0,0,.35)); }
   .pchip.buzzing { border-color: var(--red); transform: scale(1.12); box-shadow: 0 0 25px var(--red); }
   .pchip.out { opacity: .35; }
@@ -186,17 +188,18 @@
   .rdesc { font-size: clamp(1.1rem, 2.3vw, 2rem); max-width: 60vw; line-height: 1.4; }
   .rcat { font-size: clamp(1rem, 2vw, 1.7rem); background: rgba(0,0,0,.3); border: 2px solid var(--gold); border-radius: 99px; padding: .15em 1em; }
   .rcat b { color: var(--gold); }
-  .prompt { font-size: 1.1rem; opacity: .75; animation: pulse 1s infinite alternate; }
-  .board { width: min(900px, 80vw); display: flex; flex-direction: column; gap: 1vh; }
+  .prompt { font-size: 1.4rem; opacity: .75; animation: pulse 1s infinite alternate; }
+  .board { width: min(56rem, 80vw); display: flex; flex-direction: column; gap: 1vh; }
   .brow { display: grid; grid-template-columns: 2.5em 3.2em 1fr 6em; align-items: center; gap: 12px; font-size: clamp(1rem, min(2vw, 3.2vh), 1.7rem); animation: slide .4s backwards; }
   .brow .bbar { height: 2.2em; border-radius: 12px; background: rgba(0,0,0,.3); position: relative; overflow: hidden; }
   .brow .bfill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 60%, #000), var(--pc)); border-radius: 12px; transition: width 1.2s cubic-bezier(.2,.9,.3,1); }
   .brow .bname { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); text-shadow: 0 2px 4px #000; white-space: nowrap; }
   .brow .bscore { text-align: right; color: var(--gold); }
+  .brow .bname .small { font-size: .75em; opacity: .9; color: var(--gold); }
   .brow .bav { font-size: 1.6em; }
   .podium { display: flex; align-items: flex-end; gap: 2vw; margin-top: 2vh; }
   .pod { display: flex; flex-direction: column; align-items: center; gap: 1vh; animation: drop .8s backwards cubic-bezier(.2,1.4,.4,1); }
-  .pod .pav { font-size: clamp(3rem, 8vw, 7rem); }
+  .pod .pav { font-size: clamp(3rem, min(8vw, 11vh), 7rem); }
   .pod .pnm { font-size: clamp(1.1rem, 2vw, 1.8rem); }
   .pod .pblock { width: 16vw; border-radius: 16px 16px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 1.5vh; font-size: clamp(1.4rem, 3vw, 2.6rem); background: linear-gradient(var(--pc), color-mix(in srgb, var(--pc) 40%, #000)); }
   .pod .pblock small { font-size: .55em; opacity: .85; }
@@ -204,12 +207,12 @@
   .pod.p2 { order: 1; animation-delay: .6s; } .pod.p2 .pblock { height: 21vh; }
   .pod.p3 { order: 3; animation-delay: .2s; } .pod.p3 .pblock { height: 14vh; }
   .pod.p1 .pav { animation: bounce 1s 2s infinite alternate; }
-  .others { font-size: 1.1rem; opacity: .9; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; }
+  .others { font-size: clamp(1.1rem, 2.6vh, 1.4rem); opacity: .9; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; }
   .others b { color: var(--gold); }
   .btnrow { display: flex; gap: 14px; }
   .confetti { position: fixed; top: -5vh; pointer-events: none; animation: fall linear forwards; z-index: 5; }
 
-  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #111c; border: 1px solid var(--line); padding: 12px 20px; border-radius: 14px; z-index: 10; animation: pop .25s; }
+  .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); background: #111c; border: 1px solid var(--line); padding: .75rem 1.25rem; font-size: 1.2rem; border-radius: 14px; z-index: 10; animation: pop .25s; }
   .loading { flex: 1; display: grid; place-items: center; font-size: 2rem; }
   .corner { position: fixed; bottom: 10px; right: 12px; opacity: .55; display: flex; gap: 8px; z-index: 4; }
   .corner button { padding: .35em .7em; font-size: .85rem; }

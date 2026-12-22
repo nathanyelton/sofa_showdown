@@ -2,7 +2,7 @@
 /* Shared game configuration: round types, their timers/points, and the game plan (round line-up).
    Used by the game (index.html) and the admin page (admin.html). Saved in this browser's localStorage. */
 window.SofaConfig = (() => {
-  const KEY_TYPES = 'sofa_roundCfg', KEY_PLAN = 'sofa_plan';
+  const KEY_TYPES = 'sofa_roundCfg', KEY_PLAN = 'sofa_plan', KEY_QUIZZES = 'sofa_quizzes';
 
   // Every editable setting of a round type. kind: 'sec' (seconds), 'pts' (points) or 'bets' (4 amounts).
   const TYPES = {
@@ -138,16 +138,62 @@ window.SofaConfig = (() => {
   }
   function resetType(type) { const all = read(KEY_TYPES, {}) || {}; delete all[type]; write(KEY_TYPES, all); }
 
-  /** The round line-up: [{type, count, name}] */
+  /** One round of the line-up with only valid values.
+      cat = only ask questions from this category ('' = any); decades = music rounds only play songs from these ([] = all). */
+  function cleanRound(r) {
+    const decades = isMusic(r.type) && Array.isArray(r.decades)
+      ? [...new Set(r.decades.map(Number).filter(d => d >= 1900 && d <= 2100 && d % 10 === 0))].sort((a, b) => a - b) : [];
+    return { type: r.type, count: Math.max(1, Math.min(50, Math.round(+r.count) || 5)), name: String(r.name || '').slice(0, 40),
+             cat: ownQuestions(r.type) ? '' : String(r.cat || '').slice(0, 80), decades };
+  }
+  /** The round line-up: [{type, count, name, cat, decades}] */
   function plan() {
     const p = read(KEY_PLAN, null);
     const ok = Array.isArray(p) && p.length && p.every(r => r && TYPES[r.type]);
-    return ok ? p.map(r => ({ type: r.type, count: Math.max(1, Math.min(50, Math.round(+r.count) || 5)), name: String(r.name || '').slice(0, 40) }))
-              : fromPreset('standard');
+    return ok ? p.map(cleanRound) : fromPreset('standard');
+  }
+  /** "1980s & 1990s" style label for a decade filter ('' when it's all decades). */
+  function decadesLabel(decades) {
+    const l = (decades || []).map(d => d + 's');
+    return l.length > 1 ? l.slice(0, -1).join(', ') + ' & ' + l[l.length - 1] : l.join('');
   }
   function setPlan(p) { write(KEY_PLAN, p); }
-  function fromPreset(key) { return PRESETS[key].plan.map(([type, count]) => ({ type, count, name: '' })); }
+  function fromPreset(key) { return PRESETS[key].plan.map(([type, count]) => ({ type, count, name: '', cat: '', decades: [] })); }
   function resetAll() { localStorage.removeItem(KEY_TYPES); localStorage.removeItem(KEY_PLAN); }
+
+  // ---- Saved quizzes: a named line-up plus the timers & points, kept in this browser or in a file ----
+  /** Timers & points with only valid values, for saving or loading. */
+  function cleanRoundCfg(cfg) {
+    const out = {};
+    for (const [type, vals] of Object.entries(cfg || {})) {
+      if (!TYPES[type] || !vals || typeof vals !== 'object') continue;
+      for (const [k, v] of Object.entries(vals)) if (TYPES[type].fields[k]) (out[type] = out[type] || {})[k] = clean(type, k, v);
+    }
+    return out;
+  }
+  /** The current set-up as a quiz object. */
+  function currentQuiz(name) {
+    return { sofaShowdownQuiz: 1, name: String(name).trim().slice(0, 60), saved: new Date().toISOString(), plan: plan(), roundCfg: cleanRoundCfg(read(KEY_TYPES, {})) };
+  }
+  /** Check a quiz object (e.g. from a file). Returns a clean copy, or null if it isn't a Sofa Showdown quiz. */
+  function checkQuiz(q) {
+    if (!q || typeof q !== 'object' || !Array.isArray(q.plan)) return null;
+    const rounds = q.plan.filter(r => r && TYPES[r.type]);
+    if (!rounds.length) return null;
+    return { sofaShowdownQuiz: 1, name: String(q.name || 'Imported quiz').trim().slice(0, 60) || 'Imported quiz', saved: String(q.saved || new Date().toISOString()),
+             plan: rounds.map(cleanRound),
+             roundCfg: cleanRoundCfg(q.roundCfg) };
+  }
+  function quizzes() { const l = read(KEY_QUIZZES, []); return Array.isArray(l) ? l.map(checkQuiz).filter(Boolean) : []; }
+  /** Save a quiz under its name, replacing one with the same name. */
+  function saveQuiz(q) {
+    q = checkQuiz(q); if (!q) return false;
+    const l = quizzes().filter(x => x.name.toLowerCase() !== q.name.toLowerCase());
+    l.push(q); l.sort((a, b) => a.name.localeCompare(b.name)); write(KEY_QUIZZES, l); return true;
+  }
+  function deleteQuiz(name) { write(KEY_QUIZZES, quizzes().filter(x => x.name !== name)); }
+  /** Make a quiz the current set-up: its line-up and its timers & points. */
+  function useQuiz(q) { q = checkQuiz(q); if (!q) return false; setPlan(q.plan); write(KEY_TYPES, q.roundCfg); return true; }
 
   /** How a round looks on screen (custom name > theme name > default name). */
   function look(round, xmas) {
@@ -189,7 +235,11 @@ window.SofaConfig = (() => {
 
   const isMusic = type => !!(TYPES[type] && TYPES[type].music);
   /** Rounds that bring their own questions (music clips, badly described films) rather than using the question pack. */
+  const hasDecades = type => isMusic(type);
   const ownQuestions = type => !!(TYPES[type] && (TYPES[type].music || TYPES[type].own));
 
-  return { TYPES, PRESETS, isMusic, ownQuestions, get, set, resetType, plan, setPlan, fromPreset, resetAll, look, desc, maxSeconds };
+  /** Rounds that take questions from the pack can be limited to one category. */
+  const hasCategory = type => !!TYPES[type] && !ownQuestions(type);
+
+  return { TYPES, PRESETS, isMusic, ownQuestions, hasCategory, hasDecades, decadesLabel, currentQuiz, checkQuiz, quizzes, saveQuiz, deleteQuiz, useQuiz, get, set, resetType, plan, setPlan, fromPreset, resetAll, look, desc, maxSeconds };
 })();

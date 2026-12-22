@@ -429,7 +429,7 @@ function updateSetupInfo() {
   $('#packInfo').textContent = `${store.get('custom', []).length} questions loaded`;
   const plan = Cfg.plan();
   $('#lineup').innerHTML = `<b>Round line-up</b> (${plan.reduce((a, r) => a + r.count, 0)} questions):<br>` +
-    plan.map(r => { const l = roundLook(r); return `${l.icon} ${esc(l.name)} <span class="small">×${r.count}</span>`; }).join(' → ');
+    plan.map(r => { const l = roundLook(r); return `${l.icon} ${esc(l.name)}${r.cat || r.decades.length ? ` <span class="small">(${esc(r.cat || Cfg.decadesLabel(r.decades))})</span>` : ''} <span class="small">×${r.count}</span>`; }).join(' → ');
 }
 function updateStartBtn() { const b = $('#startBtn'); if (b) b.disabled = S.lobby.size === 0; }
 
@@ -535,6 +535,20 @@ async function buildPool(needed) {
   if (fresh.length < needed) store.set('used', []);   // everything's been seen: start the cycle again
   return fresh.concat(stale);
 }
+/** Next question for a round: from its chosen category if it has one, otherwise the next in the shuffled pool. */
+function takeQuestion(cat) {
+  if (cat) {
+    const i = S.pool.findIndex(x => x.cat === cat);
+    if (i >= 0) return S.pool.splice(i, 1)[0];
+    // not among this game's questions (e.g. a general category in the Christmas theme): borrow from the other packs
+    const used = new Set(store.get('used', []));
+    const extra = [...(window.BUILTIN_QUESTIONS || []), ...(window.CHRISTMAS_QUESTIONS || []), ...store.get('custom', [])]
+      .map(normalizeQ).filter(x => x && x.cat === cat && !S.asked.has(x.q));
+    if (extra.length) { const fresh = extra.filter(x => !used.has(x.q)); return shuffle(fresh.length ? fresh : extra)[0]; }
+    if (!S.catWarned.has(cat)) { S.catWarned.add(cat); toast(`That’s all the “${cat}” questions, so the rest of this round is a mix`); }
+  }
+  return S.pool.shift();
+}
 function markUsed(q) { const u = store.get('used', []); u.push(q); store.set('used', u.slice(-3000)); }
 
 // ================= Music rounds (30-second previews from Apple's iTunes Search API) =================
@@ -602,10 +616,18 @@ async function findPreview(song) {
   return { url: best.previewUrl, art: (best.artworkUrl100 || '').replace('100x100bb', '400x400bb') };
 }
 /** Next playable song, with its clip already loading. null if offline or nothing found. */
-async function nextTrack() {
+/** Does a song fit the round's decade filter? (No filter = every decade.) */
+const songFits = (z, round) => !round || !round.decades || !round.decades.length || round.decades.includes(Math.floor(z.y / 10) * 10);
+/** The next song for a round: the first in the shuffled queue that fits its decades (refilling the queue if needed). */
+function takeSong(round) {
+  if (!S.songQueue.length) S.songQueue = buildSongQueue();
+  let i = S.songQueue.findIndex(z => songFits(z, round));
+  if (i < 0) { S.songQueue = buildSongQueue(); i = S.songQueue.findIndex(z => songFits(z, round)); }   // all used up: start again
+  return S.songQueue.splice(Math.max(0, i), 1)[0];
+}
+async function nextTrack(round = S.round) {
   for (let tries = 0; tries < 6 && !S.musicOffline; tries++) {
-    if (!S.songQueue.length) S.songQueue = buildSongQueue();
-    const song = S.songQueue.shift(); if (!song) return null;
+    const song = takeSong(round); if (!song) return null;
     try {
       const hit = await findPreview(song);
       if (hit) { const audio = new Audio(); audio.preload = 'auto'; audio.src = hit.url; return { song, audio, art: hit.art }; }
@@ -682,7 +704,7 @@ function buildBadlyQueue(count) {
 function startBadly() {
   const f = S.badlyQueue && S.badlyQueue.shift();
   if (!f) return showRoundEnd();
-  const u = store.get('usedBadly', []); u.push(f.t); store.set('usedBadly', u.slice(-60));
+  const u = store.get('usedBadly', []); u.push(f.t); store.set('usedBadly', u.slice(-150));
   const others = shuffle(f.pack.filter(x => x.t !== f.t)).slice(0, 3).map(x => x.t);
   const options = shuffle([f.t, ...others]);
   S.q = { text: f.d, cat: BADLY_LABEL[f.lvl], options, correctIdx: options.indexOf(f.t), badly: f };
@@ -702,6 +724,7 @@ async function startGame(keepPlayers = false) {
   S.bySlot = new Map(S.players.map(p => [p.slot, p]));
   S.rounds = Cfg.plan();
   S.songQueue = []; S.musicNext = null; S.musicOffline = false; S.musicWarned = false;
+  S.asked = new Set(); S.catWarned = new Set();
   S.phase = 'loading'; S.next = null; updateLights();
   app.innerHTML = '<div class="loading">🎲 Shuffling the questions…</div>';
   S.pool = await buildPool(S.rounds.reduce((a, r) => a + r.count, 0));
@@ -727,6 +750,8 @@ function nextRound() {
       <div class="ricon">${r.icon}</div>
       <h1 class="rtitle bulbs">${esc(r.name)}</h1>
       <div class="rdesc">${r.desc}</div>
+      ${S.round.cat ? `<div class="rcat">Category: <b>${esc(S.round.cat)}</b></div>` : ''}
+      ${S.round.decades && S.round.decades.length ? `<div class="rcat">Songs from the <b>${esc(Cfg.decadesLabel(S.round.decades))}</b></div>` : ''}
       <div class="strip">${stripHTML()}</div>
       <div class="prompt">Anyone press <span class="redDot"></span> RED (or host presses Enter) to begin</div>
     </div>`;
@@ -741,7 +766,7 @@ function nextQuestion() {
   S.next = null;
   if (music) return startMusicQuestion();
   if (S.round.type === 'badly') return startBadly();
-  const raw = S.pool.shift(); markUsed(raw.q);
+  const raw = takeQuestion(S.round.cat); S.asked.add(raw.q); markUsed(raw.q);
   const options = shuffle([raw.correct, ...raw.wrong]);
   S.q = { text: raw.q, cat: raw.cat, options, correctIdx: options.indexOf(raw.correct) };
   if (S.round.type === 'wager') startWager();

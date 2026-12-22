@@ -44,6 +44,21 @@
   td.num { width: 2.5em; font-size: 1.1rem; opacity: .7; }
   td.moves { white-space: nowrap; text-align: right; }
   td .name { width: 100%; min-width: 12em; }
+  td .cat { max-width: 15em; }
+  td .nocat { opacity: .45; padding-left: .6em; }
+  details.decs { position: relative; }
+  details.decs summary { list-style: none; cursor: pointer; background: rgba(0,0,0,.35); border: 1px solid var(--line); border-radius: 8px;
+                         padding: .4em .55em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 15em; }
+  details.decs summary::-webkit-details-marker { display: none; }
+  details.decs summary::after { content: " ▾"; opacity: .7; }
+  details.decs .decbox { position: absolute; z-index: 10; top: calc(100% + 4px); left: 0; min-width: 12em; display: grid; gap: 2px;
+                         background: #1d0f45; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  body.xmas details.decs .decbox { background: #0b2a2a; }
+  details.decs label { display: flex; gap: 8px; align-items: center; padding: 3px 2px; cursor: pointer; white-space: nowrap; }
+  details.decs .all { border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 4px; font-weight: 600; }
+  #quizList td.qname { font-weight: 600; }
+  #quizList td.qinfo { opacity: .7; font-size: .9rem; }
+  #quizList .empty { opacity: .6; border-top: 0; padding-left: 0; }
   .rowtime { font-size: .85rem; opacity: .7; white-space: nowrap; }
   .addrow { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
   .summary { margin-left: auto; font-size: .95rem; opacity: .9; }
@@ -89,7 +104,7 @@
       and an open game lobby updates by itself.</p>
     <div class="presets" id="presets"><span>Start from:</span></div>
     <table>
-      <thead><tr><th>#</th><th>Round type</th><th>Questions</th><th>Custom title <span style="text-transform:none">(optional)</span></th><th>Max time</th><th></th></tr></thead>
+      <thead><tr><th>#</th><th>Round type</th><th>Questions</th><th>Category / decades</th><th>Custom title <span style="text-transform:none">(optional)</span></th><th>Max time</th><th></th></tr></thead>
       <tbody id="planBody"></tbody>
     </table>
     <div class="addrow">
@@ -97,6 +112,19 @@
       <button id="addBtn">＋ Add round</button>
       <div class="summary" id="summary"></div>
     </div>
+  </section>
+
+  <section>
+    <h2>Saved quizzes</h2>
+    <p class="sub">Save the line-up above, with all the timers &amp; points, to use again later. Download a quiz as a file
+      to keep it safe or to load it on another computer.</p>
+    <div class="addrow" style="margin-top:0">
+      <input id="quizName" type="text" maxlength="60" placeholder="Quiz name, e.g. Boxing Day 2026" style="flex:1;min-width:14em">
+      <button id="saveQuiz">💾 Save current quiz</button>
+      <button class="ghost" id="importQuiz">📂 Load from file…</button>
+      <input id="quizFile" type="file" accept=".json,application/json" hidden>
+    </div>
+    <table style="margin-top:14px"><tbody id="quizList"></tbody></table>
   </section>
 
   <section>
@@ -112,6 +140,9 @@
   </div>
 </main>
 
+<script src="questions.js"></script>
+<script src="christmas-questions.js"></script>
+<script src="music-songs.js"></script>
 <script src="config.js"></script>
 <script>
 'use strict';
@@ -126,6 +157,34 @@ let savedTimer;
 function saved() { const el = $('#saved'); el.classList.add('show'); clearTimeout(savedTimer); savedTimer = setTimeout(() => el.classList.remove('show'), 1200); }
 
 // ---------------- Round line-up ----------------
+/** Categories to choose from, grouped by question pack. */
+function categoryGroups() {
+  const cats = list => [...new Set((list || []).map(x => Array.isArray(x) ? x[0] : x && (x.category || x.cat)).filter(Boolean).map(String))];
+  let custom = []; try { custom = JSON.parse(localStorage.getItem('sofa_custom')) || []; } catch {}
+  return [['General pack', cats(window.BUILTIN_QUESTIONS)], ['Christmas pack', cats(window.CHRISTMAS_QUESTIONS)], ['My own pack', cats(custom)]]
+    .filter(([, l]) => l.length);
+}
+/** Decades that have songs (Christmas songs too when the Christmas theme is on). */
+function songDecades() {
+  const songs = (window.MUSIC_SONGS || []).concat(xmas() ? window.CHRISTMAS_SONGS || [] : []);
+  return [...new Set(songs.map(s => Math.floor(s[2] / 10) * 10))].sort((a, b) => a - b);
+}
+const decadesSummary = d => d.length ? (d.length > 3 ? `${d.length} decades` : C.decadesLabel(d)) : 'All decades';
+function decadesCell(r) {
+  const all = songDecades(), on = d => !r.decades.length || r.decades.includes(d);
+  return `<details class="decs"><summary>${esc(decadesSummary(r.decades))}</summary><div class="decbox">
+    <label class="all"><input type="checkbox" class="decall" ${r.decades.length ? '' : 'checked'}> All decades</label>
+    ${all.map(d => `<label><input type="checkbox" class="dec" value="${d}" ${on(d) ? 'checked' : ''}> ${d}s</label>`).join('')}</div></details>`;
+}
+function categoryCell(r) {
+  if (C.hasDecades(r.type)) return decadesCell(r);
+  if (!C.hasCategory(r.type)) return '<span class="nocat" title="This round brings its own questions">—</span>';
+  const groups = categoryGroups(), known = groups.some(([, l]) => l.includes(r.cat));
+  const opt = c => `<option value="${esc(c)}" ${c === r.cat ? 'selected' : ''}>${esc(c)}</option>`;
+  return `<select class="cat"><option value="">Any category</option>${r.cat && !known ? opt(r.cat) : ''}${
+    groups.map(([g, l]) => `<optgroup label="${esc(g)}">${l.map(opt).join('')}</optgroup>`).join('')}</select>`;
+}
+
 let plan = C.plan();
 function savePlan() { C.setPlan(plan); saved(); renderSummary(); }
 
@@ -135,6 +194,7 @@ function renderPlan() {
       <td class="num">${i + 1}</td>
       <td><select class="type">${Object.keys(C.TYPES).map(t => `<option value="${t}" ${t === r.type ? 'selected' : ''}>${esc(typeLabel(t))}</option>`).join('')}</select></td>
       <td><input class="count" type="number" min="1" max="50" value="${r.count}"></td>
+      <td>${categoryCell(r)}</td>
       <td><input class="name" type="text" maxlength="40" value="${esc(r.name)}" placeholder="${esc(C.look(r, xmas()).name)}"></td>
       <td class="rowtime"></td>
       <td class="moves">
@@ -145,7 +205,21 @@ function renderPlan() {
     </tr>`).join('');
   $('#planBody').querySelectorAll('tr').forEach(tr => {
     const i = +tr.dataset.i;
-    tr.querySelector('.type').onchange = e => { plan[i].type = e.target.value; savePlan(); renderPlan(); };
+    tr.querySelector('.type').onchange = e => { plan[i].type = e.target.value; savePlan(); plan = C.plan(); renderPlan(); };   // C.plan() drops a category or decades the new type can't use
+    const cat = tr.querySelector('.cat'); if (cat) cat.onchange = e => { plan[i].cat = e.target.value; savePlan(); };
+    const decs = tr.querySelector('details.decs');
+    if (decs) {
+      const boxes = [...decs.querySelectorAll('.dec')], allBox = decs.querySelector('.decall');
+      const update = () => {
+        const picked = boxes.filter(b => b.checked).map(b => +b.value);
+        plan[i].decades = picked.length === boxes.length ? [] : picked;
+        allBox.checked = !plan[i].decades.length;
+        decs.querySelector('summary').textContent = decadesSummary(plan[i].decades);
+        savePlan();
+      };
+      allBox.onchange = () => { boxes.forEach(b => b.checked = true); update(); };
+      boxes.forEach(b => b.onchange = () => { if (!boxes.some(x => x.checked)) b.checked = true; update(); });   // at least one decade
+    }
     tr.querySelector('.count').oninput = e => { const n = Math.round(+e.target.value); if (n >= 1 && n <= 50) { plan[i].count = n; savePlan(); } };
     tr.querySelector('.count').onchange = e => { e.target.value = plan[i].count; };
     tr.querySelector('.name').oninput = e => { plan[i].name = e.target.value; savePlan(); };
@@ -166,7 +240,9 @@ function renderSummary() {
 }
 
 $('#addType').innerHTML = Object.keys(C.TYPES).map(t => `<option value="${t}">${esc(typeLabel(t))}</option>`).join('');
-$('#addBtn').onclick = () => { plan.push({ type: $('#addType').value, count: 5, name: '' }); savePlan(); renderPlan(); };
+$('#addBtn').onclick = () => { plan.push({ type: $('#addType').value, count: 5, name: '', cat: '', decades: [] }); savePlan(); renderPlan(); };
+// close an open decades list when clicking elsewhere
+document.addEventListener('click', e => document.querySelectorAll('details.decs[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
 for (const [k, p] of Object.entries(C.PRESETS)) {
   const b = document.createElement('button'); b.className = 'ghost'; b.textContent = p.label;
   b.onclick = () => { if (confirm(`Replace the current line-up with “${p.label}”?`)) { plan = C.fromPreset(k); savePlan(); renderPlan(); } };
@@ -236,6 +312,56 @@ addEventListener('storage', e => {
 });
 function applyTheme() { document.body.classList.toggle('xmas', xmas()); }
 applyTheme(); renderPlan(); renderTypes();
+
+// ---------------- Saved quizzes ----------------
+const quizInfo = q => {
+  const n = q.plan.reduce((a, r) => a + r.count, 0), d = new Date(q.saved);
+  return `${q.plan.length} round${q.plan.length === 1 ? '' : 's'} · ${n} questions${isNaN(d) ? '' : ' · saved ' + d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+};
+function renderQuizzes() {
+  const l = C.quizzes();
+  $('#quizList').innerHTML = l.length ? l.map((q, i) => `
+    <tr data-i="${i}">
+      <td class="qname">${esc(q.name)}</td>
+      <td class="qinfo">${esc(quizInfo(q))}<br>${q.plan.map(r => esc(C.look(r, xmas()).icon)).join(' ')}</td>
+      <td class="moves">
+        <button class="load">Load</button>
+        <button class="icon dl" title="Download as a file">⬇</button>
+        <button class="icon danger del" title="Delete">✕</button>
+      </td>
+    </tr>`).join('') : '<tr><td class="empty">No saved quizzes yet.</td></tr>';
+  $('#quizList').querySelectorAll('tr[data-i]').forEach(tr => {
+    const q = l[+tr.dataset.i];
+    tr.querySelector('.load').onclick = () => {
+      if (!confirm(`Load “${q.name}”? It replaces the current line-up and the timers & points.`)) return;
+      C.useQuiz(q); plan = C.plan(); renderPlan(); renderTypes(); $('#quizName').value = q.name; saved();
+    };
+    tr.querySelector('.dl').onclick = () => downloadQuiz(q);
+    tr.querySelector('.del').onclick = () => { if (confirm(`Delete the saved quiz “${q.name}”?`)) { C.deleteQuiz(q.name); renderQuizzes(); } };
+  });
+}
+function downloadQuiz(q) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(q, null, 2)], { type: 'application/json' }));
+  a.download = (q.name.replace(/[^\w\- ]+/g, '').trim() || 'quiz') + '.sofa-quiz.json';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$('#saveQuiz').onclick = () => {
+  const name = $('#quizName').value.trim();
+  if (!name) { $('#quizName').focus(); return alert('Give the quiz a name first.'); }
+  if (C.quizzes().some(q => q.name.toLowerCase() === name.toLowerCase()) && !confirm(`Replace the saved quiz “${name}”?`)) return;
+  C.saveQuiz(C.currentQuiz(name)); renderQuizzes(); saved();
+};
+$('#importQuiz').onclick = () => $('#quizFile').click();
+$('#quizFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let q; try { q = C.checkQuiz(JSON.parse(await f.text())); } catch { q = null; }
+  if (!q) return alert('That file isn’t a Sofa Showdown quiz.');
+  if (C.quizzes().some(x => x.name.toLowerCase() === q.name.toLowerCase()) && !confirm(`You already have a quiz called “${q.name}”. Replace it?`)) return;
+  C.saveQuiz(q); renderQuizzes();
+  if (confirm(`“${q.name}” is saved. Load it now?`)) { C.useQuiz(q); plan = C.plan(); renderPlan(); renderTypes(); $('#quizName').value = q.name; saved(); }
+};
+renderQuizzes();
 </script>
 </body>
 </html>

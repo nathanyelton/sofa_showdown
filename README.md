@@ -109,14 +109,29 @@ You can also click a name on screen and type it on the Mac's keyboard.
 Click **⚙️ Rounds, timers & points…** in the lobby, or open http://localhost:8765/admin.html.
 Everything saves as you type, and an open lobby updates by itself.
 
-![The admin page: round line-up at the top, timers and points per round type below](docs/screenshots/admin.png)
+![The admin page: round line-up with categories, and saved quizzes](docs/screenshots/admin.png)
 
 **Round line-up.** Decide which rounds to play, in what order:
 - Pick a **preset** as a starting point: Quick (3 rounds), Standard (4), Party (5), Family Night (5, with a Described Badly round), Music Night (5, with three music rounds) or Marathon (6).
-- Each row has a **round type**, a number of **questions** (1–50) and an optional **custom title**,
+- Each row has a **round type**, a number of **questions** (1–50), a **category** and an optional **custom title**,
   for example "Family Buzz-Off". Rounds of the same type can appear more than once.
+- **Category:** "Any category" mixes everything. Pick one (for example Space, Sport or Christmas Films) and
+  that round only asks questions from it. The list shows the categories of the general, Christmas and your own
+  packs. A general category works in the Christmas theme too. If a round needs more questions than the category
+  has, it finishes with a mix and says so. Described Badly rounds bring their own questions, so they show a dash.
+- **Decades (music rounds):** music rounds have a decades list instead, with a tick box for each decade. It
+  starts on **All decades**. Untick decades to play, say, only songs from the 1980s and 1990s. The round's intro
+  screen shows the decades. Decade Detective still offers four decades in a row as answers, so it stays a guess.
 - **↑ / ↓** reorder rounds, **✕** removes one, and **＋ Add round** adds one at the end.
 - The **max time** column and the summary give the longest each round and the whole game can take.
+
+**Saved quizzes.** Type a name and click **💾 Save current quiz** to keep the line-up (with its categories, decades and
+titles) and all the timers and points. Each saved quiz has:
+- **Load**, which makes it the current set-up again;
+- **⬇**, which downloads it as a `.sofa-quiz.json` file, for safe keeping or to copy to another computer;
+- **✕**, which deletes it.
+
+**📂 Load from file…** adds a downloaded quiz, for example one made on the Mac, to the list on the Windows PC.
 
 **Round types: timers and points.** Each round type has its own settings, which apply to every round of that type:
 - Every timer: answer time, buzz-in and answer windows, betting time, and how long the answer stays on screen.
@@ -187,7 +202,7 @@ while the answer is shown, with the album cover, the title, the artist and the y
 |---|---|
 | ![Decade Detective question with the music bars](docs/screenshots/music-question.png) | ![Answer screen with the album cover, title, artist and year](docs/screenshots/music-reveal.png) |
 
-- **Songs:** about 270 well-known hits from the 1950s to the 2020s (with plenty of UK favourites), and about 50 Christmas hits from the 1940s
+- **Songs:** 480 well-known hits, 60 from each decade from the 1950s to the 2020s (mostly UK top-ten hits), and about 50 Christmas hits from the 1940s
   on. They're listed in `music-songs.js` with the year each song first came out. With the Christmas theme
   on, the Christmas songs come first.
 - **Decade Detective** always offers four decades in a row, in time order, one of them right. **Who Sings
@@ -212,7 +227,7 @@ best friend, so he accidentally pushes him out of a window."* Everyone picks the
 
 - Each round starts **easy** and finishes **sneaky** (🟢 🟠 🔴 in the top corner), and sneakier films score more.
 - When the answer is shown, the film's title and year appear under the description.
-- There are 60 family films and 30 Christmas films. With the Christmas theme on it's called **Badly Wrapped
+- There are 120 family films and 60 Christmas films. With the Christmas theme on it's called **Badly Wrapped
   Films** and uses the Christmas films first.
 - Films a household has seen recently are saved for later games.
 
@@ -239,9 +254,9 @@ Choose the source under **Questions from** in the lobby:
 
 | Source | What it is |
 |---|---|
-| 🎄 **Christmas pack** | 210 festive questions, 30 in each of 7 categories (`christmas-questions.js`), topped up with general ones if a game needs more |
+| 🎄 **Christmas pack** | 420 festive questions, 60 in each of 7 categories (`christmas-questions.js`), topped up with general ones if a game needs more |
 | 🎄 **Christmas + general** | Both packs mixed together |
-| **General pack** | 300 family questions, 30 in each of 10 categories (`questions.js`) |
+| **General pack** | 660 family questions, 60 in each of 11 categories, including **2026 in Review** (`questions.js`) |
 | **Online (Open Trivia DB)** | 50 random questions from the free [Open Trivia DB](https://opentdb.com), with a choice of difficulty (needs internet) |
 | **General + online** | Both mixed |
 | **My own pack** | A `.json` file you load with **📂 Load pack** |

@@ -11,7 +11,7 @@ else
   OLDDIR=$(lsof -a -p "$OLD" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p')
   if [ "$OLDDIR" != "$(pwd -P)" ]; then
     echo "Port $PORT is already used by another server (process $OLD, folder: $OLDDIR)."
-    echo "Stop it first, e.g. close its Terminal window or run:  kill $OLD"
+    echo "Stop it first: double-click Stop Sofa Showdown.command (or close that server's Terminal window)."
     exit 1
   fi
 fi

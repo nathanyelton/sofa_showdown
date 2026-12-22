@@ -109,6 +109,8 @@
     min-height: 16vh; display: flex; align-items: center; justify-content: center; animation: drop .45s cubic-bezier(.2,1.4,.4,1);
   }
   .qtext.mq { gap: 2.5vw; }
+  .qtext.bq { flex-direction: column; gap: 1vh; font-size: clamp(1.3rem, 2.7vw, 2.4rem); line-height: 1.25; }
+  .bfilm { font-size: .75em; font-weight: 800; color: var(--gold); animation: pop .4s; }
   .eq { display: flex; align-items: flex-end; gap: .5vw; height: 10vh; }
   .eq i { width: 1.1vw; min-width: 8px; border-radius: 6px; background: linear-gradient(0deg, var(--gold), #ff6bcb); animation: eq 1s ease-in-out infinite alternate; }
   .eq i:nth-child(2n) { animation-duration: .7s; } .eq i:nth-child(3n) { animation-duration: 1.3s; } .eq i:nth-child(4n+1) { animation-delay: -.4s; }
@@ -367,6 +369,7 @@
   <script src="questions.js"></script>
   <script src="christmas-questions.js"></script>
   <script src="music-songs.js"></script>
+  <script src="described-badly.js"></script>
   <script src="config.js"></script>
   <script src="game.js"></script>
 </body>

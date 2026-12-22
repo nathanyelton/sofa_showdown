@@ -18,12 +18,13 @@ change the look, rounds, timers and points.
 5. [Playing a game](#playing-a-game)
 6. [Round types](#round-types)
 7. [Music rounds](#music-rounds)
-8. [Christmas theme](#christmas-theme)
-9. [Questions](#questions)
-10. [Controls](#controls)
-11. [Buzzers: connecting and pairing](#buzzers-connecting-and-pairing)
-12. [Troubleshooting](#troubleshooting)
-13. [Files](#files)
+8. [Described Badly](#described-badly)
+9. [Christmas theme](#christmas-theme)
+10. [Questions](#questions)
+11. [Controls](#controls)
+12. [Buzzers: connecting and pairing](#buzzers-connecting-and-pairing)
+13. [Troubleshooting](#troubleshooting)
+14. [Files](#files)
 
 ---
 
@@ -111,7 +112,7 @@ Everything saves as you type, and an open lobby updates by itself.
 ![The admin page: round line-up at the top, timers and points per round type below](docs/screenshots/admin.png)
 
 **Round line-up.** Decide which rounds to play, in what order:
-- Pick a **preset** as a starting point: Quick (3 rounds), Standard (4), Party (5), Music Night (5, with three music rounds) or Marathon (6).
+- Pick a **preset** as a starting point: Quick (3 rounds), Standard (4), Party (5), Family Night (5, with a Described Badly round), Music Night (5, with three music rounds) or Marathon (6).
 - Each row has a **round type**, a number of **questions** (1–50) and an optional **custom title**,
   for example "Family Buzz-Off". Rounds of the same type can appear more than once.
 - **↑ / ↓** reorder rounds, **✕** removes one, and **＋ Add round** adds one at the end.
@@ -172,8 +173,9 @@ The rules are listed with their **default** settings. You can change every numbe
 | 📻 **Decade Detective** | 🕰️ Christmas Time Machine | A song plays; pick the decade it came out | 20 s to answer | +500 right, up to +250 more for speed |
 | 🎤 **Who Sings It?** | 🎤 Who Sings This Christmas? | A song plays; pick the artist | 20 s to answer | +500 right, up to +250 more for speed |
 | 🎧 **Song Spotter** | 🔔 Jingle Spotter | A song plays; pick the title | 20 s to answer | +500 right, up to +250 more for speed |
+| 🙃 **Described Badly** | 🎀 Badly Wrapped Films | A family film described really badly; pick the film. Goes from easy to sneaky | 20 s to answer | +300 easy, +500 medium, +750 sneaky |
 
-The answer stays on screen for 4.5 s after each question (2.8 s in the Lightning Finale, 6 s in music rounds). Scores never go
+The answer stays on screen for 4.5 s after each question (2.8 s in the Lightning Finale, 6 s in music rounds, 5 s in Described Badly). Scores never go
 below zero.
 
 ## Music rounds
@@ -201,6 +203,22 @@ while the answer is shown, with the album cover, the title, the artist and the y
 song was first released, because that's the answer in Decade Detective. If Apple has no clip for a song,
 the game skips it.
 
+## Described Badly
+
+A family film, summed up as badly as possible: *"A cowboy gets jealous when a delusional astronaut steals his
+best friend, so he accidentally pushes him out of a window."* Everyone picks the film.
+
+![Described Badly question](docs/screenshots/described-badly.png)
+
+- Each round starts **easy** and finishes **sneaky** (🟢 🟠 🔴 in the top corner), and sneakier films score more.
+- When the answer is shown, the film's title and year appear under the description.
+- There are 60 family films and 30 Christmas films. With the Christmas theme on it's called **Badly Wrapped
+  Films** and uses the Christmas films first.
+- Films a household has seen recently are saved for later games.
+
+**Adding films:** add lines to `described-badly.js` in the form `['easy', 'Film title', year, 'Bad description'],`
+(the level is `easy`, `medium` or `sneaky`). The wrong answers are other films from the same list.
+
 ## Christmas theme
 
 In the lobby, choose **Theme → 🎄 Christmas**. It's switched on automatically in December. You get:
@@ -221,9 +239,9 @@ Choose the source under **Questions from** in the lobby:
 
 | Source | What it is |
 |---|---|
-| 🎄 **Christmas pack** | 46 festive questions (`christmas-questions.js`), topped up with general ones if a game needs more |
+| 🎄 **Christmas pack** | 210 festive questions, 30 in each of 7 categories (`christmas-questions.js`), topped up with general ones if a game needs more |
 | 🎄 **Christmas + general** | Both packs mixed together |
-| **General pack** | 112 family questions (`questions.js`) |
+| **General pack** | 300 family questions, 30 in each of 10 categories (`questions.js`) |
 | **Online (Open Trivia DB)** | 50 random questions from the free [Open Trivia DB](https://opentdb.com), with a choice of difficulty (needs internet) |
 | **General + online** | Both mixed |
 | **My own pack** | A `.json` file you load with **📂 Load pack** |
@@ -296,7 +314,7 @@ If you add a replacement buzzer, all four buzzers in that set must be paired aga
 | Not sure a buzzer is reaching the Mac | In the lobby, press **D** and press its buttons: the raw data line should change. If it doesn't, the problem is pairing or batteries, not the game. |
 | The wrong buzzer seems to be highlighted | Players join by pressing red, so it doesn't matter which set is "Set 1". |
 | Windows: "Python is needed" or the window closes at once | Install Python from python.org with **Add python.exe to PATH** ticked, then run the `.bat` again. |
-| Windows: "Port 8765 is already in use" | Another Sofa Showdown window is still open: close it and try again. |
+| "Port 8765 is already in use", or the game page shows a list of files | An old server is still running, perhaps from an old window or another copy of the game. Double-click **`Stop Sofa Showdown.command`** (Windows: **`Stop Sofa Showdown.bat`**), then start the game again. It only stops Python servers; if something else is using the port, it tells you and leaves it alone. |
 | No music in a music round | Check the internet connection, and the Mac's volume and 🔊 button. If Chrome says music is blocked, click anywhere on the game page once. |
 | "Could not fetch online questions" | No internet, or Open Trivia DB is busy. The game falls back to the built-in questions automatically. |
 | Want a clean start | On the admin page, click **Reset everything to defaults**. |
@@ -307,6 +325,7 @@ If you add a replacement buzzer, all four buzzers in that set must be paired aga
 |---|---|
 | `Start Sofa Showdown.command` | Mac launcher: starts the server and opens Chrome |
 | `Start Sofa Showdown.bat` | Windows launcher: starts the server and opens Chrome or Edge |
+| `Stop Sofa Showdown.command` / `Stop Sofa Showdown.bat` | Stop any Sofa Showdown servers left running (Mac / Windows) |
 | `serve.py` | Local web server, which tells the browser not to cache the game files and opens the game on Windows |
 | `index.html` | The game page and all its styling |
 | `game.js` | Game engine: buzzers (WebHID), lights, lobby, rounds, scoring, sounds, themes |
@@ -315,4 +334,5 @@ If you add a replacement buzzer, all four buzzers in that set must be paired aga
 | `questions.js` | General question pack |
 | `christmas-questions.js` | Christmas question pack |
 | `music-songs.js` | Songs for the music rounds (title, artist, year) |
+| `described-badly.js` | Films and their bad descriptions for the Described Badly round |
 | `docs/screenshots/` | Images used in this README |

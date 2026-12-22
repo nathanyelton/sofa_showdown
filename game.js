@@ -656,6 +656,39 @@ async function startMusicQuestion() {
   Music.play(tr.audio);
 }
 
+// ================= Described Badly rounds (films summed up badly, from described-badly.js) =================
+const BADLY_LEVELS = ['easy', 'medium', 'sneaky'];
+const BADLY_LABEL = { easy: '🟢 Easy', medium: '🟠 Medium', sneaky: '🔴 Sneaky' };
+/** Films for one round, easy first and sneaky last; Christmas films first in the Christmas theme. Prefers films not seen recently. */
+function buildBadlyQueue(count) {
+  const pack = arr => { const l = (arr || []).map(([lvl, t, y, d]) => ({ lvl, t, y, d })); l.forEach(f => f.pack = l); return l; };
+  const sources = isXmas() ? [pack(window.DESCRIBED_BADLY_XMAS), pack(window.DESCRIBED_BADLY)] : [pack(window.DESCRIBED_BADLY)];
+  const used = new Set(store.get('usedBadly', []));
+  const taken = new Set(), queue = [];
+  const pick = lvl => {
+    for (const fresh of [true, false]) for (const src of sources) {
+      const ok = shuffle(src.filter(f => (!lvl || f.lvl === lvl) && !taken.has(f.t) && used.has(f.t) !== fresh));
+      if (ok.length) return ok[0];
+    }
+    return null;
+  };
+  for (let i = 0; i < count; i++) {
+    const f = pick(BADLY_LEVELS[Math.min(2, Math.floor(i * 3 / count))]) || pick(null);
+    if (!f) break;
+    taken.add(f.t); queue.push(f);
+  }
+  return queue.sort((a, b) => BADLY_LEVELS.indexOf(a.lvl) - BADLY_LEVELS.indexOf(b.lvl));
+}
+function startBadly() {
+  const f = S.badlyQueue && S.badlyQueue.shift();
+  if (!f) return showRoundEnd();
+  const u = store.get('usedBadly', []); u.push(f.t); store.set('usedBadly', u.slice(-60));
+  const others = shuffle(f.pack.filter(x => x.t !== f.t)).slice(0, 3).map(x => x.t);
+  const options = shuffle([f.t, ...others]);
+  S.q = { text: f.d, cat: BADLY_LABEL[f.lvl], options, correctIdx: options.indexOf(f.t), badly: f };
+  startAsk();
+}
+
 // ================= Game flow =================
 async function startGame(keepPlayers = false) {
   finishAllNaming();
@@ -686,6 +719,7 @@ function nextRound() {
   const r = Object.assign(roundLook(S.round), { desc: Cfg.desc(S.round.type, S.round.cfg, isXmas()) });
   S.phase = 'intro'; S.canNextAt = performance.now() + 1500; S.next = nextQuestion;
   if (Cfg.isMusic(S.round.type) && !S.musicNext) S.musicNext = nextTrack();   // fetch the first clip during the intro
+  if (S.round.type === 'badly') S.badlyQueue = buildBadlyQueue(S.round.count);
   S.delta = new Map();
   app.innerHTML = `
     <div class="center">
@@ -702,10 +736,11 @@ function nextRound() {
 function nextQuestion() {
   clearLater(); Timer.stop(); clearTimeout(S.answerTimer); Music.stop();
   const music = isMusicRound();
-  if (S.qIdx >= S.round.count || (!music && !S.pool.length)) return showRoundEnd();
+  if (S.qIdx >= S.round.count || (!Cfg.ownQuestions(S.round.type) && !S.pool.length)) return showRoundEnd();
   S.answers = new Map(); S.delta = new Map(); S.wagers = new Map(); S.locked = new Set(); S.buzzer = null;
   S.next = null;
   if (music) return startMusicQuestion();
+  if (S.round.type === 'badly') return startBadly();
   const raw = S.pool.shift(); markUsed(raw.q);
   const options = shuffle([raw.correct, ...raw.wrong]);
   S.q = { text: raw.q, cat: raw.cat, options, correctIdx: options.indexOf(raw.correct) };
@@ -744,6 +779,7 @@ function endQuestion() {
     else if (t === 'fastest') d = ok ? Math.max(c.minPoints, Math.round(c.maxPoints * a.remaining / total / 10) * 10) : 0;
     else if (t === 'wager') { const bet = S.wagers.get(p.slot) || Math.min(...c.bets); d = ok ? bet : -bet; }
     else if (t === 'lightning') d = ok ? c.points : (a ? -c.penalty : 0);
+    else if (t === 'badly') d = ok ? c[S.q.badly.lvl + 'Points'] : 0;
     else if (Cfg.isMusic(t)) d = ok ? c.points + Math.round(c.speedBonus * a.remaining / total / 10) * 10 : 0;
     applyDelta(p, d);
   }
@@ -917,7 +953,7 @@ function renderQuestion() {
     <div class="game">
       ${topbarHTML()}
       <div class="timer"><div id="tbar" class="tbar" ${rev ? 'style="width:0"' : ''}></div><div id="tnum" class="tnum"></div></div>
-      <div class="qtext bulbs ${S.q.music ? 'mq' : ''}">${S.q.music ? musicHTML(rev) : esc(S.q.text)}</div>
+      <div class="qtext bulbs ${S.q.music ? 'mq' : S.q.badly ? 'bq' : ''}">${S.q.music ? musicHTML(rev) : S.q.badly ? badlyHTML(rev) : esc(S.q.text)}</div>
       <div id="banner" class="banner">${bannerHTML()}</div>
       <div class="answers">${S.q.options.map((o, i) => `
         <div class="ans ${ANSWER_COLORS[i]} ${rev ? (i === S.q.correctIdx ? 'correct' : 'dim') : ''}" style="${rev ? 'animation:none' : ''}">
@@ -927,6 +963,10 @@ function renderQuestion() {
       <div id="strip" class="strip">${stripHTML()}</div>
     </div>`;
   if (S.round.type === 'buzzin') S.locked.forEach(s => { const a = S.answers.get(s); if (a && a.choice >= 0 && !rev) document.querySelectorAll('.ans')[a.choice]?.classList.add('struck'); });
+}
+function badlyHTML(rev) {
+  const f = S.q.badly;
+  return `<div class="bdesc">“${esc(f.d)}”</div>${rev ? `<div class="bfilm">🎬 ${esc(f.t)} · ${f.y}</div>` : ''}`;
 }
 function musicHTML(rev) {
   const m = S.q.music;

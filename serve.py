@@ -68,7 +68,7 @@ except OSError:
             open_browser()
         sys.exit(0)
     print(f'Port {port} is already in use by another program or another copy of the game.')
-    print('Close the other Sofa Showdown window (or restart the computer) and try again.')
+    print('Close the other Sofa Showdown window, or run "Stop Sofa Showdown" in this folder, and try again.')
     sys.exit(1)
 
 if OPEN:

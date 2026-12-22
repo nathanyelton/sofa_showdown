@@ -86,12 +86,24 @@ window.SofaConfig = (() => {
         reveal:     { kind: 'sec', label: 'Show the answer for', def: 6, min: 1, max: 30, step: 0.5 },
       },
     },
+    badly: {
+      name: 'Described Badly', icon: '🙃', xname: 'Badly Wrapped Films', xicon: '🎀', own: true,
+      about: 'A family film, described really badly. Name the film! Goes from easy to sneaky, and sneakier films score more.',
+      fields: {
+        time:         { kind: 'sec', label: 'Answer time', def: 20, min: 5, max: 120 },
+        easyPoints:   { kind: 'pts', label: 'Points for an easy film', def: 300 },
+        mediumPoints: { kind: 'pts', label: 'Points for a medium film', def: 500 },
+        sneakyPoints: { kind: 'pts', label: 'Points for a sneaky film', def: 750 },
+        reveal:       { kind: 'sec', label: 'Show the answer for', def: 5, min: 1, max: 30, step: 0.5 },
+      },
+    },
   };
 
   const PRESETS = {
     quick:    { label: 'Quick (3 rounds)',    plan: [['classic', 4], ['fastest', 4], ['lightning', 6]] },
     standard: { label: 'Standard (4 rounds)', plan: [['classic', 5], ['fastest', 5], ['buzzin', 5], ['lightning', 8]] },
     party:    { label: 'Party (5 rounds)',    plan: [['classic', 5], ['fastest', 5], ['buzzin', 5], ['wager', 5], ['lightning', 8]] },
+    family:   { label: 'Family Night (5 rounds)', plan: [['classic', 5], ['badly', 6], ['fastest', 5], ['buzzin', 5], ['lightning', 8]] },
     music:    { label: 'Music Night (5 rounds)', plan: [['classic', 5], ['decade', 5], ['artist', 5], ['songname', 5], ['lightning', 8]] },
     marathon: { label: 'Marathon (6 rounds)', plan: [['classic', 6], ['fastest', 6], ['buzzin', 6], ['wager', 5], ['fastest', 6], ['lightning', 10]] },
   };
@@ -161,6 +173,8 @@ window.SofaConfig = (() => {
         const ask = { decade: 'Which <b>decade</b> is it from?', artist: '<b>Who sings it?</b>', songname: 'What’s the <b>song called</b>?' }[type];
         return `🎵 ${xmas ? 'A Christmas hit' : 'A hit song'} plays. ${ask} <b>${c.points} points</b>, plus up to <b>${c.speedBonus}</b> more for a fast answer. ${s(c.time)} per song.`;
       }
+      case 'badly':
+        return `🎬 ${xmas ? 'A Christmas film' : 'A family film'}, described really badly. Which film is it? Easy <b>${c.easyPoints}</b> · Medium <b>${c.mediumPoints}</b> · Sneaky <b>${c.sneakyPoints}</b>. ${s(c.time)} per film.`;
       case 'lightning':
         return `Rapid fire! Only ${s(c.time)} per question. Right <b>+${c.points}</b>, wrong <b>−${c.penalty}</b>. Anything can happen!`;
     }
@@ -174,6 +188,8 @@ window.SofaConfig = (() => {
   }
 
   const isMusic = type => !!(TYPES[type] && TYPES[type].music);
+  /** Rounds that bring their own questions (music clips, badly described films) rather than using the question pack. */
+  const ownQuestions = type => !!(TYPES[type] && (TYPES[type].music || TYPES[type].own));
 
-  return { TYPES, PRESETS, isMusic, get, set, resetType, plan, setPlan, fromPreset, resetAll, look, desc, maxSeconds };
+  return { TYPES, PRESETS, isMusic, ownQuestions, get, set, resetType, plan, setPlan, fromPreset, resetAll, look, desc, maxSeconds };
 })();

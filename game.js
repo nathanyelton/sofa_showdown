@@ -556,7 +556,7 @@ const Music = {
   el: null, VOL: 0.85,
   play(audio) {
     this.stop(true);
-    this.el = audio; audio.volume = Sound.on ? this.VOL : 0; audio.currentTime = 0;
+    this.el = audio; audio.loop = true; audio.volume = Sound.on ? this.VOL : 0; audio.currentTime = 0;
     audio.play().catch(e => { console.warn(e); toast('Music is blocked: click anywhere on the page once, then it will play'); });
   },
   stop(now = false) {

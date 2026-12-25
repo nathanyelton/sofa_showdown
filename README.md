@@ -196,7 +196,7 @@ below zero.
 
 ## Music rounds
 
-The three music rounds play a **30-second clip** of a hit song while everyone answers. The music keeps going
+The three music rounds play a **30-second clip** of a hit song while everyone answers (up to 60 seconds; the clip starts again if the answer time is longer than 30). The music keeps going
 while the answer is shown, with the album cover, the title, the artist and the year.
 
 | A song playing | The answer |

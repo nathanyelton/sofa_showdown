@@ -60,7 +60,7 @@ window.SofaConfig = (() => {
       name: 'Decade Detective', icon: '📻', xname: 'Christmas Time Machine', xicon: '🕰️', music: true,
       about: 'A hit song plays. Which decade is it from? Needs internet for the song clips.',
       fields: {
-        time:       { kind: 'sec', label: 'Answer time (the clip is 30 s)', def: 20, min: 5, max: 30 },
+        time:       { kind: 'sec', label: 'Answer time (the 30 s clip restarts if longer)', def: 20, min: 5, max: 60 },
         points:     { kind: 'pts', label: 'Points for a right answer', def: 500 },
         speedBonus: { kind: 'pts', label: 'Extra for an instant answer (shrinks as the clock runs)', def: 250 },
         reveal:     { kind: 'sec', label: 'Show the answer for', def: 6, min: 1, max: 30, step: 0.5 },
@@ -70,7 +70,7 @@ window.SofaConfig = (() => {
       name: 'Who Sings It?', icon: '🎤', xname: 'Who Sings This Christmas?', xicon: '🎤', music: true,
       about: 'A song plays. Pick who sings it. Needs internet for the song clips.',
       fields: {
-        time:       { kind: 'sec', label: 'Answer time (the clip is 30 s)', def: 20, min: 5, max: 30 },
+        time:       { kind: 'sec', label: 'Answer time (the 30 s clip restarts if longer)', def: 20, min: 5, max: 60 },
         points:     { kind: 'pts', label: 'Points for a right answer', def: 500 },
         speedBonus: { kind: 'pts', label: 'Extra for an instant answer (shrinks as the clock runs)', def: 250 },
         reveal:     { kind: 'sec', label: 'Show the answer for', def: 6, min: 1, max: 30, step: 0.5 },
@@ -80,7 +80,7 @@ window.SofaConfig = (() => {
       name: 'Song Spotter', icon: '🎧', xname: 'Jingle Spotter', xicon: '🔔', music: true,
       about: 'A song plays. Pick its title. Needs internet for the song clips.',
       fields: {
-        time:       { kind: 'sec', label: 'Answer time (the clip is 30 s)', def: 20, min: 5, max: 30 },
+        time:       { kind: 'sec', label: 'Answer time (the 30 s clip restarts if longer)', def: 20, min: 5, max: 60 },
         points:     { kind: 'pts', label: 'Points for a right answer', def: 500 },
         speedBonus: { kind: 'pts', label: 'Extra for an instant answer (shrinks as the clock runs)', def: 250 },
         reveal:     { kind: 'sec', label: 'Show the answer for', def: 6, min: 1, max: 30, step: 0.5 },

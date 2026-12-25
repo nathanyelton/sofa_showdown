@@ -134,6 +134,16 @@
     <div class="types" id="types"></div>
   </section>
 
+  <section>
+    <h2>Question history</h2>
+    <p class="sub">The game remembers what it has already asked in this browser, so new games pick unseen questions, songs
+      and films first. Reset it to let everything come up again.</p>
+    <div class="addrow" style="margin-top:0">
+      <div class="summary" id="historyInfo" style="flex:1"></div>
+      <button class="danger" id="resetHistory">Reset history</button>
+    </div>
+  </section>
+
   <div class="foot">
     <span>Settings are stored in this browser on this Mac, so open the admin page and the game in the same Chrome.</span>
     <button class="danger" id="resetAll">Reset everything to defaults</button>
@@ -303,6 +313,21 @@ $('#resetAll').onclick = () => {
   if (!confirm('Reset the round line-up and every timer and points setting to the defaults?')) return;
   C.resetAll(); plan = C.plan(); renderPlan(); renderTypes(); saved();
 };
+
+// ---------------- Question history ----------------
+const HISTORY = [['sofa_used', 'question'], ['sofa_usedSongs', 'song'], ['sofa_usedBadly', 'film']];
+const historyCount = k => { try { return (JSON.parse(localStorage.getItem(k)) || []).length; } catch { return 0; } };
+function renderHistory() {
+  const parts = HISTORY.map(([k, w]) => { const n = historyCount(k); return `${n} ${w}${n === 1 ? '' : 's'}`; });
+  $('#historyInfo').textContent = `Remembered: ${parts.join(' · ')}`;
+  $('#resetHistory').disabled = HISTORY.every(([k]) => !historyCount(k));
+}
+$('#resetHistory').onclick = () => {
+  if (!confirm('Forget every question, song and film already asked, so they can all come up again?')) return;
+  HISTORY.forEach(([k]) => localStorage.removeItem(k)); renderHistory(); saved();
+};
+addEventListener('storage', e => { if (e.key == null || HISTORY.some(([k]) => k === e.key)) renderHistory(); });
+renderHistory();
 
 // keep in step if settings change in another tab (e.g. the theme is switched in the game lobby)
 addEventListener('storage', e => {

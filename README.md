@@ -215,7 +215,8 @@ while the answer is shown, with the album cover, the title, the artist and the y
 - Songs a household has heard recently are saved for later games, as with questions.
 - **Volume:** use the Mac's volume. The 🔊 button mutes the music along with the sound effects.
 
-**Adding songs:** add lines to `music-songs.js` in the form `['Title', 'Artist', year],`. Use the year the
+**Adding songs:** `music-songs.js` is encoded, so run `python3 tools/questions.py decode`, add lines to
+`questions-src/music-songs.js` in the form `['Title', 'Artist', year],`, then run `python3 tools/questions.py encode`. Use the year the
 song was first released, because that's the answer in Decade Detective. If Apple has no clip for a song,
 the game skips it.
 
@@ -293,8 +294,8 @@ python3 tools/questions.py status   # shows whether questions-src/ has changes n
 
 On Windows use `py` instead of `python3`. `questions-src/` is ignored by git, so the plain text is never committed.
 `decode` won't overwrite edits you haven't encoded yet (add `--force` to throw them away). If Node.js is installed,
-`encode` also checks each file for JavaScript mistakes first. `music-songs.js` is only song titles, so it stays
-as plain text.
+`encode` also checks each file for JavaScript mistakes first. `music-songs.js` (the songs for the music rounds,
+with the years that Decade Detective asks about) is encoded the same way.
 
 ## Controls
 
@@ -389,7 +390,7 @@ The game is built to be read from the sofa on a 1080p or 4K TV.
 | `config.js` | Round types, default timers and points, presets and the round line-up (shared by the game and admin page) |
 | `questions.js` | General question pack (base64-encoded, see [Editing the built-in packs](#editing-the-built-in-packs)) |
 | `christmas-questions.js` | Christmas question pack (base64-encoded) |
-| `music-songs.js` | Songs for the music rounds (title, artist, year) |
+| `music-songs.js` | Songs for the music rounds: title, artist, year (base64-encoded) |
 | `described-badly.js` | Films and their bad descriptions for the Described Badly round (base64-encoded) |
-| `tools/questions.py` | Decodes the three packs into `questions-src/` for editing, and encodes them again |
+| `tools/questions.py` | Decodes the packs into `questions-src/` for editing, and encodes them again |
 | `docs/screenshots/` | Images used in this README |

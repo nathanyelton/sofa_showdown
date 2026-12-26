@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Encode or decode the built-in question packs.
 
-The packs (questions.js, christmas-questions.js, described-badly.js) are stored base64-encoded,
+The packs (questions.js, christmas-questions.js, described-badly.js, music-songs.js) are stored base64-encoded,
 so nobody browsing the repo sees the answers by accident. The game decodes them when it loads.
 
     python3 tools/questions.py decode    # write editable copies to questions-src/
@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'questions-src'
-PACKS = ['questions.js', 'christmas-questions.js', 'described-badly.js']
+PACKS = ['questions.js', 'christmas-questions.js', 'described-badly.js', 'music-songs.js']
 BEGIN, END = '/*BEGIN-PACK*/`', '`/*END-PACK*/'
 
 HEADER = """// Sofa Showdown built-in pack: {name}

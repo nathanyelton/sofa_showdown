@@ -1,1537 +1,919 @@
-'use strict';
-/* Songs for the music rounds: [title, artist, year of the original release].
-   The year is the answer in "Decade Detective", so it's the year the song first came out,
-   not the year of a later re-release. The game finds a 30-second preview clip of each song
-   on Apple's iTunes Search API while it plays (needs internet). Songs it can't find are skipped. */
-
-window.MUSIC_SONGS = [
-  // 1950s
-  ['Rock Around the Clock', 'Bill Haley & His Comets', 1954],
-  ['Tutti Frutti', 'Little Richard', 1955],
-  ['Blueberry Hill', 'Fats Domino', 1956],
-  ['Hound Dog', 'Elvis Presley', 1956],
-  ['Jailhouse Rock', 'Elvis Presley', 1957],
-  ['Great Balls of Fire', 'Jerry Lee Lewis', 1957],
-  ['Peggy Sue', 'Buddy Holly', 1957],
-  ['Bye Bye Love', 'The Everly Brothers', 1957],
-  ['Johnny B. Goode', 'Chuck Berry', 1958],
-  ['La Bamba', 'Ritchie Valens', 1958],
-    // UK favourites
-  ['Que Sera, Sera', 'Doris Day', 1956],
-  ['Diana', 'Paul Anka', 1957],
-  ['That\'ll Be the Day', 'The Crickets', 1957],
-  ['Move It', 'Cliff Richard', 1958],
-  ['Summertime Blues', 'Eddie Cochran', 1958],
-  ['Living Doll', 'Cliff Richard', 1959],
-  ['Mack the Knife', 'Bobby Darin', 1959],
-    // More UK top-ten hits
-  ['Mona Lisa', 'Nat King Cole', 1950],
-  ['Unforgettable', 'Nat King Cole', 1951],
-  ['(How Much Is) That Doggie in the Window?', 'Patti Page', 1953],
-  ['Sh-Boom', 'The Crew-Cuts', 1954],
-  ['Mr. Sandman', 'The Chordettes', 1954],
-  ['Rock Island Line', 'Lonnie Donegan', 1955],
-  ['Memories Are Made of This', 'Dean Martin', 1955],
-  ['The Great Pretender', 'The Platters', 1955],
-  ['Only You (And You Alone)', 'The Platters', 1955],
-  ['Ain\'t That a Shame', 'Fats Domino', 1955],
-  ['Maybellene', 'Chuck Berry', 1955],
-  ['Sixteen Tons', 'Tennessee Ernie Ford', 1955],
-  ['Heartbreak Hotel', 'Elvis Presley', 1956],
-  ['Blue Suede Shoes', 'Carl Perkins', 1956],
-  ['Love Me Tender', 'Elvis Presley', 1956],
-  ['Be-Bop-a-Lula', 'Gene Vincent', 1956],
-  ['Why Do Fools Fall in Love', 'Frankie Lymon & The Teenagers', 1956],
-  ['Long Tall Sally', 'Little Richard', 1956],
-  ['Banana Boat (Day-O)', 'Harry Belafonte', 1956],
-  ['Whole Lotta Shakin\' Goin\' On', 'Jerry Lee Lewis', 1957],
-  ['All Shook Up', 'Elvis Presley', 1957],
-  ['Wake Up Little Susie', 'The Everly Brothers', 1957],
-  ['(Let Me Be Your) Teddy Bear', 'Elvis Presley', 1957],
-  ['Tammy', 'Debbie Reynolds', 1957],
-  ['Lucille', 'Little Richard', 1957],
-  ['Catch a Falling Star', 'Perry Como', 1957],
-  ['All I Have to Do Is Dream', 'The Everly Brothers', 1958],
-  ['Rave On', 'Buddy Holly', 1958],
-  ['Volare', 'Dean Martin', 1958],
-  ['Who\'s Sorry Now', 'Connie Francis', 1958],
-  ['Splish Splash', 'Bobby Darin', 1958],
-  ['To Know Him Is to Love Him', 'The Teddy Bears', 1958],
-  ['Yakety Yak', 'The Coasters', 1958],
-  ['Smoke Gets in Your Eyes', 'The Platters', 1958],
-  ['C\'mon Everybody', 'Eddie Cochran', 1958],
-  ['Magic Moments', 'Perry Como', 1958],
-  ['Fever', 'Peggy Lee', 1958],
-  ['It Doesn\'t Matter Anymore', 'Buddy Holly', 1959],
-  ['Dream Lover', 'Bobby Darin', 1959],
-  ['Lonely Boy', 'Paul Anka', 1959],
-  ['Put Your Head on My Shoulder', 'Paul Anka', 1959],
-  ['What Do You Want to Make Those Eyes at Me For?', 'Emile Ford & The Checkmates', 1959],
-  ['Travellin\' Light', 'Cliff Richard', 1959],
-  // 1960s
-  ['Stand by Me', 'Ben E. King', 1961],
-  ['I Want to Hold Your Hand', 'The Beatles', 1963],
-  ['Oh, Pretty Woman', 'Roy Orbison', 1964],
-  ['My Girl', 'The Temptations', 1964],
-  ['Dancing in the Street', 'Martha and the Vandellas', 1964],
-  ['(I Can\'t Get No) Satisfaction', 'The Rolling Stones', 1965],
-  ['Good Vibrations', 'The Beach Boys', 1966],
-  ['I\'m a Believer', 'The Monkees', 1966],
-  ['Respect', 'Aretha Franklin', 1967],
-  ['Brown Eyed Girl', 'Van Morrison', 1967],
-  ['Ain\'t No Mountain High Enough', 'Marvin Gaye & Tammi Terrell', 1967],
-  ['Hey Jude', 'The Beatles', 1968],
-  ['Sweet Caroline', 'Neil Diamond', 1969],
-    // UK favourites
-  ['Apache', 'The Shadows', 1960],
-  ['Shakin\' All Over', 'Johnny Kidd & The Pirates', 1960],
-  ['My Old Man\'s a Dustman', 'Lonnie Donegan', 1960],
-  ['She Loves You', 'The Beatles', 1963],
-  ['Glad All Over', 'The Dave Clark Five', 1963],
-  ['You\'ll Never Walk Alone', 'Gerry and the Pacemakers', 1963],
-  ['Anyone Who Had a Heart', 'Cilla Black', 1964],
-  ['Downtown', 'Petula Clark', 1964],
-  ['You Really Got Me', 'The Kinks', 1964],
-  ['The House of the Rising Sun', 'The Animals', 1964],
-  ['Do Wah Diddy Diddy', 'Manfred Mann', 1964],
-  ['It\'s Not Unusual', 'Tom Jones', 1965],
-  ['My Generation', 'The Who', 1965],
-  ['These Boots Are Made for Walkin\'', 'Nancy Sinatra', 1966],
-  ['Puppet on a String', 'Sandie Shaw', 1967],
-  ['Release Me', 'Engelbert Humperdinck', 1967],
-  ['A Whiter Shade of Pale', 'Procol Harum', 1967],
-  ['Waterloo Sunset', 'The Kinks', 1967],
-  ['Congratulations', 'Cliff Richard', 1968],
-  ['Son of a Preacher Man', 'Dusty Springfield', 1968],
-  ['Lily the Pink', 'The Scaffold', 1968],
-  ['Space Oddity', 'David Bowie', 1969],
-    // More UK top-ten hits
-  ['Cathy\'s Clown', 'The Everly Brothers', 1960],
-  ['It\'s Now or Never', 'Elvis Presley', 1960],
-  ['Can\'t Help Falling in Love', 'Elvis Presley', 1961],
-  ['The Young Ones', 'Cliff Richard', 1962],
-  ['Summer Holiday', 'Cliff Richard', 1963],
-  ['From Me to You', 'The Beatles', 1963],
-  ['Be My Baby', 'The Ronettes', 1963],
-  ['A Hard Day\'s Night', 'The Beatles', 1964],
-  ['Baby Love', 'The Supremes', 1964],
-  ['You\'ve Lost That Lovin\' Feelin\'', 'The Righteous Brothers', 1964],
-  ['Ticket to Ride', 'The Beatles', 1965],
-  ['Help!', 'The Beatles', 1965],
-  ['Unchained Melody', 'The Righteous Brothers', 1965],
-  ['I Got You Babe', 'Sonny & Cher', 1965],
-  ['Yellow Submarine', 'The Beatles', 1966],
-  ['Wild Thing', 'The Troggs', 1966],
-  ['Strangers in the Night', 'Frank Sinatra', 1966],
-  ['You Don\'t Have to Say You Love Me', 'Dusty Springfield', 1966],
-  ['All You Need Is Love', 'The Beatles', 1967],
-  ['Daydream Believer', 'The Monkees', 1967],
-  ['What a Wonderful World', 'Louis Armstrong', 1967],
-  ['(Sittin\' On) The Dock of the Bay', 'Otis Redding', 1968],
-  ['Build Me Up Buttercup', 'The Foundations', 1968],
-  ['I Heard It Through the Grapevine', 'Marvin Gaye', 1968],
-  ['Sugar, Sugar', 'The Archies', 1969],
-  // 1970s
-  ['Superstition', 'Stevie Wonder', 1972],
-  ['Crocodile Rock', 'Elton John', 1972],
-  ['Born to Run', 'Bruce Springsteen', 1975],
-  ['Bohemian Rhapsody', 'Queen', 1975],
-  ['Dancing Queen', 'ABBA', 1976],
-  ['Go Your Own Way', 'Fleetwood Mac', 1976],
-  ['Stayin\' Alive', 'Bee Gees', 1977],
-  ['Hotel California', 'Eagles', 1977],
-  ['I Will Survive', 'Gloria Gaynor', 1978],
-  ['September', 'Earth, Wind & Fire', 1978],
-  ['Le Freak', 'Chic', 1978],
-  ['Y.M.C.A.', 'Village People', 1978],
-  ['Heart of Glass', 'Blondie', 1979],
-  ['Don\'t Stop Me Now', 'Queen', 1979],
-    // UK favourites
-  ['Lola', 'The Kinks', 1970],
-  ['Get It On', 'T. Rex', 1971],
-  ['Starman', 'David Bowie', 1972],
-  ['Blockbuster!', 'Sweet', 1973],
-  ['Tiger Feet', 'Mud', 1974],
-  ['Waterloo', 'ABBA', 1974],
-  ['Kung Fu Fighting', 'Carl Douglas', 1974],
-  ['Bye Bye Baby', 'Bay City Rollers', 1975],
-  ['I\'m Not in Love', '10cc', 1975],
-  ['Don\'t Go Breaking My Heart', 'Elton John & Kiki Dee', 1976],
-  ['Mull of Kintyre', 'Wings', 1977],
-  ['Rivers of Babylon', 'Boney M.', 1978],
-  ['You\'re the One That I Want', 'John Travolta & Olivia Newton-John', 1978],
-  ['Wuthering Heights', 'Kate Bush', 1978],
-  ['Sultans of Swing', 'Dire Straits', 1978],
-  ['Baker Street', 'Gerry Rafferty', 1978],
-  ['Mr. Blue Sky', 'Electric Light Orchestra', 1978],
-  ['Video Killed the Radio Star', 'The Buggles', 1979],
-  ['Another Brick in the Wall, Pt. 2', 'Pink Floyd', 1979],
-    // More UK top-ten hits
-  ['Band of Gold', 'Freda Payne', 1970],
-  ['In the Summertime', 'Mungo Jerry', 1970],
-  ['Bridge over Troubled Water', 'Simon & Garfunkel', 1970],
-  ['Chirpy Chirpy Cheep Cheep', 'Middle of the Road', 1971],
-  ['Maggie May', 'Rod Stewart', 1971],
-  ['(Is This the Way to) Amarillo', 'Tony Christie', 1971],
-  ['Puppy Love', 'Donny Osmond', 1972],
-  ['Daniel', 'Elton John', 1973],
-  ['Can the Can', 'Suzi Quatro', 1973],
-  ['Cum On Feel the Noize', 'Slade', 1973],
-  ['Tie a Yellow Ribbon Round the Ole Oak Tree', 'Dawn', 1973],
-  ['The Wombling Song', 'The Wombles', 1974],
-  ['Seasons in the Sun', 'Terry Jacks', 1974],
-  ['Sugar Baby Love', 'The Rubettes', 1974],
-  ['Sailing', 'Rod Stewart', 1975],
-  ['Mamma Mia', 'ABBA', 1975],
-  ['Save Your Kisses for Me', 'Brotherhood of Man', 1976],
-  ['Fernando', 'ABBA', 1976],
-  ['Knowing Me, Knowing You', 'ABBA', 1977],
-  ['Night Fever', 'Bee Gees', 1977],
-  ['Summer Nights', 'John Travolta & Olivia Newton-John', 1978],
-  ['Grease', 'Frankie Valli', 1978],
-  ['Bright Eyes', 'Art Garfunkel', 1979],
-  ['Ring My Bell', 'Anita Ward', 1979],
-  ['Message in a Bottle', 'The Police', 1979],
-  ['Don\'t Bring Me Down', 'Electric Light Orchestra', 1979],
-  ['We Are Family', 'Sister Sledge', 1979],
-  // 1980s
-  ['Don\'t Stop Believin\'', 'Journey', 1981],
-  ['Eye of the Tiger', 'Survivor', 1982],
-  ['Billie Jean', 'Michael Jackson', 1983],
-  ['Girls Just Want to Have Fun', 'Cyndi Lauper', 1983],
-  ['Every Breath You Take', 'The Police', 1983],
-  ['Karma Chameleon', 'Culture Club', 1983],
-  ['Wake Me Up Before You Go-Go', 'Wham!', 1984],
-  ['Footloose', 'Kenny Loggins', 1984],
-  ['Take On Me', 'a-ha', 1985],
-  ['Livin\' on a Prayer', 'Bon Jovi', 1986],
-  ['Walk Like an Egyptian', 'The Bangles', 1986],
-  ['Never Gonna Give You Up', 'Rick Astley', 1987],
-  ['I Wanna Dance with Somebody (Who Loves Me)', 'Whitney Houston', 1987],
-  ['Sweet Child o\' Mine', 'Guns N\' Roses', 1988],
-  ['Like a Prayer', 'Madonna', 1989],
-    // UK favourites
-  ['Don\'t You Want Me', 'The Human League', 1981],
-  ['Tainted Love', 'Soft Cell', 1981],
-  ['Ghost Town', 'The Specials', 1981],
-  ['Under Pressure', 'Queen & David Bowie', 1981],
-  ['Prince Charming', 'Adam and the Ants', 1981],
-  ['Come On Eileen', 'Dexys Midnight Runners', 1982],
-  ['Our House', 'Madness', 1982],
-  ['Rio', 'Duran Duran', 1982],
-  ['Sweet Dreams (Are Made of This)', 'Eurythmics', 1983],
-  ['True', 'Spandau Ballet', 1983],
-  ['Too Shy', 'Kajagoogoo', 1983],
-  ['Total Eclipse of the Heart', 'Bonnie Tyler', 1983],
-  ['Uptown Girl', 'Billy Joel', 1983],
-  ['Relax', 'Frankie Goes to Hollywood', 1983],
-  ['Careless Whisper', 'George Michael', 1984],
-  ['Smalltown Boy', 'Bronski Beat', 1984],
-  ['You Spin Me Round (Like a Record)', 'Dead or Alive', 1984],
-  ['West End Girls', 'Pet Shop Boys', 1985],
-  ['The Final Countdown', 'Europe', 1986],
-  ['Don\'t Leave Me This Way', 'The Communards', 1986],
-  ['I Should Be So Lucky', 'Kylie Minogue', 1987],
-  ['Buffalo Stance', 'Neneh Cherry', 1988],
-  ['Love Shack', 'The B-52\'s', 1989],
-  ['Ride on Time', 'Black Box', 1989],
-    // More UK top-ten hits
-  ['Atomic', 'Blondie', 1980],
-  ['Another One Bites the Dust', 'Queen', 1980],
-  ['Super Trouper', 'ABBA', 1980],
-  ['The Winner Takes It All', 'ABBA', 1980],
-  ['Fame', 'Irene Cara', 1980],
-  ['Stand and Deliver', 'Adam and the Ants', 1981],
-  ['Making Your Mind Up', 'Bucks Fizz', 1981],
-  ['Town Called Malice', 'The Jam', 1982],
-  ['Should I Stay or Should I Go', 'The Clash', 1982],
-  ['Red Red Wine', 'UB40', 1983],
-  ['Hello', 'Lionel Richie', 1984],
-  ['I Just Called to Say I Love You', 'Stevie Wonder', 1984],
-  ['Holding Out for a Hero', 'Bonnie Tyler', 1984],
-  ['The Power of Love', 'Huey Lewis and the News', 1985],
-  ['Into the Groove', 'Madonna', 1985],
-  ['Don\'t You (Forget About Me)', 'Simple Minds', 1985],
-  ['Chain Reaction', 'Diana Ross', 1985],
-  ['Everybody Wants to Rule the World', 'Tears for Fears', 1985],
-  ['I Think We\'re Alone Now', 'Tiffany', 1987],
-  ['Especially for You', 'Kylie Minogue & Jason Donovan', 1988],
-  ['Eternal Flame', 'The Bangles', 1988],
-  // 1990s
-  ['Vogue', 'Madonna', 1990],
-  ['Smells Like Teen Spirit', 'Nirvana', 1991],
-  ['Losing My Religion', 'R.E.M.', 1991],
-  ['I Will Always Love You', 'Whitney Houston', 1992],
-  ['Wonderwall', 'Oasis', 1995],
-  ['Wannabe', 'Spice Girls', 1996],
-  ['MMMBop', 'Hanson', 1997],
-  ['Bitter Sweet Symphony', 'The Verve', 1997],
-  ['Everybody (Backstreet\'s Back)', 'Backstreet Boys', 1997],
-  ['My Heart Will Go On', 'Celine Dion', 1997],
-  ['Torn', 'Natalie Imbruglia', 1997],
-  ['Believe', 'Cher', 1998],
-  ['...Baby One More Time', 'Britney Spears', 1998],
-  ['Livin\' la Vida Loca', 'Ricky Martin', 1999],
-  ['No Scrubs', 'TLC', 1999],
-    // UK favourites
-  ['Unbelievable', 'EMF', 1990],
-  ['(Everything I Do) I Do It for You', 'Bryan Adams', 1991],
-  ['Rhythm Is a Dancer', 'Snap!', 1992],
-  ['Things Can Only Get Better', 'D:Ream', 1993],
-  ['Saturday Night', 'Whigfield', 1993],
-  ['Parklife', 'Blur', 1994],
-  ['Common People', 'Pulp', 1995],
-  ['Back for Good', 'Take That', 1995],
-  ['Don\'t Look Back in Anger', 'Oasis', 1996],
-  ['Return of the Mack', 'Mark Morrison', 1996],
-  ['Lovefool', 'The Cardigans', 1996],
-  ['Freed from Desire', 'Gala', 1996],
-  ['Angels', 'Robbie Williams', 1997],
-  ['Tubthumping', 'Chumbawamba', 1997],
-  ['Barbie Girl', 'Aqua', 1997],
-  ['Never Ever', 'All Saints', 1997],
-  ['Song 2', 'Blur', 1997],
-  ['C\'est la Vie', 'B*Witched', 1998],
-  ['Blue (Da Ba Dee)', 'Eiffel 65', 1998],
-  ['Mambo No. 5 (A Little Bit of...)', 'Lou Bega', 1999],
-  ['Bring It All Back', 'S Club 7', 1999],
-    // More UK top-ten hits
-  ['Nothing Compares 2 U', 'Sinéad O\'Connor', 1990],
-  ['Ice Ice Baby', 'Vanilla Ice', 1990],
-  ['U Can\'t Touch This', 'MC Hammer', 1990],
-  ['Groove Is in the Heart', 'Deee-Lite', 1990],
-  ['Gonna Make You Sweat (Everybody Dance Now)', 'C+C Music Factory', 1990],
-  ['Black or White', 'Michael Jackson', 1991],
-  ['Two Princes', 'Spin Doctors', 1992],
-  ['All That She Wants', 'Ace of Base', 1992],
-  ['What Is Love', 'Haddaway', 1993],
-  ['Pray', 'Take That', 1993],
-  ['Love Is All Around', 'Wet Wet Wet', 1994],
-  ['Cotton Eye Joe', 'Rednex', 1994],
-  ['Stay Another Day', 'East 17', 1994],
-  ['Country House', 'Blur', 1995],
-  ['Don\'t Speak', 'No Doubt', 1995],
-  ['Killing Me Softly', 'Fugees', 1996],
-  ['Say You\'ll Be There', 'Spice Girls', 1996],
-  ['2 Become 1', 'Spice Girls', 1996],
-  ['Men in Black', 'Will Smith', 1997],
-  ['Millennium', 'Robbie Williams', 1998],
-  ['No Matter What', 'Boyzone', 1998],
-  ['I Want It That Way', 'Backstreet Boys', 1999],
-  ['Genie in a Bottle', 'Christina Aguilera', 1999],
-  ['Smooth', 'Santana', 1999],
-  // 2000s
-  ['Beautiful Day', 'U2', 2000],
-  ['Can\'t Get You Out of My Head', 'Kylie Minogue', 2001],
-  ['Murder on the Dancefloor', 'Sophie Ellis-Bextor', 2001],
-  ['Complicated', 'Avril Lavigne', 2002],
-  ['Crazy in Love', 'Beyoncé', 2003],
-  ['Hey Ya!', 'OutKast', 2003],
-  ['Seven Nation Army', 'The White Stripes', 2003],
-  ['Mr. Brightside', 'The Killers', 2004],
-  ['Since U Been Gone', 'Kelly Clarkson', 2004],
-  ['Hips Don\'t Lie', 'Shakira', 2006],
-  ['Chasing Cars', 'Snow Patrol', 2006],
-  ['Rehab', 'Amy Winehouse', 2006],
-  ['Umbrella', 'Rihanna', 2007],
-  ['Viva la Vida', 'Coldplay', 2008],
-  ['Poker Face', 'Lady Gaga', 2008],
-  ['I Gotta Feeling', 'The Black Eyed Peas', 2009],
-    // UK favourites
-  ['Pure Shores', 'All Saints', 2000],
-  ['Whole Again', 'Atomic Kitten', 2001],
-  ['Don\'t Stop Movin\'', 'S Club 7', 2001],
-  ['Sound of the Underground', 'Girls Aloud', 2002],
-  ['The Ketchup Song (Aserejé)', 'Las Ketchup', 2002],
-  ['Feel', 'Robbie Williams', 2002],
-  ['Toxic', 'Britney Spears', 2004],
-  ['I Predict a Riot', 'Kaiser Chiefs', 2004],
-  ['Push the Button', 'Sugababes', 2005],
-  ['You\'re Beautiful', 'James Blunt', 2005],
-  ['Fix You', 'Coldplay', 2005],
-  ['Dakota', 'Stereophonics', 2005],
-  ['Crazy', 'Gnarls Barkley', 2006],
-  ['Smile', 'Lily Allen', 2006],
-  ['Patience', 'Take That', 2006],
-  ['Valerie', 'Mark Ronson & Amy Winehouse', 2007],
-  ['Bleeding Love', 'Leona Lewis', 2007],
-  ['Ruby', 'Kaiser Chiefs', 2007],
-  ['Mercy', 'Duffy', 2008],
-  ['Chasing Pavements', 'Adele', 2008],
-  ['Dance wiv Me', 'Dizzee Rascal', 2008],
-  ['Use Somebody', 'Kings of Leon', 2008],
-  ['Hallelujah', 'Alexandra Burke', 2008],
-  ['Fight for This Love', 'Cheryl Cole', 2009],
-  ['Bad Romance', 'Lady Gaga', 2009],
-    // More UK top-ten hits
-  ['Oops!... I Did It Again', 'Britney Spears', 2000],
-  ['Rock DJ', 'Robbie Williams', 2000],
-  ['Who Let the Dogs Out', 'Baha Men', 2000],
-  ['Can\'t Fight the Moonlight', 'LeAnn Rimes', 2000],
-  ['Mad World', 'Michael Andrews & Gary Jules', 2001],
-  ['A Little Less Conversation', 'Elvis vs JXL', 2002],
-  ['Evergreen', 'Will Young', 2002],
-  ['Where Is the Love?', 'The Black Eyed Peas', 2003],
-  ['Leave Right Now', 'Will Young', 2003],
-  ['Yeah!', 'Usher', 2004],
-  ['Somewhere Only We Know', 'Keane', 2004],
-  ['Put Your Records On', 'Corinne Bailey Rae', 2006],
-  ['Grace Kelly', 'MIKA', 2007],
-  ['Shine', 'Take That', 2007],
-  ['Human', 'The Killers', 2008],
-  ['The Promise', 'Girls Aloud', 2008],
-  ['Just Dance', 'Lady Gaga', 2008],
-  ['Halo', 'Beyoncé', 2008],
-  ['Fireflies', 'Owl City', 2009],
-  // 2010s
-  ['Rolling in the Deep', 'Adele', 2010],
-  ['Somebody That I Used to Know', 'Gotye', 2011],
-  ['Call Me Maybe', 'Carly Rae Jepsen', 2011],
-  ['Party Rock Anthem', 'LMFAO', 2011],
-  ['Get Lucky', 'Daft Punk', 2013],
-  ['Happy', 'Pharrell Williams', 2013],
-  ['Royals', 'Lorde', 2013],
-  ['Counting Stars', 'OneRepublic', 2013],
-  ['Let It Go', 'Idina Menzel', 2013],
-  ['Shake It Off', 'Taylor Swift', 2014],
-  ['Uptown Funk', 'Mark Ronson', 2014],
-  ['Can\'t Stop the Feeling!', 'Justin Timberlake', 2016],
-  ['Shape of You', 'Ed Sheeran', 2017],
-  ['Despacito', 'Luis Fonsi', 2017],
-  ['Shallow', 'Lady Gaga & Bradley Cooper', 2018],
-    // UK favourites
-  ['Someone Like You', 'Adele', 2011],
-  ['Price Tag', 'Jessie J', 2011],
-  ['What Makes You Beautiful', 'One Direction', 2011],
-  ['Titanium', 'David Guetta', 2011],
-  ['Moves like Jagger', 'Maroon 5', 2011],
-  ['Wings', 'Little Mix', 2012],
-  ['Gangnam Style', 'PSY', 2012],
-  ['Wake Me Up', 'Avicii', 2013],
-  ['Waiting All Night', 'Rudimental', 2013],
-  ['Love Me Again', 'John Newman', 2013],
-  ['Pompeii', 'Bastille', 2013],
-  ['Riptide', 'Vance Joy', 2013],
-  ['Stay with Me', 'Sam Smith', 2014],
-  ['Rather Be', 'Clean Bandit', 2014],
-  ['Thinking Out Loud', 'Ed Sheeran', 2014],
-  ['Hold My Hand', 'Jess Glynne', 2015],
-  ['Hello', 'Adele', 2015],
-  ['Sorry', 'Justin Bieber', 2015],
-  ['Shout Out to My Ex', 'Little Mix', 2016],
-  ['New Rules', 'Dua Lipa', 2017],
-  ['Sign of the Times', 'Harry Styles', 2017],
-  ['Someone You Loved', 'Lewis Capaldi', 2018],
-  ['Dance Monkey', 'Tones and I', 2019],
-  ['Don\'t Start Now', 'Dua Lipa', 2019],
-    // More UK top-ten hits
-  ['Just the Way You Are', 'Bruno Mars', 2010],
-  ['Firework', 'Katy Perry', 2010],
-  ['We Found Love', 'Rihanna', 2011],
-  ['Troublemaker', 'Olly Murs', 2012],
-  ['Payphone', 'Maroon 5', 2012],
-  ['Skyfall', 'Adele', 2012],
-  ['Roar', 'Katy Perry', 2013],
-  ['Story of My Life', 'One Direction', 2013],
-  ['Budapest', 'George Ezra', 2014],
-  ['All About That Bass', 'Meghan Trainor', 2014],
-  ['See You Again', 'Wiz Khalifa', 2015],
-  ['Perfect', 'Ed Sheeran', 2017],
-  ['Havana', 'Camila Cabello', 2017],
-  ['Shotgun', 'George Ezra', 2018],
-  ['One Kiss', 'Calvin Harris & Dua Lipa', 2018],
-  ['Old Town Road', 'Lil Nas X', 2019],
-  ['Bad Guy', 'Billie Eilish', 2019],
-  ['Before You Go', 'Lewis Capaldi', 2019],
-  ['Blinding Lights', 'The Weeknd', 2019],
-  ['Watermelon Sugar', 'Harry Styles', 2019],
-  ['Cruel Summer', 'Taylor Swift', 2019],
-  // 2020s
-  ['Levitating', 'Dua Lipa', 2020],
-  ['Dynamite', 'BTS', 2020],
-  ['drivers license', 'Olivia Rodrigo', 2021],
-  ['Bad Habits', 'Ed Sheeran', 2021],
-  ['Easy On Me', 'Adele', 2021],
-  ['As It Was', 'Harry Styles', 2022],
-  ['Anti-Hero', 'Taylor Swift', 2022],
-  ['Flowers', 'Miley Cyrus', 2023],
-  ['Lose Control', 'Teddy Swims', 2023],
-  ['Espresso', 'Sabrina Carpenter', 2024],
-  ['Beautiful Things', 'Benson Boone', 2024],
-  ['Die with a Smile', 'Lady Gaga & Bruno Mars', 2024],
-  // UK favourites
-  ['Head & Heart', 'Joel Corry & MNEK', 2020],
-  ['Sweet Melody', 'Little Mix', 2020],
-  ['Heat Waves', 'Glass Animals', 2020],
-  ['Pink Pony Club', 'Chappell Roan', 2020],
-  ['Shivers', 'Ed Sheeran', 2021],
-  ['Cold Heart', 'Elton John & Dua Lipa', 2021],
-  ['Calm Down', 'Rema & Selena Gomez', 2022],
-  ['Miracle', 'Calvin Harris & Ellie Goulding', 2023],
-  ['Padam Padam', 'Kylie Minogue', 2023],
-  ['Greedy', 'Tate McRae', 2023],
-  ['Too Sweet', 'Hozier', 2024],
-  ['Birds of a Feather', 'Billie Eilish', 2024],
-  ['Good Luck, Babe!', 'Chappell Roan', 2024],
-  ['Please Please Please', 'Sabrina Carpenter', 2024],
-  ['A Bar Song (Tipsy)', 'Shaboozey', 2024],
-  ['Abracadabra', 'Lady Gaga', 2025],
-  // More UK top-ten hits
-  ['Rain on Me', 'Lady Gaga & Ariana Grande', 2020],
-  ['Savage Love (Laxed - Siren Beat)', 'Jawsh 685 & Jason Derulo', 2020],
-  ['Physical', 'Dua Lipa', 2020],
-  ['You Broke Me First', 'Tate McRae', 2020],
-  ['No Time to Die', 'Billie Eilish', 2020],
-  ['Go', 'Cat Burns', 2020],
-  ['Wellerman', 'Nathan Evans', 2021],
-  ['Afterglow', 'Ed Sheeran', 2021],
-  ['Heartbreak Anthem', 'Galantis', 2021],
-  ['Butter', 'BTS', 2021],
-  ['We Don\'t Talk About Bruno', 'Carolina Gaitán', 2021],
-  ['Surface Pressure', 'Jessica Darrow', 2021],
-  ['Space Man', 'Sam Ryder', 2022],
-  ['Hold Me Closer', 'Elton John & Britney Spears', 2022],
-  ['Pointless', 'Lewis Capaldi', 2022],
-  ['Eyes Closed', 'Ed Sheeran', 2023],
-  ['Dance the Night', 'Dua Lipa', 2023],
-  ['What Was I Made For?', 'Billie Eilish', 2023],
-  ['Tattoo', 'Loreen', 2023],
-  ['Wish You the Best', 'Lewis Capaldi', 2023],
-  ['Daylight', 'David Kushner', 2023],
-  ['Strangers', 'Kenya Grace', 2023],
-  ['Now and Then', 'The Beatles', 2023],
-  ['Texas Hold \'Em', 'Beyoncé', 2024],
-  ['APT.', 'ROSÉ & Bruno Mars', 2024],
-  ['Ordinary', 'Alex Warren', 2025],
-  ['Golden', 'HUNTR/X', 2025],
-  ['Soda Pop', 'Saja Boys', 2025],
-  ['The Fate of Ophelia', 'Taylor Swift', 2025],
-  ['Survive', 'Lewis Capaldi', 2025],
-  ['Steve\'s Lava Chicken', 'Jack Black', 2025],
-  ['Man I Need', 'Olivia Dean', 2025],
-  // More UK hits: 1950s
-  ['Answer Me', 'Frankie Laine', 1953],
-  ['I Believe', 'Frankie Laine', 1953],
-  ['Rose Marie', 'Slim Whitman', 1955],
-  ['Cherry Pink and Apple Blossom White', 'Perez Prado', 1955],
-  ['Secret Love', 'Doris Day', 1953],
-  ['Little Things Mean a Lot', 'Kitty Kallen', 1954],
-  ['Singing the Blues', 'Guy Mitchell', 1956],
-  ['Rock with the Caveman', 'Tommy Steele', 1956],
-  ['Little White Bull', 'Tommy Steele', 1959],
-  ['Cumberland Gap', 'Lonnie Donegan', 1957],
-  ['Putting On the Style', 'Lonnie Donegan', 1957],
-  ['Does Your Chewing Gum Lose Its Flavour (On the Bedpost Overnight?)', 'Lonnie Donegan', 1959],
-  ['You Are My Destiny', 'Paul Anka', 1958],
-  ['Love Letters in the Sand', 'Pat Boone', 1957],
-  ['April Love', 'Pat Boone', 1957],
-  ['Garden of Eden', 'Frankie Vaughan', 1957],
-  ['Green Door', 'Frankie Vaughan', 1956],
-  ['Hey There', 'Rosemary Clooney', 1954],
-  ['This Ole House', 'Rosemary Clooney', 1954],
-  ['Mambo Italiano', 'Rosemary Clooney', 1954],
-  ['Three Coins in the Fountain', 'Frank Sinatra', 1954],
-  ['Learnin\' the Blues', 'Frank Sinatra', 1955],
-  ['Love and Marriage', 'Frank Sinatra', 1955],
-  ['Witchcraft', 'Frank Sinatra', 1957],
-  ['Come Fly with Me', 'Frank Sinatra', 1958],
-  ['All the Way', 'Frank Sinatra', 1957],
-  ['Stranger in Paradise', 'Tony Bennett', 1953],
-  ['Because of You', 'Tony Bennett', 1951],
-  ['High Noon (Do Not Forsake Me)', 'Frankie Laine', 1952],
-  ['Rawhide', 'Frankie Laine', 1959],
-  ['That\'s Amore', 'Dean Martin', 1953],
-  ['Sway', 'Dean Martin', 1954],
-  ['Return to Me', 'Dean Martin', 1958],
-  ['Kisses Sweeter Than Wine', 'Jimmie Rodgers', 1957],
-  ['Personality', 'Lloyd Price', 1959],
-  ['Stagger Lee', 'Lloyd Price', 1958],
-  ['Earth Angel', 'The Penguins', 1954],
-  ['My Prayer', 'The Platters', 1956],
-  ['Twilight Time', 'The Platters', 1958],
-  ['Searchin\'', 'The Coasters', 1957],
-  ['Poison Ivy', 'The Coasters', 1959],
-  ['Charlie Brown', 'The Coasters', 1959],
-  ['There Goes My Baby', 'The Drifters', 1959],
-  ['Lonely Teardrops', 'Jackie Wilson', 1958],
-  ['Reet Petite', 'Jackie Wilson', 1957],
-  ['Rockin\' Robin', 'Bobby Day', 1958],
-  ['At the Hop', 'Danny & the Juniors', 1957],
-  ['Tequila', 'The Champs', 1958],
-  ['Rumble', 'Link Wray', 1958],
-  ['Sea of Love', 'Phil Phillips', 1959],
-  ['Lipstick on Your Collar', 'Connie Francis', 1959],
-  ['Stupid Cupid', 'Connie Francis', 1958],
-  ['Bird Dog', 'The Everly Brothers', 1958],
-  ['(\'Til) I Kissed You', 'The Everly Brothers', 1959],
-  ['Raining in My Heart', 'Buddy Holly', 1959],
-  ['Everyday', 'Buddy Holly', 1957],
-  ['Oh, Boy!', 'The Crickets', 1957],
-  ['Maybe Baby', 'The Crickets', 1958],
-  ['Heartbeat', 'Buddy Holly', 1958],
-  ['Sweet Little Sixteen', 'Chuck Berry', 1958],
-  ['Roll Over Beethoven', 'Chuck Berry', 1956],
-  ['Rock and Roll Music', 'Chuck Berry', 1957],
-  ['Good Golly, Miss Molly', 'Little Richard', 1958],
-  ['Rip It Up', 'Little Richard', 1956],
-  ['The Girl Can\'t Help It', 'Little Richard', 1956],
-  ['I\'m Walkin\'', 'Fats Domino', 1957],
-  ['Blue Monday', 'Fats Domino', 1956],
-  ['Don\'t Be Cruel', 'Elvis Presley', 1956],
-  ['Hard Headed Woman', 'Elvis Presley', 1958],
-  ['One Night', 'Elvis Presley', 1958],
-  ['A Fool Such as I', 'Elvis Presley', 1959],
-  ['King Creole', 'Elvis Presley', 1958],
-  ['Too Much', 'Elvis Presley', 1957],
-  ['Breathless', 'Jerry Lee Lewis', 1958],
-  ['High School Confidential', 'Jerry Lee Lewis', 1958],
-  ['Somethin\' Else', 'Eddie Cochran', 1959],
-  ['Matchbox', 'Carl Perkins', 1957],
-  ['Bo Diddley', 'Bo Diddley', 1955],
-  ['Shake, Rattle and Roll', 'Bill Haley & His Comets', 1954],
-  ['Chantilly Lace', 'The Big Bopper', 1958],
-  ['Donna', 'Ritchie Valens', 1958],
-  ['Come Softly to Me', 'The Fleetwoods', 1959],
-  ['It\'s Only Make Believe', 'Conway Twitty', 1958],
-  ['The Yellow Rose of Texas', 'Mitch Miller', 1955],
-  ['Tom Dooley', 'The Kingston Trio', 1958],
-  ['The Battle of New Orleans', 'Johnny Horton', 1959],
-  ['I Walk the Line', 'Johnny Cash', 1956],
-  ['Folsom Prison Blues', 'Johnny Cash', 1955],
-  ['Your Cheatin\' Heart', 'Hank Williams', 1953],
-  ['Jambalaya (On the Bayou)', 'Hank Williams', 1952],
-  ['Walkin\' After Midnight', 'Patsy Cline', 1957],
-  ['Little Darlin\'', 'The Diamonds', 1957],
-  ['Tears on My Pillow', 'Little Anthony and the Imperials', 1958],
-  ['Lollipop', 'The Chordettes', 1958],
-  ['Hot Diggity (Dog Ziggity Boom)', 'Perry Como', 1956],
-  ['Chances Are', 'Johnny Mathis', 1957],
-  ['Misty', 'Johnny Mathis', 1959],
-  ['Cry', 'Johnnie Ray', 1951],
-  ['Just Walking in the Rain', 'Johnnie Ray', 1956],
-  ['When I Fall in Love', 'Nat King Cole', 1957],
-  ['Whole Lotta Woman', 'Marvin Rainwater', 1958],
-  ['Kiss Me Honey Honey Kiss Me', 'Shirley Bassey', 1958],
-  ['As I Love You', 'Shirley Bassey', 1958],
-  ['Jamaica Farewell', 'Harry Belafonte', 1956],
-  ['Island in the Sun', 'Harry Belafonte', 1957],
-  ['Here Comes Summer', 'Jerry Keller', 1959],
-  ['Only Sixteen', 'Sam Cooke', 1959],
-  ['You Send Me', 'Sam Cooke', 1957],
-  ['What\'d I Say', 'Ray Charles', 1959],
-  ['I Got a Woman', 'Ray Charles', 1954],
-  ['Love Is a Many-Splendored Thing', 'The Four Aces', 1955],
-  ['Poor Little Fool', 'Ricky Nelson', 1958],
-  ['The Purple People Eater', 'Sheb Wooley', 1958],
-  ['Side Saddle', 'Russ Conway', 1959],
-  ['Roulette', 'Russ Conway', 1959],
-  ['A Teenager in Love', 'Dion and the Belmonts', 1959],
-  ['What Do You Want?', 'Adam Faith', 1959],
-  ['My Baby Just Cares for Me', 'Nina Simone', 1958],
-  ['Oh! Carol', 'Neil Sedaka', 1959],
-  ['Sweet Nothin\'s', 'Brenda Lee', 1959],
-  // More UK hits: 1960s
-  ['Please Please Me', 'The Beatles', 1963],
-  ['Love Me Do', 'The Beatles', 1962],
-  ['Can\'t Buy Me Love', 'The Beatles', 1964],
-  ['I Feel Fine', 'The Beatles', 1964],
-  ['Day Tripper', 'The Beatles', 1965],
-  ['Paperback Writer', 'The Beatles', 1966],
-  ['Penny Lane', 'The Beatles', 1967],
-  ['Lady Madonna', 'The Beatles', 1968],
-  ['Get Back', 'The Beatles', 1969],
-  ['Here Comes the Sun', 'The Beatles', 1969],
-  ['Come Together', 'The Beatles', 1969],
-  ['Eleanor Rigby', 'The Beatles', 1966],
-  ['Jumpin\' Jack Flash', 'The Rolling Stones', 1968],
-  ['Paint It, Black', 'The Rolling Stones', 1966],
-  ['Honky Tonk Women', 'The Rolling Stones', 1969],
-  ['Ruby Tuesday', 'The Rolling Stones', 1967],
-  ['All Day and All of the Night', 'The Kinks', 1964],
-  ['Sunny Afternoon', 'The Kinks', 1966],
-  ['I Can See for Miles', 'The Who', 1967],
-  ['Pinball Wizard', 'The Who', 1969],
-  ['Itchycoo Park', 'Small Faces', 1967],
-  ['Bus Stop', 'The Hollies', 1966],
-  ['He Ain\'t Heavy, He\'s My Brother', 'The Hollies', 1969],
-  ['Needles and Pins', 'The Searchers', 1964],
-  ['Ferry Cross the Mersey', 'Gerry and the Pacemakers', 1964],
-  ['I\'m Into Something Good', 'Herman\'s Hermits', 1964],
-  ['I Only Want to Be with You', 'Dusty Springfield', 1963],
-  ['Alfie', 'Cilla Black', 1966],
-  ['To Sir with Love', 'Lulu', 1967],
-  ['Green, Green Grass of Home', 'Tom Jones', 1966],
-  ['Delilah', 'Tom Jones', 1968],
-  ['What\'s New Pussycat?', 'Tom Jones', 1965],
-  ['Don\'t Let Me Be Misunderstood', 'The Animals', 1965],
-  ['Gimme Some Lovin\'', 'The Spencer Davis Group', 1966],
-  ['Nights in White Satin', 'The Moody Blues', 1967],
-  ['She\'s Not There', 'The Zombies', 1964],
-  ['Sunshine of Your Love', 'Cream', 1967],
-  ['Hey Joe', 'The Jimi Hendrix Experience', 1966],
-  ['Purple Haze', 'The Jimi Hendrix Experience', 1967],
-  ['All Along the Watchtower', 'The Jimi Hendrix Experience', 1968],
-  ['Flowers in the Rain', 'The Move', 1967],
-  ['Everlasting Love', 'Love Affair', 1968],
-  ['Those Were the Days', 'Mary Hopkin', 1968],
-  ['With a Little Help from My Friends', 'Joe Cocker', 1968],
-  ['Massachusetts', 'Bee Gees', 1967],
-  ['Silence Is Golden', 'The Tremeloes', 1967],
-  ['Wonderful Land', 'The Shadows', 1962],
-  ['Walkin\' Back to Happiness', 'Helen Shapiro', 1961],
-  ['Telstar', 'The Tornados', 1962],
-  ['Stranger on the Shore', 'Acker Bilk', 1961],
-  ['From Russia with Love', 'Matt Monro', 1963],
-  ['Goldfinger', 'Shirley Bassey', 1964],
-  ['Are You Lonesome Tonight?', 'Elvis Presley', 1960],
-  ['Return to Sender', 'Elvis Presley', 1962],
-  ['Suspicious Minds', 'Elvis Presley', 1969],
-  ['In the Ghetto', 'Elvis Presley', 1969],
-  ['(You\'re the) Devil in Disguise', 'Elvis Presley', 1963],
-  ['Only the Lonely', 'Roy Orbison', 1960],
-  ['Crying', 'Roy Orbison', 1961],
-  ['Runaway', 'Del Shannon', 1961],
-  ['Save the Last Dance for Me', 'The Drifters', 1960],
-  ['Under the Boardwalk', 'The Drifters', 1964],
-  ['The Twist', 'Chubby Checker', 1960],
-  ['My Guy', 'Mary Wells', 1964],
-  ['Where Did Our Love Go', 'The Supremes', 1964],
-  ['Stop! In the Name of Love', 'The Supremes', 1965],
-  ['You Can\'t Hurry Love', 'The Supremes', 1966],
-  ['Reach Out I\'ll Be There', 'Four Tops', 1966],
-  ['I Can\'t Help Myself (Sugar Pie Honey Bunch)', 'Four Tops', 1965],
-  ['The Tracks of My Tears', 'The Miracles', 1965],
-  ['For Once in My Life', 'Stevie Wonder', 1968],
-  ['How Sweet It Is (To Be Loved by You)', 'Marvin Gaye', 1964],
-  ['In the Midnight Hour', 'Wilson Pickett', 1965],
-  ['Mustang Sally', 'Wilson Pickett', 1966],
-  ['Soul Man', 'Sam & Dave', 1967],
-  ['Twist and Shout', 'The Isley Brothers', 1962],
-  ['Hit the Road Jack', 'Ray Charles', 1961],
-  ['Georgia on My Mind', 'Ray Charles', 1960],
-  ['I Say a Little Prayer', 'Aretha Franklin', 1968],
-  ['A Change Is Gonna Come', 'Sam Cooke', 1964],
-  ['Wonderful World', 'Sam Cooke', 1960],
-  ['Stand by Your Man', 'Tammy Wynette', 1968],
-  ['Ring of Fire', 'Johnny Cash', 1963],
-  ['Will You Love Me Tomorrow', 'The Shirelles', 1960],
-  ['Da Doo Ron Ron', 'The Crystals', 1963],
-  ['Leader of the Pack', 'The Shangri-Las', 1964],
-  ['The Loco-Motion', 'Little Eva', 1962],
-  ['I Get Around', 'The Beach Boys', 1964],
-  ['God Only Knows', 'The Beach Boys', 1966],
-  ['Wouldn\'t It Be Nice', 'The Beach Boys', 1966],
-  ['Can\'t Take My Eyes Off You', 'Frankie Valli', 1967],
-  ['Mrs. Robinson', 'Simon & Garfunkel', 1968],
-  ['California Dreamin\'', 'The Mamas & The Papas', 1965],
-  ['Like a Rolling Stone', 'Bob Dylan', 1965],
-  ['Light My Fire', 'The Doors', 1967],
-  ['San Francisco (Be Sure to Wear Flowers in Your Hair)', 'Scott McKenzie', 1967],
-  ['Happy Together', 'The Turtles', 1967],
-  ['Proud Mary', 'Creedence Clearwater Revival', 1969],
-  ['Bad Moon Rising', 'Creedence Clearwater Revival', 1969],
-  ['Born to Be Wild', 'Steppenwolf', 1968],
-  ['Israelites', 'Desmond Dekker & The Aces', 1968],
-  ['My Boy Lollipop', 'Millie', 1964],
-  ['Hello, Dolly!', 'Louis Armstrong', 1964],
-  ['My Way', 'Frank Sinatra', 1969],
-  ['Fly Me to the Moon', 'Frank Sinatra', 1964],
-  ['Somethin\' Stupid', 'Frank Sinatra & Nancy Sinatra', 1967],
-  ['24 Hours from Tulsa', 'Gene Pitney', 1963],
-  ['The Sun Ain\'t Gonna Shine Anymore', 'The Walker Brothers', 1966],
-  ['Yeh, Yeh', 'Georgie Fame & The Blue Flames', 1964],
-  ['A World Without Love', 'Peter and Gordon', 1964],
-  ['Sunshine Superman', 'Donovan', 1966],
-  ['Feeling Good', 'Nina Simone', 1965],
-  ['River Deep – Mountain High', 'Ike & Tina Turner', 1966],
-  ['Try a Little Tenderness', 'Otis Redding', 1966],
-  ['When a Man Loves a Woman', 'Percy Sledge', 1966],
-  ['I Got You (I Feel Good)', 'James Brown', 1965],
-  ['Something in the Air', 'Thunderclap Newman', 1969],
-  ['Albatross', 'Fleetwood Mac', 1968],
-  ['Whole Lotta Love', 'Led Zeppelin', 1969],
-  ['I Want You Back', 'The Jackson 5', 1969],
-  // More UK hits: 1970s
-  ['Let It Be', 'The Beatles', 1970],
-  ['My Sweet Lord', 'George Harrison', 1970],
-  ['Imagine', 'John Lennon', 1971],
-  ['Live and Let Die', 'Wings', 1973],
-  ['Band on the Run', 'Wings', 1973],
-  ['Silly Love Songs', 'Wings', 1976],
-  ['Your Song', 'Elton John', 1970],
-  ['Rocket Man', 'Elton John', 1972],
-  ['Goodbye Yellow Brick Road', 'Elton John', 1973],
-  ['Life on Mars?', 'David Bowie', 1971],
-  ['The Jean Genie', 'David Bowie', 1972],
-  ['Rebel Rebel', 'David Bowie', 1974],
-  ['Heroes', 'David Bowie', 1977],
-  ['Killer Queen', 'Queen', 1974],
-  ['Somebody to Love', 'Queen', 1976],
-  ['We Will Rock You', 'Queen', 1977],
-  ['We Are the Champions', 'Queen', 1977],
-  ['Crazy Little Thing Called Love', 'Queen', 1979],
-  ['SOS', 'ABBA', 1975],
-  ['Take a Chance on Me', 'ABBA', 1977],
-  ['Money, Money, Money', 'ABBA', 1976],
-  ['Chiquitita', 'ABBA', 1979],
-  ['Gimme! Gimme! Gimme! (A Man After Midnight)', 'ABBA', 1979],
-  ['I Have a Dream', 'ABBA', 1979],
-  ['Da Ya Think I\'m Sexy?', 'Rod Stewart', 1978],
-  ['The Ballroom Blitz', 'Sweet', 1973],
-  ['Hot Love', 'T. Rex', 1971],
-  ['Children of the Revolution', 'T. Rex', 1972],
-  ['See My Baby Jive', 'Wizzard', 1973],
-  ['Devil Gate Drive', 'Suzi Quatro', 1974],
-  ['Under the Moon of Love', 'Showaddywaddy', 1976],
-  ['Gonna Make You a Star', 'David Essex', 1974],
-  ['Make Me Smile (Come Up and See Me)', 'Steve Harley & Cockney Rebel', 1975],
-  ['Virginia Plain', 'Roxy Music', 1972],
-  ['Love Is the Drug', 'Roxy Music', 1975],
-  ['Dreadlock Holiday', '10cc', 1978],
-  ['Livin\' Thing', 'Electric Light Orchestra', 1976],
-  ['The Boys Are Back in Town', 'Thin Lizzy', 1976],
-  ['Whiskey in the Jar', 'Thin Lizzy', 1972],
-  ['Rockin\' All Over the World', 'Status Quo', 1977],
-  ['Smoke on the Water', 'Deep Purple', 1972],
-  ['Paranoid', 'Black Sabbath', 1970],
-  ['Money', 'Pink Floyd', 1973],
-  ['Wish You Were Here', 'Pink Floyd', 1975],
-  ['Dreams', 'Fleetwood Mac', 1977],
-  ['Don\'t Stop', 'Fleetwood Mac', 1977],
-  ['The Logical Song', 'Supertramp', 1979],
-  ['Anarchy in the U.K.', 'Sex Pistols', 1976],
-  ['God Save the Queen', 'Sex Pistols', 1977],
-  ['London Calling', 'The Clash', 1979],
-  ['Ever Fallen in Love (With Someone You Shouldn\'t\'ve)', 'Buzzcocks', 1978],
-  ['Down in the Tube Station at Midnight', 'The Jam', 1978],
-  ['The Eton Rifles', 'The Jam', 1979],
-  ['Teenage Kicks', 'The Undertones', 1978],
-  ['I Don\'t Like Mondays', 'The Boomtown Rats', 1979],
-  ['Sunday Girl', 'Blondie', 1978],
-  ['Hanging on the Telephone', 'Blondie', 1978],
-  ['Roxanne', 'The Police', 1978],
-  ['Walking on the Moon', 'The Police', 1979],
-  ['Oliver\'s Army', 'Elvis Costello & The Attractions', 1979],
-  ['Hit Me with Your Rhythm Stick', 'Ian Dury & The Blockheads', 1978],
-  ['One Step Beyond', 'Madness', 1979],
-  ['A Message to You Rudy', 'The Specials', 1979],
-  ['Are "Friends" Electric?', 'Tubeway Army', 1979],
-  ['Cars', 'Gary Numan', 1979],
-  ['The Man with the Child in His Eyes', 'Kate Bush', 1978],
-  ['Cool for Cats', 'Squeeze', 1979],
-  ['You Sexy Thing', 'Hot Chocolate', 1975],
-  ['Lay Your Love on Me', 'Racey', 1978],
-  ['Living Next Door to Alice', 'Smokie', 1976],
-  ['You Make Me Feel Like Dancing', 'Leo Sayer', 1976],
-  ['You\'re the First, the Last, My Everything', 'Barry White', 1974],
-  ['I Feel Love', 'Donna Summer', 1977],
-  ['Hot Stuff', 'Donna Summer', 1979],
-  ['Good Times', 'Chic', 1979],
-  ['How Deep Is Your Love', 'Bee Gees', 1977],
-  ['Tragedy', 'Bee Gees', 1979],
-  ['Jive Talkin\'', 'Bee Gees', 1975],
-  ['Daddy Cool', 'Boney M.', 1976],
-  ['Rasputin', 'Boney M.', 1978],
-  ['Sunny', 'Boney M.', 1976],
-  ['In the Navy', 'Village People', 1979],
-  ['That\'s the Way (I Like It)', 'KC and the Sunshine Band', 1975],
-  ['Don\'t Stop \'Til You Get Enough', 'Michael Jackson', 1979],
-  ['ABC', 'The Jackson 5', 1970],
-  ['Sir Duke', 'Stevie Wonder', 1976],
-  ['Isn\'t She Lovely', 'Stevie Wonder', 1976],
-  ['What\'s Going On', 'Marvin Gaye', 1971],
-  ['Let\'s Stay Together', 'Al Green', 1971],
-  ['Lean on Me', 'Bill Withers', 1972],
-  ['Ain\'t No Sunshine', 'Bill Withers', 1971],
-  ['Lovely Day', 'Bill Withers', 1977],
-  ['Can\'t Give You Anything (But My Love)', 'The Stylistics', 1975],
-  ['When Will I See You Again', 'The Three Degrees', 1974],
-  ['Rock Your Baby', 'George McCrae', 1974],
-  ['Lady Marmalade', 'Labelle', 1974],
-  ['Three Times a Lady', 'Commodores', 1978],
-  ['(They Long to Be) Close to You', 'Carpenters', 1970],
-  ['You\'ve Got a Friend', 'James Taylor', 1971],
-  ['American Pie', 'Don McLean', 1971],
-  ['Wild World', 'Cat Stevens', 1970],
-  ['Alone Again (Naturally)', 'Gilbert O\'Sullivan', 1972],
-  ['Without You', 'Harry Nilsson', 1971],
-  ['Hopelessly Devoted to You', 'Olivia Newton-John', 1978],
-  ['Bat Out of Hell', 'Meat Loaf', 1977],
-  ['Sweet Home Alabama', 'Lynyrd Skynyrd', 1974],
-  ['Piano Man', 'Billy Joel', 1973],
-  ['I\'d Like to Teach the World to Sing (In Perfect Harmony)', 'The New Seekers', 1971],
-  ['No Woman, No Cry', 'Bob Marley & The Wailers', 1974],
-  ['Jamming', 'Bob Marley & The Wailers', 1977],
-  ['Three Little Birds', 'Bob Marley & The Wailers', 1977],
-  ['I Can See Clearly Now', 'Johnny Nash', 1972],
-  ['When You\'re in Love with a Beautiful Woman', 'Dr. Hook', 1979],
-  ['I Love to Love (But My Baby Loves to Dance)', 'Tina Charles', 1976],
-  ['You to Me Are Everything', 'The Real Thing', 1976],
-  ['Boogie Nights', 'Heatwave', 1976],
-  ['Blame It on the Boogie', 'The Jacksons', 1978],
-  ['I\'m Every Woman', 'Chaka Khan', 1978],
-  ['Perfect Day', 'Lou Reed', 1972],
-  ['If You Don\'t Know Me by Now', 'Harold Melvin & The Blue Notes', 1972],
-  // More UK hits: 1980s
-  ['Going Underground', 'The Jam', 1980],
-  ['Call Me', 'Blondie', 1980],
-  ['The Tide Is High', 'Blondie', 1980],
-  ['Could You Be Loved', 'Bob Marley & The Wailers', 1980],
-  ['Baggy Trousers', 'Madness', 1980],
-  ['House of Fun', 'Madness', 1982],
-  ['It Must Be Love', 'Madness', 1981],
-  ['Geno', 'Dexys Midnight Runners', 1980],
-  ['Ashes to Ashes', 'David Bowie', 1980],
-  ['Let\'s Dance', 'David Bowie', 1983],
-  ['Vienna', 'Ultravox', 1981],
-  ['Don\'t Stand So Close to Me', 'The Police', 1980],
-  ['Every Little Thing She Does Is Magic', 'The Police', 1981],
-  ['Goody Two Shoes', 'Adam Ant', 1982],
-  ['Kids in America', 'Kim Wilde', 1981],
-  ['Shout', 'Tears for Fears', 1984],
-  ['Don\'t Go', 'Yazoo', 1982],
-  ['Just Can\'t Get Enough', 'Depeche Mode', 1981],
-  ['Enola Gay', 'Orchestral Manoeuvres in the Dark', 1980],
-  ['Fade to Grey', 'Visage', 1980],
-  ['Love Plus One', 'Haircut 100', 1982],
-  ['Pass the Dutchie', 'Musical Youth', 1982],
-  ['Do You Really Want to Hurt Me', 'Culture Club', 1982],
-  ['Gold', 'Spandau Ballet', 1983],
-  ['Hungry Like the Wolf', 'Duran Duran', 1982],
-  ['Girls on Film', 'Duran Duran', 1981],
-  ['The Reflex', 'Duran Duran', 1983],
-  ['Club Tropicana', 'Wham!', 1983],
-  ['I\'m Your Man', 'Wham!', 1985],
-  ['Faith', 'George Michael', 1987],
-  ['Wherever I Lay My Hat (That\'s My Home)', 'Paul Young', 1983],
-  ['Everytime You Go Away', 'Paul Young', 1985],
-  ['Two Tribes', 'Frankie Goes to Hollywood', 1984],
-  ['I Feel for You', 'Chaka Khan', 1984],
-  ['Ain\'t Nobody', 'Rufus & Chaka Khan', 1983],
-  ['Ghostbusters', 'Ray Parker Jr.', 1984],
-  ['When Doves Cry', 'Prince', 1984],
-  ['Purple Rain', 'Prince', 1984],
-  ['Kiss', 'Prince', 1986],
-  ['Thriller', 'Michael Jackson', 1982],
-  ['Beat It', 'Michael Jackson', 1982],
-  ['Bad', 'Michael Jackson', 1987],
-  ['Smooth Criminal', 'Michael Jackson', 1987],
-  ['Man in the Mirror', 'Michael Jackson', 1987],
-  ['Material Girl', 'Madonna', 1984],
-  ['La Isla Bonita', 'Madonna', 1986],
-  ['Papa Don\'t Preach', 'Madonna', 1986],
-  ['Like a Virgin', 'Madonna', 1984],
-  ['All Night Long (All Night)', 'Lionel Richie', 1983],
-  ['Jump', 'Van Halen', 1983],
-  ['99 Red Balloons', 'Nena', 1984],
-  ['Respectable', 'Mel & Kim', 1987],
-  ['Venus', 'Bananarama', 1986],
-  ['Hand on Your Heart', 'Kylie Minogue', 1989],
-  ['Too Many Broken Hearts', 'Jason Donovan', 1989],
-  ['Push It', 'Salt-N-Pepa', 1987],
-  ['Pump Up the Volume', 'M|A|R|R|S', 1987],
-  ['Theme from S-Express', 'S\'Express', 1988],
-  ['The Only Way Is Up', 'Yazz & The Plastic Population', 1988],
-  ['Back to Life (However Do You Want Me)', 'Soul II Soul', 1989],
-  ['Keep On Movin\'', 'Soul II Soul', 1989],
-  ['Sowing the Seeds of Love', 'Tears for Fears', 1989],
-  ['Africa', 'Toto', 1982],
-  ['It\'s a Sin', 'Pet Shop Boys', 1987],
-  ['Always on My Mind', 'Pet Shop Boys', 1987],
-  ['Forever Young', 'Alphaville', 1984],
-  ['Running Up That Hill (A Deal with God)', 'Kate Bush', 1985],
-  ['Babooshka', 'Kate Bush', 1980],
-  ['We Didn\'t Start the Fire', 'Billy Joel', 1989],
-  ['Addicted to Love', 'Robert Palmer', 1985],
-  ['Money for Nothing', 'Dire Straits', 1985],
-  ['Walk of Life', 'Dire Straits', 1985],
-  ['In the Air Tonight', 'Phil Collins', 1981],
-  ['Another Day in Paradise', 'Phil Collins', 1989],
-  ['Easy Lover', 'Philip Bailey & Phil Collins', 1984],
-  ['Invisible Touch', 'Genesis', 1986],
-  ['Sledgehammer', 'Peter Gabriel', 1986],
-  ['Golden Brown', 'The Stranglers', 1981],
-  ['There Must Be an Angel (Playing with My Heart)', 'Eurythmics', 1985],
-  ['Nelson Mandela', 'The Specials', 1984],
-  ['Kingston Town', 'UB40', 1989],
-  ['Wouldn\'t It Be Good', 'Nik Kershaw', 1984],
-  ['Take My Breath Away', 'Berlin', 1986],
-  ['(I\'ve Had) The Time of My Life', 'Bill Medley & Jennifer Warnes', 1987],
-  ['You Give Love a Bad Name', 'Bon Jovi', 1986],
-  ['Flashdance... What a Feeling', 'Irene Cara', 1983],
-  ['Time After Time', 'Cyndi Lauper', 1983],
-  ['Rock Me Amadeus', 'Falco', 1985],
-  ['Living on My Own', 'Freddie Mercury', 1985],
-  ['A Kind of Magic', 'Queen', 1986],
-  ['Radio Ga Ga', 'Queen', 1984],
-  ['I Want to Break Free', 'Queen', 1984],
-  ['Ebony and Ivory', 'Paul McCartney & Stevie Wonder', 1982],
-  ['Electric Avenue', 'Eddy Grant', 1982],
-  ['Down Under', 'Men at Work', 1981],
-  ['Love Will Tear Us Apart', 'Joy Division', 1980],
-  ['There Is a Light That Never Goes Out', 'The Smiths', 1986],
-  ['This Charming Man', 'The Smiths', 1983],
-  ['Don\'t Dream It\'s Over', 'Crowded House', 1986],
-  ['With or Without You', 'U2', 1987],
-  ['I Still Haven\'t Found What I\'m Looking For', 'U2', 1987],
-  ['Pride (In the Name of Love)', 'U2', 1984],
-  ['Heaven Is a Place on Earth', 'Belinda Carlisle', 1987],
-  ['Never Tear Us Apart', 'INXS', 1987],
-  ['The Look', 'Roxette', 1988],
-  ['Summer of \'69', 'Bryan Adams', 1984],
-  ['Fast Car', 'Tracy Chapman', 1988],
-  ['Orinoco Flow', 'Enya', 1988],
-  ['Lambada', 'Kaoma', 1989],
-  ['Pump Up the Jam', 'Technotronic', 1989],
-  ['Holding Back the Years', 'Simply Red', 1985],
-  ['Don\'t Worry, Be Happy', 'Bobby McFerrin', 1988],
-  ['Wonderful Life', 'Black', 1987],
-  ['Back in Black', 'AC/DC', 1980],
-  ['Celebration', 'Kool & the Gang', 1980],
-  ['Get Down On It', 'Kool & the Gang', 1981],
-  ['I\'m Coming Out', 'Diana Ross', 1980],
-  ['There She Goes', 'The La\'s', 1988],
-  ['Fools Gold', 'The Stone Roses', 1989],
-  ['She Bangs the Drums', 'The Stone Roses', 1989],
-  // More UK hits: 1990s
-  ['Step On', 'Happy Mondays', 1990],
-  ['The Only One I Know', 'The Charlatans', 1990],
-  ['Enjoy the Silence', 'Depeche Mode', 1990],
-  ['Finally', 'CeCe Peniston', 1991],
-  ['Gypsy Woman (She\'s Homeless)', 'Crystal Waters', 1991],
-  ['The Rhythm of the Night', 'Corona', 1993],
-  ['No Limit', '2 Unlimited', 1993],
-  ['Mr. Vain', 'Culture Beat', 1993],
-  ['Insomnia', 'Faithless', 1995],
-  ['Children', 'Robert Miles', 1995],
-  ['Born Slippy .NUXX', 'Underworld', 1996],
-  ['Firestarter', 'The Prodigy', 1996],
-  ['Block Rockin\' Beats', 'The Chemical Brothers', 1997],
-  ['Praise You', 'Fatboy Slim', 1998],
-  ['Right Here, Right Now', 'Fatboy Slim', 1999],
-  ['The Rockafeller Skank', 'Fatboy Slim', 1998],
-  ['Sweet Like Chocolate', 'Shanks & Bigfoot', 1999],
-  ['Missing', 'Everything but the Girl', 1994],
-  ['Supersonic', 'Oasis', 1994],
-  ['Live Forever', 'Oasis', 1994],
-  ['Some Might Say', 'Oasis', 1995],
-  ['Champagne Supernova', 'Oasis', 1995],
-  ['D\'You Know What I Mean?', 'Oasis', 1997],
-  ['Girls & Boys', 'Blur', 1994],
-  ['Beetlebum', 'Blur', 1997],
-  ['Coffee & TV', 'Blur', 1999],
-  ['Disco 2000', 'Pulp', 1995],
-  ['Alright', 'Supergrass', 1995],
-  ['Female of the Species', 'Space', 1996],
-  ['The Drugs Don\'t Work', 'The Verve', 1997],
-  ['Lucky Man', 'The Verve', 1997],
-  ['Wake Up Boo!', 'The Boo Radleys', 1995],
-  ['You\'re Gorgeous', 'Babybird', 1996],
-  ['Ocean Drive', 'Lighthouse Family', 1995],
-  ['Moving On Up', 'M People', 1993],
-  ['One Night in Heaven', 'M People', 1993],
-  ['Fastlove', 'George Michael', 1996],
-  ['Freedom! \'90', 'George Michael', 1990],
-  ['Everybody\'s Free (To Wear Sunscreen)', 'Baz Luhrmann', 1999],
-  ['Brimful of Asha', 'Cornershop', 1997],
-  ['Mulder and Scully', 'Catatonia', 1998],
-  ['If You Tolerate This Your Children Will Be Next', 'Manic Street Preachers', 1998],
-  ['A Design for Life', 'Manic Street Preachers', 1996],
-  ['The Bartender and the Thief', 'Stereophonics', 1998],
-  ['Babe', 'Take That', 1993],
-  ['Never Forget', 'Take That', 1995],
-  ['Let Me Entertain You', 'Robbie Williams', 1997],
-  ['Strong', 'Robbie Williams', 1998],
-  ['No Regrets', 'Robbie Williams', 1998],
-  ['Stop', 'Spice Girls', 1998],
-  ['Spice Up Your Life', 'Spice Girls', 1997],
-  ['Who Do You Think You Are', 'Spice Girls', 1996],
-  ['Viva Forever', 'Spice Girls', 1998],
-  ['Swear It Again', 'Westlife', 1999],
-  ['Flying Without Wings', 'Westlife', 1999],
-  ['Everybody Get Up', 'Five', 1998],
-  ['5,6,7,8', 'Steps', 1997],
-  ['Rollercoaster', 'B*Witched', 1998],
-  ['Because We Want To', 'Billie', 1998],
-  ['I Wanna Be the Only One', 'Eternal', 1997],
-  ['Ooh Aah... Just a Little Bit', 'Gina G', 1996],
-  ['Doctor Jones', 'Aqua', 1997],
-  ['Doop', 'Doop', 1994],
-  ['Macarena', 'Los del Río', 1993],
-  ['Boom, Boom, Boom, Boom!!', 'Vengaboys', 1998],
-  ['We\'re Going to Ibiza!', 'Vengaboys', 1999],
-  ['Better Off Alone', 'Alice Deejay', 1999],
-  ['Kiss Me', 'Sixpence None the Richer', 1997],
-  ['You Get What You Give', 'New Radicals', 1998],
-  ['Iris', 'Goo Goo Dolls', 1998],
-  ['Zombie', 'The Cranberries', 1994],
-  ['Creep', 'Radiohead', 1992],
-  ['Karma Police', 'Radiohead', 1997],
-  ['Everybody Hurts', 'R.E.M.', 1992],
-  ['Shiny Happy People', 'R.E.M.', 1991],
-  ['Come as You Are', 'Nirvana', 1991],
-  ['Under the Bridge', 'Red Hot Chili Peppers', 1991],
-  ['Californication', 'Red Hot Chili Peppers', 1999],
-  ['Black Hole Sun', 'Soundgarden', 1994],
-  ['Basket Case', 'Green Day', 1994],
-  ['Good Riddance (Time of Your Life)', 'Green Day', 1997],
-  ['What\'s Up?', '4 Non Blondes', 1992],
-  ['Mmm Mmm Mmm Mmm', 'Crash Test Dummies', 1993],
-  ['Ironic', 'Alanis Morissette', 1995],
-  ['You Oughta Know', 'Alanis Morissette', 1995],
-  ['Just a Girl', 'No Doubt', 1995],
-  ['No Diggity', 'Blackstreet', 1996],
-  ['Waterfalls', 'TLC', 1995],
-  ['Gangsta\'s Paradise', 'Coolio', 1995],
-  ['Jump Around', 'House of Pain', 1992],
-  ['Baby Got Back', 'Sir Mix-a-Lot', 1992],
-  ['Gettin\' Jiggy wit It', 'Will Smith', 1998],
-  ['I\'ll Be Missing You', 'Puff Daddy & Faith Evans', 1997],
-  ['Ready or Not', 'Fugees', 1996],
-  ['Doo Wop (That Thing)', 'Lauryn Hill', 1998],
-  ['Vision of Love', 'Mariah Carey', 1990],
-  ['Hero', 'Mariah Carey', 1993],
-  ['Fantasy', 'Mariah Carey', 1995],
-  ['Always Be My Baby', 'Mariah Carey', 1995],
-  ['It\'s Oh So Quiet', 'Björk', 1995],
-  ['Un-Break My Heart', 'Toni Braxton', 1996],
-  ['Truly Madly Deeply', 'Savage Garden', 1997],
-  ['Kiss from a Rose', 'Seal', 1994],
-  ['Killer', 'Adamski', 1990],
-  ['Wind of Change', 'Scorpions', 1990],
-  ['November Rain', 'Guns N\' Roses', 1991],
-  ['Would I Lie to You?', 'Charles & Eddie', 1992],
-  ['The Key, the Secret', 'Urban Cookie Collective', 1993],
-  ['Breakfast at Tiffany\'s', 'Deep Blue Something', 1995],
-  ['Perfect Moment', 'Martine McCutcheon', 1999],
-  ['Bills, Bills, Bills', 'Destiny\'s Child', 1999],
-  ['Say My Name', 'Destiny\'s Child', 1999],
-  ['Maria Maria', 'Santana', 1999],
-  ['Scatman (Ski-Ba-Bop-Ba-Dop-Bop)', 'Scatman John', 1994],
-  ['Boombastic', 'Shaggy', 1995],
-  ['Here Comes the Hotstepper', 'Ini Kamoze', 1994],
-  ['Informer', 'Snow', 1992],
-  ['Sweat (A La La La La Long)', 'Inner Circle', 1992],
-  ['Shy Guy', 'Diana King', 1995],
-  ['All the Small Things', 'blink-182', 1999],
-  // More UK hits: 2000s
-  ['Yellow', 'Coldplay', 2000],
-  ['Clocks', 'Coldplay', 2002],
-  ['The Scientist', 'Coldplay', 2002],
-  ['Speed of Sound', 'Coldplay', 2005],
-  ['Supreme', 'Robbie Williams', 2000],
-  ['Kids', 'Robbie Williams & Kylie Minogue', 2000],
-  ['Come Undone', 'Robbie Williams', 2003],
-  ['Reach', 'S Club 7', 2000],
-  ['Never Had a Dream Come True', 'S Club 7', 2000],
-  ['Stomp', 'Steps', 2000],
-  ['Day & Night', 'Billie Piper', 2000],
-  ['Groovejet (If This Ain\'t Love)', 'Spiller', 2000],
-  ['Lady (Hear Me Tonight)', 'Modjo', 2000],
-  ['Music', 'Madonna', 2000],
-  ['Hung Up', 'Madonna', 2005],
-  ['4 Minutes', 'Madonna', 2008],
-  ['Spinning Around', 'Kylie Minogue', 2000],
-  ['Love at First Sight', 'Kylie Minogue', 2002],
-  ['Slow', 'Kylie Minogue', 2003],
-  ['Fill Me In', 'Craig David', 2000],
-  ['7 Days', 'Craig David', 2000],
-  ['Walking Away', 'Craig David', 2000],
-  ['Get Busy', 'Sean Paul', 2002],
-  ['Temperature', 'Sean Paul', 2005],
-  ['Hot in Herre', 'Nelly', 2002],
-  ['Dilemma', 'Nelly', 2002],
-  ['In da Club', '50 Cent', 2003],
-  ['Lose Yourself', 'Eminem', 2002],
-  ['Without Me', 'Eminem', 2002],
-  ['Stan', 'Eminem', 2000],
-  ['Single Ladies (Put a Ring on It)', 'Beyoncé', 2008],
-  ['Irreplaceable', 'Beyoncé', 2006],
-  ['Survivor', 'Destiny\'s Child', 2001],
-  ['Independent Women Part I', 'Destiny\'s Child', 2000],
-  ['Get the Party Started', 'P!nk', 2001],
-  ['Just Like a Pill', 'P!nk', 2002],
-  ['So What', 'P!nk', 2008],
-  ['Whenever, Wherever', 'Shakira', 2001],
-  ['Underneath Your Clothes', 'Shakira', 2001],
-  ['Beautiful', 'Christina Aguilera', 2002],
-  ['Womanizer', 'Britney Spears', 2008],
-  ['Circus', 'Britney Spears', 2008],
-  ['Sk8er Boi', 'Avril Lavigne', 2002],
-  ['Hollaback Girl', 'Gwen Stefani', 2005],
-  ['Behind These Hazel Eyes', 'Kelly Clarkson', 2005],
-  ['Somebody Told Me', 'The Killers', 2004],
-  ['When You Were Young', 'The Killers', 2006],
-  ['Take Me Out', 'Franz Ferdinand', 2004],
-  ['I Bet You Look Good on the Dancefloor', 'Arctic Monkeys', 2005],
-  ['Fluorescent Adolescent', 'Arctic Monkeys', 2007],
-  ['Chelsea Dagger', 'The Fratellis', 2006],
-  ['Rule the World', 'Take That', 2007],
-  ['Run', 'Snow Patrol', 2003],
-  ['Everybody\'s Changing', 'Keane', 2004],
-  ['Starlight', 'Muse', 2006],
-  ['Supermassive Black Hole', 'Muse', 2006],
-  ['Time Is Running Out', 'Muse', 2003],
-  ['Sex on Fire', 'Kings of Leon', 2008],
-  ['Round Round', 'Sugababes', 2002],
-  ['About You Now', 'Sugababes', 2007],
-  ['Love Machine', 'Girls Aloud', 2004],
-  ['Biology', 'Girls Aloud', 2005],
-  ['Something Kinda Ooooh', 'Girls Aloud', 2006],
-  ['The Show', 'Girls Aloud', 2004],
-  ['Unwritten', 'Natasha Bedingfield', 2004],
-  ['These Words', 'Natasha Bedingfield', 2004],
-  ['Pure and Simple', 'Hear\'Say', 2001],
-  ['Gotta Get Thru This', 'Daniel Bedingfield', 2001],
-  ['White Flag', 'Dido', 2003],
-  ['Gold Digger', 'Kanye West', 2005],
-  ['Stronger', 'Kanye West', 2007],
-  ['Don\'t Stop the Music', 'Rihanna', 2007],
-  ['SexyBack', 'Justin Timberlake', 2006],
-  ['Cry Me a River', 'Justin Timberlake', 2002],
-  ['Rock Your Body', 'Justin Timberlake', 2003],
-  ['Love Story', 'Taylor Swift', 2008],
-  ['You Belong with Me', 'Taylor Swift', 2008],
-  ['Apologize', 'Timbaland', 2007],
-  ['Back to Black', 'Amy Winehouse', 2006],
-  ['You Know I\'m No Good', 'Amy Winehouse', 2006],
-  ['Foundations', 'Kate Nash', 2007],
-  ['Warwick Avenue', 'Duffy', 2008],
-  ['LDN', 'Lily Allen', 2006],
-  ['The Fear', 'Lily Allen', 2008],
-  ['Bonkers', 'Dizzee Rascal & Armand Van Helden', 2009],
-  ['That\'s My Goal', 'Shayne Ward', 2005],
-  ['Bad Day', 'Daniel Powter', 2005],
-  ['Call on Me', 'Eric Prydz', 2004],
-  ['Put Your Hands Up for Detroit', 'Fedde le Grand', 2006],
-  ['Promiscuous', 'Nelly Furtado', 2006],
-  ['Maneater', 'Nelly Furtado', 2006],
-  ['I\'m Like a Bird', 'Nelly Furtado', 2000],
-  ['Beautiful Girls', 'Sean Kingston', 2007],
-  ['Paper Planes', 'M.I.A.', 2007],
-  ['Hey There Delilah', 'Plain White T\'s', 2006],
-  ['In the End', 'Linkin Park', 2000],
-  ['How You Remind Me', 'Nickelback', 2001],
-  ['Boulevard of Broken Dreams', 'Green Day', 2004],
-  ['American Idiot', 'Green Day', 2004],
-  ['Feel Good Inc.', 'Gorillaz', 2005],
-  ['Clint Eastwood', 'Gorillaz', 2001],
-  ['Stop Crying Your Heart Out', 'Oasis', 2002],
-  ['Dry Your Eyes', 'The Streets', 2004],
-  ['Fit but You Know It', 'The Streets', 2004],
-  ['Hot n Cold', 'Katy Perry', 2008],
-  ['I Kissed a Girl', 'Katy Perry', 2008],
-  ['Disturbia', 'Rihanna', 2008],
-  ['Paparazzi', 'Lady Gaga', 2008],
-  ['Mama Do (Uh Oh, Uh Oh)', 'Pixie Lott', 2009],
-  ['Broken Strings', 'James Morrison', 2008],
-  ['You Give Me Something', 'James Morrison', 2006],
-  ['Relax, Take It Easy', 'MIKA', 2006],
-  ['Bubbly', 'Colbie Caillat', 2007],
-  ['I\'m Yours', 'Jason Mraz', 2008],
-  ['Hometown Glory', 'Adele', 2007],
-  ['Dog Days Are Over', 'Florence + the Machine', 2008],
-  ['Ain\'t No Other Man', 'Christina Aguilera', 2006],
-  ['Break Your Heart', 'Taio Cruz', 2009],
-  ['Bring Me to Life', 'Evanescence', 2003],
-  ['Boom Boom Pow', 'The Black Eyed Peas', 2009],
-  // More UK hits: 2010s
-  ['Pass Out', 'Tinie Tempah', 2010],
-  ['Written in the Stars', 'Tinie Tempah', 2010],
-  ['Starry Eyed', 'Ellie Goulding', 2010],
-  ['Burn', 'Ellie Goulding', 2013],
-  ['Love Me like You Do', 'Ellie Goulding', 2015],
-  ['Heart Skips a Beat', 'Olly Murs', 2011],
-  ['Domino', 'Jessie J', 2011],
-  ['Bang Bang', 'Jessie J, Ariana Grande & Nicki Minaj', 2014],
-  ['Black Magic', 'Little Mix', 2015],
-  ['Touch', 'Little Mix', 2016],
-  ['Woman Like Me', 'Little Mix', 2018],
-  ['Little Things', 'One Direction', 2012],
-  ['Best Song Ever', 'One Direction', 2013],
-  ['Drag Me Down', 'One Direction', 2015],
-  ['Night Changes', 'One Direction', 2014],
-  ['Adore You', 'Harry Styles', 2019],
-  ['The A Team', 'Ed Sheeran', 2011],
-  ['Lego House', 'Ed Sheeran', 2011],
-  ['Sing', 'Ed Sheeran', 2014],
-  ['Photograph', 'Ed Sheeran', 2014],
-  ['Castle on the Hill', 'Ed Sheeran', 2017],
-  ['Galway Girl', 'Ed Sheeran', 2017],
-  ['Set Fire to the Rain', 'Adele', 2011],
-  ['Rumour Has It', 'Adele', 2011],
-  ['When We Were Young', 'Adele', 2015],
-  ['Hold Back the River', 'James Bay', 2014],
-  ['Let Her Go', 'Passenger', 2012],
-  ['Too Close', 'Alex Clare', 2011],
-  ['Sweet Nothing', 'Calvin Harris', 2012],
-  ['Feel So Close', 'Calvin Harris', 2011],
-  ['This Is What You Came For', 'Calvin Harris', 2016],
-  ['Latch', 'Disclosure', 2012],
-  ['Feel the Love', 'Rudimental', 2012],
-  ['La La La', 'Naughty Boy', 2013],
-  ['Money on My Mind', 'Sam Smith', 2014],
-  ['Too Good at Goodbyes', 'Sam Smith', 2017],
-  ['King', 'Years & Years', 2015],
-  ['Rockabye', 'Clean Bandit', 2016],
-  ['Symphony', 'Clean Bandit', 2017],
-  ['Don\'t Be So Hard on Yourself', 'Jess Glynne', 2015],
-  ['Love Yourself', 'Justin Bieber', 2015],
-  ['What Do You Mean?', 'Justin Bieber', 2015],
-  ['Baby', 'Justin Bieber', 2010],
-  ['Blank Space', 'Taylor Swift', 2014],
-  ['We Are Never Ever Getting Back Together', 'Taylor Swift', 2012],
-  ['Look What You Made Me Do', 'Taylor Swift', 2017],
-  ['You Need to Calm Down', 'Taylor Swift', 2019],
-  ['Teenage Dream', 'Katy Perry', 2010],
-  ['Dark Horse', 'Katy Perry', 2013],
-  ['Last Friday Night (T.G.I.F.)', 'Katy Perry', 2011],
-  ['Only Girl (In the World)', 'Rihanna', 2010],
-  ['Diamonds', 'Rihanna', 2012],
-  ['Work', 'Rihanna', 2016],
-  ['Born This Way', 'Lady Gaga', 2011],
-  ['Grenade', 'Bruno Mars', 2010],
-  ['Locked Out of Heaven', 'Bruno Mars', 2012],
-  ['When I Was Your Man', 'Bruno Mars', 2012],
-  ['That\'s What I Like', 'Bruno Mars', 2016],
-  ['Ho Hey', 'The Lumineers', 2012],
-  ['Little Talks', 'Of Monsters and Men', 2011],
-  ['Radioactive', 'Imagine Dragons', 2012],
-  ['Believer', 'Imagine Dragons', 2017],
-  ['Pumped Up Kicks', 'Foster the People', 2010],
-  ['We Are Young', 'fun.', 2011],
-  ['Thrift Shop', 'Macklemore & Ryan Lewis', 2012],
-  ['Can\'t Hold Us', 'Macklemore & Ryan Lewis', 2011],
-  ['Blurred Lines', 'Robin Thicke', 2013],
-  ['Timber', 'Pitbull', 2013],
-  ['Animals', 'Martin Garrix', 2013],
-  ['Lean On', 'Major Lazer & DJ Snake', 2015],
-  ['Faded', 'Alan Walker', 2015],
-  ['Closer', 'The Chainsmokers', 2016],
-  ['Something Just Like This', 'The Chainsmokers & Coldplay', 2017],
-  ['Cheap Thrills', 'Sia', 2016],
-  ['Chandelier', 'Sia', 2014],
-  ['Stitches', 'Shawn Mendes', 2015],
-  ['Treat You Better', 'Shawn Mendes', 2016],
-  ['Señorita', 'Shawn Mendes & Camila Cabello', 2019],
-  ['Attention', 'Charlie Puth', 2017],
-  ['Ghost', 'Ella Henderson', 2014],
-  ['Problem', 'Ariana Grande', 2014],
-  ['Thank U, Next', 'Ariana Grande', 2018],
-  ['7 Rings', 'Ariana Grande', 2019],
-  ['No Tears Left to Cry', 'Ariana Grande', 2018],
-  ['Hotline Bling', 'Drake', 2015],
-  ['One Dance', 'Drake', 2016],
-  ['God\'s Plan', 'Drake', 2018],
-  ['Man\'s Not Hot', 'Big Shaq', 2017],
-  ['Shut Up and Dance', 'Walk the Moon', 2014],
-  ['Take Me to Church', 'Hozier', 2013],
-  ['Paradise', 'Coldplay', 2011],
-  ['A Sky Full of Stars', 'Coldplay', 2014],
-  ['Hymn for the Weekend', 'Coldplay', 2016],
-  ['Do I Wanna Know?', 'Arctic Monkeys', 2013],
-  ['R U Mine?', 'Arctic Monkeys', 2012],
-  ['Chocolate', 'The 1975', 2013],
-  ['Feel It Still', 'Portugal. The Man', 2017],
-  ['Mi Gente', 'J Balvin & Willy William', 2017],
-  ['IDGAF', 'Dua Lipa', 2017],
-  ['Be the One', 'Dua Lipa', 2015],
-  ['Promises', 'Calvin Harris & Sam Smith', 2018],
-  ['Solo', 'Clean Bandit', 2018],
-  ['Sucker', 'Jonas Brothers', 2019],
-  ['Truth Hurts', 'Lizzo', 2017],
-  ['Bruises', 'Lewis Capaldi', 2017],
-  ['Hold Me While You Wait', 'Lewis Capaldi', 2019],
-  ['Ocean Eyes', 'Billie Eilish', 2016],
-  ['Giant', 'Calvin Harris & Rag\'n\'Bone Man', 2019],
-  ['Rewrite the Stars', 'Zac Efron & Zendaya', 2017],
-  ['This Is Me', 'Keala Settle', 2017],
-  ['Can\'t Feel My Face', 'The Weeknd', 2015],
-  ['Starboy', 'The Weeknd', 2016],
-  ['Green Light', 'Lorde', 2017],
-  ['Love On Top', 'Beyoncé', 2011],
-  ['Next to Me', 'Emeli Sandé', 2012],
-  ['Don\'t You Worry Child', 'Swedish House Mafia', 2012],
-  ['Hey Brother', 'Avicii', 2013],
-  ['Levels', 'Avicii', 2011],
-  ['Where Are Ü Now', 'Jack Ü & Justin Bieber', 2015],
-  ['Harlem Shake', 'Baauer', 2012],
-  // More UK hits: 2020s
-  ['Mood', '24kGoldn', 2020],
-  ['Savage', 'Megan Thee Stallion', 2020],
-  ['WAP', 'Cardi B', 2020],
-  ['Rockstar', 'DaBaby', 2020],
-  ['Midnight Sky', 'Miley Cyrus', 2020],
-  ['Therefore I Am', 'Billie Eilish', 2020],
-  ['Positions', 'Ariana Grande', 2020],
-  ['Kings & Queens', 'Ava Max', 2020],
-  ['Lighter', 'Nathan Dawe & KSI', 2020],
-  ['Ain\'t It Different', 'Headie One', 2020],
-  ['Save Your Tears', 'The Weeknd', 2020],
-  ['Stupid Love', 'Lady Gaga', 2020],
-  ['Wonder', 'Shawn Mendes', 2020],
-  ['Prisoner', 'Miley Cyrus & Dua Lipa', 2020],
-  ['Your Love (9PM)', 'ATB, Topic & A7S', 2021],
-  ['Holy', 'Justin Bieber', 2020],
-  ['Break My Heart', 'Dua Lipa', 2020],
-  ['Body', 'Russ Millions & Tion Wayne', 2021],
-  ['Clash', 'Dave & Stormzy', 2022],
-  ['Mel Made Me Do It', 'Stormzy', 2022],
-  ['Peaches', 'Justin Bieber', 2021],
-  ['Stay', 'The Kid LAROI & Justin Bieber', 2021],
-  ['good 4 u', 'Olivia Rodrigo', 2021],
-  ['deja vu', 'Olivia Rodrigo', 2021],
-  ['Montero (Call Me by Your Name)', 'Lil Nas X', 2021],
-  ['Kiss Me More', 'Doja Cat', 2021],
-  ['Industry Baby', 'Lil Nas X', 2021],
-  ['Leave the Door Open', 'Silk Sonic', 2021],
-  ['Overpass Graffiti', 'Ed Sheeran', 2021],
-  ['Happier Than Ever', 'Billie Eilish', 2021],
-  ['Bed', 'Joel Corry, RAYE & David Guetta', 2021],
-  ['Remember', 'Becky Hill & David Guetta', 2021],
-  ['Woman', 'Doja Cat', 2021],
-  ['Little Bit of Love', 'Tom Grennan', 2021],
-  ['Let\'s Go Home Together', 'Ella Henderson & Tom Grennan', 2021],
-  ['Don\'t Go Yet', 'Camila Cabello', 2021],
-  ['About Damn Time', 'Lizzo', 2022],
-  ['Unholy', 'Sam Smith & Kim Petras', 2022],
-  ['Bad Habit', 'Steve Lacy', 2022],
-  ['Late Night Talking', 'Harry Styles', 2022],
-  ['Music for a Sushi Restaurant', 'Harry Styles', 2022],
-  ['First Class', 'Jack Harlow', 2022],
-  ['Break My Soul', 'Beyoncé', 2022],
-  ['Cuff It', 'Beyoncé', 2022],
-  ['I\'m Good (Blue)', 'David Guetta & Bebe Rexha', 2022],
-  ['Escapism.', 'RAYE', 2022],
-  ['Where Are You Now', 'Lost Frequencies & Calum Scott', 2021],
-  ['Enemy', 'Imagine Dragons', 2021],
-  ['Kill Bill', 'SZA', 2022],
-  ['Creepin\'', 'Metro Boomin, The Weeknd & 21 Savage', 2022],
-  ['Boy\'s a liar Pt. 2', 'PinkPantheress & Ice Spice', 2023],
-  ['Made You Look', 'Meghan Trainor', 2022],
-  ['Miss You', 'Oliver Tree & Robin Schulz', 2022],
-  ['B.O.T.A. (Baddest of Them All)', 'Eliza Rose & Interplanetary Criminal', 2022],
-  ['Doja', 'Central Cee', 2022],
-  ['Sprinter', 'Dave & Central Cee', 2023],
-  ['Forget Me', 'Lewis Capaldi', 2022],
-  ['vampire', 'Olivia Rodrigo', 2023],
-  ['Paint the Town Red', 'Doja Cat', 2023],
-  ['Seven', 'Jung Kook', 2023],
-  ['Prada', 'cassö, RAYE & D-Block Europe', 2023],
-  ['Rush', 'Troye Sivan', 2023],
-  ['Water', 'Tyla', 2023],
-  ['Houdini', 'Dua Lipa', 2023],
-  ['Lovin On Me', 'Jack Harlow', 2023],
-  ['Is It Over Now? (Taylor\'s Version)', 'Taylor Swift', 2023],
-  ['Last Night', 'Morgan Wallen', 2023],
-  ['Barbie World', 'Nicki Minaj & Ice Spice', 2023],
-  ['Stick Season', 'Noah Kahan', 2022],
-  ['Training Season', 'Dua Lipa', 2024],
-  ['Saturn', 'SZA', 2024],
-  ['Stargazing', 'Myles Smith', 2024],
-  ['LUNCH', 'Billie Eilish', 2024],
-  ['Not Like Us', 'Kendrick Lamar', 2024],
-  ['Million Dollar Baby', 'Tommy Richman', 2024],
-  ['Taste', 'Sabrina Carpenter', 2024],
-  ['HOT TO GO!', 'Chappell Roan', 2023],
-  ['Messy', 'Lola Young', 2024],
-  ['That\'s So True', 'Gracie Abrams', 2024],
-  ['Sailor Song', 'Gigi Perez', 2024],
-  ['Apple', 'Charli xcx', 2024],
-  ['Von dutch', 'Charli xcx', 2024],
-  ['I Had Some Help', 'Post Malone & Morgan Wallen', 2024],
-  ['Fortnight', 'Taylor Swift', 2024],
-  ['Illusion', 'Dua Lipa', 2024],
-  ['we can\'t be friends (wait for your love)', 'Ariana Grande', 2024],
-  ['yes, and?', 'Ariana Grande', 2024],
-  ['Backbone', 'Chase & Status & Stormzy', 2024],
-  ['Bed Chem', 'Sabrina Carpenter', 2024],
-  ['Manchild', 'Sabrina Carpenter', 2025],
-  ['Sapphire', 'Ed Sheeran', 2025],
-  ['Azizam', 'Ed Sheeran', 2025],
-  ['Just Keep Watching', 'Tate McRae', 2025],
-  ['Sports car', 'Tate McRae', 2025],
-  ['Revolving door', 'Tate McRae', 2025],
-  ['Dracula', 'Tame Impala', 2025],
-  ['Your Idol', 'Saja Boys', 2025],
-  ['How It\'s Done', 'HUNTR/X', 2025],
-  ['Opalite', 'Taylor Swift', 2025],
-  ['So Easy (To Fall in Love)', 'Olivia Dean', 2025],
-  ['Bad Dreams', 'Teddy Swims', 2024],
-  ['Mystical Magical', 'Benson Boone', 2025],
-  ['Sorry I\'m Here for Someone Else', 'Benson Boone', 2025],
-  ['The Subway', 'Chappell Roan', 2025],
-  ['Love Me Not', 'Ravyn Lenae', 2024],
-  ['Victory Lap', 'Fred again.., Skepta & PlaqueBoyMax', 2025],
-  ['adore u', 'Fred again.. & Obongjayar', 2023],
-  ['Tears', 'Sabrina Carpenter', 2025],
-  ['WILDFLOWER', 'Billie Eilish', 2024],
-  ['Gabriela', 'KATSEYE', 2025],
-  ['Gnarly', 'KATSEYE', 2025],
-  ['Golden Hour', 'JVKE', 2022],
-  ['Daisies', 'Justin Bieber', 2025],
-  ['Lavender Haze', 'Taylor Swift', 2022],
-  ['Karma', 'Taylor Swift', 2022],
-  ['Afraid to Feel', 'LF System', 2022],
-  ['Baddadan', 'Chase & Status', 2023],
-  ['10:35', 'Tiësto & Tate McRae', 2022],
-  ['Ferrari', 'James Hype & Miggy Dela Rosa', 2022],
-  ['Rain', 'Aitch, AJ Tracey & Tay Keith', 2020],
-];
-
-/* Christmas hits, used first in music rounds when the Christmas theme is on. */
-window.CHRISTMAS_SONGS = [
-  ['White Christmas', 'Bing Crosby', 1942],
-  ['Rudolph the Red-Nosed Reindeer', 'Gene Autry', 1949],
-  ['Frosty the Snowman', 'Gene Autry', 1950],
-  ['Santa Baby', 'Eartha Kitt', 1953],
-  ['Jingle Bell Rock', 'Bobby Helms', 1957],
-  ['Blue Christmas', 'Elvis Presley', 1957],
-  ['Rockin\' Around the Christmas Tree', 'Brenda Lee', 1958],
-  ['Run Rudolph Run', 'Chuck Berry', 1958],
-  ['Let It Snow! Let It Snow! Let It Snow!', 'Dean Martin', 1959],
-  ['Sleigh Ride', 'The Ronettes', 1963],
-  ['Little Saint Nick', 'The Beach Boys', 1963],
-  ['Christmas (Baby Please Come Home)', 'Darlene Love', 1963],
-  ['A Holly Jolly Christmas', 'Burl Ives', 1964],
-  ['Feliz Navidad', 'José Feliciano', 1970],
-  ['Santa Claus Is Coming to Town', 'The Jackson 5', 1970],
-  ['Happy Xmas (War Is Over)', 'John Lennon & Yoko Ono', 1971],
-  ['Merry Xmas Everybody', 'Slade', 1973],
-  ['I Wish It Could Be Christmas Everyday', 'Wizzard', 1973],
-  ['Step into Christmas', 'Elton John', 1973],
-  ['Lonely This Christmas', 'Mud', 1974],
-  ['Wonderful Christmastime', 'Paul McCartney', 1979],
-  ['Stop the Cavalry', 'Jona Lewie', 1980],
-  ['Last Christmas', 'Wham!', 1984],
-  ['Do They Know It\'s Christmas?', 'Band Aid', 1984],
-  ['Thank God It\'s Christmas', 'Queen', 1984],
-  ['Merry Christmas Everyone', 'Shakin\' Stevens', 1985],
-  ['Mistletoe and Wine', 'Cliff Richard', 1988],
-  ['All I Want for Christmas Is You', 'Mariah Carey', 1994],
-  ['Christmas Lights', 'Coldplay', 2010],
-  ['It\'s Beginning to Look a Lot Like Christmas', 'Michael Bublé', 2011],
-  ['Mistletoe', 'Justin Bieber', 2011],
-  ['Underneath the Tree', 'Kelly Clarkson', 2013],
-  ['One More Sleep', 'Leona Lewis', 2013],
-  ['Santa Tell Me', 'Ariana Grande', 2014],
-  ['Snowman', 'Sia', 2017],
-  ['Christmas Tree Farm', 'Taylor Swift', 2019],
-  ['Merry Christmas', 'Ed Sheeran & Elton John', 2021],
-  // UK favourites
-  ['Mistletoe and Holly', 'Frank Sinatra', 1957],
-  ['Gaudete', 'Steeleye Span', 1973],
-  ['Wombling Merry Christmas', 'The Wombles', 1974],
-  ['A Spaceman Came Travelling', 'Chris de Burgh', 1975],
-  ['When a Child Is Born', 'Johnny Mathis', 1976],
-  ['Mary\'s Boy Child / Oh My Lord', 'Boney M.', 1978],
-  ['Christmas Wrapping', 'The Waitresses', 1981],
-  ['2000 Miles', 'Pretenders', 1983],
-  ['Walking in the Air', 'Aled Jones', 1985],
-  ['Driving Home for Christmas', 'Chris Rea', 1986],
-  ['Saviour\'s Day', 'Cliff Richard', 1990],
-  ['Stay Another Day', 'East 17', 1994],
-  ['Christmas Time (Don\'t Let the Bells End)', 'The Darkness', 2003],
-  ['Don\'t Shoot Me Santa', 'The Killers', 2007],
-  ['Must Be Santa', 'Bob Dylan', 2009],
-];
+// Sofa Showdown built-in pack: music-songs.js
+// Base64-encoded so the answers aren't spoiled for anyone browsing the repo. Don't edit it here:
+//   python3 tools/questions.py decode   ->  edit questions-src/music-songs.js
+//   python3 tools/questions.py encode   ->  writes this file again
+(function (b64) {
+  const bytes = Uint8Array.from(atob(b64.replace(/\s+/g, '')), c => c.charCodeAt(0));
+  new Function(new TextDecoder().decode(bytes))();
+})(/*BEGIN-PACK*/`
+J3VzZSBzdHJpY3QnOwovKiBTb25ncyBmb3IgdGhlIG11c2ljIHJvdW5kczogW3RpdGxlLCBhcnRpc3QsIHllYXIgb2YgdGhlIG9y
+aWdpbmFsIHJlbGVhc2VdLgogICBUaGUgeWVhciBpcyB0aGUgYW5zd2VyIGluICJEZWNhZGUgRGV0ZWN0aXZlIiwgc28gaXQncyB0
+aGUgeWVhciB0aGUgc29uZyBmaXJzdCBjYW1lIG91dCwKICAgbm90IHRoZSB5ZWFyIG9mIGEgbGF0ZXIgcmUtcmVsZWFzZS4gVGhl
+IGdhbWUgZmluZHMgYSAzMC1zZWNvbmQgcHJldmlldyBjbGlwIG9mIGVhY2ggc29uZwogICBvbiBBcHBsZSdzIGlUdW5lcyBTZWFy
+Y2ggQVBJIHdoaWxlIGl0IHBsYXlzIChuZWVkcyBpbnRlcm5ldCkuIFNvbmdzIGl0IGNhbid0IGZpbmQgYXJlIHNraXBwZWQuICov
+Cgp3aW5kb3cuTVVTSUNfU09OR1MgPSBbCiAgLy8gMTk1MHMKICBbJ1JvY2sgQXJvdW5kIHRoZSBDbG9jaycsICdCaWxsIEhhbGV5
+ICYgSGlzIENvbWV0cycsIDE5NTRdLAogIFsnVHV0dGkgRnJ1dHRpJywgJ0xpdHRsZSBSaWNoYXJkJywgMTk1NV0sCiAgWydCbHVl
+YmVycnkgSGlsbCcsICdGYXRzIERvbWlubycsIDE5NTZdLAogIFsnSG91bmQgRG9nJywgJ0VsdmlzIFByZXNsZXknLCAxOTU2XSwK
+ICBbJ0phaWxob3VzZSBSb2NrJywgJ0VsdmlzIFByZXNsZXknLCAxOTU3XSwKICBbJ0dyZWF0IEJhbGxzIG9mIEZpcmUnLCAnSmVy
+cnkgTGVlIExld2lzJywgMTk1N10sCiAgWydQZWdneSBTdWUnLCAnQnVkZHkgSG9sbHknLCAxOTU3XSwKICBbJ0J5ZSBCeWUgTG92
+ZScsICdUaGUgRXZlcmx5IEJyb3RoZXJzJywgMTk1N10sCiAgWydKb2hubnkgQi4gR29vZGUnLCAnQ2h1Y2sgQmVycnknLCAxOTU4
+XSwKICBbJ0xhIEJhbWJhJywgJ1JpdGNoaWUgVmFsZW5zJywgMTk1OF0sCiAgICAvLyBVSyBmYXZvdXJpdGVzCiAgWydRdWUgU2Vy
+YSwgU2VyYScsICdEb3JpcyBEYXknLCAxOTU2XSwKICBbJ0RpYW5hJywgJ1BhdWwgQW5rYScsIDE5NTddLAogIFsnVGhhdFwnbGwg
+QmUgdGhlIERheScsICdUaGUgQ3JpY2tldHMnLCAxOTU3XSwKICBbJ01vdmUgSXQnLCAnQ2xpZmYgUmljaGFyZCcsIDE5NThdLAog
+IFsnU3VtbWVydGltZSBCbHVlcycsICdFZGRpZSBDb2NocmFuJywgMTk1OF0sCiAgWydMaXZpbmcgRG9sbCcsICdDbGlmZiBSaWNo
+YXJkJywgMTk1OV0sCiAgWydNYWNrIHRoZSBLbmlmZScsICdCb2JieSBEYXJpbicsIDE5NTldLAogICAgLy8gTW9yZSBVSyB0b3At
+dGVuIGhpdHMKICBbJ01vbmEgTGlzYScsICdOYXQgS2luZyBDb2xlJywgMTk1MF0sCiAgWydVbmZvcmdldHRhYmxlJywgJ05hdCBL
+aW5nIENvbGUnLCAxOTUxXSwKICBbJyhIb3cgTXVjaCBJcykgVGhhdCBEb2dnaWUgaW4gdGhlIFdpbmRvdz8nLCAnUGF0dGkgUGFn
+ZScsIDE5NTNdLAogIFsnU2gtQm9vbScsICdUaGUgQ3Jldy1DdXRzJywgMTk1NF0sCiAgWydNci4gU2FuZG1hbicsICdUaGUgQ2hv
+cmRldHRlcycsIDE5NTRdLAogIFsnUm9jayBJc2xhbmQgTGluZScsICdMb25uaWUgRG9uZWdhbicsIDE5NTVdLAogIFsnTWVtb3Jp
+ZXMgQXJlIE1hZGUgb2YgVGhpcycsICdEZWFuIE1hcnRpbicsIDE5NTVdLAogIFsnVGhlIEdyZWF0IFByZXRlbmRlcicsICdUaGUg
+UGxhdHRlcnMnLCAxOTU1XSwKICBbJ09ubHkgWW91IChBbmQgWW91IEFsb25lKScsICdUaGUgUGxhdHRlcnMnLCAxOTU1XSwKICBb
+J0FpblwndCBUaGF0IGEgU2hhbWUnLCAnRmF0cyBEb21pbm8nLCAxOTU1XSwKICBbJ01heWJlbGxlbmUnLCAnQ2h1Y2sgQmVycnkn
+LCAxOTU1XSwKICBbJ1NpeHRlZW4gVG9ucycsICdUZW5uZXNzZWUgRXJuaWUgRm9yZCcsIDE5NTVdLAogIFsnSGVhcnRicmVhayBI
+b3RlbCcsICdFbHZpcyBQcmVzbGV5JywgMTk1Nl0sCiAgWydCbHVlIFN1ZWRlIFNob2VzJywgJ0NhcmwgUGVya2lucycsIDE5NTZd
+LAogIFsnTG92ZSBNZSBUZW5kZXInLCAnRWx2aXMgUHJlc2xleScsIDE5NTZdLAogIFsnQmUtQm9wLWEtTHVsYScsICdHZW5lIFZp
+bmNlbnQnLCAxOTU2XSwKICBbJ1doeSBEbyBGb29scyBGYWxsIGluIExvdmUnLCAnRnJhbmtpZSBMeW1vbiAmIFRoZSBUZWVuYWdl
+cnMnLCAxOTU2XSwKICBbJ0xvbmcgVGFsbCBTYWxseScsICdMaXR0bGUgUmljaGFyZCcsIDE5NTZdLAogIFsnQmFuYW5hIEJvYXQg
+KERheS1PKScsICdIYXJyeSBCZWxhZm9udGUnLCAxOTU2XSwKICBbJ1dob2xlIExvdHRhIFNoYWtpblwnIEdvaW5cJyBPbicsICdK
+ZXJyeSBMZWUgTGV3aXMnLCAxOTU3XSwKICBbJ0FsbCBTaG9vayBVcCcsICdFbHZpcyBQcmVzbGV5JywgMTk1N10sCiAgWydXYWtl
+IFVwIExpdHRsZSBTdXNpZScsICdUaGUgRXZlcmx5IEJyb3RoZXJzJywgMTk1N10sCiAgWycoTGV0IE1lIEJlIFlvdXIpIFRlZGR5
+IEJlYXInLCAnRWx2aXMgUHJlc2xleScsIDE5NTddLAogIFsnVGFtbXknLCAnRGViYmllIFJleW5vbGRzJywgMTk1N10sCiAgWydM
+dWNpbGxlJywgJ0xpdHRsZSBSaWNoYXJkJywgMTk1N10sCiAgWydDYXRjaCBhIEZhbGxpbmcgU3RhcicsICdQZXJyeSBDb21vJywg
+MTk1N10sCiAgWydBbGwgSSBIYXZlIHRvIERvIElzIERyZWFtJywgJ1RoZSBFdmVybHkgQnJvdGhlcnMnLCAxOTU4XSwKICBbJ1Jh
+dmUgT24nLCAnQnVkZHkgSG9sbHknLCAxOTU4XSwKICBbJ1ZvbGFyZScsICdEZWFuIE1hcnRpbicsIDE5NThdLAogIFsnV2hvXCdz
+IFNvcnJ5IE5vdycsICdDb25uaWUgRnJhbmNpcycsIDE5NThdLAogIFsnU3BsaXNoIFNwbGFzaCcsICdCb2JieSBEYXJpbicsIDE5
+NThdLAogIFsnVG8gS25vdyBIaW0gSXMgdG8gTG92ZSBIaW0nLCAnVGhlIFRlZGR5IEJlYXJzJywgMTk1OF0sCiAgWydZYWtldHkg
+WWFrJywgJ1RoZSBDb2FzdGVycycsIDE5NThdLAogIFsnU21va2UgR2V0cyBpbiBZb3VyIEV5ZXMnLCAnVGhlIFBsYXR0ZXJzJywg
+MTk1OF0sCiAgWydDXCdtb24gRXZlcnlib2R5JywgJ0VkZGllIENvY2hyYW4nLCAxOTU4XSwKICBbJ01hZ2ljIE1vbWVudHMnLCAn
+UGVycnkgQ29tbycsIDE5NThdLAogIFsnRmV2ZXInLCAnUGVnZ3kgTGVlJywgMTk1OF0sCiAgWydJdCBEb2VzblwndCBNYXR0ZXIg
+QW55bW9yZScsICdCdWRkeSBIb2xseScsIDE5NTldLAogIFsnRHJlYW0gTG92ZXInLCAnQm9iYnkgRGFyaW4nLCAxOTU5XSwKICBb
+J0xvbmVseSBCb3knLCAnUGF1bCBBbmthJywgMTk1OV0sCiAgWydQdXQgWW91ciBIZWFkIG9uIE15IFNob3VsZGVyJywgJ1BhdWwg
+QW5rYScsIDE5NTldLAogIFsnV2hhdCBEbyBZb3UgV2FudCB0byBNYWtlIFRob3NlIEV5ZXMgYXQgTWUgRm9yPycsICdFbWlsZSBG
+b3JkICYgVGhlIENoZWNrbWF0ZXMnLCAxOTU5XSwKICBbJ1RyYXZlbGxpblwnIExpZ2h0JywgJ0NsaWZmIFJpY2hhcmQnLCAxOTU5
+XSwKICAvLyAxOTYwcwogIFsnU3RhbmQgYnkgTWUnLCAnQmVuIEUuIEtpbmcnLCAxOTYxXSwKICBbJ0kgV2FudCB0byBIb2xkIFlv
+dXIgSGFuZCcsICdUaGUgQmVhdGxlcycsIDE5NjNdLAogIFsnT2gsIFByZXR0eSBXb21hbicsICdSb3kgT3JiaXNvbicsIDE5NjRd
+LAogIFsnTXkgR2lybCcsICdUaGUgVGVtcHRhdGlvbnMnLCAxOTY0XSwKICBbJ0RhbmNpbmcgaW4gdGhlIFN0cmVldCcsICdNYXJ0
+aGEgYW5kIHRoZSBWYW5kZWxsYXMnLCAxOTY0XSwKICBbJyhJIENhblwndCBHZXQgTm8pIFNhdGlzZmFjdGlvbicsICdUaGUgUm9s
+bGluZyBTdG9uZXMnLCAxOTY1XSwKICBbJ0dvb2QgVmlicmF0aW9ucycsICdUaGUgQmVhY2ggQm95cycsIDE5NjZdLAogIFsnSVwn
+bSBhIEJlbGlldmVyJywgJ1RoZSBNb25rZWVzJywgMTk2Nl0sCiAgWydSZXNwZWN0JywgJ0FyZXRoYSBGcmFua2xpbicsIDE5Njdd
+LAogIFsnQnJvd24gRXllZCBHaXJsJywgJ1ZhbiBNb3JyaXNvbicsIDE5NjddLAogIFsnQWluXCd0IE5vIE1vdW50YWluIEhpZ2gg
+RW5vdWdoJywgJ01hcnZpbiBHYXllICYgVGFtbWkgVGVycmVsbCcsIDE5NjddLAogIFsnSGV5IEp1ZGUnLCAnVGhlIEJlYXRsZXMn
+LCAxOTY4XSwKICBbJ1N3ZWV0IENhcm9saW5lJywgJ05laWwgRGlhbW9uZCcsIDE5NjldLAogICAgLy8gVUsgZmF2b3VyaXRlcwog
+IFsnQXBhY2hlJywgJ1RoZSBTaGFkb3dzJywgMTk2MF0sCiAgWydTaGFraW5cJyBBbGwgT3ZlcicsICdKb2hubnkgS2lkZCAmIFRo
+ZSBQaXJhdGVzJywgMTk2MF0sCiAgWydNeSBPbGQgTWFuXCdzIGEgRHVzdG1hbicsICdMb25uaWUgRG9uZWdhbicsIDE5NjBdLAog
+IFsnU2hlIExvdmVzIFlvdScsICdUaGUgQmVhdGxlcycsIDE5NjNdLAogIFsnR2xhZCBBbGwgT3ZlcicsICdUaGUgRGF2ZSBDbGFy
+ayBGaXZlJywgMTk2M10sCiAgWydZb3VcJ2xsIE5ldmVyIFdhbGsgQWxvbmUnLCAnR2VycnkgYW5kIHRoZSBQYWNlbWFrZXJzJywg
+MTk2M10sCiAgWydBbnlvbmUgV2hvIEhhZCBhIEhlYXJ0JywgJ0NpbGxhIEJsYWNrJywgMTk2NF0sCiAgWydEb3dudG93bicsICdQ
+ZXR1bGEgQ2xhcmsnLCAxOTY0XSwKICBbJ1lvdSBSZWFsbHkgR290IE1lJywgJ1RoZSBLaW5rcycsIDE5NjRdLAogIFsnVGhlIEhv
+dXNlIG9mIHRoZSBSaXNpbmcgU3VuJywgJ1RoZSBBbmltYWxzJywgMTk2NF0sCiAgWydEbyBXYWggRGlkZHkgRGlkZHknLCAnTWFu
+ZnJlZCBNYW5uJywgMTk2NF0sCiAgWydJdFwncyBOb3QgVW51c3VhbCcsICdUb20gSm9uZXMnLCAxOTY1XSwKICBbJ015IEdlbmVy
+YXRpb24nLCAnVGhlIFdobycsIDE5NjVdLAogIFsnVGhlc2UgQm9vdHMgQXJlIE1hZGUgZm9yIFdhbGtpblwnJywgJ05hbmN5IFNp
+bmF0cmEnLCAxOTY2XSwKICBbJ1B1cHBldCBvbiBhIFN0cmluZycsICdTYW5kaWUgU2hhdycsIDE5NjddLAogIFsnUmVsZWFzZSBN
+ZScsICdFbmdlbGJlcnQgSHVtcGVyZGluY2snLCAxOTY3XSwKICBbJ0EgV2hpdGVyIFNoYWRlIG9mIFBhbGUnLCAnUHJvY29sIEhh
+cnVtJywgMTk2N10sCiAgWydXYXRlcmxvbyBTdW5zZXQnLCAnVGhlIEtpbmtzJywgMTk2N10sCiAgWydDb25ncmF0dWxhdGlvbnMn
+LCAnQ2xpZmYgUmljaGFyZCcsIDE5NjhdLAogIFsnU29uIG9mIGEgUHJlYWNoZXIgTWFuJywgJ0R1c3R5IFNwcmluZ2ZpZWxkJywg
+MTk2OF0sCiAgWydMaWx5IHRoZSBQaW5rJywgJ1RoZSBTY2FmZm9sZCcsIDE5NjhdLAogIFsnU3BhY2UgT2RkaXR5JywgJ0Rhdmlk
+IEJvd2llJywgMTk2OV0sCiAgICAvLyBNb3JlIFVLIHRvcC10ZW4gaGl0cwogIFsnQ2F0aHlcJ3MgQ2xvd24nLCAnVGhlIEV2ZXJs
+eSBCcm90aGVycycsIDE5NjBdLAogIFsnSXRcJ3MgTm93IG9yIE5ldmVyJywgJ0VsdmlzIFByZXNsZXknLCAxOTYwXSwKICBbJ0Nh
+blwndCBIZWxwIEZhbGxpbmcgaW4gTG92ZScsICdFbHZpcyBQcmVzbGV5JywgMTk2MV0sCiAgWydUaGUgWW91bmcgT25lcycsICdD
+bGlmZiBSaWNoYXJkJywgMTk2Ml0sCiAgWydTdW1tZXIgSG9saWRheScsICdDbGlmZiBSaWNoYXJkJywgMTk2M10sCiAgWydGcm9t
+IE1lIHRvIFlvdScsICdUaGUgQmVhdGxlcycsIDE5NjNdLAogIFsnQmUgTXkgQmFieScsICdUaGUgUm9uZXR0ZXMnLCAxOTYzXSwK
+ICBbJ0EgSGFyZCBEYXlcJ3MgTmlnaHQnLCAnVGhlIEJlYXRsZXMnLCAxOTY0XSwKICBbJ0JhYnkgTG92ZScsICdUaGUgU3VwcmVt
+ZXMnLCAxOTY0XSwKICBbJ1lvdVwndmUgTG9zdCBUaGF0IExvdmluXCcgRmVlbGluXCcnLCAnVGhlIFJpZ2h0ZW91cyBCcm90aGVy
+cycsIDE5NjRdLAogIFsnVGlja2V0IHRvIFJpZGUnLCAnVGhlIEJlYXRsZXMnLCAxOTY1XSwKICBbJ0hlbHAhJywgJ1RoZSBCZWF0
+bGVzJywgMTk2NV0sCiAgWydVbmNoYWluZWQgTWVsb2R5JywgJ1RoZSBSaWdodGVvdXMgQnJvdGhlcnMnLCAxOTY1XSwKICBbJ0kg
+R290IFlvdSBCYWJlJywgJ1Nvbm55ICYgQ2hlcicsIDE5NjVdLAogIFsnWWVsbG93IFN1Ym1hcmluZScsICdUaGUgQmVhdGxlcycs
+IDE5NjZdLAogIFsnV2lsZCBUaGluZycsICdUaGUgVHJvZ2dzJywgMTk2Nl0sCiAgWydTdHJhbmdlcnMgaW4gdGhlIE5pZ2h0Jywg
+J0ZyYW5rIFNpbmF0cmEnLCAxOTY2XSwKICBbJ1lvdSBEb25cJ3QgSGF2ZSB0byBTYXkgWW91IExvdmUgTWUnLCAnRHVzdHkgU3By
+aW5nZmllbGQnLCAxOTY2XSwKICBbJ0FsbCBZb3UgTmVlZCBJcyBMb3ZlJywgJ1RoZSBCZWF0bGVzJywgMTk2N10sCiAgWydEYXlk
+cmVhbSBCZWxpZXZlcicsICdUaGUgTW9ua2VlcycsIDE5NjddLAogIFsnV2hhdCBhIFdvbmRlcmZ1bCBXb3JsZCcsICdMb3VpcyBB
+cm1zdHJvbmcnLCAxOTY3XSwKICBbJyhTaXR0aW5cJyBPbikgVGhlIERvY2sgb2YgdGhlIEJheScsICdPdGlzIFJlZGRpbmcnLCAx
+OTY4XSwKICBbJ0J1aWxkIE1lIFVwIEJ1dHRlcmN1cCcsICdUaGUgRm91bmRhdGlvbnMnLCAxOTY4XSwKICBbJ0kgSGVhcmQgSXQg
+VGhyb3VnaCB0aGUgR3JhcGV2aW5lJywgJ01hcnZpbiBHYXllJywgMTk2OF0sCiAgWydTdWdhciwgU3VnYXInLCAnVGhlIEFyY2hp
+ZXMnLCAxOTY5XSwKICAvLyAxOTcwcwogIFsnU3VwZXJzdGl0aW9uJywgJ1N0ZXZpZSBXb25kZXInLCAxOTcyXSwKICBbJ0Nyb2Nv
+ZGlsZSBSb2NrJywgJ0VsdG9uIEpvaG4nLCAxOTcyXSwKICBbJ0Jvcm4gdG8gUnVuJywgJ0JydWNlIFNwcmluZ3N0ZWVuJywgMTk3
+NV0sCiAgWydCb2hlbWlhbiBSaGFwc29keScsICdRdWVlbicsIDE5NzVdLAogIFsnRGFuY2luZyBRdWVlbicsICdBQkJBJywgMTk3
+Nl0sCiAgWydHbyBZb3VyIE93biBXYXknLCAnRmxlZXR3b29kIE1hYycsIDE5NzZdLAogIFsnU3RheWluXCcgQWxpdmUnLCAnQmVl
+IEdlZXMnLCAxOTc3XSwKICBbJ0hvdGVsIENhbGlmb3JuaWEnLCAnRWFnbGVzJywgMTk3N10sCiAgWydJIFdpbGwgU3Vydml2ZScs
+ICdHbG9yaWEgR2F5bm9yJywgMTk3OF0sCiAgWydTZXB0ZW1iZXInLCAnRWFydGgsIFdpbmQgJiBGaXJlJywgMTk3OF0sCiAgWydM
+ZSBGcmVhaycsICdDaGljJywgMTk3OF0sCiAgWydZLk0uQy5BLicsICdWaWxsYWdlIFBlb3BsZScsIDE5NzhdLAogIFsnSGVhcnQg
+b2YgR2xhc3MnLCAnQmxvbmRpZScsIDE5NzldLAogIFsnRG9uXCd0IFN0b3AgTWUgTm93JywgJ1F1ZWVuJywgMTk3OV0sCiAgICAv
+LyBVSyBmYXZvdXJpdGVzCiAgWydMb2xhJywgJ1RoZSBLaW5rcycsIDE5NzBdLAogIFsnR2V0IEl0IE9uJywgJ1QuIFJleCcsIDE5
+NzFdLAogIFsnU3Rhcm1hbicsICdEYXZpZCBCb3dpZScsIDE5NzJdLAogIFsnQmxvY2tidXN0ZXIhJywgJ1N3ZWV0JywgMTk3M10s
+CiAgWydUaWdlciBGZWV0JywgJ011ZCcsIDE5NzRdLAogIFsnV2F0ZXJsb28nLCAnQUJCQScsIDE5NzRdLAogIFsnS3VuZyBGdSBG
+aWdodGluZycsICdDYXJsIERvdWdsYXMnLCAxOTc0XSwKICBbJ0J5ZSBCeWUgQmFieScsICdCYXkgQ2l0eSBSb2xsZXJzJywgMTk3
+NV0sCiAgWydJXCdtIE5vdCBpbiBMb3ZlJywgJzEwY2MnLCAxOTc1XSwKICBbJ0RvblwndCBHbyBCcmVha2luZyBNeSBIZWFydCcs
+ICdFbHRvbiBKb2huICYgS2lraSBEZWUnLCAxOTc2XSwKICBbJ011bGwgb2YgS2ludHlyZScsICdXaW5ncycsIDE5NzddLAogIFsn
+Uml2ZXJzIG9mIEJhYnlsb24nLCAnQm9uZXkgTS4nLCAxOTc4XSwKICBbJ1lvdVwncmUgdGhlIE9uZSBUaGF0IEkgV2FudCcsICdK
+b2huIFRyYXZvbHRhICYgT2xpdmlhIE5ld3Rvbi1Kb2huJywgMTk3OF0sCiAgWydXdXRoZXJpbmcgSGVpZ2h0cycsICdLYXRlIEJ1
+c2gnLCAxOTc4XSwKICBbJ1N1bHRhbnMgb2YgU3dpbmcnLCAnRGlyZSBTdHJhaXRzJywgMTk3OF0sCiAgWydCYWtlciBTdHJlZXQn
+LCAnR2VycnkgUmFmZmVydHknLCAxOTc4XSwKICBbJ01yLiBCbHVlIFNreScsICdFbGVjdHJpYyBMaWdodCBPcmNoZXN0cmEnLCAx
+OTc4XSwKICBbJ1ZpZGVvIEtpbGxlZCB0aGUgUmFkaW8gU3RhcicsICdUaGUgQnVnZ2xlcycsIDE5NzldLAogIFsnQW5vdGhlciBC
+cmljayBpbiB0aGUgV2FsbCwgUHQuIDInLCAnUGluayBGbG95ZCcsIDE5NzldLAogICAgLy8gTW9yZSBVSyB0b3AtdGVuIGhpdHMK
+ICBbJ0JhbmQgb2YgR29sZCcsICdGcmVkYSBQYXluZScsIDE5NzBdLAogIFsnSW4gdGhlIFN1bW1lcnRpbWUnLCAnTXVuZ28gSmVy
+cnknLCAxOTcwXSwKICBbJ0JyaWRnZSBvdmVyIFRyb3VibGVkIFdhdGVyJywgJ1NpbW9uICYgR2FyZnVua2VsJywgMTk3MF0sCiAg
+WydDaGlycHkgQ2hpcnB5IENoZWVwIENoZWVwJywgJ01pZGRsZSBvZiB0aGUgUm9hZCcsIDE5NzFdLAogIFsnTWFnZ2llIE1heScs
+ICdSb2QgU3Rld2FydCcsIDE5NzFdLAogIFsnKElzIFRoaXMgdGhlIFdheSB0bykgQW1hcmlsbG8nLCAnVG9ueSBDaHJpc3RpZScs
+IDE5NzFdLAogIFsnUHVwcHkgTG92ZScsICdEb25ueSBPc21vbmQnLCAxOTcyXSwKICBbJ0RhbmllbCcsICdFbHRvbiBKb2huJywg
+MTk3M10sCiAgWydDYW4gdGhlIENhbicsICdTdXppIFF1YXRybycsIDE5NzNdLAogIFsnQ3VtIE9uIEZlZWwgdGhlIE5vaXplJywg
+J1NsYWRlJywgMTk3M10sCiAgWydUaWUgYSBZZWxsb3cgUmliYm9uIFJvdW5kIHRoZSBPbGUgT2FrIFRyZWUnLCAnRGF3bicsIDE5
+NzNdLAogIFsnVGhlIFdvbWJsaW5nIFNvbmcnLCAnVGhlIFdvbWJsZXMnLCAxOTc0XSwKICBbJ1NlYXNvbnMgaW4gdGhlIFN1bics
+ICdUZXJyeSBKYWNrcycsIDE5NzRdLAogIFsnU3VnYXIgQmFieSBMb3ZlJywgJ1RoZSBSdWJldHRlcycsIDE5NzRdLAogIFsnU2Fp
+bGluZycsICdSb2QgU3Rld2FydCcsIDE5NzVdLAogIFsnTWFtbWEgTWlhJywgJ0FCQkEnLCAxOTc1XSwKICBbJ1NhdmUgWW91ciBL
+aXNzZXMgZm9yIE1lJywgJ0Jyb3RoZXJob29kIG9mIE1hbicsIDE5NzZdLAogIFsnRmVybmFuZG8nLCAnQUJCQScsIDE5NzZdLAog
+IFsnS25vd2luZyBNZSwgS25vd2luZyBZb3UnLCAnQUJCQScsIDE5NzddLAogIFsnTmlnaHQgRmV2ZXInLCAnQmVlIEdlZXMnLCAx
+OTc3XSwKICBbJ1N1bW1lciBOaWdodHMnLCAnSm9obiBUcmF2b2x0YSAmIE9saXZpYSBOZXd0b24tSm9obicsIDE5NzhdLAogIFsn
+R3JlYXNlJywgJ0ZyYW5raWUgVmFsbGknLCAxOTc4XSwKICBbJ0JyaWdodCBFeWVzJywgJ0FydCBHYXJmdW5rZWwnLCAxOTc5XSwK
+ICBbJ1JpbmcgTXkgQmVsbCcsICdBbml0YSBXYXJkJywgMTk3OV0sCiAgWydNZXNzYWdlIGluIGEgQm90dGxlJywgJ1RoZSBQb2xp
+Y2UnLCAxOTc5XSwKICBbJ0RvblwndCBCcmluZyBNZSBEb3duJywgJ0VsZWN0cmljIExpZ2h0IE9yY2hlc3RyYScsIDE5NzldLAog
+IFsnV2UgQXJlIEZhbWlseScsICdTaXN0ZXIgU2xlZGdlJywgMTk3OV0sCiAgLy8gMTk4MHMKICBbJ0RvblwndCBTdG9wIEJlbGll
+dmluXCcnLCAnSm91cm5leScsIDE5ODFdLAogIFsnRXllIG9mIHRoZSBUaWdlcicsICdTdXJ2aXZvcicsIDE5ODJdLAogIFsnQmls
+bGllIEplYW4nLCAnTWljaGFlbCBKYWNrc29uJywgMTk4M10sCiAgWydHaXJscyBKdXN0IFdhbnQgdG8gSGF2ZSBGdW4nLCAnQ3lu
+ZGkgTGF1cGVyJywgMTk4M10sCiAgWydFdmVyeSBCcmVhdGggWW91IFRha2UnLCAnVGhlIFBvbGljZScsIDE5ODNdLAogIFsnS2Fy
+bWEgQ2hhbWVsZW9uJywgJ0N1bHR1cmUgQ2x1YicsIDE5ODNdLAogIFsnV2FrZSBNZSBVcCBCZWZvcmUgWW91IEdvLUdvJywgJ1do
+YW0hJywgMTk4NF0sCiAgWydGb290bG9vc2UnLCAnS2VubnkgTG9nZ2lucycsIDE5ODRdLAogIFsnVGFrZSBPbiBNZScsICdhLWhh
+JywgMTk4NV0sCiAgWydMaXZpblwnIG9uIGEgUHJheWVyJywgJ0JvbiBKb3ZpJywgMTk4Nl0sCiAgWydXYWxrIExpa2UgYW4gRWd5
+cHRpYW4nLCAnVGhlIEJhbmdsZXMnLCAxOTg2XSwKICBbJ05ldmVyIEdvbm5hIEdpdmUgWW91IFVwJywgJ1JpY2sgQXN0bGV5Jywg
+MTk4N10sCiAgWydJIFdhbm5hIERhbmNlIHdpdGggU29tZWJvZHkgKFdobyBMb3ZlcyBNZSknLCAnV2hpdG5leSBIb3VzdG9uJywg
+MTk4N10sCiAgWydTd2VldCBDaGlsZCBvXCcgTWluZScsICdHdW5zIE5cJyBSb3NlcycsIDE5ODhdLAogIFsnTGlrZSBhIFByYXll
+cicsICdNYWRvbm5hJywgMTk4OV0sCiAgICAvLyBVSyBmYXZvdXJpdGVzCiAgWydEb25cJ3QgWW91IFdhbnQgTWUnLCAnVGhlIEh1
+bWFuIExlYWd1ZScsIDE5ODFdLAogIFsnVGFpbnRlZCBMb3ZlJywgJ1NvZnQgQ2VsbCcsIDE5ODFdLAogIFsnR2hvc3QgVG93bics
+ICdUaGUgU3BlY2lhbHMnLCAxOTgxXSwKICBbJ1VuZGVyIFByZXNzdXJlJywgJ1F1ZWVuICYgRGF2aWQgQm93aWUnLCAxOTgxXSwK
+ICBbJ1ByaW5jZSBDaGFybWluZycsICdBZGFtIGFuZCB0aGUgQW50cycsIDE5ODFdLAogIFsnQ29tZSBPbiBFaWxlZW4nLCAnRGV4
+eXMgTWlkbmlnaHQgUnVubmVycycsIDE5ODJdLAogIFsnT3VyIEhvdXNlJywgJ01hZG5lc3MnLCAxOTgyXSwKICBbJ1JpbycsICdE
+dXJhbiBEdXJhbicsIDE5ODJdLAogIFsnU3dlZXQgRHJlYW1zIChBcmUgTWFkZSBvZiBUaGlzKScsICdFdXJ5dGhtaWNzJywgMTk4
+M10sCiAgWydUcnVlJywgJ1NwYW5kYXUgQmFsbGV0JywgMTk4M10sCiAgWydUb28gU2h5JywgJ0thamFnb29nb28nLCAxOTgzXSwK
+ICBbJ1RvdGFsIEVjbGlwc2Ugb2YgdGhlIEhlYXJ0JywgJ0Jvbm5pZSBUeWxlcicsIDE5ODNdLAogIFsnVXB0b3duIEdpcmwnLCAn
+QmlsbHkgSm9lbCcsIDE5ODNdLAogIFsnUmVsYXgnLCAnRnJhbmtpZSBHb2VzIHRvIEhvbGx5d29vZCcsIDE5ODNdLAogIFsnQ2Fy
+ZWxlc3MgV2hpc3BlcicsICdHZW9yZ2UgTWljaGFlbCcsIDE5ODRdLAogIFsnU21hbGx0b3duIEJveScsICdCcm9uc2tpIEJlYXQn
+LCAxOTg0XSwKICBbJ1lvdSBTcGluIE1lIFJvdW5kIChMaWtlIGEgUmVjb3JkKScsICdEZWFkIG9yIEFsaXZlJywgMTk4NF0sCiAg
+WydXZXN0IEVuZCBHaXJscycsICdQZXQgU2hvcCBCb3lzJywgMTk4NV0sCiAgWydUaGUgRmluYWwgQ291bnRkb3duJywgJ0V1cm9w
+ZScsIDE5ODZdLAogIFsnRG9uXCd0IExlYXZlIE1lIFRoaXMgV2F5JywgJ1RoZSBDb21tdW5hcmRzJywgMTk4Nl0sCiAgWydJIFNo
+b3VsZCBCZSBTbyBMdWNreScsICdLeWxpZSBNaW5vZ3VlJywgMTk4N10sCiAgWydCdWZmYWxvIFN0YW5jZScsICdOZW5laCBDaGVy
+cnknLCAxOTg4XSwKICBbJ0xvdmUgU2hhY2snLCAnVGhlIEItNTJcJ3MnLCAxOTg5XSwKICBbJ1JpZGUgb24gVGltZScsICdCbGFj
+ayBCb3gnLCAxOTg5XSwKICAgIC8vIE1vcmUgVUsgdG9wLXRlbiBoaXRzCiAgWydBdG9taWMnLCAnQmxvbmRpZScsIDE5ODBdLAog
+IFsnQW5vdGhlciBPbmUgQml0ZXMgdGhlIER1c3QnLCAnUXVlZW4nLCAxOTgwXSwKICBbJ1N1cGVyIFRyb3VwZXInLCAnQUJCQScs
+IDE5ODBdLAogIFsnVGhlIFdpbm5lciBUYWtlcyBJdCBBbGwnLCAnQUJCQScsIDE5ODBdLAogIFsnRmFtZScsICdJcmVuZSBDYXJh
+JywgMTk4MF0sCiAgWydTdGFuZCBhbmQgRGVsaXZlcicsICdBZGFtIGFuZCB0aGUgQW50cycsIDE5ODFdLAogIFsnTWFraW5nIFlv
+dXIgTWluZCBVcCcsICdCdWNrcyBGaXp6JywgMTk4MV0sCiAgWydUb3duIENhbGxlZCBNYWxpY2UnLCAnVGhlIEphbScsIDE5ODJd
+LAogIFsnU2hvdWxkIEkgU3RheSBvciBTaG91bGQgSSBHbycsICdUaGUgQ2xhc2gnLCAxOTgyXSwKICBbJ1JlZCBSZWQgV2luZScs
+ICdVQjQwJywgMTk4M10sCiAgWydIZWxsbycsICdMaW9uZWwgUmljaGllJywgMTk4NF0sCiAgWydJIEp1c3QgQ2FsbGVkIHRvIFNh
+eSBJIExvdmUgWW91JywgJ1N0ZXZpZSBXb25kZXInLCAxOTg0XSwKICBbJ0hvbGRpbmcgT3V0IGZvciBhIEhlcm8nLCAnQm9ubmll
+IFR5bGVyJywgMTk4NF0sCiAgWydUaGUgUG93ZXIgb2YgTG92ZScsICdIdWV5IExld2lzIGFuZCB0aGUgTmV3cycsIDE5ODVdLAog
+IFsnSW50byB0aGUgR3Jvb3ZlJywgJ01hZG9ubmEnLCAxOTg1XSwKICBbJ0RvblwndCBZb3UgKEZvcmdldCBBYm91dCBNZSknLCAn
+U2ltcGxlIE1pbmRzJywgMTk4NV0sCiAgWydDaGFpbiBSZWFjdGlvbicsICdEaWFuYSBSb3NzJywgMTk4NV0sCiAgWydFdmVyeWJv
+ZHkgV2FudHMgdG8gUnVsZSB0aGUgV29ybGQnLCAnVGVhcnMgZm9yIEZlYXJzJywgMTk4NV0sCiAgWydJIFRoaW5rIFdlXCdyZSBB
+bG9uZSBOb3cnLCAnVGlmZmFueScsIDE5ODddLAogIFsnRXNwZWNpYWxseSBmb3IgWW91JywgJ0t5bGllIE1pbm9ndWUgJiBKYXNv
+biBEb25vdmFuJywgMTk4OF0sCiAgWydFdGVybmFsIEZsYW1lJywgJ1RoZSBCYW5nbGVzJywgMTk4OF0sCiAgLy8gMTk5MHMKICBb
+J1ZvZ3VlJywgJ01hZG9ubmEnLCAxOTkwXSwKICBbJ1NtZWxscyBMaWtlIFRlZW4gU3Bpcml0JywgJ05pcnZhbmEnLCAxOTkxXSwK
+ICBbJ0xvc2luZyBNeSBSZWxpZ2lvbicsICdSLkUuTS4nLCAxOTkxXSwKICBbJ0kgV2lsbCBBbHdheXMgTG92ZSBZb3UnLCAnV2hp
+dG5leSBIb3VzdG9uJywgMTk5Ml0sCiAgWydXb25kZXJ3YWxsJywgJ09hc2lzJywgMTk5NV0sCiAgWydXYW5uYWJlJywgJ1NwaWNl
+IEdpcmxzJywgMTk5Nl0sCiAgWydNTU1Cb3AnLCAnSGFuc29uJywgMTk5N10sCiAgWydCaXR0ZXIgU3dlZXQgU3ltcGhvbnknLCAn
+VGhlIFZlcnZlJywgMTk5N10sCiAgWydFdmVyeWJvZHkgKEJhY2tzdHJlZXRcJ3MgQmFjayknLCAnQmFja3N0cmVldCBCb3lzJywg
+MTk5N10sCiAgWydNeSBIZWFydCBXaWxsIEdvIE9uJywgJ0NlbGluZSBEaW9uJywgMTk5N10sCiAgWydUb3JuJywgJ05hdGFsaWUg
+SW1icnVnbGlhJywgMTk5N10sCiAgWydCZWxpZXZlJywgJ0NoZXInLCAxOTk4XSwKICBbJy4uLkJhYnkgT25lIE1vcmUgVGltZScs
+ICdCcml0bmV5IFNwZWFycycsIDE5OThdLAogIFsnTGl2aW5cJyBsYSBWaWRhIExvY2EnLCAnUmlja3kgTWFydGluJywgMTk5OV0s
+CiAgWydObyBTY3J1YnMnLCAnVExDJywgMTk5OV0sCiAgICAvLyBVSyBmYXZvdXJpdGVzCiAgWydVbmJlbGlldmFibGUnLCAnRU1G
+JywgMTk5MF0sCiAgWycoRXZlcnl0aGluZyBJIERvKSBJIERvIEl0IGZvciBZb3UnLCAnQnJ5YW4gQWRhbXMnLCAxOTkxXSwKICBb
+J1JoeXRobSBJcyBhIERhbmNlcicsICdTbmFwIScsIDE5OTJdLAogIFsnVGhpbmdzIENhbiBPbmx5IEdldCBCZXR0ZXInLCAnRDpS
+ZWFtJywgMTk5M10sCiAgWydTYXR1cmRheSBOaWdodCcsICdXaGlnZmllbGQnLCAxOTkzXSwKICBbJ1BhcmtsaWZlJywgJ0JsdXIn
+LCAxOTk0XSwKICBbJ0NvbW1vbiBQZW9wbGUnLCAnUHVscCcsIDE5OTVdLAogIFsnQmFjayBmb3IgR29vZCcsICdUYWtlIFRoYXQn
+LCAxOTk1XSwKICBbJ0RvblwndCBMb29rIEJhY2sgaW4gQW5nZXInLCAnT2FzaXMnLCAxOTk2XSwKICBbJ1JldHVybiBvZiB0aGUg
+TWFjaycsICdNYXJrIE1vcnJpc29uJywgMTk5Nl0sCiAgWydMb3ZlZm9vbCcsICdUaGUgQ2FyZGlnYW5zJywgMTk5Nl0sCiAgWydG
+cmVlZCBmcm9tIERlc2lyZScsICdHYWxhJywgMTk5Nl0sCiAgWydBbmdlbHMnLCAnUm9iYmllIFdpbGxpYW1zJywgMTk5N10sCiAg
+WydUdWJ0aHVtcGluZycsICdDaHVtYmF3YW1iYScsIDE5OTddLAogIFsnQmFyYmllIEdpcmwnLCAnQXF1YScsIDE5OTddLAogIFsn
+TmV2ZXIgRXZlcicsICdBbGwgU2FpbnRzJywgMTk5N10sCiAgWydTb25nIDInLCAnQmx1cicsIDE5OTddLAogIFsnQ1wnZXN0IGxh
+IFZpZScsICdCKldpdGNoZWQnLCAxOTk4XSwKICBbJ0JsdWUgKERhIEJhIERlZSknLCAnRWlmZmVsIDY1JywgMTk5OF0sCiAgWydN
+YW1ibyBOby4gNSAoQSBMaXR0bGUgQml0IG9mLi4uKScsICdMb3UgQmVnYScsIDE5OTldLAogIFsnQnJpbmcgSXQgQWxsIEJhY2sn
+LCAnUyBDbHViIDcnLCAxOTk5XSwKICAgIC8vIE1vcmUgVUsgdG9wLXRlbiBoaXRzCiAgWydOb3RoaW5nIENvbXBhcmVzIDIgVScs
+ICdTaW7DqWFkIE9cJ0Nvbm5vcicsIDE5OTBdLAogIFsnSWNlIEljZSBCYWJ5JywgJ1ZhbmlsbGEgSWNlJywgMTk5MF0sCiAgWydV
+IENhblwndCBUb3VjaCBUaGlzJywgJ01DIEhhbW1lcicsIDE5OTBdLAogIFsnR3Jvb3ZlIElzIGluIHRoZSBIZWFydCcsICdEZWVl
+LUxpdGUnLCAxOTkwXSwKICBbJ0dvbm5hIE1ha2UgWW91IFN3ZWF0IChFdmVyeWJvZHkgRGFuY2UgTm93KScsICdDK0MgTXVzaWMg
+RmFjdG9yeScsIDE5OTBdLAogIFsnQmxhY2sgb3IgV2hpdGUnLCAnTWljaGFlbCBKYWNrc29uJywgMTk5MV0sCiAgWydUd28gUHJp
+bmNlcycsICdTcGluIERvY3RvcnMnLCAxOTkyXSwKICBbJ0FsbCBUaGF0IFNoZSBXYW50cycsICdBY2Ugb2YgQmFzZScsIDE5OTJd
+LAogIFsnV2hhdCBJcyBMb3ZlJywgJ0hhZGRhd2F5JywgMTk5M10sCiAgWydQcmF5JywgJ1Rha2UgVGhhdCcsIDE5OTNdLAogIFsn
+TG92ZSBJcyBBbGwgQXJvdW5kJywgJ1dldCBXZXQgV2V0JywgMTk5NF0sCiAgWydDb3R0b24gRXllIEpvZScsICdSZWRuZXgnLCAx
+OTk0XSwKICBbJ1N0YXkgQW5vdGhlciBEYXknLCAnRWFzdCAxNycsIDE5OTRdLAogIFsnQ291bnRyeSBIb3VzZScsICdCbHVyJywg
+MTk5NV0sCiAgWydEb25cJ3QgU3BlYWsnLCAnTm8gRG91YnQnLCAxOTk1XSwKICBbJ0tpbGxpbmcgTWUgU29mdGx5JywgJ0Z1Z2Vl
+cycsIDE5OTZdLAogIFsnU2F5IFlvdVwnbGwgQmUgVGhlcmUnLCAnU3BpY2UgR2lybHMnLCAxOTk2XSwKICBbJzIgQmVjb21lIDEn
+LCAnU3BpY2UgR2lybHMnLCAxOTk2XSwKICBbJ01lbiBpbiBCbGFjaycsICdXaWxsIFNtaXRoJywgMTk5N10sCiAgWydNaWxsZW5u
+aXVtJywgJ1JvYmJpZSBXaWxsaWFtcycsIDE5OThdLAogIFsnTm8gTWF0dGVyIFdoYXQnLCAnQm95em9uZScsIDE5OThdLAogIFsn
+SSBXYW50IEl0IFRoYXQgV2F5JywgJ0JhY2tzdHJlZXQgQm95cycsIDE5OTldLAogIFsnR2VuaWUgaW4gYSBCb3R0bGUnLCAnQ2hy
+aXN0aW5hIEFndWlsZXJhJywgMTk5OV0sCiAgWydTbW9vdGgnLCAnU2FudGFuYScsIDE5OTldLAogIC8vIDIwMDBzCiAgWydCZWF1
+dGlmdWwgRGF5JywgJ1UyJywgMjAwMF0sCiAgWydDYW5cJ3QgR2V0IFlvdSBPdXQgb2YgTXkgSGVhZCcsICdLeWxpZSBNaW5vZ3Vl
+JywgMjAwMV0sCiAgWydNdXJkZXIgb24gdGhlIERhbmNlZmxvb3InLCAnU29waGllIEVsbGlzLUJleHRvcicsIDIwMDFdLAogIFsn
+Q29tcGxpY2F0ZWQnLCAnQXZyaWwgTGF2aWduZScsIDIwMDJdLAogIFsnQ3JhenkgaW4gTG92ZScsICdCZXlvbmPDqScsIDIwMDNd
+LAogIFsnSGV5IFlhIScsICdPdXRLYXN0JywgMjAwM10sCiAgWydTZXZlbiBOYXRpb24gQXJteScsICdUaGUgV2hpdGUgU3RyaXBl
+cycsIDIwMDNdLAogIFsnTXIuIEJyaWdodHNpZGUnLCAnVGhlIEtpbGxlcnMnLCAyMDA0XSwKICBbJ1NpbmNlIFUgQmVlbiBHb25l
+JywgJ0tlbGx5IENsYXJrc29uJywgMjAwNF0sCiAgWydIaXBzIERvblwndCBMaWUnLCAnU2hha2lyYScsIDIwMDZdLAogIFsnQ2hh
+c2luZyBDYXJzJywgJ1Nub3cgUGF0cm9sJywgMjAwNl0sCiAgWydSZWhhYicsICdBbXkgV2luZWhvdXNlJywgMjAwNl0sCiAgWydV
+bWJyZWxsYScsICdSaWhhbm5hJywgMjAwN10sCiAgWydWaXZhIGxhIFZpZGEnLCAnQ29sZHBsYXknLCAyMDA4XSwKICBbJ1Bva2Vy
+IEZhY2UnLCAnTGFkeSBHYWdhJywgMjAwOF0sCiAgWydJIEdvdHRhIEZlZWxpbmcnLCAnVGhlIEJsYWNrIEV5ZWQgUGVhcycsIDIw
+MDldLAogICAgLy8gVUsgZmF2b3VyaXRlcwogIFsnUHVyZSBTaG9yZXMnLCAnQWxsIFNhaW50cycsIDIwMDBdLAogIFsnV2hvbGUg
+QWdhaW4nLCAnQXRvbWljIEtpdHRlbicsIDIwMDFdLAogIFsnRG9uXCd0IFN0b3AgTW92aW5cJycsICdTIENsdWIgNycsIDIwMDFd
+LAogIFsnU291bmQgb2YgdGhlIFVuZGVyZ3JvdW5kJywgJ0dpcmxzIEFsb3VkJywgMjAwMl0sCiAgWydUaGUgS2V0Y2h1cCBTb25n
+IChBc2VyZWrDqSknLCAnTGFzIEtldGNodXAnLCAyMDAyXSwKICBbJ0ZlZWwnLCAnUm9iYmllIFdpbGxpYW1zJywgMjAwMl0sCiAg
+WydUb3hpYycsICdCcml0bmV5IFNwZWFycycsIDIwMDRdLAogIFsnSSBQcmVkaWN0IGEgUmlvdCcsICdLYWlzZXIgQ2hpZWZzJywg
+MjAwNF0sCiAgWydQdXNoIHRoZSBCdXR0b24nLCAnU3VnYWJhYmVzJywgMjAwNV0sCiAgWydZb3VcJ3JlIEJlYXV0aWZ1bCcsICdK
+YW1lcyBCbHVudCcsIDIwMDVdLAogIFsnRml4IFlvdScsICdDb2xkcGxheScsIDIwMDVdLAogIFsnRGFrb3RhJywgJ1N0ZXJlb3Bo
+b25pY3MnLCAyMDA1XSwKICBbJ0NyYXp5JywgJ0duYXJscyBCYXJrbGV5JywgMjAwNl0sCiAgWydTbWlsZScsICdMaWx5IEFsbGVu
+JywgMjAwNl0sCiAgWydQYXRpZW5jZScsICdUYWtlIFRoYXQnLCAyMDA2XSwKICBbJ1ZhbGVyaWUnLCAnTWFyayBSb25zb24gJiBB
+bXkgV2luZWhvdXNlJywgMjAwN10sCiAgWydCbGVlZGluZyBMb3ZlJywgJ0xlb25hIExld2lzJywgMjAwN10sCiAgWydSdWJ5Jywg
+J0thaXNlciBDaGllZnMnLCAyMDA3XSwKICBbJ01lcmN5JywgJ0R1ZmZ5JywgMjAwOF0sCiAgWydDaGFzaW5nIFBhdmVtZW50cycs
+ICdBZGVsZScsIDIwMDhdLAogIFsnRGFuY2Ugd2l2IE1lJywgJ0RpenplZSBSYXNjYWwnLCAyMDA4XSwKICBbJ1VzZSBTb21lYm9k
+eScsICdLaW5ncyBvZiBMZW9uJywgMjAwOF0sCiAgWydIYWxsZWx1amFoJywgJ0FsZXhhbmRyYSBCdXJrZScsIDIwMDhdLAogIFsn
+RmlnaHQgZm9yIFRoaXMgTG92ZScsICdDaGVyeWwgQ29sZScsIDIwMDldLAogIFsnQmFkIFJvbWFuY2UnLCAnTGFkeSBHYWdhJywg
+MjAwOV0sCiAgICAvLyBNb3JlIFVLIHRvcC10ZW4gaGl0cwogIFsnT29wcyEuLi4gSSBEaWQgSXQgQWdhaW4nLCAnQnJpdG5leSBT
+cGVhcnMnLCAyMDAwXSwKICBbJ1JvY2sgREonLCAnUm9iYmllIFdpbGxpYW1zJywgMjAwMF0sCiAgWydXaG8gTGV0IHRoZSBEb2dz
+IE91dCcsICdCYWhhIE1lbicsIDIwMDBdLAogIFsnQ2FuXCd0IEZpZ2h0IHRoZSBNb29ubGlnaHQnLCAnTGVBbm4gUmltZXMnLCAy
+MDAwXSwKICBbJ01hZCBXb3JsZCcsICdNaWNoYWVsIEFuZHJld3MgJiBHYXJ5IEp1bGVzJywgMjAwMV0sCiAgWydBIExpdHRsZSBM
+ZXNzIENvbnZlcnNhdGlvbicsICdFbHZpcyB2cyBKWEwnLCAyMDAyXSwKICBbJ0V2ZXJncmVlbicsICdXaWxsIFlvdW5nJywgMjAw
+Ml0sCiAgWydXaGVyZSBJcyB0aGUgTG92ZT8nLCAnVGhlIEJsYWNrIEV5ZWQgUGVhcycsIDIwMDNdLAogIFsnTGVhdmUgUmlnaHQg
+Tm93JywgJ1dpbGwgWW91bmcnLCAyMDAzXSwKICBbJ1llYWghJywgJ1VzaGVyJywgMjAwNF0sCiAgWydTb21ld2hlcmUgT25seSBX
+ZSBLbm93JywgJ0tlYW5lJywgMjAwNF0sCiAgWydQdXQgWW91ciBSZWNvcmRzIE9uJywgJ0NvcmlubmUgQmFpbGV5IFJhZScsIDIw
+MDZdLAogIFsnR3JhY2UgS2VsbHknLCAnTUlLQScsIDIwMDddLAogIFsnU2hpbmUnLCAnVGFrZSBUaGF0JywgMjAwN10sCiAgWydI
+dW1hbicsICdUaGUgS2lsbGVycycsIDIwMDhdLAogIFsnVGhlIFByb21pc2UnLCAnR2lybHMgQWxvdWQnLCAyMDA4XSwKICBbJ0p1
+c3QgRGFuY2UnLCAnTGFkeSBHYWdhJywgMjAwOF0sCiAgWydIYWxvJywgJ0JleW9uY8OpJywgMjAwOF0sCiAgWydGaXJlZmxpZXMn
+LCAnT3dsIENpdHknLCAyMDA5XSwKICAvLyAyMDEwcwogIFsnUm9sbGluZyBpbiB0aGUgRGVlcCcsICdBZGVsZScsIDIwMTBdLAog
+IFsnU29tZWJvZHkgVGhhdCBJIFVzZWQgdG8gS25vdycsICdHb3R5ZScsIDIwMTFdLAogIFsnQ2FsbCBNZSBNYXliZScsICdDYXJs
+eSBSYWUgSmVwc2VuJywgMjAxMV0sCiAgWydQYXJ0eSBSb2NrIEFudGhlbScsICdMTUZBTycsIDIwMTFdLAogIFsnR2V0IEx1Y2t5
+JywgJ0RhZnQgUHVuaycsIDIwMTNdLAogIFsnSGFwcHknLCAnUGhhcnJlbGwgV2lsbGlhbXMnLCAyMDEzXSwKICBbJ1JveWFscycs
+ICdMb3JkZScsIDIwMTNdLAogIFsnQ291bnRpbmcgU3RhcnMnLCAnT25lUmVwdWJsaWMnLCAyMDEzXSwKICBbJ0xldCBJdCBHbycs
+ICdJZGluYSBNZW56ZWwnLCAyMDEzXSwKICBbJ1NoYWtlIEl0IE9mZicsICdUYXlsb3IgU3dpZnQnLCAyMDE0XSwKICBbJ1VwdG93
+biBGdW5rJywgJ01hcmsgUm9uc29uJywgMjAxNF0sCiAgWydDYW5cJ3QgU3RvcCB0aGUgRmVlbGluZyEnLCAnSnVzdGluIFRpbWJl
+cmxha2UnLCAyMDE2XSwKICBbJ1NoYXBlIG9mIFlvdScsICdFZCBTaGVlcmFuJywgMjAxN10sCiAgWydEZXNwYWNpdG8nLCAnTHVp
+cyBGb25zaScsIDIwMTddLAogIFsnU2hhbGxvdycsICdMYWR5IEdhZ2EgJiBCcmFkbGV5IENvb3BlcicsIDIwMThdLAogICAgLy8g
+VUsgZmF2b3VyaXRlcwogIFsnU29tZW9uZSBMaWtlIFlvdScsICdBZGVsZScsIDIwMTFdLAogIFsnUHJpY2UgVGFnJywgJ0plc3Np
+ZSBKJywgMjAxMV0sCiAgWydXaGF0IE1ha2VzIFlvdSBCZWF1dGlmdWwnLCAnT25lIERpcmVjdGlvbicsIDIwMTFdLAogIFsnVGl0
+YW5pdW0nLCAnRGF2aWQgR3VldHRhJywgMjAxMV0sCiAgWydNb3ZlcyBsaWtlIEphZ2dlcicsICdNYXJvb24gNScsIDIwMTFdLAog
+IFsnV2luZ3MnLCAnTGl0dGxlIE1peCcsIDIwMTJdLAogIFsnR2FuZ25hbSBTdHlsZScsICdQU1knLCAyMDEyXSwKICBbJ1dha2Ug
+TWUgVXAnLCAnQXZpY2lpJywgMjAxM10sCiAgWydXYWl0aW5nIEFsbCBOaWdodCcsICdSdWRpbWVudGFsJywgMjAxM10sCiAgWydM
+b3ZlIE1lIEFnYWluJywgJ0pvaG4gTmV3bWFuJywgMjAxM10sCiAgWydQb21wZWlpJywgJ0Jhc3RpbGxlJywgMjAxM10sCiAgWydS
+aXB0aWRlJywgJ1ZhbmNlIEpveScsIDIwMTNdLAogIFsnU3RheSB3aXRoIE1lJywgJ1NhbSBTbWl0aCcsIDIwMTRdLAogIFsnUmF0
+aGVyIEJlJywgJ0NsZWFuIEJhbmRpdCcsIDIwMTRdLAogIFsnVGhpbmtpbmcgT3V0IExvdWQnLCAnRWQgU2hlZXJhbicsIDIwMTRd
+LAogIFsnSG9sZCBNeSBIYW5kJywgJ0plc3MgR2x5bm5lJywgMjAxNV0sCiAgWydIZWxsbycsICdBZGVsZScsIDIwMTVdLAogIFsn
+U29ycnknLCAnSnVzdGluIEJpZWJlcicsIDIwMTVdLAogIFsnU2hvdXQgT3V0IHRvIE15IEV4JywgJ0xpdHRsZSBNaXgnLCAyMDE2
+XSwKICBbJ05ldyBSdWxlcycsICdEdWEgTGlwYScsIDIwMTddLAogIFsnU2lnbiBvZiB0aGUgVGltZXMnLCAnSGFycnkgU3R5bGVz
+JywgMjAxN10sCiAgWydTb21lb25lIFlvdSBMb3ZlZCcsICdMZXdpcyBDYXBhbGRpJywgMjAxOF0sCiAgWydEYW5jZSBNb25rZXkn
+LCAnVG9uZXMgYW5kIEknLCAyMDE5XSwKICBbJ0RvblwndCBTdGFydCBOb3cnLCAnRHVhIExpcGEnLCAyMDE5XSwKICAgIC8vIE1v
+cmUgVUsgdG9wLXRlbiBoaXRzCiAgWydKdXN0IHRoZSBXYXkgWW91IEFyZScsICdCcnVubyBNYXJzJywgMjAxMF0sCiAgWydGaXJl
+d29yaycsICdLYXR5IFBlcnJ5JywgMjAxMF0sCiAgWydXZSBGb3VuZCBMb3ZlJywgJ1JpaGFubmEnLCAyMDExXSwKICBbJ1Ryb3Vi
+bGVtYWtlcicsICdPbGx5IE11cnMnLCAyMDEyXSwKICBbJ1BheXBob25lJywgJ01hcm9vbiA1JywgMjAxMl0sCiAgWydTa3lmYWxs
+JywgJ0FkZWxlJywgMjAxMl0sCiAgWydSb2FyJywgJ0thdHkgUGVycnknLCAyMDEzXSwKICBbJ1N0b3J5IG9mIE15IExpZmUnLCAn
+T25lIERpcmVjdGlvbicsIDIwMTNdLAogIFsnQnVkYXBlc3QnLCAnR2VvcmdlIEV6cmEnLCAyMDE0XSwKICBbJ0FsbCBBYm91dCBU
+aGF0IEJhc3MnLCAnTWVnaGFuIFRyYWlub3InLCAyMDE0XSwKICBbJ1NlZSBZb3UgQWdhaW4nLCAnV2l6IEtoYWxpZmEnLCAyMDE1
+XSwKICBbJ1BlcmZlY3QnLCAnRWQgU2hlZXJhbicsIDIwMTddLAogIFsnSGF2YW5hJywgJ0NhbWlsYSBDYWJlbGxvJywgMjAxN10s
+CiAgWydTaG90Z3VuJywgJ0dlb3JnZSBFenJhJywgMjAxOF0sCiAgWydPbmUgS2lzcycsICdDYWx2aW4gSGFycmlzICYgRHVhIExp
+cGEnLCAyMDE4XSwKICBbJ09sZCBUb3duIFJvYWQnLCAnTGlsIE5hcyBYJywgMjAxOV0sCiAgWydCYWQgR3V5JywgJ0JpbGxpZSBF
+aWxpc2gnLCAyMDE5XSwKICBbJ0JlZm9yZSBZb3UgR28nLCAnTGV3aXMgQ2FwYWxkaScsIDIwMTldLAogIFsnQmxpbmRpbmcgTGln
+aHRzJywgJ1RoZSBXZWVrbmQnLCAyMDE5XSwKICBbJ1dhdGVybWVsb24gU3VnYXInLCAnSGFycnkgU3R5bGVzJywgMjAxOV0sCiAg
+WydDcnVlbCBTdW1tZXInLCAnVGF5bG9yIFN3aWZ0JywgMjAxOV0sCiAgLy8gMjAyMHMKICBbJ0xldml0YXRpbmcnLCAnRHVhIExp
+cGEnLCAyMDIwXSwKICBbJ0R5bmFtaXRlJywgJ0JUUycsIDIwMjBdLAogIFsnZHJpdmVycyBsaWNlbnNlJywgJ09saXZpYSBSb2Ry
+aWdvJywgMjAyMV0sCiAgWydCYWQgSGFiaXRzJywgJ0VkIFNoZWVyYW4nLCAyMDIxXSwKICBbJ0Vhc3kgT24gTWUnLCAnQWRlbGUn
+LCAyMDIxXSwKICBbJ0FzIEl0IFdhcycsICdIYXJyeSBTdHlsZXMnLCAyMDIyXSwKICBbJ0FudGktSGVybycsICdUYXlsb3IgU3dp
+ZnQnLCAyMDIyXSwKICBbJ0Zsb3dlcnMnLCAnTWlsZXkgQ3lydXMnLCAyMDIzXSwKICBbJ0xvc2UgQ29udHJvbCcsICdUZWRkeSBT
+d2ltcycsIDIwMjNdLAogIFsnRXNwcmVzc28nLCAnU2FicmluYSBDYXJwZW50ZXInLCAyMDI0XSwKICBbJ0JlYXV0aWZ1bCBUaGlu
+Z3MnLCAnQmVuc29uIEJvb25lJywgMjAyNF0sCiAgWydEaWUgd2l0aCBhIFNtaWxlJywgJ0xhZHkgR2FnYSAmIEJydW5vIE1hcnMn
+LCAyMDI0XSwKICAvLyBVSyBmYXZvdXJpdGVzCiAgWydIZWFkICYgSGVhcnQnLCAnSm9lbCBDb3JyeSAmIE1ORUsnLCAyMDIwXSwK
+ICBbJ1N3ZWV0IE1lbG9keScsICdMaXR0bGUgTWl4JywgMjAyMF0sCiAgWydIZWF0IFdhdmVzJywgJ0dsYXNzIEFuaW1hbHMnLCAy
+MDIwXSwKICBbJ1BpbmsgUG9ueSBDbHViJywgJ0NoYXBwZWxsIFJvYW4nLCAyMDIwXSwKICBbJ1NoaXZlcnMnLCAnRWQgU2hlZXJh
+bicsIDIwMjFdLAogIFsnQ29sZCBIZWFydCcsICdFbHRvbiBKb2huICYgRHVhIExpcGEnLCAyMDIxXSwKICBbJ0NhbG0gRG93bics
+ICdSZW1hICYgU2VsZW5hIEdvbWV6JywgMjAyMl0sCiAgWydNaXJhY2xlJywgJ0NhbHZpbiBIYXJyaXMgJiBFbGxpZSBHb3VsZGlu
+ZycsIDIwMjNdLAogIFsnUGFkYW0gUGFkYW0nLCAnS3lsaWUgTWlub2d1ZScsIDIwMjNdLAogIFsnR3JlZWR5JywgJ1RhdGUgTWNS
+YWUnLCAyMDIzXSwKICBbJ1RvbyBTd2VldCcsICdIb3ppZXInLCAyMDI0XSwKICBbJ0JpcmRzIG9mIGEgRmVhdGhlcicsICdCaWxs
+aWUgRWlsaXNoJywgMjAyNF0sCiAgWydHb29kIEx1Y2ssIEJhYmUhJywgJ0NoYXBwZWxsIFJvYW4nLCAyMDI0XSwKICBbJ1BsZWFz
+ZSBQbGVhc2UgUGxlYXNlJywgJ1NhYnJpbmEgQ2FycGVudGVyJywgMjAyNF0sCiAgWydBIEJhciBTb25nIChUaXBzeSknLCAnU2hh
+Ym9vemV5JywgMjAyNF0sCiAgWydBYnJhY2FkYWJyYScsICdMYWR5IEdhZ2EnLCAyMDI1XSwKICAvLyBNb3JlIFVLIHRvcC10ZW4g
+aGl0cwogIFsnUmFpbiBvbiBNZScsICdMYWR5IEdhZ2EgJiBBcmlhbmEgR3JhbmRlJywgMjAyMF0sCiAgWydTYXZhZ2UgTG92ZSAo
+TGF4ZWQgLSBTaXJlbiBCZWF0KScsICdKYXdzaCA2ODUgJiBKYXNvbiBEZXJ1bG8nLCAyMDIwXSwKICBbJ1BoeXNpY2FsJywgJ0R1
+YSBMaXBhJywgMjAyMF0sCiAgWydZb3UgQnJva2UgTWUgRmlyc3QnLCAnVGF0ZSBNY1JhZScsIDIwMjBdLAogIFsnTm8gVGltZSB0
+byBEaWUnLCAnQmlsbGllIEVpbGlzaCcsIDIwMjBdLAogIFsnR28nLCAnQ2F0IEJ1cm5zJywgMjAyMF0sCiAgWydXZWxsZXJtYW4n
+LCAnTmF0aGFuIEV2YW5zJywgMjAyMV0sCiAgWydBZnRlcmdsb3cnLCAnRWQgU2hlZXJhbicsIDIwMjFdLAogIFsnSGVhcnRicmVh
+ayBBbnRoZW0nLCAnR2FsYW50aXMnLCAyMDIxXSwKICBbJ0J1dHRlcicsICdCVFMnLCAyMDIxXSwKICBbJ1dlIERvblwndCBUYWxr
+IEFib3V0IEJydW5vJywgJ0Nhcm9saW5hIEdhaXTDoW4nLCAyMDIxXSwKICBbJ1N1cmZhY2UgUHJlc3N1cmUnLCAnSmVzc2ljYSBE
+YXJyb3cnLCAyMDIxXSwKICBbJ1NwYWNlIE1hbicsICdTYW0gUnlkZXInLCAyMDIyXSwKICBbJ0hvbGQgTWUgQ2xvc2VyJywgJ0Vs
+dG9uIEpvaG4gJiBCcml0bmV5IFNwZWFycycsIDIwMjJdLAogIFsnUG9pbnRsZXNzJywgJ0xld2lzIENhcGFsZGknLCAyMDIyXSwK
+ICBbJ0V5ZXMgQ2xvc2VkJywgJ0VkIFNoZWVyYW4nLCAyMDIzXSwKICBbJ0RhbmNlIHRoZSBOaWdodCcsICdEdWEgTGlwYScsIDIw
+MjNdLAogIFsnV2hhdCBXYXMgSSBNYWRlIEZvcj8nLCAnQmlsbGllIEVpbGlzaCcsIDIwMjNdLAogIFsnVGF0dG9vJywgJ0xvcmVl
+bicsIDIwMjNdLAogIFsnV2lzaCBZb3UgdGhlIEJlc3QnLCAnTGV3aXMgQ2FwYWxkaScsIDIwMjNdLAogIFsnRGF5bGlnaHQnLCAn
+RGF2aWQgS3VzaG5lcicsIDIwMjNdLAogIFsnU3RyYW5nZXJzJywgJ0tlbnlhIEdyYWNlJywgMjAyM10sCiAgWydOb3cgYW5kIFRo
+ZW4nLCAnVGhlIEJlYXRsZXMnLCAyMDIzXSwKICBbJ1RleGFzIEhvbGQgXCdFbScsICdCZXlvbmPDqScsIDIwMjRdLAogIFsnQVBU
+LicsICdST1PDiSAmIEJydW5vIE1hcnMnLCAyMDI0XSwKICBbJ09yZGluYXJ5JywgJ0FsZXggV2FycmVuJywgMjAyNV0sCiAgWydH
+b2xkZW4nLCAnSFVOVFIvWCcsIDIwMjVdLAogIFsnU29kYSBQb3AnLCAnU2FqYSBCb3lzJywgMjAyNV0sCiAgWydUaGUgRmF0ZSBv
+ZiBPcGhlbGlhJywgJ1RheWxvciBTd2lmdCcsIDIwMjVdLAogIFsnU3Vydml2ZScsICdMZXdpcyBDYXBhbGRpJywgMjAyNV0sCiAg
+WydTdGV2ZVwncyBMYXZhIENoaWNrZW4nLCAnSmFjayBCbGFjaycsIDIwMjVdLAogIFsnTWFuIEkgTmVlZCcsICdPbGl2aWEgRGVh
+bicsIDIwMjVdLAogIC8vIE1vcmUgVUsgaGl0czogMTk1MHMKICBbJ0Fuc3dlciBNZScsICdGcmFua2llIExhaW5lJywgMTk1M10s
+CiAgWydJIEJlbGlldmUnLCAnRnJhbmtpZSBMYWluZScsIDE5NTNdLAogIFsnUm9zZSBNYXJpZScsICdTbGltIFdoaXRtYW4nLCAx
+OTU1XSwKICBbJ0NoZXJyeSBQaW5rIGFuZCBBcHBsZSBCbG9zc29tIFdoaXRlJywgJ1BlcmV6IFByYWRvJywgMTk1NV0sCiAgWydT
+ZWNyZXQgTG92ZScsICdEb3JpcyBEYXknLCAxOTUzXSwKICBbJ0xpdHRsZSBUaGluZ3MgTWVhbiBhIExvdCcsICdLaXR0eSBLYWxs
+ZW4nLCAxOTU0XSwKICBbJ1NpbmdpbmcgdGhlIEJsdWVzJywgJ0d1eSBNaXRjaGVsbCcsIDE5NTZdLAogIFsnUm9jayB3aXRoIHRo
+ZSBDYXZlbWFuJywgJ1RvbW15IFN0ZWVsZScsIDE5NTZdLAogIFsnTGl0dGxlIFdoaXRlIEJ1bGwnLCAnVG9tbXkgU3RlZWxlJywg
+MTk1OV0sCiAgWydDdW1iZXJsYW5kIEdhcCcsICdMb25uaWUgRG9uZWdhbicsIDE5NTddLAogIFsnUHV0dGluZyBPbiB0aGUgU3R5
+bGUnLCAnTG9ubmllIERvbmVnYW4nLCAxOTU3XSwKICBbJ0RvZXMgWW91ciBDaGV3aW5nIEd1bSBMb3NlIEl0cyBGbGF2b3VyIChP
+biB0aGUgQmVkcG9zdCBPdmVybmlnaHQ/KScsICdMb25uaWUgRG9uZWdhbicsIDE5NTldLAogIFsnWW91IEFyZSBNeSBEZXN0aW55
+JywgJ1BhdWwgQW5rYScsIDE5NThdLAogIFsnTG92ZSBMZXR0ZXJzIGluIHRoZSBTYW5kJywgJ1BhdCBCb29uZScsIDE5NTddLAog
+IFsnQXByaWwgTG92ZScsICdQYXQgQm9vbmUnLCAxOTU3XSwKICBbJ0dhcmRlbiBvZiBFZGVuJywgJ0ZyYW5raWUgVmF1Z2hhbics
+IDE5NTddLAogIFsnR3JlZW4gRG9vcicsICdGcmFua2llIFZhdWdoYW4nLCAxOTU2XSwKICBbJ0hleSBUaGVyZScsICdSb3NlbWFy
+eSBDbG9vbmV5JywgMTk1NF0sCiAgWydUaGlzIE9sZSBIb3VzZScsICdSb3NlbWFyeSBDbG9vbmV5JywgMTk1NF0sCiAgWydNYW1i
+byBJdGFsaWFubycsICdSb3NlbWFyeSBDbG9vbmV5JywgMTk1NF0sCiAgWydUaHJlZSBDb2lucyBpbiB0aGUgRm91bnRhaW4nLCAn
+RnJhbmsgU2luYXRyYScsIDE5NTRdLAogIFsnTGVhcm5pblwnIHRoZSBCbHVlcycsICdGcmFuayBTaW5hdHJhJywgMTk1NV0sCiAg
+WydMb3ZlIGFuZCBNYXJyaWFnZScsICdGcmFuayBTaW5hdHJhJywgMTk1NV0sCiAgWydXaXRjaGNyYWZ0JywgJ0ZyYW5rIFNpbmF0
+cmEnLCAxOTU3XSwKICBbJ0NvbWUgRmx5IHdpdGggTWUnLCAnRnJhbmsgU2luYXRyYScsIDE5NThdLAogIFsnQWxsIHRoZSBXYXkn
+LCAnRnJhbmsgU2luYXRyYScsIDE5NTddLAogIFsnU3RyYW5nZXIgaW4gUGFyYWRpc2UnLCAnVG9ueSBCZW5uZXR0JywgMTk1M10s
+CiAgWydCZWNhdXNlIG9mIFlvdScsICdUb255IEJlbm5ldHQnLCAxOTUxXSwKICBbJ0hpZ2ggTm9vbiAoRG8gTm90IEZvcnNha2Ug
+TWUpJywgJ0ZyYW5raWUgTGFpbmUnLCAxOTUyXSwKICBbJ1Jhd2hpZGUnLCAnRnJhbmtpZSBMYWluZScsIDE5NTldLAogIFsnVGhh
+dFwncyBBbW9yZScsICdEZWFuIE1hcnRpbicsIDE5NTNdLAogIFsnU3dheScsICdEZWFuIE1hcnRpbicsIDE5NTRdLAogIFsnUmV0
+dXJuIHRvIE1lJywgJ0RlYW4gTWFydGluJywgMTk1OF0sCiAgWydLaXNzZXMgU3dlZXRlciBUaGFuIFdpbmUnLCAnSmltbWllIFJv
+ZGdlcnMnLCAxOTU3XSwKICBbJ1BlcnNvbmFsaXR5JywgJ0xsb3lkIFByaWNlJywgMTk1OV0sCiAgWydTdGFnZ2VyIExlZScsICdM
+bG95ZCBQcmljZScsIDE5NThdLAogIFsnRWFydGggQW5nZWwnLCAnVGhlIFBlbmd1aW5zJywgMTk1NF0sCiAgWydNeSBQcmF5ZXIn
+LCAnVGhlIFBsYXR0ZXJzJywgMTk1Nl0sCiAgWydUd2lsaWdodCBUaW1lJywgJ1RoZSBQbGF0dGVycycsIDE5NThdLAogIFsnU2Vh
+cmNoaW5cJycsICdUaGUgQ29hc3RlcnMnLCAxOTU3XSwKICBbJ1BvaXNvbiBJdnknLCAnVGhlIENvYXN0ZXJzJywgMTk1OV0sCiAg
+WydDaGFybGllIEJyb3duJywgJ1RoZSBDb2FzdGVycycsIDE5NTldLAogIFsnVGhlcmUgR29lcyBNeSBCYWJ5JywgJ1RoZSBEcmlm
+dGVycycsIDE5NTldLAogIFsnTG9uZWx5IFRlYXJkcm9wcycsICdKYWNraWUgV2lsc29uJywgMTk1OF0sCiAgWydSZWV0IFBldGl0
+ZScsICdKYWNraWUgV2lsc29uJywgMTk1N10sCiAgWydSb2NraW5cJyBSb2JpbicsICdCb2JieSBEYXknLCAxOTU4XSwKICBbJ0F0
+IHRoZSBIb3AnLCAnRGFubnkgJiB0aGUgSnVuaW9ycycsIDE5NTddLAogIFsnVGVxdWlsYScsICdUaGUgQ2hhbXBzJywgMTk1OF0s
+CiAgWydSdW1ibGUnLCAnTGluayBXcmF5JywgMTk1OF0sCiAgWydTZWEgb2YgTG92ZScsICdQaGlsIFBoaWxsaXBzJywgMTk1OV0s
+CiAgWydMaXBzdGljayBvbiBZb3VyIENvbGxhcicsICdDb25uaWUgRnJhbmNpcycsIDE5NTldLAogIFsnU3R1cGlkIEN1cGlkJywg
+J0Nvbm5pZSBGcmFuY2lzJywgMTk1OF0sCiAgWydCaXJkIERvZycsICdUaGUgRXZlcmx5IEJyb3RoZXJzJywgMTk1OF0sCiAgWyco
+XCdUaWwpIEkgS2lzc2VkIFlvdScsICdUaGUgRXZlcmx5IEJyb3RoZXJzJywgMTk1OV0sCiAgWydSYWluaW5nIGluIE15IEhlYXJ0
+JywgJ0J1ZGR5IEhvbGx5JywgMTk1OV0sCiAgWydFdmVyeWRheScsICdCdWRkeSBIb2xseScsIDE5NTddLAogIFsnT2gsIEJveSEn
+LCAnVGhlIENyaWNrZXRzJywgMTk1N10sCiAgWydNYXliZSBCYWJ5JywgJ1RoZSBDcmlja2V0cycsIDE5NThdLAogIFsnSGVhcnRi
+ZWF0JywgJ0J1ZGR5IEhvbGx5JywgMTk1OF0sCiAgWydTd2VldCBMaXR0bGUgU2l4dGVlbicsICdDaHVjayBCZXJyeScsIDE5NThd
+LAogIFsnUm9sbCBPdmVyIEJlZXRob3ZlbicsICdDaHVjayBCZXJyeScsIDE5NTZdLAogIFsnUm9jayBhbmQgUm9sbCBNdXNpYycs
+ICdDaHVjayBCZXJyeScsIDE5NTddLAogIFsnR29vZCBHb2xseSwgTWlzcyBNb2xseScsICdMaXR0bGUgUmljaGFyZCcsIDE5NThd
+LAogIFsnUmlwIEl0IFVwJywgJ0xpdHRsZSBSaWNoYXJkJywgMTk1Nl0sCiAgWydUaGUgR2lybCBDYW5cJ3QgSGVscCBJdCcsICdM
+aXR0bGUgUmljaGFyZCcsIDE5NTZdLAogIFsnSVwnbSBXYWxraW5cJycsICdGYXRzIERvbWlubycsIDE5NTddLAogIFsnQmx1ZSBN
+b25kYXknLCAnRmF0cyBEb21pbm8nLCAxOTU2XSwKICBbJ0RvblwndCBCZSBDcnVlbCcsICdFbHZpcyBQcmVzbGV5JywgMTk1Nl0s
+CiAgWydIYXJkIEhlYWRlZCBXb21hbicsICdFbHZpcyBQcmVzbGV5JywgMTk1OF0sCiAgWydPbmUgTmlnaHQnLCAnRWx2aXMgUHJl
+c2xleScsIDE5NThdLAogIFsnQSBGb29sIFN1Y2ggYXMgSScsICdFbHZpcyBQcmVzbGV5JywgMTk1OV0sCiAgWydLaW5nIENyZW9s
+ZScsICdFbHZpcyBQcmVzbGV5JywgMTk1OF0sCiAgWydUb28gTXVjaCcsICdFbHZpcyBQcmVzbGV5JywgMTk1N10sCiAgWydCcmVh
+dGhsZXNzJywgJ0plcnJ5IExlZSBMZXdpcycsIDE5NThdLAogIFsnSGlnaCBTY2hvb2wgQ29uZmlkZW50aWFsJywgJ0plcnJ5IExl
+ZSBMZXdpcycsIDE5NThdLAogIFsnU29tZXRoaW5cJyBFbHNlJywgJ0VkZGllIENvY2hyYW4nLCAxOTU5XSwKICBbJ01hdGNoYm94
+JywgJ0NhcmwgUGVya2lucycsIDE5NTddLAogIFsnQm8gRGlkZGxleScsICdCbyBEaWRkbGV5JywgMTk1NV0sCiAgWydTaGFrZSwg
+UmF0dGxlIGFuZCBSb2xsJywgJ0JpbGwgSGFsZXkgJiBIaXMgQ29tZXRzJywgMTk1NF0sCiAgWydDaGFudGlsbHkgTGFjZScsICdU
+aGUgQmlnIEJvcHBlcicsIDE5NThdLAogIFsnRG9ubmEnLCAnUml0Y2hpZSBWYWxlbnMnLCAxOTU4XSwKICBbJ0NvbWUgU29mdGx5
+IHRvIE1lJywgJ1RoZSBGbGVldHdvb2RzJywgMTk1OV0sCiAgWydJdFwncyBPbmx5IE1ha2UgQmVsaWV2ZScsICdDb253YXkgVHdp
+dHR5JywgMTk1OF0sCiAgWydUaGUgWWVsbG93IFJvc2Ugb2YgVGV4YXMnLCAnTWl0Y2ggTWlsbGVyJywgMTk1NV0sCiAgWydUb20g
+RG9vbGV5JywgJ1RoZSBLaW5nc3RvbiBUcmlvJywgMTk1OF0sCiAgWydUaGUgQmF0dGxlIG9mIE5ldyBPcmxlYW5zJywgJ0pvaG5u
+eSBIb3J0b24nLCAxOTU5XSwKICBbJ0kgV2FsayB0aGUgTGluZScsICdKb2hubnkgQ2FzaCcsIDE5NTZdLAogIFsnRm9sc29tIFBy
+aXNvbiBCbHVlcycsICdKb2hubnkgQ2FzaCcsIDE5NTVdLAogIFsnWW91ciBDaGVhdGluXCcgSGVhcnQnLCAnSGFuayBXaWxsaWFt
+cycsIDE5NTNdLAogIFsnSmFtYmFsYXlhIChPbiB0aGUgQmF5b3UpJywgJ0hhbmsgV2lsbGlhbXMnLCAxOTUyXSwKICBbJ1dhbGtp
+blwnIEFmdGVyIE1pZG5pZ2h0JywgJ1BhdHN5IENsaW5lJywgMTk1N10sCiAgWydMaXR0bGUgRGFybGluXCcnLCAnVGhlIERpYW1v
+bmRzJywgMTk1N10sCiAgWydUZWFycyBvbiBNeSBQaWxsb3cnLCAnTGl0dGxlIEFudGhvbnkgYW5kIHRoZSBJbXBlcmlhbHMnLCAx
+OTU4XSwKICBbJ0xvbGxpcG9wJywgJ1RoZSBDaG9yZGV0dGVzJywgMTk1OF0sCiAgWydIb3QgRGlnZ2l0eSAoRG9nIFppZ2dpdHkg
+Qm9vbSknLCAnUGVycnkgQ29tbycsIDE5NTZdLAogIFsnQ2hhbmNlcyBBcmUnLCAnSm9obm55IE1hdGhpcycsIDE5NTddLAogIFsn
+TWlzdHknLCAnSm9obm55IE1hdGhpcycsIDE5NTldLAogIFsnQ3J5JywgJ0pvaG5uaWUgUmF5JywgMTk1MV0sCiAgWydKdXN0IFdh
+bGtpbmcgaW4gdGhlIFJhaW4nLCAnSm9obm5pZSBSYXknLCAxOTU2XSwKICBbJ1doZW4gSSBGYWxsIGluIExvdmUnLCAnTmF0IEtp
+bmcgQ29sZScsIDE5NTddLAogIFsnV2hvbGUgTG90dGEgV29tYW4nLCAnTWFydmluIFJhaW53YXRlcicsIDE5NThdLAogIFsnS2lz
+cyBNZSBIb25leSBIb25leSBLaXNzIE1lJywgJ1NoaXJsZXkgQmFzc2V5JywgMTk1OF0sCiAgWydBcyBJIExvdmUgWW91JywgJ1No
+aXJsZXkgQmFzc2V5JywgMTk1OF0sCiAgWydKYW1haWNhIEZhcmV3ZWxsJywgJ0hhcnJ5IEJlbGFmb250ZScsIDE5NTZdLAogIFsn
+SXNsYW5kIGluIHRoZSBTdW4nLCAnSGFycnkgQmVsYWZvbnRlJywgMTk1N10sCiAgWydIZXJlIENvbWVzIFN1bW1lcicsICdKZXJy
+eSBLZWxsZXInLCAxOTU5XSwKICBbJ09ubHkgU2l4dGVlbicsICdTYW0gQ29va2UnLCAxOTU5XSwKICBbJ1lvdSBTZW5kIE1lJywg
+J1NhbSBDb29rZScsIDE5NTddLAogIFsnV2hhdFwnZCBJIFNheScsICdSYXkgQ2hhcmxlcycsIDE5NTldLAogIFsnSSBHb3QgYSBX
+b21hbicsICdSYXkgQ2hhcmxlcycsIDE5NTRdLAogIFsnTG92ZSBJcyBhIE1hbnktU3BsZW5kb3JlZCBUaGluZycsICdUaGUgRm91
+ciBBY2VzJywgMTk1NV0sCiAgWydQb29yIExpdHRsZSBGb29sJywgJ1JpY2t5IE5lbHNvbicsIDE5NThdLAogIFsnVGhlIFB1cnBs
+ZSBQZW9wbGUgRWF0ZXInLCAnU2hlYiBXb29sZXknLCAxOTU4XSwKICBbJ1NpZGUgU2FkZGxlJywgJ1J1c3MgQ29ud2F5JywgMTk1
+OV0sCiAgWydSb3VsZXR0ZScsICdSdXNzIENvbndheScsIDE5NTldLAogIFsnQSBUZWVuYWdlciBpbiBMb3ZlJywgJ0Rpb24gYW5k
+IHRoZSBCZWxtb250cycsIDE5NTldLAogIFsnV2hhdCBEbyBZb3UgV2FudD8nLCAnQWRhbSBGYWl0aCcsIDE5NTldLAogIFsnTXkg
+QmFieSBKdXN0IENhcmVzIGZvciBNZScsICdOaW5hIFNpbW9uZScsIDE5NThdLAogIFsnT2ghIENhcm9sJywgJ05laWwgU2VkYWth
+JywgMTk1OV0sCiAgWydTd2VldCBOb3RoaW5cJ3MnLCAnQnJlbmRhIExlZScsIDE5NTldLAogIC8vIE1vcmUgVUsgaGl0czogMTk2
+MHMKICBbJ1BsZWFzZSBQbGVhc2UgTWUnLCAnVGhlIEJlYXRsZXMnLCAxOTYzXSwKICBbJ0xvdmUgTWUgRG8nLCAnVGhlIEJlYXRs
+ZXMnLCAxOTYyXSwKICBbJ0NhblwndCBCdXkgTWUgTG92ZScsICdUaGUgQmVhdGxlcycsIDE5NjRdLAogIFsnSSBGZWVsIEZpbmUn
+LCAnVGhlIEJlYXRsZXMnLCAxOTY0XSwKICBbJ0RheSBUcmlwcGVyJywgJ1RoZSBCZWF0bGVzJywgMTk2NV0sCiAgWydQYXBlcmJh
+Y2sgV3JpdGVyJywgJ1RoZSBCZWF0bGVzJywgMTk2Nl0sCiAgWydQZW5ueSBMYW5lJywgJ1RoZSBCZWF0bGVzJywgMTk2N10sCiAg
+WydMYWR5IE1hZG9ubmEnLCAnVGhlIEJlYXRsZXMnLCAxOTY4XSwKICBbJ0dldCBCYWNrJywgJ1RoZSBCZWF0bGVzJywgMTk2OV0s
+CiAgWydIZXJlIENvbWVzIHRoZSBTdW4nLCAnVGhlIEJlYXRsZXMnLCAxOTY5XSwKICBbJ0NvbWUgVG9nZXRoZXInLCAnVGhlIEJl
+YXRsZXMnLCAxOTY5XSwKICBbJ0VsZWFub3IgUmlnYnknLCAnVGhlIEJlYXRsZXMnLCAxOTY2XSwKICBbJ0p1bXBpblwnIEphY2sg
+Rmxhc2gnLCAnVGhlIFJvbGxpbmcgU3RvbmVzJywgMTk2OF0sCiAgWydQYWludCBJdCwgQmxhY2snLCAnVGhlIFJvbGxpbmcgU3Rv
+bmVzJywgMTk2Nl0sCiAgWydIb25reSBUb25rIFdvbWVuJywgJ1RoZSBSb2xsaW5nIFN0b25lcycsIDE5NjldLAogIFsnUnVieSBU
+dWVzZGF5JywgJ1RoZSBSb2xsaW5nIFN0b25lcycsIDE5NjddLAogIFsnQWxsIERheSBhbmQgQWxsIG9mIHRoZSBOaWdodCcsICdU
+aGUgS2lua3MnLCAxOTY0XSwKICBbJ1N1bm55IEFmdGVybm9vbicsICdUaGUgS2lua3MnLCAxOTY2XSwKICBbJ0kgQ2FuIFNlZSBm
+b3IgTWlsZXMnLCAnVGhlIFdobycsIDE5NjddLAogIFsnUGluYmFsbCBXaXphcmQnLCAnVGhlIFdobycsIDE5NjldLAogIFsnSXRj
+aHljb28gUGFyaycsICdTbWFsbCBGYWNlcycsIDE5NjddLAogIFsnQnVzIFN0b3AnLCAnVGhlIEhvbGxpZXMnLCAxOTY2XSwKICBb
+J0hlIEFpblwndCBIZWF2eSwgSGVcJ3MgTXkgQnJvdGhlcicsICdUaGUgSG9sbGllcycsIDE5NjldLAogIFsnTmVlZGxlcyBhbmQg
+UGlucycsICdUaGUgU2VhcmNoZXJzJywgMTk2NF0sCiAgWydGZXJyeSBDcm9zcyB0aGUgTWVyc2V5JywgJ0dlcnJ5IGFuZCB0aGUg
+UGFjZW1ha2VycycsIDE5NjRdLAogIFsnSVwnbSBJbnRvIFNvbWV0aGluZyBHb29kJywgJ0hlcm1hblwncyBIZXJtaXRzJywgMTk2
+NF0sCiAgWydJIE9ubHkgV2FudCB0byBCZSB3aXRoIFlvdScsICdEdXN0eSBTcHJpbmdmaWVsZCcsIDE5NjNdLAogIFsnQWxmaWUn
+LCAnQ2lsbGEgQmxhY2snLCAxOTY2XSwKICBbJ1RvIFNpciB3aXRoIExvdmUnLCAnTHVsdScsIDE5NjddLAogIFsnR3JlZW4sIEdy
+ZWVuIEdyYXNzIG9mIEhvbWUnLCAnVG9tIEpvbmVzJywgMTk2Nl0sCiAgWydEZWxpbGFoJywgJ1RvbSBKb25lcycsIDE5NjhdLAog
+IFsnV2hhdFwncyBOZXcgUHVzc3ljYXQ/JywgJ1RvbSBKb25lcycsIDE5NjVdLAogIFsnRG9uXCd0IExldCBNZSBCZSBNaXN1bmRl
+cnN0b29kJywgJ1RoZSBBbmltYWxzJywgMTk2NV0sCiAgWydHaW1tZSBTb21lIExvdmluXCcnLCAnVGhlIFNwZW5jZXIgRGF2aXMg
+R3JvdXAnLCAxOTY2XSwKICBbJ05pZ2h0cyBpbiBXaGl0ZSBTYXRpbicsICdUaGUgTW9vZHkgQmx1ZXMnLCAxOTY3XSwKICBbJ1No
+ZVwncyBOb3QgVGhlcmUnLCAnVGhlIFpvbWJpZXMnLCAxOTY0XSwKICBbJ1N1bnNoaW5lIG9mIFlvdXIgTG92ZScsICdDcmVhbScs
+IDE5NjddLAogIFsnSGV5IEpvZScsICdUaGUgSmltaSBIZW5kcml4IEV4cGVyaWVuY2UnLCAxOTY2XSwKICBbJ1B1cnBsZSBIYXpl
+JywgJ1RoZSBKaW1pIEhlbmRyaXggRXhwZXJpZW5jZScsIDE5NjddLAogIFsnQWxsIEFsb25nIHRoZSBXYXRjaHRvd2VyJywgJ1Ro
+ZSBKaW1pIEhlbmRyaXggRXhwZXJpZW5jZScsIDE5NjhdLAogIFsnRmxvd2VycyBpbiB0aGUgUmFpbicsICdUaGUgTW92ZScsIDE5
+NjddLAogIFsnRXZlcmxhc3RpbmcgTG92ZScsICdMb3ZlIEFmZmFpcicsIDE5NjhdLAogIFsnVGhvc2UgV2VyZSB0aGUgRGF5cycs
+ICdNYXJ5IEhvcGtpbicsIDE5NjhdLAogIFsnV2l0aCBhIExpdHRsZSBIZWxwIGZyb20gTXkgRnJpZW5kcycsICdKb2UgQ29ja2Vy
+JywgMTk2OF0sCiAgWydNYXNzYWNodXNldHRzJywgJ0JlZSBHZWVzJywgMTk2N10sCiAgWydTaWxlbmNlIElzIEdvbGRlbicsICdU
+aGUgVHJlbWVsb2VzJywgMTk2N10sCiAgWydXb25kZXJmdWwgTGFuZCcsICdUaGUgU2hhZG93cycsIDE5NjJdLAogIFsnV2Fsa2lu
+XCcgQmFjayB0byBIYXBwaW5lc3MnLCAnSGVsZW4gU2hhcGlybycsIDE5NjFdLAogIFsnVGVsc3RhcicsICdUaGUgVG9ybmFkb3Mn
+LCAxOTYyXSwKICBbJ1N0cmFuZ2VyIG9uIHRoZSBTaG9yZScsICdBY2tlciBCaWxrJywgMTk2MV0sCiAgWydGcm9tIFJ1c3NpYSB3
+aXRoIExvdmUnLCAnTWF0dCBNb25ybycsIDE5NjNdLAogIFsnR29sZGZpbmdlcicsICdTaGlybGV5IEJhc3NleScsIDE5NjRdLAog
+IFsnQXJlIFlvdSBMb25lc29tZSBUb25pZ2h0PycsICdFbHZpcyBQcmVzbGV5JywgMTk2MF0sCiAgWydSZXR1cm4gdG8gU2VuZGVy
+JywgJ0VsdmlzIFByZXNsZXknLCAxOTYyXSwKICBbJ1N1c3BpY2lvdXMgTWluZHMnLCAnRWx2aXMgUHJlc2xleScsIDE5NjldLAog
+IFsnSW4gdGhlIEdoZXR0bycsICdFbHZpcyBQcmVzbGV5JywgMTk2OV0sCiAgWycoWW91XCdyZSB0aGUpIERldmlsIGluIERpc2d1
+aXNlJywgJ0VsdmlzIFByZXNsZXknLCAxOTYzXSwKICBbJ09ubHkgdGhlIExvbmVseScsICdSb3kgT3JiaXNvbicsIDE5NjBdLAog
+IFsnQ3J5aW5nJywgJ1JveSBPcmJpc29uJywgMTk2MV0sCiAgWydSdW5hd2F5JywgJ0RlbCBTaGFubm9uJywgMTk2MV0sCiAgWydT
+YXZlIHRoZSBMYXN0IERhbmNlIGZvciBNZScsICdUaGUgRHJpZnRlcnMnLCAxOTYwXSwKICBbJ1VuZGVyIHRoZSBCb2FyZHdhbGsn
+LCAnVGhlIERyaWZ0ZXJzJywgMTk2NF0sCiAgWydUaGUgVHdpc3QnLCAnQ2h1YmJ5IENoZWNrZXInLCAxOTYwXSwKICBbJ015IEd1
+eScsICdNYXJ5IFdlbGxzJywgMTk2NF0sCiAgWydXaGVyZSBEaWQgT3VyIExvdmUgR28nLCAnVGhlIFN1cHJlbWVzJywgMTk2NF0s
+CiAgWydTdG9wISBJbiB0aGUgTmFtZSBvZiBMb3ZlJywgJ1RoZSBTdXByZW1lcycsIDE5NjVdLAogIFsnWW91IENhblwndCBIdXJy
+eSBMb3ZlJywgJ1RoZSBTdXByZW1lcycsIDE5NjZdLAogIFsnUmVhY2ggT3V0IElcJ2xsIEJlIFRoZXJlJywgJ0ZvdXIgVG9wcycs
+IDE5NjZdLAogIFsnSSBDYW5cJ3QgSGVscCBNeXNlbGYgKFN1Z2FyIFBpZSBIb25leSBCdW5jaCknLCAnRm91ciBUb3BzJywgMTk2
+NV0sCiAgWydUaGUgVHJhY2tzIG9mIE15IFRlYXJzJywgJ1RoZSBNaXJhY2xlcycsIDE5NjVdLAogIFsnRm9yIE9uY2UgaW4gTXkg
+TGlmZScsICdTdGV2aWUgV29uZGVyJywgMTk2OF0sCiAgWydIb3cgU3dlZXQgSXQgSXMgKFRvIEJlIExvdmVkIGJ5IFlvdSknLCAn
+TWFydmluIEdheWUnLCAxOTY0XSwKICBbJ0luIHRoZSBNaWRuaWdodCBIb3VyJywgJ1dpbHNvbiBQaWNrZXR0JywgMTk2NV0sCiAg
+WydNdXN0YW5nIFNhbGx5JywgJ1dpbHNvbiBQaWNrZXR0JywgMTk2Nl0sCiAgWydTb3VsIE1hbicsICdTYW0gJiBEYXZlJywgMTk2
+N10sCiAgWydUd2lzdCBhbmQgU2hvdXQnLCAnVGhlIElzbGV5IEJyb3RoZXJzJywgMTk2Ml0sCiAgWydIaXQgdGhlIFJvYWQgSmFj
+aycsICdSYXkgQ2hhcmxlcycsIDE5NjFdLAogIFsnR2VvcmdpYSBvbiBNeSBNaW5kJywgJ1JheSBDaGFybGVzJywgMTk2MF0sCiAg
+WydJIFNheSBhIExpdHRsZSBQcmF5ZXInLCAnQXJldGhhIEZyYW5rbGluJywgMTk2OF0sCiAgWydBIENoYW5nZSBJcyBHb25uYSBD
+b21lJywgJ1NhbSBDb29rZScsIDE5NjRdLAogIFsnV29uZGVyZnVsIFdvcmxkJywgJ1NhbSBDb29rZScsIDE5NjBdLAogIFsnU3Rh
+bmQgYnkgWW91ciBNYW4nLCAnVGFtbXkgV3luZXR0ZScsIDE5NjhdLAogIFsnUmluZyBvZiBGaXJlJywgJ0pvaG5ueSBDYXNoJywg
+MTk2M10sCiAgWydXaWxsIFlvdSBMb3ZlIE1lIFRvbW9ycm93JywgJ1RoZSBTaGlyZWxsZXMnLCAxOTYwXSwKICBbJ0RhIERvbyBS
+b24gUm9uJywgJ1RoZSBDcnlzdGFscycsIDE5NjNdLAogIFsnTGVhZGVyIG9mIHRoZSBQYWNrJywgJ1RoZSBTaGFuZ3JpLUxhcycs
+IDE5NjRdLAogIFsnVGhlIExvY28tTW90aW9uJywgJ0xpdHRsZSBFdmEnLCAxOTYyXSwKICBbJ0kgR2V0IEFyb3VuZCcsICdUaGUg
+QmVhY2ggQm95cycsIDE5NjRdLAogIFsnR29kIE9ubHkgS25vd3MnLCAnVGhlIEJlYWNoIEJveXMnLCAxOTY2XSwKICBbJ1dvdWxk
+blwndCBJdCBCZSBOaWNlJywgJ1RoZSBCZWFjaCBCb3lzJywgMTk2Nl0sCiAgWydDYW5cJ3QgVGFrZSBNeSBFeWVzIE9mZiBZb3Un
+LCAnRnJhbmtpZSBWYWxsaScsIDE5NjddLAogIFsnTXJzLiBSb2JpbnNvbicsICdTaW1vbiAmIEdhcmZ1bmtlbCcsIDE5NjhdLAog
+IFsnQ2FsaWZvcm5pYSBEcmVhbWluXCcnLCAnVGhlIE1hbWFzICYgVGhlIFBhcGFzJywgMTk2NV0sCiAgWydMaWtlIGEgUm9sbGlu
+ZyBTdG9uZScsICdCb2IgRHlsYW4nLCAxOTY1XSwKICBbJ0xpZ2h0IE15IEZpcmUnLCAnVGhlIERvb3JzJywgMTk2N10sCiAgWydT
+YW4gRnJhbmNpc2NvIChCZSBTdXJlIHRvIFdlYXIgRmxvd2VycyBpbiBZb3VyIEhhaXIpJywgJ1Njb3R0IE1jS2VuemllJywgMTk2
+N10sCiAgWydIYXBweSBUb2dldGhlcicsICdUaGUgVHVydGxlcycsIDE5NjddLAogIFsnUHJvdWQgTWFyeScsICdDcmVlZGVuY2Ug
+Q2xlYXJ3YXRlciBSZXZpdmFsJywgMTk2OV0sCiAgWydCYWQgTW9vbiBSaXNpbmcnLCAnQ3JlZWRlbmNlIENsZWFyd2F0ZXIgUmV2
+aXZhbCcsIDE5NjldLAogIFsnQm9ybiB0byBCZSBXaWxkJywgJ1N0ZXBwZW53b2xmJywgMTk2OF0sCiAgWydJc3JhZWxpdGVzJywg
+J0Rlc21vbmQgRGVra2VyICYgVGhlIEFjZXMnLCAxOTY4XSwKICBbJ015IEJveSBMb2xsaXBvcCcsICdNaWxsaWUnLCAxOTY0XSwK
+ICBbJ0hlbGxvLCBEb2xseSEnLCAnTG91aXMgQXJtc3Ryb25nJywgMTk2NF0sCiAgWydNeSBXYXknLCAnRnJhbmsgU2luYXRyYScs
+IDE5NjldLAogIFsnRmx5IE1lIHRvIHRoZSBNb29uJywgJ0ZyYW5rIFNpbmF0cmEnLCAxOTY0XSwKICBbJ1NvbWV0aGluXCcgU3R1
+cGlkJywgJ0ZyYW5rIFNpbmF0cmEgJiBOYW5jeSBTaW5hdHJhJywgMTk2N10sCiAgWycyNCBIb3VycyBmcm9tIFR1bHNhJywgJ0dl
+bmUgUGl0bmV5JywgMTk2M10sCiAgWydUaGUgU3VuIEFpblwndCBHb25uYSBTaGluZSBBbnltb3JlJywgJ1RoZSBXYWxrZXIgQnJv
+dGhlcnMnLCAxOTY2XSwKICBbJ1llaCwgWWVoJywgJ0dlb3JnaWUgRmFtZSAmIFRoZSBCbHVlIEZsYW1lcycsIDE5NjRdLAogIFsn
+QSBXb3JsZCBXaXRob3V0IExvdmUnLCAnUGV0ZXIgYW5kIEdvcmRvbicsIDE5NjRdLAogIFsnU3Vuc2hpbmUgU3VwZXJtYW4nLCAn
+RG9ub3ZhbicsIDE5NjZdLAogIFsnRmVlbGluZyBHb29kJywgJ05pbmEgU2ltb25lJywgMTk2NV0sCiAgWydSaXZlciBEZWVwIOKA
+kyBNb3VudGFpbiBIaWdoJywgJ0lrZSAmIFRpbmEgVHVybmVyJywgMTk2Nl0sCiAgWydUcnkgYSBMaXR0bGUgVGVuZGVybmVzcycs
+ICdPdGlzIFJlZGRpbmcnLCAxOTY2XSwKICBbJ1doZW4gYSBNYW4gTG92ZXMgYSBXb21hbicsICdQZXJjeSBTbGVkZ2UnLCAxOTY2
+XSwKICBbJ0kgR290IFlvdSAoSSBGZWVsIEdvb2QpJywgJ0phbWVzIEJyb3duJywgMTk2NV0sCiAgWydTb21ldGhpbmcgaW4gdGhl
+IEFpcicsICdUaHVuZGVyY2xhcCBOZXdtYW4nLCAxOTY5XSwKICBbJ0FsYmF0cm9zcycsICdGbGVldHdvb2QgTWFjJywgMTk2OF0s
+CiAgWydXaG9sZSBMb3R0YSBMb3ZlJywgJ0xlZCBaZXBwZWxpbicsIDE5NjldLAogIFsnSSBXYW50IFlvdSBCYWNrJywgJ1RoZSBK
+YWNrc29uIDUnLCAxOTY5XSwKICAvLyBNb3JlIFVLIGhpdHM6IDE5NzBzCiAgWydMZXQgSXQgQmUnLCAnVGhlIEJlYXRsZXMnLCAx
+OTcwXSwKICBbJ015IFN3ZWV0IExvcmQnLCAnR2VvcmdlIEhhcnJpc29uJywgMTk3MF0sCiAgWydJbWFnaW5lJywgJ0pvaG4gTGVu
+bm9uJywgMTk3MV0sCiAgWydMaXZlIGFuZCBMZXQgRGllJywgJ1dpbmdzJywgMTk3M10sCiAgWydCYW5kIG9uIHRoZSBSdW4nLCAn
+V2luZ3MnLCAxOTczXSwKICBbJ1NpbGx5IExvdmUgU29uZ3MnLCAnV2luZ3MnLCAxOTc2XSwKICBbJ1lvdXIgU29uZycsICdFbHRv
+biBKb2huJywgMTk3MF0sCiAgWydSb2NrZXQgTWFuJywgJ0VsdG9uIEpvaG4nLCAxOTcyXSwKICBbJ0dvb2RieWUgWWVsbG93IEJy
+aWNrIFJvYWQnLCAnRWx0b24gSm9obicsIDE5NzNdLAogIFsnTGlmZSBvbiBNYXJzPycsICdEYXZpZCBCb3dpZScsIDE5NzFdLAog
+IFsnVGhlIEplYW4gR2VuaWUnLCAnRGF2aWQgQm93aWUnLCAxOTcyXSwKICBbJ1JlYmVsIFJlYmVsJywgJ0RhdmlkIEJvd2llJywg
+MTk3NF0sCiAgWydIZXJvZXMnLCAnRGF2aWQgQm93aWUnLCAxOTc3XSwKICBbJ0tpbGxlciBRdWVlbicsICdRdWVlbicsIDE5NzRd
+LAogIFsnU29tZWJvZHkgdG8gTG92ZScsICdRdWVlbicsIDE5NzZdLAogIFsnV2UgV2lsbCBSb2NrIFlvdScsICdRdWVlbicsIDE5
+NzddLAogIFsnV2UgQXJlIHRoZSBDaGFtcGlvbnMnLCAnUXVlZW4nLCAxOTc3XSwKICBbJ0NyYXp5IExpdHRsZSBUaGluZyBDYWxs
+ZWQgTG92ZScsICdRdWVlbicsIDE5NzldLAogIFsnU09TJywgJ0FCQkEnLCAxOTc1XSwKICBbJ1Rha2UgYSBDaGFuY2Ugb24gTWUn
+LCAnQUJCQScsIDE5NzddLAogIFsnTW9uZXksIE1vbmV5LCBNb25leScsICdBQkJBJywgMTk3Nl0sCiAgWydDaGlxdWl0aXRhJywg
+J0FCQkEnLCAxOTc5XSwKICBbJ0dpbW1lISBHaW1tZSEgR2ltbWUhIChBIE1hbiBBZnRlciBNaWRuaWdodCknLCAnQUJCQScsIDE5
+NzldLAogIFsnSSBIYXZlIGEgRHJlYW0nLCAnQUJCQScsIDE5NzldLAogIFsnRGEgWWEgVGhpbmsgSVwnbSBTZXh5PycsICdSb2Qg
+U3Rld2FydCcsIDE5NzhdLAogIFsnVGhlIEJhbGxyb29tIEJsaXR6JywgJ1N3ZWV0JywgMTk3M10sCiAgWydIb3QgTG92ZScsICdU
+LiBSZXgnLCAxOTcxXSwKICBbJ0NoaWxkcmVuIG9mIHRoZSBSZXZvbHV0aW9uJywgJ1QuIFJleCcsIDE5NzJdLAogIFsnU2VlIE15
+IEJhYnkgSml2ZScsICdXaXp6YXJkJywgMTk3M10sCiAgWydEZXZpbCBHYXRlIERyaXZlJywgJ1N1emkgUXVhdHJvJywgMTk3NF0s
+CiAgWydVbmRlciB0aGUgTW9vbiBvZiBMb3ZlJywgJ1Nob3dhZGR5d2FkZHknLCAxOTc2XSwKICBbJ0dvbm5hIE1ha2UgWW91IGEg
+U3RhcicsICdEYXZpZCBFc3NleCcsIDE5NzRdLAogIFsnTWFrZSBNZSBTbWlsZSAoQ29tZSBVcCBhbmQgU2VlIE1lKScsICdTdGV2
+ZSBIYXJsZXkgJiBDb2NrbmV5IFJlYmVsJywgMTk3NV0sCiAgWydWaXJnaW5pYSBQbGFpbicsICdSb3h5IE11c2ljJywgMTk3Ml0s
+CiAgWydMb3ZlIElzIHRoZSBEcnVnJywgJ1JveHkgTXVzaWMnLCAxOTc1XSwKICBbJ0RyZWFkbG9jayBIb2xpZGF5JywgJzEwY2Mn
+LCAxOTc4XSwKICBbJ0xpdmluXCcgVGhpbmcnLCAnRWxlY3RyaWMgTGlnaHQgT3JjaGVzdHJhJywgMTk3Nl0sCiAgWydUaGUgQm95
+cyBBcmUgQmFjayBpbiBUb3duJywgJ1RoaW4gTGl6enknLCAxOTc2XSwKICBbJ1doaXNrZXkgaW4gdGhlIEphcicsICdUaGluIExp
+enp5JywgMTk3Ml0sCiAgWydSb2NraW5cJyBBbGwgT3ZlciB0aGUgV29ybGQnLCAnU3RhdHVzIFF1bycsIDE5NzddLAogIFsnU21v
+a2Ugb24gdGhlIFdhdGVyJywgJ0RlZXAgUHVycGxlJywgMTk3Ml0sCiAgWydQYXJhbm9pZCcsICdCbGFjayBTYWJiYXRoJywgMTk3
+MF0sCiAgWydNb25leScsICdQaW5rIEZsb3lkJywgMTk3M10sCiAgWydXaXNoIFlvdSBXZXJlIEhlcmUnLCAnUGluayBGbG95ZCcs
+IDE5NzVdLAogIFsnRHJlYW1zJywgJ0ZsZWV0d29vZCBNYWMnLCAxOTc3XSwKICBbJ0RvblwndCBTdG9wJywgJ0ZsZWV0d29vZCBN
+YWMnLCAxOTc3XSwKICBbJ1RoZSBMb2dpY2FsIFNvbmcnLCAnU3VwZXJ0cmFtcCcsIDE5NzldLAogIFsnQW5hcmNoeSBpbiB0aGUg
+VS5LLicsICdTZXggUGlzdG9scycsIDE5NzZdLAogIFsnR29kIFNhdmUgdGhlIFF1ZWVuJywgJ1NleCBQaXN0b2xzJywgMTk3N10s
+CiAgWydMb25kb24gQ2FsbGluZycsICdUaGUgQ2xhc2gnLCAxOTc5XSwKICBbJ0V2ZXIgRmFsbGVuIGluIExvdmUgKFdpdGggU29t
+ZW9uZSBZb3UgU2hvdWxkblwndFwndmUpJywgJ0J1enpjb2NrcycsIDE5NzhdLAogIFsnRG93biBpbiB0aGUgVHViZSBTdGF0aW9u
+IGF0IE1pZG5pZ2h0JywgJ1RoZSBKYW0nLCAxOTc4XSwKICBbJ1RoZSBFdG9uIFJpZmxlcycsICdUaGUgSmFtJywgMTk3OV0sCiAg
+WydUZWVuYWdlIEtpY2tzJywgJ1RoZSBVbmRlcnRvbmVzJywgMTk3OF0sCiAgWydJIERvblwndCBMaWtlIE1vbmRheXMnLCAnVGhl
+IEJvb210b3duIFJhdHMnLCAxOTc5XSwKICBbJ1N1bmRheSBHaXJsJywgJ0Jsb25kaWUnLCAxOTc4XSwKICBbJ0hhbmdpbmcgb24g
+dGhlIFRlbGVwaG9uZScsICdCbG9uZGllJywgMTk3OF0sCiAgWydSb3hhbm5lJywgJ1RoZSBQb2xpY2UnLCAxOTc4XSwKICBbJ1dh
+bGtpbmcgb24gdGhlIE1vb24nLCAnVGhlIFBvbGljZScsIDE5NzldLAogIFsnT2xpdmVyXCdzIEFybXknLCAnRWx2aXMgQ29zdGVs
+bG8gJiBUaGUgQXR0cmFjdGlvbnMnLCAxOTc5XSwKICBbJ0hpdCBNZSB3aXRoIFlvdXIgUmh5dGhtIFN0aWNrJywgJ0lhbiBEdXJ5
+ICYgVGhlIEJsb2NraGVhZHMnLCAxOTc4XSwKICBbJ09uZSBTdGVwIEJleW9uZCcsICdNYWRuZXNzJywgMTk3OV0sCiAgWydBIE1l
+c3NhZ2UgdG8gWW91IFJ1ZHknLCAnVGhlIFNwZWNpYWxzJywgMTk3OV0sCiAgWydBcmUgIkZyaWVuZHMiIEVsZWN0cmljPycsICdU
+dWJld2F5IEFybXknLCAxOTc5XSwKICBbJ0NhcnMnLCAnR2FyeSBOdW1hbicsIDE5NzldLAogIFsnVGhlIE1hbiB3aXRoIHRoZSBD
+aGlsZCBpbiBIaXMgRXllcycsICdLYXRlIEJ1c2gnLCAxOTc4XSwKICBbJ0Nvb2wgZm9yIENhdHMnLCAnU3F1ZWV6ZScsIDE5Nzld
+LAogIFsnWW91IFNleHkgVGhpbmcnLCAnSG90IENob2NvbGF0ZScsIDE5NzVdLAogIFsnTGF5IFlvdXIgTG92ZSBvbiBNZScsICdS
+YWNleScsIDE5NzhdLAogIFsnTGl2aW5nIE5leHQgRG9vciB0byBBbGljZScsICdTbW9raWUnLCAxOTc2XSwKICBbJ1lvdSBNYWtl
+IE1lIEZlZWwgTGlrZSBEYW5jaW5nJywgJ0xlbyBTYXllcicsIDE5NzZdLAogIFsnWW91XCdyZSB0aGUgRmlyc3QsIHRoZSBMYXN0
+LCBNeSBFdmVyeXRoaW5nJywgJ0JhcnJ5IFdoaXRlJywgMTk3NF0sCiAgWydJIEZlZWwgTG92ZScsICdEb25uYSBTdW1tZXInLCAx
+OTc3XSwKICBbJ0hvdCBTdHVmZicsICdEb25uYSBTdW1tZXInLCAxOTc5XSwKICBbJ0dvb2QgVGltZXMnLCAnQ2hpYycsIDE5Nzld
+LAogIFsnSG93IERlZXAgSXMgWW91ciBMb3ZlJywgJ0JlZSBHZWVzJywgMTk3N10sCiAgWydUcmFnZWR5JywgJ0JlZSBHZWVzJywg
+MTk3OV0sCiAgWydKaXZlIFRhbGtpblwnJywgJ0JlZSBHZWVzJywgMTk3NV0sCiAgWydEYWRkeSBDb29sJywgJ0JvbmV5IE0uJywg
+MTk3Nl0sCiAgWydSYXNwdXRpbicsICdCb25leSBNLicsIDE5NzhdLAogIFsnU3VubnknLCAnQm9uZXkgTS4nLCAxOTc2XSwKICBb
+J0luIHRoZSBOYXZ5JywgJ1ZpbGxhZ2UgUGVvcGxlJywgMTk3OV0sCiAgWydUaGF0XCdzIHRoZSBXYXkgKEkgTGlrZSBJdCknLCAn
+S0MgYW5kIHRoZSBTdW5zaGluZSBCYW5kJywgMTk3NV0sCiAgWydEb25cJ3QgU3RvcCBcJ1RpbCBZb3UgR2V0IEVub3VnaCcsICdN
+aWNoYWVsIEphY2tzb24nLCAxOTc5XSwKICBbJ0FCQycsICdUaGUgSmFja3NvbiA1JywgMTk3MF0sCiAgWydTaXIgRHVrZScsICdT
+dGV2aWUgV29uZGVyJywgMTk3Nl0sCiAgWydJc25cJ3QgU2hlIExvdmVseScsICdTdGV2aWUgV29uZGVyJywgMTk3Nl0sCiAgWydX
+aGF0XCdzIEdvaW5nIE9uJywgJ01hcnZpbiBHYXllJywgMTk3MV0sCiAgWydMZXRcJ3MgU3RheSBUb2dldGhlcicsICdBbCBHcmVl
+bicsIDE5NzFdLAogIFsnTGVhbiBvbiBNZScsICdCaWxsIFdpdGhlcnMnLCAxOTcyXSwKICBbJ0FpblwndCBObyBTdW5zaGluZScs
+ICdCaWxsIFdpdGhlcnMnLCAxOTcxXSwKICBbJ0xvdmVseSBEYXknLCAnQmlsbCBXaXRoZXJzJywgMTk3N10sCiAgWydDYW5cJ3Qg
+R2l2ZSBZb3UgQW55dGhpbmcgKEJ1dCBNeSBMb3ZlKScsICdUaGUgU3R5bGlzdGljcycsIDE5NzVdLAogIFsnV2hlbiBXaWxsIEkg
+U2VlIFlvdSBBZ2FpbicsICdUaGUgVGhyZWUgRGVncmVlcycsIDE5NzRdLAogIFsnUm9jayBZb3VyIEJhYnknLCAnR2VvcmdlIE1j
+Q3JhZScsIDE5NzRdLAogIFsnTGFkeSBNYXJtYWxhZGUnLCAnTGFiZWxsZScsIDE5NzRdLAogIFsnVGhyZWUgVGltZXMgYSBMYWR5
+JywgJ0NvbW1vZG9yZXMnLCAxOTc4XSwKICBbJyhUaGV5IExvbmcgdG8gQmUpIENsb3NlIHRvIFlvdScsICdDYXJwZW50ZXJzJywg
+MTk3MF0sCiAgWydZb3VcJ3ZlIEdvdCBhIEZyaWVuZCcsICdKYW1lcyBUYXlsb3InLCAxOTcxXSwKICBbJ0FtZXJpY2FuIFBpZScs
+ICdEb24gTWNMZWFuJywgMTk3MV0sCiAgWydXaWxkIFdvcmxkJywgJ0NhdCBTdGV2ZW5zJywgMTk3MF0sCiAgWydBbG9uZSBBZ2Fp
+biAoTmF0dXJhbGx5KScsICdHaWxiZXJ0IE9cJ1N1bGxpdmFuJywgMTk3Ml0sCiAgWydXaXRob3V0IFlvdScsICdIYXJyeSBOaWxz
+c29uJywgMTk3MV0sCiAgWydIb3BlbGVzc2x5IERldm90ZWQgdG8gWW91JywgJ09saXZpYSBOZXd0b24tSm9obicsIDE5NzhdLAog
+IFsnQmF0IE91dCBvZiBIZWxsJywgJ01lYXQgTG9hZicsIDE5NzddLAogIFsnU3dlZXQgSG9tZSBBbGFiYW1hJywgJ0x5bnlyZCBT
+a3lueXJkJywgMTk3NF0sCiAgWydQaWFubyBNYW4nLCAnQmlsbHkgSm9lbCcsIDE5NzNdLAogIFsnSVwnZCBMaWtlIHRvIFRlYWNo
+IHRoZSBXb3JsZCB0byBTaW5nIChJbiBQZXJmZWN0IEhhcm1vbnkpJywgJ1RoZSBOZXcgU2Vla2VycycsIDE5NzFdLAogIFsnTm8g
+V29tYW4sIE5vIENyeScsICdCb2IgTWFybGV5ICYgVGhlIFdhaWxlcnMnLCAxOTc0XSwKICBbJ0phbW1pbmcnLCAnQm9iIE1hcmxl
+eSAmIFRoZSBXYWlsZXJzJywgMTk3N10sCiAgWydUaHJlZSBMaXR0bGUgQmlyZHMnLCAnQm9iIE1hcmxleSAmIFRoZSBXYWlsZXJz
+JywgMTk3N10sCiAgWydJIENhbiBTZWUgQ2xlYXJseSBOb3cnLCAnSm9obm55IE5hc2gnLCAxOTcyXSwKICBbJ1doZW4gWW91XCdy
+ZSBpbiBMb3ZlIHdpdGggYSBCZWF1dGlmdWwgV29tYW4nLCAnRHIuIEhvb2snLCAxOTc5XSwKICBbJ0kgTG92ZSB0byBMb3ZlIChC
+dXQgTXkgQmFieSBMb3ZlcyB0byBEYW5jZSknLCAnVGluYSBDaGFybGVzJywgMTk3Nl0sCiAgWydZb3UgdG8gTWUgQXJlIEV2ZXJ5
+dGhpbmcnLCAnVGhlIFJlYWwgVGhpbmcnLCAxOTc2XSwKICBbJ0Jvb2dpZSBOaWdodHMnLCAnSGVhdHdhdmUnLCAxOTc2XSwKICBb
+J0JsYW1lIEl0IG9uIHRoZSBCb29naWUnLCAnVGhlIEphY2tzb25zJywgMTk3OF0sCiAgWydJXCdtIEV2ZXJ5IFdvbWFuJywgJ0No
+YWthIEtoYW4nLCAxOTc4XSwKICBbJ1BlcmZlY3QgRGF5JywgJ0xvdSBSZWVkJywgMTk3Ml0sCiAgWydJZiBZb3UgRG9uXCd0IEtu
+b3cgTWUgYnkgTm93JywgJ0hhcm9sZCBNZWx2aW4gJiBUaGUgQmx1ZSBOb3RlcycsIDE5NzJdLAogIC8vIE1vcmUgVUsgaGl0czog
+MTk4MHMKICBbJ0dvaW5nIFVuZGVyZ3JvdW5kJywgJ1RoZSBKYW0nLCAxOTgwXSwKICBbJ0NhbGwgTWUnLCAnQmxvbmRpZScsIDE5
+ODBdLAogIFsnVGhlIFRpZGUgSXMgSGlnaCcsICdCbG9uZGllJywgMTk4MF0sCiAgWydDb3VsZCBZb3UgQmUgTG92ZWQnLCAnQm9i
+IE1hcmxleSAmIFRoZSBXYWlsZXJzJywgMTk4MF0sCiAgWydCYWdneSBUcm91c2VycycsICdNYWRuZXNzJywgMTk4MF0sCiAgWydI
+b3VzZSBvZiBGdW4nLCAnTWFkbmVzcycsIDE5ODJdLAogIFsnSXQgTXVzdCBCZSBMb3ZlJywgJ01hZG5lc3MnLCAxOTgxXSwKICBb
+J0dlbm8nLCAnRGV4eXMgTWlkbmlnaHQgUnVubmVycycsIDE5ODBdLAogIFsnQXNoZXMgdG8gQXNoZXMnLCAnRGF2aWQgQm93aWUn
+LCAxOTgwXSwKICBbJ0xldFwncyBEYW5jZScsICdEYXZpZCBCb3dpZScsIDE5ODNdLAogIFsnVmllbm5hJywgJ1VsdHJhdm94Jywg
+MTk4MV0sCiAgWydEb25cJ3QgU3RhbmQgU28gQ2xvc2UgdG8gTWUnLCAnVGhlIFBvbGljZScsIDE5ODBdLAogIFsnRXZlcnkgTGl0
+dGxlIFRoaW5nIFNoZSBEb2VzIElzIE1hZ2ljJywgJ1RoZSBQb2xpY2UnLCAxOTgxXSwKICBbJ0dvb2R5IFR3byBTaG9lcycsICdB
+ZGFtIEFudCcsIDE5ODJdLAogIFsnS2lkcyBpbiBBbWVyaWNhJywgJ0tpbSBXaWxkZScsIDE5ODFdLAogIFsnU2hvdXQnLCAnVGVh
+cnMgZm9yIEZlYXJzJywgMTk4NF0sCiAgWydEb25cJ3QgR28nLCAnWWF6b28nLCAxOTgyXSwKICBbJ0p1c3QgQ2FuXCd0IEdldCBF
+bm91Z2gnLCAnRGVwZWNoZSBNb2RlJywgMTk4MV0sCiAgWydFbm9sYSBHYXknLCAnT3JjaGVzdHJhbCBNYW5vZXV2cmVzIGluIHRo
+ZSBEYXJrJywgMTk4MF0sCiAgWydGYWRlIHRvIEdyZXknLCAnVmlzYWdlJywgMTk4MF0sCiAgWydMb3ZlIFBsdXMgT25lJywgJ0hh
+aXJjdXQgMTAwJywgMTk4Ml0sCiAgWydQYXNzIHRoZSBEdXRjaGllJywgJ011c2ljYWwgWW91dGgnLCAxOTgyXSwKICBbJ0RvIFlv
+dSBSZWFsbHkgV2FudCB0byBIdXJ0IE1lJywgJ0N1bHR1cmUgQ2x1YicsIDE5ODJdLAogIFsnR29sZCcsICdTcGFuZGF1IEJhbGxl
+dCcsIDE5ODNdLAogIFsnSHVuZ3J5IExpa2UgdGhlIFdvbGYnLCAnRHVyYW4gRHVyYW4nLCAxOTgyXSwKICBbJ0dpcmxzIG9uIEZp
+bG0nLCAnRHVyYW4gRHVyYW4nLCAxOTgxXSwKICBbJ1RoZSBSZWZsZXgnLCAnRHVyYW4gRHVyYW4nLCAxOTgzXSwKICBbJ0NsdWIg
+VHJvcGljYW5hJywgJ1doYW0hJywgMTk4M10sCiAgWydJXCdtIFlvdXIgTWFuJywgJ1doYW0hJywgMTk4NV0sCiAgWydGYWl0aCcs
+ICdHZW9yZ2UgTWljaGFlbCcsIDE5ODddLAogIFsnV2hlcmV2ZXIgSSBMYXkgTXkgSGF0IChUaGF0XCdzIE15IEhvbWUpJywgJ1Bh
+dWwgWW91bmcnLCAxOTgzXSwKICBbJ0V2ZXJ5dGltZSBZb3UgR28gQXdheScsICdQYXVsIFlvdW5nJywgMTk4NV0sCiAgWydUd28g
+VHJpYmVzJywgJ0ZyYW5raWUgR29lcyB0byBIb2xseXdvb2QnLCAxOTg0XSwKICBbJ0kgRmVlbCBmb3IgWW91JywgJ0NoYWthIEto
+YW4nLCAxOTg0XSwKICBbJ0FpblwndCBOb2JvZHknLCAnUnVmdXMgJiBDaGFrYSBLaGFuJywgMTk4M10sCiAgWydHaG9zdGJ1c3Rl
+cnMnLCAnUmF5IFBhcmtlciBKci4nLCAxOTg0XSwKICBbJ1doZW4gRG92ZXMgQ3J5JywgJ1ByaW5jZScsIDE5ODRdLAogIFsnUHVy
+cGxlIFJhaW4nLCAnUHJpbmNlJywgMTk4NF0sCiAgWydLaXNzJywgJ1ByaW5jZScsIDE5ODZdLAogIFsnVGhyaWxsZXInLCAnTWlj
+aGFlbCBKYWNrc29uJywgMTk4Ml0sCiAgWydCZWF0IEl0JywgJ01pY2hhZWwgSmFja3NvbicsIDE5ODJdLAogIFsnQmFkJywgJ01p
+Y2hhZWwgSmFja3NvbicsIDE5ODddLAogIFsnU21vb3RoIENyaW1pbmFsJywgJ01pY2hhZWwgSmFja3NvbicsIDE5ODddLAogIFsn
+TWFuIGluIHRoZSBNaXJyb3InLCAnTWljaGFlbCBKYWNrc29uJywgMTk4N10sCiAgWydNYXRlcmlhbCBHaXJsJywgJ01hZG9ubmEn
+LCAxOTg0XSwKICBbJ0xhIElzbGEgQm9uaXRhJywgJ01hZG9ubmEnLCAxOTg2XSwKICBbJ1BhcGEgRG9uXCd0IFByZWFjaCcsICdN
+YWRvbm5hJywgMTk4Nl0sCiAgWydMaWtlIGEgVmlyZ2luJywgJ01hZG9ubmEnLCAxOTg0XSwKICBbJ0FsbCBOaWdodCBMb25nIChB
+bGwgTmlnaHQpJywgJ0xpb25lbCBSaWNoaWUnLCAxOTgzXSwKICBbJ0p1bXAnLCAnVmFuIEhhbGVuJywgMTk4M10sCiAgWyc5OSBS
+ZWQgQmFsbG9vbnMnLCAnTmVuYScsIDE5ODRdLAogIFsnUmVzcGVjdGFibGUnLCAnTWVsICYgS2ltJywgMTk4N10sCiAgWydWZW51
+cycsICdCYW5hbmFyYW1hJywgMTk4Nl0sCiAgWydIYW5kIG9uIFlvdXIgSGVhcnQnLCAnS3lsaWUgTWlub2d1ZScsIDE5ODldLAog
+IFsnVG9vIE1hbnkgQnJva2VuIEhlYXJ0cycsICdKYXNvbiBEb25vdmFuJywgMTk4OV0sCiAgWydQdXNoIEl0JywgJ1NhbHQtTi1Q
+ZXBhJywgMTk4N10sCiAgWydQdW1wIFVwIHRoZSBWb2x1bWUnLCAnTXxBfFJ8UnxTJywgMTk4N10sCiAgWydUaGVtZSBmcm9tIFMt
+RXhwcmVzcycsICdTXCdFeHByZXNzJywgMTk4OF0sCiAgWydUaGUgT25seSBXYXkgSXMgVXAnLCAnWWF6eiAmIFRoZSBQbGFzdGlj
+IFBvcHVsYXRpb24nLCAxOTg4XSwKICBbJ0JhY2sgdG8gTGlmZSAoSG93ZXZlciBEbyBZb3UgV2FudCBNZSknLCAnU291bCBJSSBT
+b3VsJywgMTk4OV0sCiAgWydLZWVwIE9uIE1vdmluXCcnLCAnU291bCBJSSBTb3VsJywgMTk4OV0sCiAgWydTb3dpbmcgdGhlIFNl
+ZWRzIG9mIExvdmUnLCAnVGVhcnMgZm9yIEZlYXJzJywgMTk4OV0sCiAgWydBZnJpY2EnLCAnVG90bycsIDE5ODJdLAogIFsnSXRc
+J3MgYSBTaW4nLCAnUGV0IFNob3AgQm95cycsIDE5ODddLAogIFsnQWx3YXlzIG9uIE15IE1pbmQnLCAnUGV0IFNob3AgQm95cycs
+IDE5ODddLAogIFsnRm9yZXZlciBZb3VuZycsICdBbHBoYXZpbGxlJywgMTk4NF0sCiAgWydSdW5uaW5nIFVwIFRoYXQgSGlsbCAo
+QSBEZWFsIHdpdGggR29kKScsICdLYXRlIEJ1c2gnLCAxOTg1XSwKICBbJ0JhYm9vc2hrYScsICdLYXRlIEJ1c2gnLCAxOTgwXSwK
+ICBbJ1dlIERpZG5cJ3QgU3RhcnQgdGhlIEZpcmUnLCAnQmlsbHkgSm9lbCcsIDE5ODldLAogIFsnQWRkaWN0ZWQgdG8gTG92ZScs
+ICdSb2JlcnQgUGFsbWVyJywgMTk4NV0sCiAgWydNb25leSBmb3IgTm90aGluZycsICdEaXJlIFN0cmFpdHMnLCAxOTg1XSwKICBb
+J1dhbGsgb2YgTGlmZScsICdEaXJlIFN0cmFpdHMnLCAxOTg1XSwKICBbJ0luIHRoZSBBaXIgVG9uaWdodCcsICdQaGlsIENvbGxp
+bnMnLCAxOTgxXSwKICBbJ0Fub3RoZXIgRGF5IGluIFBhcmFkaXNlJywgJ1BoaWwgQ29sbGlucycsIDE5ODldLAogIFsnRWFzeSBM
+b3ZlcicsICdQaGlsaXAgQmFpbGV5ICYgUGhpbCBDb2xsaW5zJywgMTk4NF0sCiAgWydJbnZpc2libGUgVG91Y2gnLCAnR2VuZXNp
+cycsIDE5ODZdLAogIFsnU2xlZGdlaGFtbWVyJywgJ1BldGVyIEdhYnJpZWwnLCAxOTg2XSwKICBbJ0dvbGRlbiBCcm93bicsICdU
+aGUgU3RyYW5nbGVycycsIDE5ODFdLAogIFsnVGhlcmUgTXVzdCBCZSBhbiBBbmdlbCAoUGxheWluZyB3aXRoIE15IEhlYXJ0KScs
+ICdFdXJ5dGhtaWNzJywgMTk4NV0sCiAgWydOZWxzb24gTWFuZGVsYScsICdUaGUgU3BlY2lhbHMnLCAxOTg0XSwKICBbJ0tpbmdz
+dG9uIFRvd24nLCAnVUI0MCcsIDE5ODldLAogIFsnV291bGRuXCd0IEl0IEJlIEdvb2QnLCAnTmlrIEtlcnNoYXcnLCAxOTg0XSwK
+ICBbJ1Rha2UgTXkgQnJlYXRoIEF3YXknLCAnQmVybGluJywgMTk4Nl0sCiAgWycoSVwndmUgSGFkKSBUaGUgVGltZSBvZiBNeSBM
+aWZlJywgJ0JpbGwgTWVkbGV5ICYgSmVubmlmZXIgV2FybmVzJywgMTk4N10sCiAgWydZb3UgR2l2ZSBMb3ZlIGEgQmFkIE5hbWUn
+LCAnQm9uIEpvdmknLCAxOTg2XSwKICBbJ0ZsYXNoZGFuY2UuLi4gV2hhdCBhIEZlZWxpbmcnLCAnSXJlbmUgQ2FyYScsIDE5ODNd
+LAogIFsnVGltZSBBZnRlciBUaW1lJywgJ0N5bmRpIExhdXBlcicsIDE5ODNdLAogIFsnUm9jayBNZSBBbWFkZXVzJywgJ0ZhbGNv
+JywgMTk4NV0sCiAgWydMaXZpbmcgb24gTXkgT3duJywgJ0ZyZWRkaWUgTWVyY3VyeScsIDE5ODVdLAogIFsnQSBLaW5kIG9mIE1h
+Z2ljJywgJ1F1ZWVuJywgMTk4Nl0sCiAgWydSYWRpbyBHYSBHYScsICdRdWVlbicsIDE5ODRdLAogIFsnSSBXYW50IHRvIEJyZWFr
+IEZyZWUnLCAnUXVlZW4nLCAxOTg0XSwKICBbJ0Vib255IGFuZCBJdm9yeScsICdQYXVsIE1jQ2FydG5leSAmIFN0ZXZpZSBXb25k
+ZXInLCAxOTgyXSwKICBbJ0VsZWN0cmljIEF2ZW51ZScsICdFZGR5IEdyYW50JywgMTk4Ml0sCiAgWydEb3duIFVuZGVyJywgJ01l
+biBhdCBXb3JrJywgMTk4MV0sCiAgWydMb3ZlIFdpbGwgVGVhciBVcyBBcGFydCcsICdKb3kgRGl2aXNpb24nLCAxOTgwXSwKICBb
+J1RoZXJlIElzIGEgTGlnaHQgVGhhdCBOZXZlciBHb2VzIE91dCcsICdUaGUgU21pdGhzJywgMTk4Nl0sCiAgWydUaGlzIENoYXJt
+aW5nIE1hbicsICdUaGUgU21pdGhzJywgMTk4M10sCiAgWydEb25cJ3QgRHJlYW0gSXRcJ3MgT3ZlcicsICdDcm93ZGVkIEhvdXNl
+JywgMTk4Nl0sCiAgWydXaXRoIG9yIFdpdGhvdXQgWW91JywgJ1UyJywgMTk4N10sCiAgWydJIFN0aWxsIEhhdmVuXCd0IEZvdW5k
+IFdoYXQgSVwnbSBMb29raW5nIEZvcicsICdVMicsIDE5ODddLAogIFsnUHJpZGUgKEluIHRoZSBOYW1lIG9mIExvdmUpJywgJ1Uy
+JywgMTk4NF0sCiAgWydIZWF2ZW4gSXMgYSBQbGFjZSBvbiBFYXJ0aCcsICdCZWxpbmRhIENhcmxpc2xlJywgMTk4N10sCiAgWydO
+ZXZlciBUZWFyIFVzIEFwYXJ0JywgJ0lOWFMnLCAxOTg3XSwKICBbJ1RoZSBMb29rJywgJ1JveGV0dGUnLCAxOTg4XSwKICBbJ1N1
+bW1lciBvZiBcJzY5JywgJ0JyeWFuIEFkYW1zJywgMTk4NF0sCiAgWydGYXN0IENhcicsICdUcmFjeSBDaGFwbWFuJywgMTk4OF0s
+CiAgWydPcmlub2NvIEZsb3cnLCAnRW55YScsIDE5ODhdLAogIFsnTGFtYmFkYScsICdLYW9tYScsIDE5ODldLAogIFsnUHVtcCBV
+cCB0aGUgSmFtJywgJ1RlY2hub3Ryb25pYycsIDE5ODldLAogIFsnSG9sZGluZyBCYWNrIHRoZSBZZWFycycsICdTaW1wbHkgUmVk
+JywgMTk4NV0sCiAgWydEb25cJ3QgV29ycnksIEJlIEhhcHB5JywgJ0JvYmJ5IE1jRmVycmluJywgMTk4OF0sCiAgWydXb25kZXJm
+dWwgTGlmZScsICdCbGFjaycsIDE5ODddLAogIFsnQmFjayBpbiBCbGFjaycsICdBQy9EQycsIDE5ODBdLAogIFsnQ2VsZWJyYXRp
+b24nLCAnS29vbCAmIHRoZSBHYW5nJywgMTk4MF0sCiAgWydHZXQgRG93biBPbiBJdCcsICdLb29sICYgdGhlIEdhbmcnLCAxOTgx
+XSwKICBbJ0lcJ20gQ29taW5nIE91dCcsICdEaWFuYSBSb3NzJywgMTk4MF0sCiAgWydUaGVyZSBTaGUgR29lcycsICdUaGUgTGFc
+J3MnLCAxOTg4XSwKICBbJ0Zvb2xzIEdvbGQnLCAnVGhlIFN0b25lIFJvc2VzJywgMTk4OV0sCiAgWydTaGUgQmFuZ3MgdGhlIERy
+dW1zJywgJ1RoZSBTdG9uZSBSb3NlcycsIDE5ODldLAogIC8vIE1vcmUgVUsgaGl0czogMTk5MHMKICBbJ1N0ZXAgT24nLCAnSGFw
+cHkgTW9uZGF5cycsIDE5OTBdLAogIFsnVGhlIE9ubHkgT25lIEkgS25vdycsICdUaGUgQ2hhcmxhdGFucycsIDE5OTBdLAogIFsn
+RW5qb3kgdGhlIFNpbGVuY2UnLCAnRGVwZWNoZSBNb2RlJywgMTk5MF0sCiAgWydGaW5hbGx5JywgJ0NlQ2UgUGVuaXN0b24nLCAx
+OTkxXSwKICBbJ0d5cHN5IFdvbWFuIChTaGVcJ3MgSG9tZWxlc3MpJywgJ0NyeXN0YWwgV2F0ZXJzJywgMTk5MV0sCiAgWydUaGUg
+Umh5dGhtIG9mIHRoZSBOaWdodCcsICdDb3JvbmEnLCAxOTkzXSwKICBbJ05vIExpbWl0JywgJzIgVW5saW1pdGVkJywgMTk5M10s
+CiAgWydNci4gVmFpbicsICdDdWx0dXJlIEJlYXQnLCAxOTkzXSwKICBbJ0luc29tbmlhJywgJ0ZhaXRobGVzcycsIDE5OTVdLAog
+IFsnQ2hpbGRyZW4nLCAnUm9iZXJ0IE1pbGVzJywgMTk5NV0sCiAgWydCb3JuIFNsaXBweSAuTlVYWCcsICdVbmRlcndvcmxkJywg
+MTk5Nl0sCiAgWydGaXJlc3RhcnRlcicsICdUaGUgUHJvZGlneScsIDE5OTZdLAogIFsnQmxvY2sgUm9ja2luXCcgQmVhdHMnLCAn
+VGhlIENoZW1pY2FsIEJyb3RoZXJzJywgMTk5N10sCiAgWydQcmFpc2UgWW91JywgJ0ZhdGJveSBTbGltJywgMTk5OF0sCiAgWydS
+aWdodCBIZXJlLCBSaWdodCBOb3cnLCAnRmF0Ym95IFNsaW0nLCAxOTk5XSwKICBbJ1RoZSBSb2NrYWZlbGxlciBTa2FuaycsICdG
+YXRib3kgU2xpbScsIDE5OThdLAogIFsnU3dlZXQgTGlrZSBDaG9jb2xhdGUnLCAnU2hhbmtzICYgQmlnZm9vdCcsIDE5OTldLAog
+IFsnTWlzc2luZycsICdFdmVyeXRoaW5nIGJ1dCB0aGUgR2lybCcsIDE5OTRdLAogIFsnU3VwZXJzb25pYycsICdPYXNpcycsIDE5
+OTRdLAogIFsnTGl2ZSBGb3JldmVyJywgJ09hc2lzJywgMTk5NF0sCiAgWydTb21lIE1pZ2h0IFNheScsICdPYXNpcycsIDE5OTVd
+LAogIFsnQ2hhbXBhZ25lIFN1cGVybm92YScsICdPYXNpcycsIDE5OTVdLAogIFsnRFwnWW91IEtub3cgV2hhdCBJIE1lYW4/Jywg
+J09hc2lzJywgMTk5N10sCiAgWydHaXJscyAmIEJveXMnLCAnQmx1cicsIDE5OTRdLAogIFsnQmVldGxlYnVtJywgJ0JsdXInLCAx
+OTk3XSwKICBbJ0NvZmZlZSAmIFRWJywgJ0JsdXInLCAxOTk5XSwKICBbJ0Rpc2NvIDIwMDAnLCAnUHVscCcsIDE5OTVdLAogIFsn
+QWxyaWdodCcsICdTdXBlcmdyYXNzJywgMTk5NV0sCiAgWydGZW1hbGUgb2YgdGhlIFNwZWNpZXMnLCAnU3BhY2UnLCAxOTk2XSwK
+ICBbJ1RoZSBEcnVncyBEb25cJ3QgV29yaycsICdUaGUgVmVydmUnLCAxOTk3XSwKICBbJ0x1Y2t5IE1hbicsICdUaGUgVmVydmUn
+LCAxOTk3XSwKICBbJ1dha2UgVXAgQm9vIScsICdUaGUgQm9vIFJhZGxleXMnLCAxOTk1XSwKICBbJ1lvdVwncmUgR29yZ2VvdXMn
+LCAnQmFieWJpcmQnLCAxOTk2XSwKICBbJ09jZWFuIERyaXZlJywgJ0xpZ2h0aG91c2UgRmFtaWx5JywgMTk5NV0sCiAgWydNb3Zp
+bmcgT24gVXAnLCAnTSBQZW9wbGUnLCAxOTkzXSwKICBbJ09uZSBOaWdodCBpbiBIZWF2ZW4nLCAnTSBQZW9wbGUnLCAxOTkzXSwK
+ICBbJ0Zhc3Rsb3ZlJywgJ0dlb3JnZSBNaWNoYWVsJywgMTk5Nl0sCiAgWydGcmVlZG9tISBcJzkwJywgJ0dlb3JnZSBNaWNoYWVs
+JywgMTk5MF0sCiAgWydFdmVyeWJvZHlcJ3MgRnJlZSAoVG8gV2VhciBTdW5zY3JlZW4pJywgJ0JheiBMdWhybWFubicsIDE5OTld
+LAogIFsnQnJpbWZ1bCBvZiBBc2hhJywgJ0Nvcm5lcnNob3AnLCAxOTk3XSwKICBbJ011bGRlciBhbmQgU2N1bGx5JywgJ0NhdGF0
+b25pYScsIDE5OThdLAogIFsnSWYgWW91IFRvbGVyYXRlIFRoaXMgWW91ciBDaGlsZHJlbiBXaWxsIEJlIE5leHQnLCAnTWFuaWMg
+U3RyZWV0IFByZWFjaGVycycsIDE5OThdLAogIFsnQSBEZXNpZ24gZm9yIExpZmUnLCAnTWFuaWMgU3RyZWV0IFByZWFjaGVycycs
+IDE5OTZdLAogIFsnVGhlIEJhcnRlbmRlciBhbmQgdGhlIFRoaWVmJywgJ1N0ZXJlb3Bob25pY3MnLCAxOTk4XSwKICBbJ0JhYmUn
+LCAnVGFrZSBUaGF0JywgMTk5M10sCiAgWydOZXZlciBGb3JnZXQnLCAnVGFrZSBUaGF0JywgMTk5NV0sCiAgWydMZXQgTWUgRW50
+ZXJ0YWluIFlvdScsICdSb2JiaWUgV2lsbGlhbXMnLCAxOTk3XSwKICBbJ1N0cm9uZycsICdSb2JiaWUgV2lsbGlhbXMnLCAxOTk4
+XSwKICBbJ05vIFJlZ3JldHMnLCAnUm9iYmllIFdpbGxpYW1zJywgMTk5OF0sCiAgWydTdG9wJywgJ1NwaWNlIEdpcmxzJywgMTk5
+OF0sCiAgWydTcGljZSBVcCBZb3VyIExpZmUnLCAnU3BpY2UgR2lybHMnLCAxOTk3XSwKICBbJ1dobyBEbyBZb3UgVGhpbmsgWW91
+IEFyZScsICdTcGljZSBHaXJscycsIDE5OTZdLAogIFsnVml2YSBGb3JldmVyJywgJ1NwaWNlIEdpcmxzJywgMTk5OF0sCiAgWydT
+d2VhciBJdCBBZ2FpbicsICdXZXN0bGlmZScsIDE5OTldLAogIFsnRmx5aW5nIFdpdGhvdXQgV2luZ3MnLCAnV2VzdGxpZmUnLCAx
+OTk5XSwKICBbJ0V2ZXJ5Ym9keSBHZXQgVXAnLCAnRml2ZScsIDE5OThdLAogIFsnNSw2LDcsOCcsICdTdGVwcycsIDE5OTddLAog
+IFsnUm9sbGVyY29hc3RlcicsICdCKldpdGNoZWQnLCAxOTk4XSwKICBbJ0JlY2F1c2UgV2UgV2FudCBUbycsICdCaWxsaWUnLCAx
+OTk4XSwKICBbJ0kgV2FubmEgQmUgdGhlIE9ubHkgT25lJywgJ0V0ZXJuYWwnLCAxOTk3XSwKICBbJ09vaCBBYWguLi4gSnVzdCBh
+IExpdHRsZSBCaXQnLCAnR2luYSBHJywgMTk5Nl0sCiAgWydEb2N0b3IgSm9uZXMnLCAnQXF1YScsIDE5OTddLAogIFsnRG9vcCcs
+ICdEb29wJywgMTk5NF0sCiAgWydNYWNhcmVuYScsICdMb3MgZGVsIFLDrW8nLCAxOTkzXSwKICBbJ0Jvb20sIEJvb20sIEJvb20s
+IEJvb20hIScsICdWZW5nYWJveXMnLCAxOTk4XSwKICBbJ1dlXCdyZSBHb2luZyB0byBJYml6YSEnLCAnVmVuZ2Fib3lzJywgMTk5
+OV0sCiAgWydCZXR0ZXIgT2ZmIEFsb25lJywgJ0FsaWNlIERlZWpheScsIDE5OTldLAogIFsnS2lzcyBNZScsICdTaXhwZW5jZSBO
+b25lIHRoZSBSaWNoZXInLCAxOTk3XSwKICBbJ1lvdSBHZXQgV2hhdCBZb3UgR2l2ZScsICdOZXcgUmFkaWNhbHMnLCAxOTk4XSwK
+ICBbJ0lyaXMnLCAnR29vIEdvbyBEb2xscycsIDE5OThdLAogIFsnWm9tYmllJywgJ1RoZSBDcmFuYmVycmllcycsIDE5OTRdLAog
+IFsnQ3JlZXAnLCAnUmFkaW9oZWFkJywgMTk5Ml0sCiAgWydLYXJtYSBQb2xpY2UnLCAnUmFkaW9oZWFkJywgMTk5N10sCiAgWydF
+dmVyeWJvZHkgSHVydHMnLCAnUi5FLk0uJywgMTk5Ml0sCiAgWydTaGlueSBIYXBweSBQZW9wbGUnLCAnUi5FLk0uJywgMTk5MV0s
+CiAgWydDb21lIGFzIFlvdSBBcmUnLCAnTmlydmFuYScsIDE5OTFdLAogIFsnVW5kZXIgdGhlIEJyaWRnZScsICdSZWQgSG90IENo
+aWxpIFBlcHBlcnMnLCAxOTkxXSwKICBbJ0NhbGlmb3JuaWNhdGlvbicsICdSZWQgSG90IENoaWxpIFBlcHBlcnMnLCAxOTk5XSwK
+ICBbJ0JsYWNrIEhvbGUgU3VuJywgJ1NvdW5kZ2FyZGVuJywgMTk5NF0sCiAgWydCYXNrZXQgQ2FzZScsICdHcmVlbiBEYXknLCAx
+OTk0XSwKICBbJ0dvb2QgUmlkZGFuY2UgKFRpbWUgb2YgWW91ciBMaWZlKScsICdHcmVlbiBEYXknLCAxOTk3XSwKICBbJ1doYXRc
+J3MgVXA/JywgJzQgTm9uIEJsb25kZXMnLCAxOTkyXSwKICBbJ01tbSBNbW0gTW1tIE1tbScsICdDcmFzaCBUZXN0IER1bW1pZXMn
+LCAxOTkzXSwKICBbJ0lyb25pYycsICdBbGFuaXMgTW9yaXNzZXR0ZScsIDE5OTVdLAogIFsnWW91IE91Z2h0YSBLbm93JywgJ0Fs
+YW5pcyBNb3Jpc3NldHRlJywgMTk5NV0sCiAgWydKdXN0IGEgR2lybCcsICdObyBEb3VidCcsIDE5OTVdLAogIFsnTm8gRGlnZ2l0
+eScsICdCbGFja3N0cmVldCcsIDE5OTZdLAogIFsnV2F0ZXJmYWxscycsICdUTEMnLCAxOTk1XSwKICBbJ0dhbmdzdGFcJ3MgUGFy
+YWRpc2UnLCAnQ29vbGlvJywgMTk5NV0sCiAgWydKdW1wIEFyb3VuZCcsICdIb3VzZSBvZiBQYWluJywgMTk5Ml0sCiAgWydCYWJ5
+IEdvdCBCYWNrJywgJ1NpciBNaXgtYS1Mb3QnLCAxOTkyXSwKICBbJ0dldHRpblwnIEppZ2d5IHdpdCBJdCcsICdXaWxsIFNtaXRo
+JywgMTk5OF0sCiAgWydJXCdsbCBCZSBNaXNzaW5nIFlvdScsICdQdWZmIERhZGR5ICYgRmFpdGggRXZhbnMnLCAxOTk3XSwKICBb
+J1JlYWR5IG9yIE5vdCcsICdGdWdlZXMnLCAxOTk2XSwKICBbJ0RvbyBXb3AgKFRoYXQgVGhpbmcpJywgJ0xhdXJ5biBIaWxsJywg
+MTk5OF0sCiAgWydWaXNpb24gb2YgTG92ZScsICdNYXJpYWggQ2FyZXknLCAxOTkwXSwKICBbJ0hlcm8nLCAnTWFyaWFoIENhcmV5
+JywgMTk5M10sCiAgWydGYW50YXN5JywgJ01hcmlhaCBDYXJleScsIDE5OTVdLAogIFsnQWx3YXlzIEJlIE15IEJhYnknLCAnTWFy
+aWFoIENhcmV5JywgMTk5NV0sCiAgWydJdFwncyBPaCBTbyBRdWlldCcsICdCasO2cmsnLCAxOTk1XSwKICBbJ1VuLUJyZWFrIE15
+IEhlYXJ0JywgJ1RvbmkgQnJheHRvbicsIDE5OTZdLAogIFsnVHJ1bHkgTWFkbHkgRGVlcGx5JywgJ1NhdmFnZSBHYXJkZW4nLCAx
+OTk3XSwKICBbJ0tpc3MgZnJvbSBhIFJvc2UnLCAnU2VhbCcsIDE5OTRdLAogIFsnS2lsbGVyJywgJ0FkYW1za2knLCAxOTkwXSwK
+ICBbJ1dpbmQgb2YgQ2hhbmdlJywgJ1Njb3JwaW9ucycsIDE5OTBdLAogIFsnTm92ZW1iZXIgUmFpbicsICdHdW5zIE5cJyBSb3Nl
+cycsIDE5OTFdLAogIFsnV291bGQgSSBMaWUgdG8gWW91PycsICdDaGFybGVzICYgRWRkaWUnLCAxOTkyXSwKICBbJ1RoZSBLZXks
+IHRoZSBTZWNyZXQnLCAnVXJiYW4gQ29va2llIENvbGxlY3RpdmUnLCAxOTkzXSwKICBbJ0JyZWFrZmFzdCBhdCBUaWZmYW55XCdz
+JywgJ0RlZXAgQmx1ZSBTb21ldGhpbmcnLCAxOTk1XSwKICBbJ1BlcmZlY3QgTW9tZW50JywgJ01hcnRpbmUgTWNDdXRjaGVvbics
+IDE5OTldLAogIFsnQmlsbHMsIEJpbGxzLCBCaWxscycsICdEZXN0aW55XCdzIENoaWxkJywgMTk5OV0sCiAgWydTYXkgTXkgTmFt
+ZScsICdEZXN0aW55XCdzIENoaWxkJywgMTk5OV0sCiAgWydNYXJpYSBNYXJpYScsICdTYW50YW5hJywgMTk5OV0sCiAgWydTY2F0
+bWFuIChTa2ktQmEtQm9wLUJhLURvcC1Cb3ApJywgJ1NjYXRtYW4gSm9obicsIDE5OTRdLAogIFsnQm9vbWJhc3RpYycsICdTaGFn
+Z3knLCAxOTk1XSwKICBbJ0hlcmUgQ29tZXMgdGhlIEhvdHN0ZXBwZXInLCAnSW5pIEthbW96ZScsIDE5OTRdLAogIFsnSW5mb3Jt
+ZXInLCAnU25vdycsIDE5OTJdLAogIFsnU3dlYXQgKEEgTGEgTGEgTGEgTGEgTG9uZyknLCAnSW5uZXIgQ2lyY2xlJywgMTk5Ml0s
+CiAgWydTaHkgR3V5JywgJ0RpYW5hIEtpbmcnLCAxOTk1XSwKICBbJ0FsbCB0aGUgU21hbGwgVGhpbmdzJywgJ2JsaW5rLTE4Mics
+IDE5OTldLAogIC8vIE1vcmUgVUsgaGl0czogMjAwMHMKICBbJ1llbGxvdycsICdDb2xkcGxheScsIDIwMDBdLAogIFsnQ2xvY2tz
+JywgJ0NvbGRwbGF5JywgMjAwMl0sCiAgWydUaGUgU2NpZW50aXN0JywgJ0NvbGRwbGF5JywgMjAwMl0sCiAgWydTcGVlZCBvZiBT
+b3VuZCcsICdDb2xkcGxheScsIDIwMDVdLAogIFsnU3VwcmVtZScsICdSb2JiaWUgV2lsbGlhbXMnLCAyMDAwXSwKICBbJ0tpZHMn
+LCAnUm9iYmllIFdpbGxpYW1zICYgS3lsaWUgTWlub2d1ZScsIDIwMDBdLAogIFsnQ29tZSBVbmRvbmUnLCAnUm9iYmllIFdpbGxp
+YW1zJywgMjAwM10sCiAgWydSZWFjaCcsICdTIENsdWIgNycsIDIwMDBdLAogIFsnTmV2ZXIgSGFkIGEgRHJlYW0gQ29tZSBUcnVl
+JywgJ1MgQ2x1YiA3JywgMjAwMF0sCiAgWydTdG9tcCcsICdTdGVwcycsIDIwMDBdLAogIFsnRGF5ICYgTmlnaHQnLCAnQmlsbGll
+IFBpcGVyJywgMjAwMF0sCiAgWydHcm9vdmVqZXQgKElmIFRoaXMgQWluXCd0IExvdmUpJywgJ1NwaWxsZXInLCAyMDAwXSwKICBb
+J0xhZHkgKEhlYXIgTWUgVG9uaWdodCknLCAnTW9kam8nLCAyMDAwXSwKICBbJ011c2ljJywgJ01hZG9ubmEnLCAyMDAwXSwKICBb
+J0h1bmcgVXAnLCAnTWFkb25uYScsIDIwMDVdLAogIFsnNCBNaW51dGVzJywgJ01hZG9ubmEnLCAyMDA4XSwKICBbJ1NwaW5uaW5n
+IEFyb3VuZCcsICdLeWxpZSBNaW5vZ3VlJywgMjAwMF0sCiAgWydMb3ZlIGF0IEZpcnN0IFNpZ2h0JywgJ0t5bGllIE1pbm9ndWUn
+LCAyMDAyXSwKICBbJ1Nsb3cnLCAnS3lsaWUgTWlub2d1ZScsIDIwMDNdLAogIFsnRmlsbCBNZSBJbicsICdDcmFpZyBEYXZpZCcs
+IDIwMDBdLAogIFsnNyBEYXlzJywgJ0NyYWlnIERhdmlkJywgMjAwMF0sCiAgWydXYWxraW5nIEF3YXknLCAnQ3JhaWcgRGF2aWQn
+LCAyMDAwXSwKICBbJ0dldCBCdXN5JywgJ1NlYW4gUGF1bCcsIDIwMDJdLAogIFsnVGVtcGVyYXR1cmUnLCAnU2VhbiBQYXVsJywg
+MjAwNV0sCiAgWydIb3QgaW4gSGVycmUnLCAnTmVsbHknLCAyMDAyXSwKICBbJ0RpbGVtbWEnLCAnTmVsbHknLCAyMDAyXSwKICBb
+J0luIGRhIENsdWInLCAnNTAgQ2VudCcsIDIwMDNdLAogIFsnTG9zZSBZb3Vyc2VsZicsICdFbWluZW0nLCAyMDAyXSwKICBbJ1dp
+dGhvdXQgTWUnLCAnRW1pbmVtJywgMjAwMl0sCiAgWydTdGFuJywgJ0VtaW5lbScsIDIwMDBdLAogIFsnU2luZ2xlIExhZGllcyAo
+UHV0IGEgUmluZyBvbiBJdCknLCAnQmV5b25jw6knLCAyMDA4XSwKICBbJ0lycmVwbGFjZWFibGUnLCAnQmV5b25jw6knLCAyMDA2
+XSwKICBbJ1N1cnZpdm9yJywgJ0Rlc3RpbnlcJ3MgQ2hpbGQnLCAyMDAxXSwKICBbJ0luZGVwZW5kZW50IFdvbWVuIFBhcnQgSScs
+ICdEZXN0aW55XCdzIENoaWxkJywgMjAwMF0sCiAgWydHZXQgdGhlIFBhcnR5IFN0YXJ0ZWQnLCAnUCFuaycsIDIwMDFdLAogIFsn
+SnVzdCBMaWtlIGEgUGlsbCcsICdQIW5rJywgMjAwMl0sCiAgWydTbyBXaGF0JywgJ1AhbmsnLCAyMDA4XSwKICBbJ1doZW5ldmVy
+LCBXaGVyZXZlcicsICdTaGFraXJhJywgMjAwMV0sCiAgWydVbmRlcm5lYXRoIFlvdXIgQ2xvdGhlcycsICdTaGFraXJhJywgMjAw
+MV0sCiAgWydCZWF1dGlmdWwnLCAnQ2hyaXN0aW5hIEFndWlsZXJhJywgMjAwMl0sCiAgWydXb21hbml6ZXInLCAnQnJpdG5leSBT
+cGVhcnMnLCAyMDA4XSwKICBbJ0NpcmN1cycsICdCcml0bmV5IFNwZWFycycsIDIwMDhdLAogIFsnU2s4ZXIgQm9pJywgJ0F2cmls
+IExhdmlnbmUnLCAyMDAyXSwKICBbJ0hvbGxhYmFjayBHaXJsJywgJ0d3ZW4gU3RlZmFuaScsIDIwMDVdLAogIFsnQmVoaW5kIFRo
+ZXNlIEhhemVsIEV5ZXMnLCAnS2VsbHkgQ2xhcmtzb24nLCAyMDA1XSwKICBbJ1NvbWVib2R5IFRvbGQgTWUnLCAnVGhlIEtpbGxl
+cnMnLCAyMDA0XSwKICBbJ1doZW4gWW91IFdlcmUgWW91bmcnLCAnVGhlIEtpbGxlcnMnLCAyMDA2XSwKICBbJ1Rha2UgTWUgT3V0
+JywgJ0ZyYW56IEZlcmRpbmFuZCcsIDIwMDRdLAogIFsnSSBCZXQgWW91IExvb2sgR29vZCBvbiB0aGUgRGFuY2VmbG9vcicsICdB
+cmN0aWMgTW9ua2V5cycsIDIwMDVdLAogIFsnRmx1b3Jlc2NlbnQgQWRvbGVzY2VudCcsICdBcmN0aWMgTW9ua2V5cycsIDIwMDdd
+LAogIFsnQ2hlbHNlYSBEYWdnZXInLCAnVGhlIEZyYXRlbGxpcycsIDIwMDZdLAogIFsnUnVsZSB0aGUgV29ybGQnLCAnVGFrZSBU
+aGF0JywgMjAwN10sCiAgWydSdW4nLCAnU25vdyBQYXRyb2wnLCAyMDAzXSwKICBbJ0V2ZXJ5Ym9keVwncyBDaGFuZ2luZycsICdL
+ZWFuZScsIDIwMDRdLAogIFsnU3RhcmxpZ2h0JywgJ011c2UnLCAyMDA2XSwKICBbJ1N1cGVybWFzc2l2ZSBCbGFjayBIb2xlJywg
+J011c2UnLCAyMDA2XSwKICBbJ1RpbWUgSXMgUnVubmluZyBPdXQnLCAnTXVzZScsIDIwMDNdLAogIFsnU2V4IG9uIEZpcmUnLCAn
+S2luZ3Mgb2YgTGVvbicsIDIwMDhdLAogIFsnUm91bmQgUm91bmQnLCAnU3VnYWJhYmVzJywgMjAwMl0sCiAgWydBYm91dCBZb3Ug
+Tm93JywgJ1N1Z2FiYWJlcycsIDIwMDddLAogIFsnTG92ZSBNYWNoaW5lJywgJ0dpcmxzIEFsb3VkJywgMjAwNF0sCiAgWydCaW9s
+b2d5JywgJ0dpcmxzIEFsb3VkJywgMjAwNV0sCiAgWydTb21ldGhpbmcgS2luZGEgT29vb2gnLCAnR2lybHMgQWxvdWQnLCAyMDA2
+XSwKICBbJ1RoZSBTaG93JywgJ0dpcmxzIEFsb3VkJywgMjAwNF0sCiAgWydVbndyaXR0ZW4nLCAnTmF0YXNoYSBCZWRpbmdmaWVs
+ZCcsIDIwMDRdLAogIFsnVGhlc2UgV29yZHMnLCAnTmF0YXNoYSBCZWRpbmdmaWVsZCcsIDIwMDRdLAogIFsnUHVyZSBhbmQgU2lt
+cGxlJywgJ0hlYXJcJ1NheScsIDIwMDFdLAogIFsnR290dGEgR2V0IFRocnUgVGhpcycsICdEYW5pZWwgQmVkaW5nZmllbGQnLCAy
+MDAxXSwKICBbJ1doaXRlIEZsYWcnLCAnRGlkbycsIDIwMDNdLAogIFsnR29sZCBEaWdnZXInLCAnS2FueWUgV2VzdCcsIDIwMDVd
+LAogIFsnU3Ryb25nZXInLCAnS2FueWUgV2VzdCcsIDIwMDddLAogIFsnRG9uXCd0IFN0b3AgdGhlIE11c2ljJywgJ1JpaGFubmEn
+LCAyMDA3XSwKICBbJ1NleHlCYWNrJywgJ0p1c3RpbiBUaW1iZXJsYWtlJywgMjAwNl0sCiAgWydDcnkgTWUgYSBSaXZlcicsICdK
+dXN0aW4gVGltYmVybGFrZScsIDIwMDJdLAogIFsnUm9jayBZb3VyIEJvZHknLCAnSnVzdGluIFRpbWJlcmxha2UnLCAyMDAzXSwK
+ICBbJ0xvdmUgU3RvcnknLCAnVGF5bG9yIFN3aWZ0JywgMjAwOF0sCiAgWydZb3UgQmVsb25nIHdpdGggTWUnLCAnVGF5bG9yIFN3
+aWZ0JywgMjAwOF0sCiAgWydBcG9sb2dpemUnLCAnVGltYmFsYW5kJywgMjAwN10sCiAgWydCYWNrIHRvIEJsYWNrJywgJ0FteSBX
+aW5laG91c2UnLCAyMDA2XSwKICBbJ1lvdSBLbm93IElcJ20gTm8gR29vZCcsICdBbXkgV2luZWhvdXNlJywgMjAwNl0sCiAgWydG
+b3VuZGF0aW9ucycsICdLYXRlIE5hc2gnLCAyMDA3XSwKICBbJ1dhcndpY2sgQXZlbnVlJywgJ0R1ZmZ5JywgMjAwOF0sCiAgWydM
+RE4nLCAnTGlseSBBbGxlbicsIDIwMDZdLAogIFsnVGhlIEZlYXInLCAnTGlseSBBbGxlbicsIDIwMDhdLAogIFsnQm9ua2Vycycs
+ICdEaXp6ZWUgUmFzY2FsICYgQXJtYW5kIFZhbiBIZWxkZW4nLCAyMDA5XSwKICBbJ1RoYXRcJ3MgTXkgR29hbCcsICdTaGF5bmUg
+V2FyZCcsIDIwMDVdLAogIFsnQmFkIERheScsICdEYW5pZWwgUG93dGVyJywgMjAwNV0sCiAgWydDYWxsIG9uIE1lJywgJ0VyaWMg
+UHJ5ZHonLCAyMDA0XSwKICBbJ1B1dCBZb3VyIEhhbmRzIFVwIGZvciBEZXRyb2l0JywgJ0ZlZGRlIGxlIEdyYW5kJywgMjAwNl0s
+CiAgWydQcm9taXNjdW91cycsICdOZWxseSBGdXJ0YWRvJywgMjAwNl0sCiAgWydNYW5lYXRlcicsICdOZWxseSBGdXJ0YWRvJywg
+MjAwNl0sCiAgWydJXCdtIExpa2UgYSBCaXJkJywgJ05lbGx5IEZ1cnRhZG8nLCAyMDAwXSwKICBbJ0JlYXV0aWZ1bCBHaXJscycs
+ICdTZWFuIEtpbmdzdG9uJywgMjAwN10sCiAgWydQYXBlciBQbGFuZXMnLCAnTS5JLkEuJywgMjAwN10sCiAgWydIZXkgVGhlcmUg
+RGVsaWxhaCcsICdQbGFpbiBXaGl0ZSBUXCdzJywgMjAwNl0sCiAgWydJbiB0aGUgRW5kJywgJ0xpbmtpbiBQYXJrJywgMjAwMF0s
+CiAgWydIb3cgWW91IFJlbWluZCBNZScsICdOaWNrZWxiYWNrJywgMjAwMV0sCiAgWydCb3VsZXZhcmQgb2YgQnJva2VuIERyZWFt
+cycsICdHcmVlbiBEYXknLCAyMDA0XSwKICBbJ0FtZXJpY2FuIElkaW90JywgJ0dyZWVuIERheScsIDIwMDRdLAogIFsnRmVlbCBH
+b29kIEluYy4nLCAnR29yaWxsYXonLCAyMDA1XSwKICBbJ0NsaW50IEVhc3R3b29kJywgJ0dvcmlsbGF6JywgMjAwMV0sCiAgWydT
+dG9wIENyeWluZyBZb3VyIEhlYXJ0IE91dCcsICdPYXNpcycsIDIwMDJdLAogIFsnRHJ5IFlvdXIgRXllcycsICdUaGUgU3RyZWV0
+cycsIDIwMDRdLAogIFsnRml0IGJ1dCBZb3UgS25vdyBJdCcsICdUaGUgU3RyZWV0cycsIDIwMDRdLAogIFsnSG90IG4gQ29sZCcs
+ICdLYXR5IFBlcnJ5JywgMjAwOF0sCiAgWydJIEtpc3NlZCBhIEdpcmwnLCAnS2F0eSBQZXJyeScsIDIwMDhdLAogIFsnRGlzdHVy
+YmlhJywgJ1JpaGFubmEnLCAyMDA4XSwKICBbJ1BhcGFyYXp6aScsICdMYWR5IEdhZ2EnLCAyMDA4XSwKICBbJ01hbWEgRG8gKFVo
+IE9oLCBVaCBPaCknLCAnUGl4aWUgTG90dCcsIDIwMDldLAogIFsnQnJva2VuIFN0cmluZ3MnLCAnSmFtZXMgTW9ycmlzb24nLCAy
+MDA4XSwKICBbJ1lvdSBHaXZlIE1lIFNvbWV0aGluZycsICdKYW1lcyBNb3JyaXNvbicsIDIwMDZdLAogIFsnUmVsYXgsIFRha2Ug
+SXQgRWFzeScsICdNSUtBJywgMjAwNl0sCiAgWydCdWJibHknLCAnQ29sYmllIENhaWxsYXQnLCAyMDA3XSwKICBbJ0lcJ20gWW91
+cnMnLCAnSmFzb24gTXJheicsIDIwMDhdLAogIFsnSG9tZXRvd24gR2xvcnknLCAnQWRlbGUnLCAyMDA3XSwKICBbJ0RvZyBEYXlz
+IEFyZSBPdmVyJywgJ0Zsb3JlbmNlICsgdGhlIE1hY2hpbmUnLCAyMDA4XSwKICBbJ0FpblwndCBObyBPdGhlciBNYW4nLCAnQ2hy
+aXN0aW5hIEFndWlsZXJhJywgMjAwNl0sCiAgWydCcmVhayBZb3VyIEhlYXJ0JywgJ1RhaW8gQ3J1eicsIDIwMDldLAogIFsnQnJp
+bmcgTWUgdG8gTGlmZScsICdFdmFuZXNjZW5jZScsIDIwMDNdLAogIFsnQm9vbSBCb29tIFBvdycsICdUaGUgQmxhY2sgRXllZCBQ
+ZWFzJywgMjAwOV0sCiAgLy8gTW9yZSBVSyBoaXRzOiAyMDEwcwogIFsnUGFzcyBPdXQnLCAnVGluaWUgVGVtcGFoJywgMjAxMF0s
+CiAgWydXcml0dGVuIGluIHRoZSBTdGFycycsICdUaW5pZSBUZW1wYWgnLCAyMDEwXSwKICBbJ1N0YXJyeSBFeWVkJywgJ0VsbGll
+IEdvdWxkaW5nJywgMjAxMF0sCiAgWydCdXJuJywgJ0VsbGllIEdvdWxkaW5nJywgMjAxM10sCiAgWydMb3ZlIE1lIGxpa2UgWW91
+IERvJywgJ0VsbGllIEdvdWxkaW5nJywgMjAxNV0sCiAgWydIZWFydCBTa2lwcyBhIEJlYXQnLCAnT2xseSBNdXJzJywgMjAxMV0s
+CiAgWydEb21pbm8nLCAnSmVzc2llIEonLCAyMDExXSwKICBbJ0JhbmcgQmFuZycsICdKZXNzaWUgSiwgQXJpYW5hIEdyYW5kZSAm
+IE5pY2tpIE1pbmFqJywgMjAxNF0sCiAgWydCbGFjayBNYWdpYycsICdMaXR0bGUgTWl4JywgMjAxNV0sCiAgWydUb3VjaCcsICdM
+aXR0bGUgTWl4JywgMjAxNl0sCiAgWydXb21hbiBMaWtlIE1lJywgJ0xpdHRsZSBNaXgnLCAyMDE4XSwKICBbJ0xpdHRsZSBUaGlu
+Z3MnLCAnT25lIERpcmVjdGlvbicsIDIwMTJdLAogIFsnQmVzdCBTb25nIEV2ZXInLCAnT25lIERpcmVjdGlvbicsIDIwMTNdLAog
+IFsnRHJhZyBNZSBEb3duJywgJ09uZSBEaXJlY3Rpb24nLCAyMDE1XSwKICBbJ05pZ2h0IENoYW5nZXMnLCAnT25lIERpcmVjdGlv
+bicsIDIwMTRdLAogIFsnQWRvcmUgWW91JywgJ0hhcnJ5IFN0eWxlcycsIDIwMTldLAogIFsnVGhlIEEgVGVhbScsICdFZCBTaGVl
+cmFuJywgMjAxMV0sCiAgWydMZWdvIEhvdXNlJywgJ0VkIFNoZWVyYW4nLCAyMDExXSwKICBbJ1NpbmcnLCAnRWQgU2hlZXJhbics
+IDIwMTRdLAogIFsnUGhvdG9ncmFwaCcsICdFZCBTaGVlcmFuJywgMjAxNF0sCiAgWydDYXN0bGUgb24gdGhlIEhpbGwnLCAnRWQg
+U2hlZXJhbicsIDIwMTddLAogIFsnR2Fsd2F5IEdpcmwnLCAnRWQgU2hlZXJhbicsIDIwMTddLAogIFsnU2V0IEZpcmUgdG8gdGhl
+IFJhaW4nLCAnQWRlbGUnLCAyMDExXSwKICBbJ1J1bW91ciBIYXMgSXQnLCAnQWRlbGUnLCAyMDExXSwKICBbJ1doZW4gV2UgV2Vy
+ZSBZb3VuZycsICdBZGVsZScsIDIwMTVdLAogIFsnSG9sZCBCYWNrIHRoZSBSaXZlcicsICdKYW1lcyBCYXknLCAyMDE0XSwKICBb
+J0xldCBIZXIgR28nLCAnUGFzc2VuZ2VyJywgMjAxMl0sCiAgWydUb28gQ2xvc2UnLCAnQWxleCBDbGFyZScsIDIwMTFdLAogIFsn
+U3dlZXQgTm90aGluZycsICdDYWx2aW4gSGFycmlzJywgMjAxMl0sCiAgWydGZWVsIFNvIENsb3NlJywgJ0NhbHZpbiBIYXJyaXMn
+LCAyMDExXSwKICBbJ1RoaXMgSXMgV2hhdCBZb3UgQ2FtZSBGb3InLCAnQ2FsdmluIEhhcnJpcycsIDIwMTZdLAogIFsnTGF0Y2gn
+LCAnRGlzY2xvc3VyZScsIDIwMTJdLAogIFsnRmVlbCB0aGUgTG92ZScsICdSdWRpbWVudGFsJywgMjAxMl0sCiAgWydMYSBMYSBM
+YScsICdOYXVnaHR5IEJveScsIDIwMTNdLAogIFsnTW9uZXkgb24gTXkgTWluZCcsICdTYW0gU21pdGgnLCAyMDE0XSwKICBbJ1Rv
+byBHb29kIGF0IEdvb2RieWVzJywgJ1NhbSBTbWl0aCcsIDIwMTddLAogIFsnS2luZycsICdZZWFycyAmIFllYXJzJywgMjAxNV0s
+CiAgWydSb2NrYWJ5ZScsICdDbGVhbiBCYW5kaXQnLCAyMDE2XSwKICBbJ1N5bXBob255JywgJ0NsZWFuIEJhbmRpdCcsIDIwMTdd
+LAogIFsnRG9uXCd0IEJlIFNvIEhhcmQgb24gWW91cnNlbGYnLCAnSmVzcyBHbHlubmUnLCAyMDE1XSwKICBbJ0xvdmUgWW91cnNl
+bGYnLCAnSnVzdGluIEJpZWJlcicsIDIwMTVdLAogIFsnV2hhdCBEbyBZb3UgTWVhbj8nLCAnSnVzdGluIEJpZWJlcicsIDIwMTVd
+LAogIFsnQmFieScsICdKdXN0aW4gQmllYmVyJywgMjAxMF0sCiAgWydCbGFuayBTcGFjZScsICdUYXlsb3IgU3dpZnQnLCAyMDE0
+XSwKICBbJ1dlIEFyZSBOZXZlciBFdmVyIEdldHRpbmcgQmFjayBUb2dldGhlcicsICdUYXlsb3IgU3dpZnQnLCAyMDEyXSwKICBb
+J0xvb2sgV2hhdCBZb3UgTWFkZSBNZSBEbycsICdUYXlsb3IgU3dpZnQnLCAyMDE3XSwKICBbJ1lvdSBOZWVkIHRvIENhbG0gRG93
+bicsICdUYXlsb3IgU3dpZnQnLCAyMDE5XSwKICBbJ1RlZW5hZ2UgRHJlYW0nLCAnS2F0eSBQZXJyeScsIDIwMTBdLAogIFsnRGFy
+ayBIb3JzZScsICdLYXR5IFBlcnJ5JywgMjAxM10sCiAgWydMYXN0IEZyaWRheSBOaWdodCAoVC5HLkkuRi4pJywgJ0thdHkgUGVy
+cnknLCAyMDExXSwKICBbJ09ubHkgR2lybCAoSW4gdGhlIFdvcmxkKScsICdSaWhhbm5hJywgMjAxMF0sCiAgWydEaWFtb25kcycs
+ICdSaWhhbm5hJywgMjAxMl0sCiAgWydXb3JrJywgJ1JpaGFubmEnLCAyMDE2XSwKICBbJ0Jvcm4gVGhpcyBXYXknLCAnTGFkeSBH
+YWdhJywgMjAxMV0sCiAgWydHcmVuYWRlJywgJ0JydW5vIE1hcnMnLCAyMDEwXSwKICBbJ0xvY2tlZCBPdXQgb2YgSGVhdmVuJywg
+J0JydW5vIE1hcnMnLCAyMDEyXSwKICBbJ1doZW4gSSBXYXMgWW91ciBNYW4nLCAnQnJ1bm8gTWFycycsIDIwMTJdLAogIFsnVGhh
+dFwncyBXaGF0IEkgTGlrZScsICdCcnVubyBNYXJzJywgMjAxNl0sCiAgWydIbyBIZXknLCAnVGhlIEx1bWluZWVycycsIDIwMTJd
+LAogIFsnTGl0dGxlIFRhbGtzJywgJ09mIE1vbnN0ZXJzIGFuZCBNZW4nLCAyMDExXSwKICBbJ1JhZGlvYWN0aXZlJywgJ0ltYWdp
+bmUgRHJhZ29ucycsIDIwMTJdLAogIFsnQmVsaWV2ZXInLCAnSW1hZ2luZSBEcmFnb25zJywgMjAxN10sCiAgWydQdW1wZWQgVXAg
+S2lja3MnLCAnRm9zdGVyIHRoZSBQZW9wbGUnLCAyMDEwXSwKICBbJ1dlIEFyZSBZb3VuZycsICdmdW4uJywgMjAxMV0sCiAgWydU
+aHJpZnQgU2hvcCcsICdNYWNrbGVtb3JlICYgUnlhbiBMZXdpcycsIDIwMTJdLAogIFsnQ2FuXCd0IEhvbGQgVXMnLCAnTWFja2xl
+bW9yZSAmIFJ5YW4gTGV3aXMnLCAyMDExXSwKICBbJ0JsdXJyZWQgTGluZXMnLCAnUm9iaW4gVGhpY2tlJywgMjAxM10sCiAgWydU
+aW1iZXInLCAnUGl0YnVsbCcsIDIwMTNdLAogIFsnQW5pbWFscycsICdNYXJ0aW4gR2Fycml4JywgMjAxM10sCiAgWydMZWFuIE9u
+JywgJ01ham9yIExhemVyICYgREogU25ha2UnLCAyMDE1XSwKICBbJ0ZhZGVkJywgJ0FsYW4gV2Fsa2VyJywgMjAxNV0sCiAgWydD
+bG9zZXInLCAnVGhlIENoYWluc21va2VycycsIDIwMTZdLAogIFsnU29tZXRoaW5nIEp1c3QgTGlrZSBUaGlzJywgJ1RoZSBDaGFp
+bnNtb2tlcnMgJiBDb2xkcGxheScsIDIwMTddLAogIFsnQ2hlYXAgVGhyaWxscycsICdTaWEnLCAyMDE2XSwKICBbJ0NoYW5kZWxp
+ZXInLCAnU2lhJywgMjAxNF0sCiAgWydTdGl0Y2hlcycsICdTaGF3biBNZW5kZXMnLCAyMDE1XSwKICBbJ1RyZWF0IFlvdSBCZXR0
+ZXInLCAnU2hhd24gTWVuZGVzJywgMjAxNl0sCiAgWydTZcOxb3JpdGEnLCAnU2hhd24gTWVuZGVzICYgQ2FtaWxhIENhYmVsbG8n
+LCAyMDE5XSwKICBbJ0F0dGVudGlvbicsICdDaGFybGllIFB1dGgnLCAyMDE3XSwKICBbJ0dob3N0JywgJ0VsbGEgSGVuZGVyc29u
+JywgMjAxNF0sCiAgWydQcm9ibGVtJywgJ0FyaWFuYSBHcmFuZGUnLCAyMDE0XSwKICBbJ1RoYW5rIFUsIE5leHQnLCAnQXJpYW5h
+IEdyYW5kZScsIDIwMThdLAogIFsnNyBSaW5ncycsICdBcmlhbmEgR3JhbmRlJywgMjAxOV0sCiAgWydObyBUZWFycyBMZWZ0IHRv
+IENyeScsICdBcmlhbmEgR3JhbmRlJywgMjAxOF0sCiAgWydIb3RsaW5lIEJsaW5nJywgJ0RyYWtlJywgMjAxNV0sCiAgWydPbmUg
+RGFuY2UnLCAnRHJha2UnLCAyMDE2XSwKICBbJ0dvZFwncyBQbGFuJywgJ0RyYWtlJywgMjAxOF0sCiAgWydNYW5cJ3MgTm90IEhv
+dCcsICdCaWcgU2hhcScsIDIwMTddLAogIFsnU2h1dCBVcCBhbmQgRGFuY2UnLCAnV2FsayB0aGUgTW9vbicsIDIwMTRdLAogIFsn
+VGFrZSBNZSB0byBDaHVyY2gnLCAnSG96aWVyJywgMjAxM10sCiAgWydQYXJhZGlzZScsICdDb2xkcGxheScsIDIwMTFdLAogIFsn
+QSBTa3kgRnVsbCBvZiBTdGFycycsICdDb2xkcGxheScsIDIwMTRdLAogIFsnSHltbiBmb3IgdGhlIFdlZWtlbmQnLCAnQ29sZHBs
+YXknLCAyMDE2XSwKICBbJ0RvIEkgV2FubmEgS25vdz8nLCAnQXJjdGljIE1vbmtleXMnLCAyMDEzXSwKICBbJ1IgVSBNaW5lPycs
+ICdBcmN0aWMgTW9ua2V5cycsIDIwMTJdLAogIFsnQ2hvY29sYXRlJywgJ1RoZSAxOTc1JywgMjAxM10sCiAgWydGZWVsIEl0IFN0
+aWxsJywgJ1BvcnR1Z2FsLiBUaGUgTWFuJywgMjAxN10sCiAgWydNaSBHZW50ZScsICdKIEJhbHZpbiAmIFdpbGx5IFdpbGxpYW0n
+LCAyMDE3XSwKICBbJ0lER0FGJywgJ0R1YSBMaXBhJywgMjAxN10sCiAgWydCZSB0aGUgT25lJywgJ0R1YSBMaXBhJywgMjAxNV0s
+CiAgWydQcm9taXNlcycsICdDYWx2aW4gSGFycmlzICYgU2FtIFNtaXRoJywgMjAxOF0sCiAgWydTb2xvJywgJ0NsZWFuIEJhbmRp
+dCcsIDIwMThdLAogIFsnU3Vja2VyJywgJ0pvbmFzIEJyb3RoZXJzJywgMjAxOV0sCiAgWydUcnV0aCBIdXJ0cycsICdMaXp6bycs
+IDIwMTddLAogIFsnQnJ1aXNlcycsICdMZXdpcyBDYXBhbGRpJywgMjAxN10sCiAgWydIb2xkIE1lIFdoaWxlIFlvdSBXYWl0Jywg
+J0xld2lzIENhcGFsZGknLCAyMDE5XSwKICBbJ09jZWFuIEV5ZXMnLCAnQmlsbGllIEVpbGlzaCcsIDIwMTZdLAogIFsnR2lhbnQn
+LCAnQ2FsdmluIEhhcnJpcyAmIFJhZ1wnblwnQm9uZSBNYW4nLCAyMDE5XSwKICBbJ1Jld3JpdGUgdGhlIFN0YXJzJywgJ1phYyBF
+ZnJvbiAmIFplbmRheWEnLCAyMDE3XSwKICBbJ1RoaXMgSXMgTWUnLCAnS2VhbGEgU2V0dGxlJywgMjAxN10sCiAgWydDYW5cJ3Qg
+RmVlbCBNeSBGYWNlJywgJ1RoZSBXZWVrbmQnLCAyMDE1XSwKICBbJ1N0YXJib3knLCAnVGhlIFdlZWtuZCcsIDIwMTZdLAogIFsn
+R3JlZW4gTGlnaHQnLCAnTG9yZGUnLCAyMDE3XSwKICBbJ0xvdmUgT24gVG9wJywgJ0JleW9uY8OpJywgMjAxMV0sCiAgWydOZXh0
+IHRvIE1lJywgJ0VtZWxpIFNhbmTDqScsIDIwMTJdLAogIFsnRG9uXCd0IFlvdSBXb3JyeSBDaGlsZCcsICdTd2VkaXNoIEhvdXNl
+IE1hZmlhJywgMjAxMl0sCiAgWydIZXkgQnJvdGhlcicsICdBdmljaWknLCAyMDEzXSwKICBbJ0xldmVscycsICdBdmljaWknLCAy
+MDExXSwKICBbJ1doZXJlIEFyZSDDnCBOb3cnLCAnSmFjayDDnCAmIEp1c3RpbiBCaWViZXInLCAyMDE1XSwKICBbJ0hhcmxlbSBT
+aGFrZScsICdCYWF1ZXInLCAyMDEyXSwKICAvLyBNb3JlIFVLIGhpdHM6IDIwMjBzCiAgWydNb29kJywgJzI0a0dvbGRuJywgMjAy
+MF0sCiAgWydTYXZhZ2UnLCAnTWVnYW4gVGhlZSBTdGFsbGlvbicsIDIwMjBdLAogIFsnV0FQJywgJ0NhcmRpIEInLCAyMDIwXSwK
+ICBbJ1JvY2tzdGFyJywgJ0RhQmFieScsIDIwMjBdLAogIFsnTWlkbmlnaHQgU2t5JywgJ01pbGV5IEN5cnVzJywgMjAyMF0sCiAg
+WydUaGVyZWZvcmUgSSBBbScsICdCaWxsaWUgRWlsaXNoJywgMjAyMF0sCiAgWydQb3NpdGlvbnMnLCAnQXJpYW5hIEdyYW5kZScs
+IDIwMjBdLAogIFsnS2luZ3MgJiBRdWVlbnMnLCAnQXZhIE1heCcsIDIwMjBdLAogIFsnTGlnaHRlcicsICdOYXRoYW4gRGF3ZSAm
+IEtTSScsIDIwMjBdLAogIFsnQWluXCd0IEl0IERpZmZlcmVudCcsICdIZWFkaWUgT25lJywgMjAyMF0sCiAgWydTYXZlIFlvdXIg
+VGVhcnMnLCAnVGhlIFdlZWtuZCcsIDIwMjBdLAogIFsnU3R1cGlkIExvdmUnLCAnTGFkeSBHYWdhJywgMjAyMF0sCiAgWydXb25k
+ZXInLCAnU2hhd24gTWVuZGVzJywgMjAyMF0sCiAgWydQcmlzb25lcicsICdNaWxleSBDeXJ1cyAmIER1YSBMaXBhJywgMjAyMF0s
+CiAgWydZb3VyIExvdmUgKDlQTSknLCAnQVRCLCBUb3BpYyAmIEE3UycsIDIwMjFdLAogIFsnSG9seScsICdKdXN0aW4gQmllYmVy
+JywgMjAyMF0sCiAgWydCcmVhayBNeSBIZWFydCcsICdEdWEgTGlwYScsIDIwMjBdLAogIFsnQm9keScsICdSdXNzIE1pbGxpb25z
+ICYgVGlvbiBXYXluZScsIDIwMjFdLAogIFsnQ2xhc2gnLCAnRGF2ZSAmIFN0b3JtenknLCAyMDIyXSwKICBbJ01lbCBNYWRlIE1l
+IERvIEl0JywgJ1N0b3JtenknLCAyMDIyXSwKICBbJ1BlYWNoZXMnLCAnSnVzdGluIEJpZWJlcicsIDIwMjFdLAogIFsnU3RheScs
+ICdUaGUgS2lkIExBUk9JICYgSnVzdGluIEJpZWJlcicsIDIwMjFdLAogIFsnZ29vZCA0IHUnLCAnT2xpdmlhIFJvZHJpZ28nLCAy
+MDIxXSwKICBbJ2RlamEgdnUnLCAnT2xpdmlhIFJvZHJpZ28nLCAyMDIxXSwKICBbJ01vbnRlcm8gKENhbGwgTWUgYnkgWW91ciBO
+YW1lKScsICdMaWwgTmFzIFgnLCAyMDIxXSwKICBbJ0tpc3MgTWUgTW9yZScsICdEb2phIENhdCcsIDIwMjFdLAogIFsnSW5kdXN0
+cnkgQmFieScsICdMaWwgTmFzIFgnLCAyMDIxXSwKICBbJ0xlYXZlIHRoZSBEb29yIE9wZW4nLCAnU2lsayBTb25pYycsIDIwMjFd
+LAogIFsnT3ZlcnBhc3MgR3JhZmZpdGknLCAnRWQgU2hlZXJhbicsIDIwMjFdLAogIFsnSGFwcGllciBUaGFuIEV2ZXInLCAnQmls
+bGllIEVpbGlzaCcsIDIwMjFdLAogIFsnQmVkJywgJ0pvZWwgQ29ycnksIFJBWUUgJiBEYXZpZCBHdWV0dGEnLCAyMDIxXSwKICBb
+J1JlbWVtYmVyJywgJ0JlY2t5IEhpbGwgJiBEYXZpZCBHdWV0dGEnLCAyMDIxXSwKICBbJ1dvbWFuJywgJ0RvamEgQ2F0JywgMjAy
+MV0sCiAgWydMaXR0bGUgQml0IG9mIExvdmUnLCAnVG9tIEdyZW5uYW4nLCAyMDIxXSwKICBbJ0xldFwncyBHbyBIb21lIFRvZ2V0
+aGVyJywgJ0VsbGEgSGVuZGVyc29uICYgVG9tIEdyZW5uYW4nLCAyMDIxXSwKICBbJ0RvblwndCBHbyBZZXQnLCAnQ2FtaWxhIENh
+YmVsbG8nLCAyMDIxXSwKICBbJ0Fib3V0IERhbW4gVGltZScsICdMaXp6bycsIDIwMjJdLAogIFsnVW5ob2x5JywgJ1NhbSBTbWl0
+aCAmIEtpbSBQZXRyYXMnLCAyMDIyXSwKICBbJ0JhZCBIYWJpdCcsICdTdGV2ZSBMYWN5JywgMjAyMl0sCiAgWydMYXRlIE5pZ2h0
+IFRhbGtpbmcnLCAnSGFycnkgU3R5bGVzJywgMjAyMl0sCiAgWydNdXNpYyBmb3IgYSBTdXNoaSBSZXN0YXVyYW50JywgJ0hhcnJ5
+IFN0eWxlcycsIDIwMjJdLAogIFsnRmlyc3QgQ2xhc3MnLCAnSmFjayBIYXJsb3cnLCAyMDIyXSwKICBbJ0JyZWFrIE15IFNvdWwn
+LCAnQmV5b25jw6knLCAyMDIyXSwKICBbJ0N1ZmYgSXQnLCAnQmV5b25jw6knLCAyMDIyXSwKICBbJ0lcJ20gR29vZCAoQmx1ZSkn
+LCAnRGF2aWQgR3VldHRhICYgQmViZSBSZXhoYScsIDIwMjJdLAogIFsnRXNjYXBpc20uJywgJ1JBWUUnLCAyMDIyXSwKICBbJ1do
+ZXJlIEFyZSBZb3UgTm93JywgJ0xvc3QgRnJlcXVlbmNpZXMgJiBDYWx1bSBTY290dCcsIDIwMjFdLAogIFsnRW5lbXknLCAnSW1h
+Z2luZSBEcmFnb25zJywgMjAyMV0sCiAgWydLaWxsIEJpbGwnLCAnU1pBJywgMjAyMl0sCiAgWydDcmVlcGluXCcnLCAnTWV0cm8g
+Qm9vbWluLCBUaGUgV2Vla25kICYgMjEgU2F2YWdlJywgMjAyMl0sCiAgWydCb3lcJ3MgYSBsaWFyIFB0LiAyJywgJ1BpbmtQYW50
+aGVyZXNzICYgSWNlIFNwaWNlJywgMjAyM10sCiAgWydNYWRlIFlvdSBMb29rJywgJ01lZ2hhbiBUcmFpbm9yJywgMjAyMl0sCiAg
+WydNaXNzIFlvdScsICdPbGl2ZXIgVHJlZSAmIFJvYmluIFNjaHVseicsIDIwMjJdLAogIFsnQi5PLlQuQS4gKEJhZGRlc3Qgb2Yg
+VGhlbSBBbGwpJywgJ0VsaXphIFJvc2UgJiBJbnRlcnBsYW5ldGFyeSBDcmltaW5hbCcsIDIwMjJdLAogIFsnRG9qYScsICdDZW50
+cmFsIENlZScsIDIwMjJdLAogIFsnU3ByaW50ZXInLCAnRGF2ZSAmIENlbnRyYWwgQ2VlJywgMjAyM10sCiAgWydGb3JnZXQgTWUn
+LCAnTGV3aXMgQ2FwYWxkaScsIDIwMjJdLAogIFsndmFtcGlyZScsICdPbGl2aWEgUm9kcmlnbycsIDIwMjNdLAogIFsnUGFpbnQg
+dGhlIFRvd24gUmVkJywgJ0RvamEgQ2F0JywgMjAyM10sCiAgWydTZXZlbicsICdKdW5nIEtvb2snLCAyMDIzXSwKICBbJ1ByYWRh
+JywgJ2Nhc3PDtiwgUkFZRSAmIEQtQmxvY2sgRXVyb3BlJywgMjAyM10sCiAgWydSdXNoJywgJ1Ryb3llIFNpdmFuJywgMjAyM10s
+CiAgWydXYXRlcicsICdUeWxhJywgMjAyM10sCiAgWydIb3VkaW5pJywgJ0R1YSBMaXBhJywgMjAyM10sCiAgWydMb3ZpbiBPbiBN
+ZScsICdKYWNrIEhhcmxvdycsIDIwMjNdLAogIFsnSXMgSXQgT3ZlciBOb3c/IChUYXlsb3JcJ3MgVmVyc2lvbiknLCAnVGF5bG9y
+IFN3aWZ0JywgMjAyM10sCiAgWydMYXN0IE5pZ2h0JywgJ01vcmdhbiBXYWxsZW4nLCAyMDIzXSwKICBbJ0JhcmJpZSBXb3JsZCcs
+ICdOaWNraSBNaW5haiAmIEljZSBTcGljZScsIDIwMjNdLAogIFsnU3RpY2sgU2Vhc29uJywgJ05vYWggS2FoYW4nLCAyMDIyXSwK
+ICBbJ1RyYWluaW5nIFNlYXNvbicsICdEdWEgTGlwYScsIDIwMjRdLAogIFsnU2F0dXJuJywgJ1NaQScsIDIwMjRdLAogIFsnU3Rh
+cmdhemluZycsICdNeWxlcyBTbWl0aCcsIDIwMjRdLAogIFsnTFVOQ0gnLCAnQmlsbGllIEVpbGlzaCcsIDIwMjRdLAogIFsnTm90
+IExpa2UgVXMnLCAnS2VuZHJpY2sgTGFtYXInLCAyMDI0XSwKICBbJ01pbGxpb24gRG9sbGFyIEJhYnknLCAnVG9tbXkgUmljaG1h
+bicsIDIwMjRdLAogIFsnVGFzdGUnLCAnU2FicmluYSBDYXJwZW50ZXInLCAyMDI0XSwKICBbJ0hPVCBUTyBHTyEnLCAnQ2hhcHBl
+bGwgUm9hbicsIDIwMjNdLAogIFsnTWVzc3knLCAnTG9sYSBZb3VuZycsIDIwMjRdLAogIFsnVGhhdFwncyBTbyBUcnVlJywgJ0dy
+YWNpZSBBYnJhbXMnLCAyMDI0XSwKICBbJ1NhaWxvciBTb25nJywgJ0dpZ2kgUGVyZXonLCAyMDI0XSwKICBbJ0FwcGxlJywgJ0No
+YXJsaSB4Y3gnLCAyMDI0XSwKICBbJ1ZvbiBkdXRjaCcsICdDaGFybGkgeGN4JywgMjAyNF0sCiAgWydJIEhhZCBTb21lIEhlbHAn
+LCAnUG9zdCBNYWxvbmUgJiBNb3JnYW4gV2FsbGVuJywgMjAyNF0sCiAgWydGb3J0bmlnaHQnLCAnVGF5bG9yIFN3aWZ0JywgMjAy
+NF0sCiAgWydJbGx1c2lvbicsICdEdWEgTGlwYScsIDIwMjRdLAogIFsnd2UgY2FuXCd0IGJlIGZyaWVuZHMgKHdhaXQgZm9yIHlv
+dXIgbG92ZSknLCAnQXJpYW5hIEdyYW5kZScsIDIwMjRdLAogIFsneWVzLCBhbmQ/JywgJ0FyaWFuYSBHcmFuZGUnLCAyMDI0XSwK
+ICBbJ0JhY2tib25lJywgJ0NoYXNlICYgU3RhdHVzICYgU3Rvcm16eScsIDIwMjRdLAogIFsnQmVkIENoZW0nLCAnU2FicmluYSBD
+YXJwZW50ZXInLCAyMDI0XSwKICBbJ01hbmNoaWxkJywgJ1NhYnJpbmEgQ2FycGVudGVyJywgMjAyNV0sCiAgWydTYXBwaGlyZScs
+ICdFZCBTaGVlcmFuJywgMjAyNV0sCiAgWydBeml6YW0nLCAnRWQgU2hlZXJhbicsIDIwMjVdLAogIFsnSnVzdCBLZWVwIFdhdGNo
+aW5nJywgJ1RhdGUgTWNSYWUnLCAyMDI1XSwKICBbJ1Nwb3J0cyBjYXInLCAnVGF0ZSBNY1JhZScsIDIwMjVdLAogIFsnUmV2b2x2
+aW5nIGRvb3InLCAnVGF0ZSBNY1JhZScsIDIwMjVdLAogIFsnRHJhY3VsYScsICdUYW1lIEltcGFsYScsIDIwMjVdLAogIFsnWW91
+ciBJZG9sJywgJ1NhamEgQm95cycsIDIwMjVdLAogIFsnSG93IEl0XCdzIERvbmUnLCAnSFVOVFIvWCcsIDIwMjVdLAogIFsnT3Bh
+bGl0ZScsICdUYXlsb3IgU3dpZnQnLCAyMDI1XSwKICBbJ1NvIEVhc3kgKFRvIEZhbGwgaW4gTG92ZSknLCAnT2xpdmlhIERlYW4n
+LCAyMDI1XSwKICBbJ0JhZCBEcmVhbXMnLCAnVGVkZHkgU3dpbXMnLCAyMDI0XSwKICBbJ015c3RpY2FsIE1hZ2ljYWwnLCAnQmVu
+c29uIEJvb25lJywgMjAyNV0sCiAgWydTb3JyeSBJXCdtIEhlcmUgZm9yIFNvbWVvbmUgRWxzZScsICdCZW5zb24gQm9vbmUnLCAy
+MDI1XSwKICBbJ1RoZSBTdWJ3YXknLCAnQ2hhcHBlbGwgUm9hbicsIDIwMjVdLAogIFsnTG92ZSBNZSBOb3QnLCAnUmF2eW4gTGVu
+YWUnLCAyMDI0XSwKICBbJ1ZpY3RvcnkgTGFwJywgJ0ZyZWQgYWdhaW4uLiwgU2tlcHRhICYgUGxhcXVlQm95TWF4JywgMjAyNV0s
+CiAgWydhZG9yZSB1JywgJ0ZyZWQgYWdhaW4uLiAmIE9ib25namF5YXInLCAyMDIzXSwKICBbJ1RlYXJzJywgJ1NhYnJpbmEgQ2Fy
+cGVudGVyJywgMjAyNV0sCiAgWydXSUxERkxPV0VSJywgJ0JpbGxpZSBFaWxpc2gnLCAyMDI0XSwKICBbJ0dhYnJpZWxhJywgJ0tB
+VFNFWUUnLCAyMDI1XSwKICBbJ0duYXJseScsICdLQVRTRVlFJywgMjAyNV0sCiAgWydHb2xkZW4gSG91cicsICdKVktFJywgMjAy
+Ml0sCiAgWydEYWlzaWVzJywgJ0p1c3RpbiBCaWViZXInLCAyMDI1XSwKICBbJ0xhdmVuZGVyIEhhemUnLCAnVGF5bG9yIFN3aWZ0
+JywgMjAyMl0sCiAgWydLYXJtYScsICdUYXlsb3IgU3dpZnQnLCAyMDIyXSwKICBbJ0FmcmFpZCB0byBGZWVsJywgJ0xGIFN5c3Rl
+bScsIDIwMjJdLAogIFsnQmFkZGFkYW4nLCAnQ2hhc2UgJiBTdGF0dXMnLCAyMDIzXSwKICBbJzEwOjM1JywgJ1Rpw6tzdG8gJiBU
+YXRlIE1jUmFlJywgMjAyMl0sCiAgWydGZXJyYXJpJywgJ0phbWVzIEh5cGUgJiBNaWdneSBEZWxhIFJvc2EnLCAyMDIyXSwKICBb
+J1JhaW4nLCAnQWl0Y2gsIEFKIFRyYWNleSAmIFRheSBLZWl0aCcsIDIwMjBdLApdOwoKLyogQ2hyaXN0bWFzIGhpdHMsIHVzZWQg
+Zmlyc3QgaW4gbXVzaWMgcm91bmRzIHdoZW4gdGhlIENocmlzdG1hcyB0aGVtZSBpcyBvbi4gKi8Kd2luZG93LkNIUklTVE1BU19T
+T05HUyA9IFsKICBbJ1doaXRlIENocmlzdG1hcycsICdCaW5nIENyb3NieScsIDE5NDJdLAogIFsnUnVkb2xwaCB0aGUgUmVkLU5v
+c2VkIFJlaW5kZWVyJywgJ0dlbmUgQXV0cnknLCAxOTQ5XSwKICBbJ0Zyb3N0eSB0aGUgU25vd21hbicsICdHZW5lIEF1dHJ5Jywg
+MTk1MF0sCiAgWydTYW50YSBCYWJ5JywgJ0VhcnRoYSBLaXR0JywgMTk1M10sCiAgWydKaW5nbGUgQmVsbCBSb2NrJywgJ0JvYmJ5
+IEhlbG1zJywgMTk1N10sCiAgWydCbHVlIENocmlzdG1hcycsICdFbHZpcyBQcmVzbGV5JywgMTk1N10sCiAgWydSb2NraW5cJyBB
+cm91bmQgdGhlIENocmlzdG1hcyBUcmVlJywgJ0JyZW5kYSBMZWUnLCAxOTU4XSwKICBbJ1J1biBSdWRvbHBoIFJ1bicsICdDaHVj
+ayBCZXJyeScsIDE5NThdLAogIFsnTGV0IEl0IFNub3chIExldCBJdCBTbm93ISBMZXQgSXQgU25vdyEnLCAnRGVhbiBNYXJ0aW4n
+LCAxOTU5XSwKICBbJ1NsZWlnaCBSaWRlJywgJ1RoZSBSb25ldHRlcycsIDE5NjNdLAogIFsnTGl0dGxlIFNhaW50IE5pY2snLCAn
+VGhlIEJlYWNoIEJveXMnLCAxOTYzXSwKICBbJ0NocmlzdG1hcyAoQmFieSBQbGVhc2UgQ29tZSBIb21lKScsICdEYXJsZW5lIExv
+dmUnLCAxOTYzXSwKICBbJ0EgSG9sbHkgSm9sbHkgQ2hyaXN0bWFzJywgJ0J1cmwgSXZlcycsIDE5NjRdLAogIFsnRmVsaXogTmF2
+aWRhZCcsICdKb3PDqSBGZWxpY2lhbm8nLCAxOTcwXSwKICBbJ1NhbnRhIENsYXVzIElzIENvbWluZyB0byBUb3duJywgJ1RoZSBK
+YWNrc29uIDUnLCAxOTcwXSwKICBbJ0hhcHB5IFhtYXMgKFdhciBJcyBPdmVyKScsICdKb2huIExlbm5vbiAmIFlva28gT25vJywg
+MTk3MV0sCiAgWydNZXJyeSBYbWFzIEV2ZXJ5Ym9keScsICdTbGFkZScsIDE5NzNdLAogIFsnSSBXaXNoIEl0IENvdWxkIEJlIENo
+cmlzdG1hcyBFdmVyeWRheScsICdXaXp6YXJkJywgMTk3M10sCiAgWydTdGVwIGludG8gQ2hyaXN0bWFzJywgJ0VsdG9uIEpvaG4n
+LCAxOTczXSwKICBbJ0xvbmVseSBUaGlzIENocmlzdG1hcycsICdNdWQnLCAxOTc0XSwKICBbJ1dvbmRlcmZ1bCBDaHJpc3RtYXN0
+aW1lJywgJ1BhdWwgTWNDYXJ0bmV5JywgMTk3OV0sCiAgWydTdG9wIHRoZSBDYXZhbHJ5JywgJ0pvbmEgTGV3aWUnLCAxOTgwXSwK
+ICBbJ0xhc3QgQ2hyaXN0bWFzJywgJ1doYW0hJywgMTk4NF0sCiAgWydEbyBUaGV5IEtub3cgSXRcJ3MgQ2hyaXN0bWFzPycsICdC
+YW5kIEFpZCcsIDE5ODRdLAogIFsnVGhhbmsgR29kIEl0XCdzIENocmlzdG1hcycsICdRdWVlbicsIDE5ODRdLAogIFsnTWVycnkg
+Q2hyaXN0bWFzIEV2ZXJ5b25lJywgJ1NoYWtpblwnIFN0ZXZlbnMnLCAxOTg1XSwKICBbJ01pc3RsZXRvZSBhbmQgV2luZScsICdD
+bGlmZiBSaWNoYXJkJywgMTk4OF0sCiAgWydBbGwgSSBXYW50IGZvciBDaHJpc3RtYXMgSXMgWW91JywgJ01hcmlhaCBDYXJleScs
+IDE5OTRdLAogIFsnQ2hyaXN0bWFzIExpZ2h0cycsICdDb2xkcGxheScsIDIwMTBdLAogIFsnSXRcJ3MgQmVnaW5uaW5nIHRvIExv
+b2sgYSBMb3QgTGlrZSBDaHJpc3RtYXMnLCAnTWljaGFlbCBCdWJsw6knLCAyMDExXSwKICBbJ01pc3RsZXRvZScsICdKdXN0aW4g
+QmllYmVyJywgMjAxMV0sCiAgWydVbmRlcm5lYXRoIHRoZSBUcmVlJywgJ0tlbGx5IENsYXJrc29uJywgMjAxM10sCiAgWydPbmUg
+TW9yZSBTbGVlcCcsICdMZW9uYSBMZXdpcycsIDIwMTNdLAogIFsnU2FudGEgVGVsbCBNZScsICdBcmlhbmEgR3JhbmRlJywgMjAx
+NF0sCiAgWydTbm93bWFuJywgJ1NpYScsIDIwMTddLAogIFsnQ2hyaXN0bWFzIFRyZWUgRmFybScsICdUYXlsb3IgU3dpZnQnLCAy
+MDE5XSwKICBbJ01lcnJ5IENocmlzdG1hcycsICdFZCBTaGVlcmFuICYgRWx0b24gSm9obicsIDIwMjFdLAogIC8vIFVLIGZhdm91
+cml0ZXMKICBbJ01pc3RsZXRvZSBhbmQgSG9sbHknLCAnRnJhbmsgU2luYXRyYScsIDE5NTddLAogIFsnR2F1ZGV0ZScsICdTdGVl
+bGV5ZSBTcGFuJywgMTk3M10sCiAgWydXb21ibGluZyBNZXJyeSBDaHJpc3RtYXMnLCAnVGhlIFdvbWJsZXMnLCAxOTc0XSwKICBb
+J0EgU3BhY2VtYW4gQ2FtZSBUcmF2ZWxsaW5nJywgJ0NocmlzIGRlIEJ1cmdoJywgMTk3NV0sCiAgWydXaGVuIGEgQ2hpbGQgSXMg
+Qm9ybicsICdKb2hubnkgTWF0aGlzJywgMTk3Nl0sCiAgWydNYXJ5XCdzIEJveSBDaGlsZCAvIE9oIE15IExvcmQnLCAnQm9uZXkg
+TS4nLCAxOTc4XSwKICBbJ0NocmlzdG1hcyBXcmFwcGluZycsICdUaGUgV2FpdHJlc3NlcycsIDE5ODFdLAogIFsnMjAwMCBNaWxl
+cycsICdQcmV0ZW5kZXJzJywgMTk4M10sCiAgWydXYWxraW5nIGluIHRoZSBBaXInLCAnQWxlZCBKb25lcycsIDE5ODVdLAogIFsn
+RHJpdmluZyBIb21lIGZvciBDaHJpc3RtYXMnLCAnQ2hyaXMgUmVhJywgMTk4Nl0sCiAgWydTYXZpb3VyXCdzIERheScsICdDbGlm
+ZiBSaWNoYXJkJywgMTk5MF0sCiAgWydTdGF5IEFub3RoZXIgRGF5JywgJ0Vhc3QgMTcnLCAxOTk0XSwKICBbJ0NocmlzdG1hcyBU
+aW1lIChEb25cJ3QgTGV0IHRoZSBCZWxscyBFbmQpJywgJ1RoZSBEYXJrbmVzcycsIDIwMDNdLAogIFsnRG9uXCd0IFNob290IE1l
+IFNhbnRhJywgJ1RoZSBLaWxsZXJzJywgMjAwN10sCiAgWydNdXN0IEJlIFNhbnRhJywgJ0JvYiBEeWxhbicsIDIwMDldLApdOwo=
+`/*END-PACK*/);

@@ -168,6 +168,12 @@ Some rounds play differently:
 |---|---|
 | ![Buzz-in round: Dad's wrong answer is crossed out and Mary-Jo has buzzed in](docs/screenshots/buzz-in.png) | ![Betting screen showing the category and four bets](docs/screenshots/wager.png) |
 
+In **Hit the Red**, the buzzers open after a few seconds' reading time. Anyone who presses red too early is frozen ❄️:
+the banner names them, their chip turns icy blue with a countdown, and their buzzer light blinks and then stays off
+until the freeze ends. Pressing again while frozen starts the freeze again.
+
+![Hit the Red: the buzzers are open, and Dad and Ollie are frozen for pressing too early, with one second left](docs/screenshots/frozen.png)
+
 After each round there's a scoreboard, and after the last round a podium with confetti. On the final screen,
 the winner's buzzer flashes. **Play again** keeps the same players. **Change players / settings** goes back
 to the lobby.

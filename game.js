@@ -259,6 +259,7 @@ function updateLights() {
       on = winners; break;
     }
   }
+  if (S.flashing) for (const [slot, lit] of S.flashing) lit ? on.add(slot) : on.delete(slot);
   Input.setLights(on);
 }
 
@@ -884,6 +885,9 @@ function startBuzz() {
 function openBuzzers() {
   const wasWaiting = S.phase === 'buzzWait';
   S.phase = 'buzz'; S.openAt = performance.now();
+  // if the host opened the buzzers early, nobody stays frozen longer than the usual freeze from now
+  const cap = S.openAt + (S.round.cfg.earlyFreeze || 0) * 1000;
+  for (const [slot, until] of S.frozen || []) S.frozen.set(slot, Math.min(until, cap));
   S.next = () => endBuzzQuestion();
   if (wasWaiting) { updateBanner(); updateStrip(); Sound.go(); } else renderQuestion();
   Timer.start(S.round.cfg.time, endBuzzQuestion);
@@ -898,9 +902,40 @@ function earlyPress(slot) {
   const until = Math.max(performance.now(), S.openAt) + freeze * 1000;
   const fresh = !isFrozen(slot);
   S.frozen.set(slot, until);
-  if (fresh) Sound.freeze();   // once per freeze, so spamming doesn't turn into a noise
-  updateStrip(); updateLights();
-  setTimeout(() => { if ((S.phase === 'buzz' || S.phase === 'buzzWait') && !isFrozen(slot)) { updateStrip(); updateLights(); } }, until - performance.now() + 30);
+  if (fresh) { Sound.freeze(); flashLight(slot); updateStrip(); updateBanner(); updateLights(); }   // once per freeze, so spamming doesn't turn into a noise
+  else shakeChip(slot);   // pressing again while frozen: show it was seen, and that it only made things worse
+  tickFrozen();
+  if (!S.freezeTick) S.freezeTick = setInterval(tickFrozen, 200);
+}
+const BUZZ_PHASES = ['buzzWait', 'buzz', 'buzzAnswer'];
+/** Frozen players in the order they were frozen. */
+const frozenPlayers = () => S.players.filter(p => isFrozen(p.slot));
+/** Keep the ❄️ countdowns on the chips up to date, and tidy up when a freeze ends. */
+function tickFrozen() {
+  if (!BUZZ_PHASES.includes(S.phase)) { clearInterval(S.freezeTick); S.freezeTick = null; return; }
+  let ended = false;
+  for (const [slot, until] of S.frozen) {
+    const left = until - performance.now();
+    const badge = document.querySelector(`.pchip[data-slot="${slot}"] .badge`);
+    if (left > 0) { if (badge) badge.textContent = `❄️ ${Math.ceil(left / 1000)}`; }
+    else { S.frozen.delete(slot); ended = true; }
+  }
+  if (ended) { if (S.phase !== 'buzzAnswer') updateStrip(); updateBanner(); updateLights(); }
+  if (!S.frozen.size) { clearInterval(S.freezeTick); S.freezeTick = null; }
+}
+/** Blink a player's buzzer light a few times, so they know from their own hand that they're frozen. */
+function flashLight(slot) {
+  if (!S.flashing) S.flashing = new Map();
+  let n = 0;
+  const step = () => {
+    if (n >= 6 || !BUZZ_PHASES.includes(S.phase)) { S.flashing.delete(slot); updateLights(); return; }
+    S.flashing.set(slot, n % 2 === 0); n++; updateLights(); setTimeout(step, 160);
+  };
+  step();
+}
+function shakeChip(slot) {
+  const el = document.querySelector(`.pchip[data-slot="${slot}"]`); if (!el) return;
+  el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
 }
 function buzzIn(slot) {
   if (!S.bySlot.has(slot) || S.locked.has(slot)) return;
@@ -928,7 +963,8 @@ function buzzAnswer(slot, btn) {
   updateBanner(); updateStrip(); updateLights();
 }
 function endBuzzQuestion(someoneRight = false) {
-  if (S.phase !== 'buzz' && S.phase !== 'buzzAnswer' && S.phase !== 'buzzWait') return;
+  if (!BUZZ_PHASES.includes(S.phase)) return;
+  clearInterval(S.freezeTick); S.freezeTick = null; S.frozen = new Map(); S.flashing = new Map();
   clearTimeout(S.answerTimer); Timer.stop();
   if (!someoneRight) Sound.timeup();
   reveal();
@@ -1047,8 +1083,14 @@ function bannerHTML() {
     const p = S.bySlot.get(S.buzzer);
     return `<span class="who" style="--pc:${p.color}">${p.avatar} ${esc(p.name)}, answer now!</span>`;
   }
-  if (S.phase === 'buzzWait') return 'Read the question… wait for your light! Press too early and you’re frozen ❄️';
-  if (S.phase === 'buzz') return S.locked.size ? 'Wrong! Anyone else? Hit RED!' : 'GO! Hit <span class="redDot"></span> RED to answer!';
+  if (S.phase === 'buzzWait' || S.phase === 'buzz') {
+    const msg = S.phase === 'buzzWait' ? 'Read the question… wait for your light! Press too early and you’re frozen ❄️'
+      : S.locked.size ? 'Wrong! Anyone else? Hit RED!' : 'GO! Hit <span class="redDot"></span> RED to answer!';
+    const fz = frozenPlayers();
+    if (!fz.length) return msg;
+    const names = fz.map(p => `<span class="who frozenWho" style="--pc:${p.color}">${p.avatar} ${esc(p.name)}</span>`).join(' ');
+    return `${msg}<div class="frozenMsg">❄️ ${names} pressed too early: frozen!</div>`;
+  }
   if (S.phase === 'reveal') {
     if (t === 'buzzin') {
       const w = S.players.find(p => S.answers.get(p.slot)?.choice === S.q.correctIdx);
@@ -1077,11 +1119,11 @@ function stripHTML() {
     if (S.phase === 'wager' && S.wagers.has(p.slot)) { cls = 'locked'; badge = S.wagers.get(p.slot); }
     if (S.phase === 'question' && S.round.type === 'wager') badge = (a ? '✔ ' : '') + (S.wagers.get(p.slot) || Math.min(...S.round.cfg.bets));
     if ((S.phase === 'buzz' || S.phase === 'buzzAnswer') && S.locked.has(p.slot)) cls = 'out';
-    else if ((S.phase === 'buzzWait' || S.phase === 'buzz' || S.phase === 'buzzAnswer') && isFrozen(p.slot)) { cls = 'frozen'; badge = '❄️'; }
+    else if (BUZZ_PHASES.includes(S.phase) && isFrozen(p.slot)) { cls = 'frozen'; badge = `❄️ ${Math.ceil((S.frozen.get(p.slot) - performance.now()) / 1000)}`; }
     if (S.phase === 'buzzAnswer' && S.buzzer === p.slot) cls = 'buzzing';
     if (S.phase === 'reveal') cls = (S.delta.get(p.slot) || 0) > 0 ? 'right' : a ? 'wrong' : '';
     const d = S.phase === 'reveal' || S.phase === 'buzz' ? S.delta.get(p.slot) : 0;
-    return `<div class="pchip ${cls}" style="--pc:${p.color}">
+    return `<div class="pchip ${cls}" data-slot="${p.slot}" style="--pc:${p.color}">
       ${badge ? `<div class="badge">${badge}</div>` : ''}
       ${d ? `<div class="cdelta ${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${d}</div>` : ''}
       <div class="cav">${p.avatar}</div><div class="cname">${esc(p.name)}</div><div class="cscore">${p.score}</div>

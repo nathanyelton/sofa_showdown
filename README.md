@@ -122,7 +122,8 @@ Everything saves as you type, and an open lobby updates by itself.
   has, it finishes with a mix and says so. Described Badly rounds bring their own questions, so they show a dash.
 - **Decades (music rounds):** music rounds have a decades list instead, with a tick box for each decade. It
   starts on **All decades**. Untick decades to play, say, only songs from the 1980s and 1990s. The round's intro
-  screen shows the decades. Decade Detective still offers four decades in a row as answers, so it stays a guess.
+  screen shows the decades. Decade Detective then only offers the decades you ticked as answers (up to four of them).
+  If you tick just one decade, it offers that decade and its neighbours, so there's still a choice.
 - **↑ / ↓** reorder rounds, **✕** removes one, and **＋ Add round** adds one at the end.
 - The **max time** column and the summary give the longest each round and the whole game can take.
 
@@ -183,7 +184,7 @@ The rules are listed with their **default** settings. You can change every numbe
 |---|---|---|---|---|
 | 🔥 **Warm-Up** | 🥧 Mince Pie Warm-Up | Everyone answers every question | 15 s to answer | +500 if right |
 | ⚡ **Quick Draw** | 🦌 Reindeer Rush | Everyone answers; faster right answers score more | 12 s to answer | up to +1000, at least +100 |
-| 🔴 **Hit the Red** | 🔴 Red Nose Dash | First to press red answers; a wrong answer locks you out of that question | 15 s to buzz in, 6 s to answer | +500 right, −250 wrong |
+| 🔴 **Hit the Red** | 🔴 Red Nose Dash | First to press red answers; a wrong answer locks you out of that question. The buzzers open after a few seconds' reading time, and anyone who presses early is frozen ❄️ for a few seconds | 4 s to read, 15 s to buzz in, 6 s to answer | +500 right, −250 wrong |
 | 💰 **High Stakes** | 🎁 Santa's Sack | See the category, bet with a colour, then answer | 10 s to bet, 15 s to answer | win or lose your bet: 1000 / 750 / 500 / 250, highest on blue (no bet = 250) |
 | 🌩️ **Lightning Finale** | 🛷 Sleigh Ride Finale | Rapid fire with a short clock | 7 s to answer | +250 right, −250 wrong |
 | 📻 **Decade Detective** | 🕰️ Christmas Time Machine | A song plays; pick the decade it came out | 20 s to answer | +500 right, up to +250 more for speed |
@@ -203,10 +204,12 @@ while the answer is shown, with the album cover, the title, the artist and the y
 |---|---|
 | ![Decade Detective question with the music bars](docs/screenshots/music-question.png) | ![Answer screen with the album cover, title, artist and year](docs/screenshots/music-reveal.png) |
 
-- **Songs:** 480 well-known hits, 60 from each decade from the 1950s to the 2020s (mostly UK top-ten hits), and about 50 Christmas hits from the 1940s
+- **Songs:** 1,440 well-known hits, 180 from each decade from the 1950s to the 2020s (mostly UK hits), and about 50 Christmas hits from the 1940s
   on. They're listed in `music-songs.js` with the year each song first came out. With the Christmas theme
   on, the Christmas songs come first.
-- **Decade Detective** always offers four decades in a row, in time order, one of them right. **Who Sings
+- **Decade Detective** offers four decades in a row, in time order, one of them right. If the round is limited to
+  some decades, it offers only those. With a decade limit, the wrong answers in all three music rounds come from
+  the chosen decades too. **Who Sings
   It?** and **Song Spotter** take their wrong answers from songs of a similar era, so they're not too easy.
 - **Clips come from Apple's free iTunes preview service**, so music rounds **need internet**. No Apple
   account or Apple Music subscription is needed. The game picks the original recording, not a live

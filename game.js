@@ -64,6 +64,8 @@ const Sound = {
   lock()    { this.tone(660, .08, 'square', .07); this.tone(990, .08, 'square', .05, .06); },
   buzz()    { this.tone(170, .4, 'sawtooth', .22, 0, 120); this.tone(255, .4, 'square', .08); },
   tick()    { this.tone(1300, .04, 'square', .05); },
+  go()      { this.tone(880, .12, 'square', .09); this.tone(1320, .25, 'square', .09, .1); },
+  freeze()  { this.tone(1800, .18, 'sine', .06, 0, 900); },
   correct() { if (isXmas()) { [784, 988, 1175, 1568].forEach((f, i) => this.bell(f, i * .08, .1)); return; }
               [523, 659, 784, 1046].forEach((f, i) => this.tone(f, .2, 'triangle', .15, i * .08)); },
   wrong()   { this.tone(220, .45, 'sawtooth', .14, 0, 100); },
@@ -209,7 +211,8 @@ function onButton(slot, btn) {
     case 'roundEnd':   if (btn === 'red' && S.bySlot.has(slot) && performance.now() > S.canNextAt && S.next) S.next(); return;
     case 'question':   return answer(slot, btn);
     case 'wager':      return placeWager(slot, btn);
-    case 'buzz':       if (btn === 'red') buzzIn(slot); return;
+    case 'buzzWait':   if (btn === 'red') earlyPress(slot); return;
+    case 'buzz':       if (btn === 'red') (isFrozen(slot) ? earlyPress(slot) : buzzIn(slot)); return;
     case 'buzzAnswer': return buzzAnswer(slot, btn);
   }
 }
@@ -244,7 +247,7 @@ function updateLights() {
     case 'lobby':      on = new Set(S.lobby.keys()); break;
     case 'question':   on = new Set([...all].filter(s => !S.answers.has(s))); break;
     case 'wager':      on = new Set([...all].filter(s => !S.wagers.has(s))); break;
-    case 'buzz':       on = new Set([...all].filter(s => !S.locked.has(s))); break;
+    case 'buzz':       on = new Set([...all].filter(s => !S.locked.has(s) && !isFrozen(s))); break;
     case 'buzzAnswer': on = new Set([S.buzzer]); break;
     case 'reveal':     on = new Set([...S.delta].filter(([, d]) => d > 0).map(([s]) => s)); break;
     case 'intro': case 'roundEnd': on = all; break;
@@ -637,12 +640,22 @@ async function nextTrack(round = S.round) {
 }
 const decadeLabel = d => d + 's';
 function musicQuestion(type, tr) {
-  const z = tr.song, list = z.list, dec = Math.floor(z.y / 10) * 10;
+  const z = tr.song, dec = Math.floor(z.y / 10) * 10;
+  const chosen = S.round.decades || [];
+  // with a decade filter, wrong answers come from the chosen decades too (if there are enough of them)
+  const inRound = z.list.filter(x => songFits(x, S.round));
+  const list = inRound.length >= 4 ? inRound : z.list;
   let text, options, correct;
   if (type === 'decade') {
-    const decs = list.map(x => Math.floor(x.y / 10) * 10), lo = Math.min(...decs), hi = Math.max(...decs, lo + 30);
-    const start = Math.max(lo, Math.min(dec - 10 * Math.floor(Math.random() * 4), hi - 30));
-    options = [0, 1, 2, 3].map(i => decadeLabel(start + 10 * i));   // in time order, not shuffled
+    if (chosen.length >= 2 && chosen.includes(dec)) {   // only offer the decades the round was limited to: up to 4 of them, in time order, around the right one
+      const at = chosen.indexOf(dec), n = Math.min(4, chosen.length);
+      const first = Math.max(0, Math.min(at - Math.floor(Math.random() * n), chosen.length - n));
+      options = chosen.slice(first, first + n).map(decadeLabel);
+    } else {
+      const decs = z.list.map(x => Math.floor(x.y / 10) * 10), lo = Math.min(...decs), hi = Math.max(...decs, lo + 30);
+      const start = Math.max(lo, Math.min(dec - 10 * Math.floor(Math.random() * 4), hi - 30));
+      options = [0, 1, 2, 3].map(i => decadeLabel(start + 10 * i));   // in time order, not shuffled
+    }
     correct = decadeLabel(dec);
     text = 'Which decade is this song from?';
   } else {
@@ -858,11 +871,36 @@ function placeWager(slot, btn) {
 
 // ---- Buzz-in round ----
 function startBuzz() {
-  S.phase = 'buzz';
-  S.next = () => endBuzzQuestion();
+  const read = S.round.cfg.readTime || 0;
+  S.frozen = new Map();
+  S.openAt = performance.now() + read * 1000;
+  if (!read) return openBuzzers();
+  S.phase = 'buzzWait';   // time to read the question: the lights stay off and RED does nothing but freeze you
+  S.next = () => openBuzzers();   // the host can open the buzzers early
   renderQuestion();
+  Timer.start(read, openBuzzers);
+  updateLights();
+}
+function openBuzzers() {
+  const wasWaiting = S.phase === 'buzzWait';
+  S.phase = 'buzz'; S.openAt = performance.now();
+  S.next = () => endBuzzQuestion();
+  if (wasWaiting) { updateBanner(); updateStrip(); Sound.go(); } else renderQuestion();
   Timer.start(S.round.cfg.time, endBuzzQuestion);
   updateLights();
+}
+/** Is this player frozen for pressing RED too early? */
+const isFrozen = slot => (S.frozen?.get(slot) || 0) > performance.now();
+/** RED before the buzzers open (or while frozen): frozen until a few seconds after they open. Each press starts it again. */
+function earlyPress(slot) {
+  const freeze = S.round.cfg.earlyFreeze || 0;
+  if (!S.bySlot.has(slot) || S.locked.has(slot) || !freeze) return;
+  const until = Math.max(performance.now(), S.openAt) + freeze * 1000;
+  const fresh = !isFrozen(slot);
+  S.frozen.set(slot, until);
+  if (fresh) Sound.freeze();   // once per freeze, so spamming doesn't turn into a noise
+  updateStrip(); updateLights();
+  setTimeout(() => { if ((S.phase === 'buzz' || S.phase === 'buzzWait') && !isFrozen(slot)) { updateStrip(); updateLights(); } }, until - performance.now() + 30);
 }
 function buzzIn(slot) {
   if (!S.bySlot.has(slot) || S.locked.has(slot)) return;
@@ -890,7 +928,7 @@ function buzzAnswer(slot, btn) {
   updateBanner(); updateStrip(); updateLights();
 }
 function endBuzzQuestion(someoneRight = false) {
-  if (S.phase !== 'buzz' && S.phase !== 'buzzAnswer') return;
+  if (S.phase !== 'buzz' && S.phase !== 'buzzAnswer' && S.phase !== 'buzzWait') return;
   clearTimeout(S.answerTimer); Timer.stop();
   if (!someoneRight) Sound.timeup();
   reveal();
@@ -1009,7 +1047,8 @@ function bannerHTML() {
     const p = S.bySlot.get(S.buzzer);
     return `<span class="who" style="--pc:${p.color}">${p.avatar} ${esc(p.name)}, answer now!</span>`;
   }
-  if (S.phase === 'buzz') return S.locked.size ? 'Wrong! Anyone else? Hit RED!' : 'Hit <span class="redDot"></span> RED to answer!';
+  if (S.phase === 'buzzWait') return 'Read the question… wait for your light! Press too early and you’re frozen ❄️';
+  if (S.phase === 'buzz') return S.locked.size ? 'Wrong! Anyone else? Hit RED!' : 'GO! Hit <span class="redDot"></span> RED to answer!';
   if (S.phase === 'reveal') {
     if (t === 'buzzin') {
       const w = S.players.find(p => S.answers.get(p.slot)?.choice === S.q.correctIdx);
@@ -1038,6 +1077,7 @@ function stripHTML() {
     if (S.phase === 'wager' && S.wagers.has(p.slot)) { cls = 'locked'; badge = S.wagers.get(p.slot); }
     if (S.phase === 'question' && S.round.type === 'wager') badge = (a ? '✔ ' : '') + (S.wagers.get(p.slot) || Math.min(...S.round.cfg.bets));
     if ((S.phase === 'buzz' || S.phase === 'buzzAnswer') && S.locked.has(p.slot)) cls = 'out';
+    else if ((S.phase === 'buzzWait' || S.phase === 'buzz' || S.phase === 'buzzAnswer') && isFrozen(p.slot)) { cls = 'frozen'; badge = '❄️'; }
     if (S.phase === 'buzzAnswer' && S.buzzer === p.slot) cls = 'buzzing';
     if (S.phase === 'reveal') cls = (S.delta.get(p.slot) || 0) > 0 ? 'right' : a ? 'wrong' : '';
     const d = S.phase === 'reveal' || S.phase === 'buzz' ? S.delta.get(p.slot) : 0;

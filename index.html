@@ -153,6 +153,7 @@
   .pchip.locked { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 30%, rgba(0,0,0,.35)); }
   .pchip.buzzing { border-color: var(--red); transform: scale(1.12); box-shadow: 0 0 25px var(--red); }
   .pchip.out { opacity: .35; }
+  .pchip.frozen { opacity: .55; filter: saturate(.3) brightness(1.15); box-shadow: inset 0 0 0 3px #9fe3ff; }
   .spot {
     position: relative; overflow: hidden; width: 100%; display: flex; align-items: center; justify-content: space-between;
     gap: 2vw; padding: .8vh 3vw; border-radius: 20px; border: 4px solid var(--pc);

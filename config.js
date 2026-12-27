@@ -29,6 +29,8 @@ window.SofaConfig = (() => {
       name: 'Hit the Red', icon: '🔴', xname: 'Red Nose Dash', xicon: '🔴',
       about: 'First to press RED gets to answer. Wrong answers are locked out of that question.',
       fields: {
+        readTime:   { kind: 'sec', label: 'Reading time before the buzzers open', def: 4, min: 0, max: 20, step: 0.5 },
+        earlyFreeze:{ kind: 'sec', label: 'Frozen for pressing RED too early', def: 3, min: 0, max: 15, step: 0.5 },
         time:       { kind: 'sec', label: 'Time for someone to buzz in', def: 15, min: 3, max: 120 },
         answerTime: { kind: 'sec', label: 'Time to answer after buzzing', def: 6, min: 2, max: 60 },
         points:     { kind: 'pts', label: 'Points for a right answer', def: 500 },
@@ -210,7 +212,7 @@ window.SofaConfig = (() => {
       case 'fastest':
         return `Answer fast! Points drop as the clock runs: up to <b>${c.maxPoints}</b> for an instant right answer, at least <b>${c.minPoints}</b>. ${s(c.time)} per question.`;
       case 'buzzin':
-        return `${xmas ? 'Bop your <b>RED</b> nose button' : 'Slam your <b>RED</b> button'} first, then answer within ${s(c.answerTime)}. Right: <b>+${c.points}</b>. Wrong: <b>−${c.penalty}</b> and you’re out of that question.`;
+        return `${xmas ? 'Bop your <b>RED</b> nose button' : 'Slam your <b>RED</b> button'} first, then answer within ${s(c.answerTime)}. Right: <b>+${c.points}</b>. Wrong: <b>−${c.penalty}</b> and you’re out of that question.${c.readTime ? ` Wait for your light: the buzzers open after ${s(c.readTime)}${c.earlyFreeze ? `, and pressing early freezes you for ${s(c.earlyFreeze)}` : ''}.` : ''}`;
       case 'wager': {
         const cols = ['blue', 'orange', 'green', 'yellow'];
         return `You’ll see the category first. Bet with ${c.bets.map((b, i) => `<span class="dot ${cols[i]}"></span> ${b}`).join(' · ')}. Right wins your bet, wrong loses it. (No bet = ${Math.min(...c.bets)})`;
@@ -230,7 +232,7 @@ window.SofaConfig = (() => {
   /** Longest a question of this type can take, in seconds (for the admin's time estimate). */
   function maxSeconds(type) {
     const c = get(type);
-    return (c.wagerTime || 0) + c.time + (c.answerTime ? c.answerTime * 2 : 0) + c.reveal + 1;
+    return (c.wagerTime || 0) + (c.readTime || 0) + c.time + (c.answerTime ? c.answerTime * 2 : 0) + c.reveal + 1;
   }
 
   const isMusic = type => !!(TYPES[type] && TYPES[type].music);

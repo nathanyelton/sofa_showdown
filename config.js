@@ -99,12 +99,207 @@ window.SofaConfig = (() => {
         reveal:       { kind: 'sec', label: 'Show the answer for', def: 5, min: 1, max: 30, step: 0.5 },
       },
     },
+    picture: {
+      name: 'Picture This', icon: '🖼️', xname: 'Christmas Snapshot', xicon: '📸', own: true, pictures: true,
+      about: 'A picture appears. Who or what is it? Pictures come from Wikipedia (needs internet) or your own pictures folder.',
+      fields: {
+        time:   { kind: 'sec', label: 'Answer time', def: 15, min: 3, max: 120 },
+        points: { kind: 'pts', label: 'Points for a right answer', def: 500 },
+        reveal: { kind: 'sec', label: 'Show the answer for', def: 5, min: 1, max: 30, step: 0.5 },
+      },
+    },
+    reveal: {
+      name: 'Peek-a-Boo', icon: '🧩', xname: 'Advent Doors', xicon: '🚪', own: true, pictures: true,
+      about: 'A picture hides behind tiles that flip away one by one. Answer early for more points, but you only get one go.',
+      fields: {
+        time:      { kind: 'sec', label: 'Answer time (the picture is fully shown near the end)', def: 20, min: 5, max: 60 },
+        maxPoints: { kind: 'pts', label: 'Points for a right answer straight away', def: 1000 },
+        minPoints: { kind: 'pts', label: 'Points for a last-second right answer', def: 100 },
+        reveal:    { kind: 'sec', label: 'Show the answer for', def: 5, min: 1, max: 30, step: 0.5 },
+      },
+    },
   };
+
+  /** Picture rounds draw from these sets (pictures.js), plus 'mine': the pictures folder next to the game.
+      ask = the question on screen. The Christmas set is only used when the Christmas theme is on, unless a round picks it. */
+  const PICTURE_SETS = {
+    landmarks: { label: '🏛️ Landmarks',   ask: 'Which famous place is this?' },
+    animals:   { label: '🐾 Animals',     ask: 'What animal is this?' },
+    people:    { label: '⭐ Famous Faces', ask: 'Who is this?' },
+    flags:     { label: '🏳️ Flags',       ask: 'Which country’s flag is this?' },
+    food:      { label: '🍽️ Food',        ask: 'What food is this?' },
+    christmas: { label: '🎄 Christmas',   ask: 'What is this?', xmas: true },
+    mine:      { label: '📁 My Pictures', ask: 'Who or what is this?' },
+  };
+  /** The sets a picture round uses: the ones it picked, or all of them (Christmas only in the Christmas theme). */
+  const pictureSets = (round, xmas) => round.sets && round.sets.length ? round.sets
+    : Object.keys(PICTURE_SETS).filter(k => xmas || !PICTURE_SETS[k].xmas);
+  /** "Animals & Flags" style label ('' when it's every set). packNames: {id: name} for your own picture packs. */
+  function setsLabel(sets, packNames = {}) {
+    const l = (sets || []).map(k => PICTURE_SETS[k] ? PICTURE_SETS[k].label.replace(/^\S+\s/, '') : packNames[k.slice(5)] || 'a deleted pack');
+    return l.length > 1 ? l.slice(0, -1).join(', ') + ' & ' + l[l.length - 1] : l.join('');
+  }
+
+  /** Your own pictures: image files in the pictures folder (one level of sub-folders too), read from the
+      local server's folder listing. The file name is the answer: 'Auntie Sue.jpg', or 'Auntie Sue (2).jpg' for a second one.
+      Returns [{a: answer, g: sub-folder ('' at the top), src}]; [] if there's no folder or it can't be read. */
+  async function listOwnPictures() {
+    const IMG = /\.(jpe?g|png|gif|webp|avif|bmp)$/i;
+    const links = async dir => {
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4000);
+      try {
+        const res = await fetch(dir, { signal: ctl.signal, cache: 'no-store' });
+        if (!res.ok) return [];
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        return [...doc.querySelectorAll('a[href]')].map(a => a.getAttribute('href')).filter(h => !/^([a-z]+:|\/|\?|#|\.\.)/i.test(h));
+      } catch { return []; } finally { clearTimeout(t); }
+    };
+    const name = href => decodeURIComponent(href.split('/').pop()).replace(IMG, '').replace(/_/g, ' ').replace(/\s*\(\d+\)\s*$/, '').trim();
+    const out = [];
+    for (const h of await links('pictures/')) {
+      if (h.endsWith('/')) {
+        const g = decodeURIComponent(h.slice(0, -1));
+        for (const f of await links('pictures/' + h)) if (IMG.test(f) && !f.includes('/')) out.push({ a: name(f), g, src: 'pictures/' + h + f });
+      } else if (IMG.test(h)) out.push({ a: name(h), g: '', src: 'pictures/' + h });
+    }
+    return out.filter(p => p.a);
+  }
+
+  // ---- Your own packs: made on the pack editor page (editor.html), saved by serve.py as .json files in the packs folder ----
+  /** The four kinds of pack. cols = the columns of one item, in the same order as the built-in packs store them. */
+  const PACK_KINDS = {
+    questions: { label: 'Quiz questions', icon: '❓', one: 'question', many: 'questions',
+                 about: 'Multiple-choice questions for every round except music, Described Badly and picture rounds.',
+                 cols: [{ k: 'cat', label: 'Category', ph: 'General' }, { k: 'q', label: 'Question', wide: true }, { k: 'a', label: 'Right answer', right: true },
+                        { k: 'w1', label: 'Wrong answer' }, { k: 'w2', label: 'Wrong answer' }, { k: 'w3', label: 'Wrong answer' }] },
+    films:     { label: 'Described Badly films', icon: '🙃', one: 'film', many: 'films',
+                 about: 'Films for the Described Badly round. The wrong answers are other films from the same pack, so it needs at least 4.',
+                 cols: [{ k: 'lvl', label: 'Level', options: ['easy', 'medium', 'sneaky'] }, { k: 't', label: 'Film title', right: true },
+                        { k: 'y', label: 'Year', num: true }, { k: 'd', label: 'Bad description', wide: true }] },
+    songs:     { label: 'Music songs', icon: '🎵', one: 'song', many: 'songs',
+                 about: 'Songs for the music rounds. Each one needs a preview clip on Apple Music, and the year is the answer in Decade Detective, so use the year it first came out.',
+                 cols: [{ k: 't', label: 'Song title', right: true }, { k: 'a', label: 'Artist' }, { k: 'y', label: 'Year', num: true }] },
+    pictures:  { label: 'Pictures', icon: '🖼️', one: 'picture', many: 'pictures',
+                 about: 'Pictures for the picture rounds. Wrong answers are other pictures from the pack, from the same group where possible, so it needs at least 4 different answers.',
+                 cols: [{ k: 'a', label: 'Answer', right: true }, { k: 'g', label: 'Group (optional)', ph: 'e.g. cats' }, { k: 'p', label: 'Picture', pic: true, wide: true }] },
+  };
+  const str = v => v == null ? '' : String(v).trim();
+  /** One item of a pack as an array in its kind's column order, with the text trimmed. */
+  function cleanItem(kind, item) {
+    const n = PACK_KINDS[kind].cols.length;
+    const a = Array.isArray(item) ? item.slice(0, n) : [];
+    while (a.length < n) a.push('');
+    return a.map((v, i) => PACK_KINDS[kind].cols[i].num && str(v) !== '' && Number.isFinite(Number(v)) ? Number(v) : str(v));   // a year that isn't a number yet stays as typed
+  }
+  /** What's wrong with an item ('' if it can be used in the game). */
+  function itemProblem(kind, item) {
+    const x = cleanItem(kind, item), year = y => Number.isInteger(y) && y >= 1900 && y <= 2100;
+    switch (kind) {
+      case 'questions': {
+        if (!x[1]) return 'Needs a question';
+        if (!x[2]) return 'Needs the right answer';
+        if (x.slice(3).some(w => !w)) return 'Needs 3 wrong answers';
+        const l = x.slice(2).map(v => v.toLowerCase());
+        if (new Set(l).size < 4) return 'The 4 answers must all be different';
+        return '';
+      }
+      case 'films':
+        if (!['easy', 'medium', 'sneaky'].includes(x[0])) return 'Level must be easy, medium or sneaky';
+        if (!x[1]) return 'Needs the film title';
+        if (!year(x[2])) return 'Needs the year (e.g. 1995)';
+        if (!x[3]) return 'Needs the bad description';
+        return '';
+      case 'songs':
+        if (!x[0]) return 'Needs the song title';
+        if (!x[1]) return 'Needs the artist';
+        if (!year(x[2])) return 'Needs the year it came out (e.g. 1984)';
+        return '';
+      case 'pictures':
+        if (!x[0]) return 'Needs the answer';
+        if (!x[2]) return 'Needs a picture';
+        return '';
+    }
+    return 'Unknown kind of pack';
+  }
+  /** A key that says two items are the same question / film / song / picture (used for duplicates and for hiding built-ins). */
+  function itemKey(kind, item) {
+    const x = cleanItem(kind, item), low = v => String(v).toLowerCase();
+    return kind === 'questions' ? low(x[1]) : kind === 'songs' ? low(x[0] + '|' + x[1]) : low(x[kind === 'films' ? 1 : 0]);
+  }
+  /** Where a picture item's picture comes from: a web address, a file in the pictures folder, or a Wikimedia Commons file name. */
+  const pictureSource = p => /^https?:\/\//i.test(p) ? 'web' : /^pictures\//i.test(p) ? 'folder' : 'commons';
+  const commonsURL = (f, width = 1280) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(f).replace(/^File:/i, '').replace(/ /g, '_'))}?width=${width}`;
+  const pictureURL = (p, width) => pictureSource(p) === 'commons' ? commonsURL(p, width) : p;
+  /** A pack with only valid fields (items that aren't usable yet are kept, so nothing typed is lost). */
+  function cleanPack(p) {
+    if (!p || typeof p !== 'object' || !PACK_KINDS[p.kind] || !Array.isArray(p.items)) return null;
+    const out = { sofaShowdownPack: 1, kind: p.kind, name: str(p.name).slice(0, 60) || 'My pack',
+                  items: p.items.map(i => cleanItem(p.kind, i)).filter(i => i.some(v => v !== '')) };
+    if (p.id) out.id = String(p.id);
+    if (p.kind === 'pictures') out.ask = str(p.ask).slice(0, 80);
+    return out;
+  }
+  /** The items of a pack that can be used in the game. */
+  const usableItems = p => p.items.filter(i => !itemProblem(p.kind, i)).map(i => cleanItem(p.kind, i));
+  /** Your packs and the hidden built-in items, from the local server: { ok, packs: [...], hidden: {kind: [keys]} }.
+      ok is false when the server can't be reached or is an older one without packs (then there are none). */
+  async function loadPacks() {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4000);
+    try {
+      const res = await fetch('api/packs', { signal: ctl.signal, cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const j = await res.json();
+      const hidden = {};
+      for (const k of Object.keys(PACK_KINDS)) hidden[k] = Array.isArray(j.hidden && j.hidden[k]) ? j.hidden[k].map(String) : [];
+      return { ok: true, packs: (j.packs || []).map(cleanPack).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name)), hidden };
+    } catch (e) {
+      return { ok: false, packs: [], hidden: { questions: [], films: [], songs: [], pictures: [] } };
+    } finally { clearTimeout(t); }
+  }
+
+  // ---- Song clips: 30-second previews from Apple's iTunes Search API (used by the game and by the pack editor) ----
+  const normTxt = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/\(.*?\)|\[.*?\]/g, ' ').replace(/&/g, ' and ').replace(/\b(the|feat|ft)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+  const compact = t => normTxt(t).replace(/ /g, '');
+  const NOT_ORIGINAL = /\b(live|karaoke|remix|instrumental|cover|tribute|acoustic|demo|version|sped up|slowed|re-?recorded|medley)\b/i;
+  function sameArtist(ours, theirs) {
+    const a = compact(ours), b = compact(theirs);
+    if (!a || !b) return false;
+    if (a.includes(b) || b.includes(a)) return true;
+    const longest = normTxt(ours).split(' ').sort((x, y) => y.length - x.length)[0] || '';
+    return longest.length >= 4 && normTxt(theirs).split(' ').includes(longest);
+  }
+  function sameTitle(ours, theirs) {
+    const a = compact(ours), b = compact(theirs);
+    return !!a && !!b && (b.startsWith(a) || (a.startsWith(b) && b.length >= Math.max(4, a.length * 0.6)));   // 'Cold' must not match 'Cold Heart'
+  }
+  /** Find a preview clip for a song {t: title, a: artist, y: year}. Picks the original recording: right artist + title,
+      nearest release year, no live/remix/karaoke. Resolves with {url, art, year, track, artist} or null if there's no clip;
+      throws if Apple can't be reached. */
+  async function findPreview(song) {
+    const region = ((navigator.language || 'en-US').split('-')[1] || 'US').toUpperCase();
+    const term = (song.a.split(/ & | and /)[0] + ' ' + song.t).replace(/[()[\]!?.,']/g, ' ');
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000);
+    let res;
+    try {
+      res = await fetch(`https://itunes.apple.com/search?media=music&entity=song&limit=25&country=${region}&term=${encodeURIComponent(term)}`, { signal: ctl.signal });
+    } finally { clearTimeout(timer); }
+    if (!res.ok) { if (res.status === 403 || res.status === 429) throw new Error('Apple Music is busy (too many searches)'); return null; }
+    const { results = [] } = await res.json();
+    const ok = results.filter(r => r.previewUrl && sameArtist(song.a, r.artistName) && sameTitle(song.t, r.trackName));
+    if (!ok.length) return null;
+    const score = r => Math.abs((parseInt(r.releaseDate) || 3000) - song.y) + (NOT_ORIGINAL.test(r.trackName + ' ' + r.collectionName) ? 40 : 0);
+    ok.sort((p, q) => score(p) - score(q));
+    const best = ok[0];
+    return { url: best.previewUrl, art: (best.artworkUrl100 || '').replace('100x100bb', '400x400bb'),
+             year: parseInt(best.releaseDate) || null, track: best.trackName, artist: best.artistName };
+  }
 
   const PRESETS = {
     quick:    { label: 'Quick (3 rounds)',    plan: [['classic', 4], ['fastest', 4], ['lightning', 6]] },
     standard: { label: 'Standard (4 rounds)', plan: [['classic', 5], ['fastest', 5], ['buzzin', 5], ['lightning', 8]] },
     party:    { label: 'Party (5 rounds)',    plan: [['classic', 5], ['fastest', 5], ['buzzin', 5], ['wager', 5], ['lightning', 8]] },
+    pictures: { label: 'Picture Show (5 rounds)', plan: [['classic', 5], ['picture', 6], ['fastest', 5], ['reveal', 6], ['lightning', 8]] },
     family:   { label: 'Family Night (5 rounds)', plan: [['classic', 5], ['badly', 6], ['fastest', 5], ['buzzin', 5], ['lightning', 8]] },
     music:    { label: 'Music Night (5 rounds)', plan: [['classic', 5], ['decade', 5], ['artist', 5], ['songname', 5], ['lightning', 8]] },
     marathon: { label: 'Marathon (6 rounds)', plan: [['classic', 6], ['fastest', 6], ['buzzin', 6], ['wager', 5], ['fastest', 6], ['lightning', 10]] },
@@ -141,14 +336,19 @@ window.SofaConfig = (() => {
   function resetType(type) { const all = read(KEY_TYPES, {}) || {}; delete all[type]; write(KEY_TYPES, all); }
 
   /** One round of the line-up with only valid values.
-      cat = only ask questions from this category ('' = any); decades = music rounds only play songs from these ([] = all). */
+      cat = only ask questions from this category ('' = any); decades = music rounds only play songs from these ([] = all);
+      sets = picture rounds only show pictures from these sets ([] = all; 'pack:<id>' is one of your picture packs);
+      pack = take the questions / films / songs from this pack of yours ('' = the usual ones). */
   function cleanRound(r) {
     const decades = isMusic(r.type) && Array.isArray(r.decades)
       ? [...new Set(r.decades.map(Number).filter(d => d >= 1900 && d <= 2100 && d % 10 === 0))].sort((a, b) => a - b) : [];
+    const sets = hasSets(r.type) && Array.isArray(r.sets)
+      ? Object.keys(PICTURE_SETS).filter(k => r.sets.includes(k)).concat(r.sets.filter(k => /^pack:[a-z0-9-]+$/.test(k))) : [];
+    const pack = packKind(r.type) && !hasSets(r.type) && /^[a-z0-9-]{1,60}$/.test(r.pack || '') ? r.pack : '';
     return { type: r.type, count: Math.max(1, Math.min(50, Math.round(+r.count) || 5)), name: String(r.name || '').slice(0, 40),
-             cat: ownQuestions(r.type) ? '' : String(r.cat || '').slice(0, 80), decades };
+             cat: ownQuestions(r.type) ? '' : String(r.cat || '').slice(0, 80), decades, sets, pack };
   }
-  /** The round line-up: [{type, count, name, cat, decades}] */
+  /** The round line-up: [{type, count, name, cat, decades, sets, pack}] */
   function plan() {
     const p = read(KEY_PLAN, null);
     const ok = Array.isArray(p) && p.length && p.every(r => r && TYPES[r.type]);
@@ -160,7 +360,7 @@ window.SofaConfig = (() => {
     return l.length > 1 ? l.slice(0, -1).join(', ') + ' & ' + l[l.length - 1] : l.join('');
   }
   function setPlan(p) { write(KEY_PLAN, p); }
-  function fromPreset(key) { return PRESETS[key].plan.map(([type, count]) => ({ type, count, name: '', cat: '', decades: [] })); }
+  function fromPreset(key) { return PRESETS[key].plan.map(([type, count]) => ({ type, count, name: '', cat: '', decades: [], sets: [], pack: '' })); }
   function resetAll() { localStorage.removeItem(KEY_TYPES); localStorage.removeItem(KEY_PLAN); }
 
   // ---- Saved quizzes: a named line-up plus the timers & points, kept in this browser or in a file ----
@@ -223,6 +423,10 @@ window.SofaConfig = (() => {
       }
       case 'badly':
         return `🎬 ${xmas ? 'A Christmas film' : 'A family film'}, described really badly. Which film is it? Easy <b>${c.easyPoints}</b> · Medium <b>${c.mediumPoints}</b> · Sneaky <b>${c.sneakyPoints}</b>. ${s(c.time)} per film.`;
+      case 'picture':
+        return `🖼️ A picture appears. Who or what is it? <b>${c.points} points</b> for a right answer. ${s(c.time)} per picture.`;
+      case 'reveal':
+        return `🧩 A picture hides behind ${xmas ? 'advent doors that open' : 'tiles that flip away'} one by one. Answer early for up to <b>${c.maxPoints}</b> points, at least <b>${c.minPoints}</b>. Your first answer is final! ${s(c.time)} per picture.`;
       case 'lightning':
         return `Rapid fire! Only ${s(c.time)} per question. Right <b>+${c.points}</b>, wrong <b>−${c.penalty}</b>. Anything can happen!`;
     }
@@ -236,12 +440,19 @@ window.SofaConfig = (() => {
   }
 
   const isMusic = type => !!(TYPES[type] && TYPES[type].music);
-  /** Rounds that bring their own questions (music clips, badly described films) rather than using the question pack. */
   const hasDecades = type => isMusic(type);
+  const isPicture = type => !!(TYPES[type] && TYPES[type].pictures);
+  const hasSets = type => isPicture(type);
+  /** Rounds that bring their own questions (music clips, badly described films, pictures) rather than using the question pack. */
   const ownQuestions = type => !!(TYPES[type] && (TYPES[type].music || TYPES[type].own));
+
+  /** Which kind of pack of yours a round type can use ('' if none). */
+  const packKind = type => !TYPES[type] ? '' : isMusic(type) ? 'songs' : isPicture(type) ? 'pictures' : type === 'badly' ? 'films' : TYPES[type].own ? '' : 'questions';
 
   /** Rounds that take questions from the pack can be limited to one category. */
   const hasCategory = type => !!TYPES[type] && !ownQuestions(type);
 
-  return { TYPES, PRESETS, isMusic, ownQuestions, hasCategory, hasDecades, decadesLabel, currentQuiz, checkQuiz, quizzes, saveQuiz, deleteQuiz, useQuiz, get, set, resetType, plan, setPlan, fromPreset, resetAll, look, desc, maxSeconds };
+  return { PACK_KINDS, cleanItem, itemProblem, itemKey, cleanPack, usableItems, loadPacks, pictureSource, pictureURL, commonsURL, packKind,
+           findPreview, sameArtist, sameTitle,
+           TYPES, PRESETS, PICTURE_SETS, pictureSets, setsLabel, listOwnPictures, isPicture, hasSets, isMusic, ownQuestions, hasCategory, hasDecades, decadesLabel, currentQuiz, checkQuiz, quizzes, saveQuiz, deleteQuiz, useQuiz, get, set, resetType, plan, setPlan, fromPreset, resetAll, look, desc, maxSeconds };
 })();

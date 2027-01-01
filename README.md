@@ -19,13 +19,15 @@ change the look, rounds, timers and points.
 6. [Round types](#round-types)
 7. [Music rounds](#music-rounds)
 8. [Described Badly](#described-badly)
-9. [Christmas theme](#christmas-theme)
-10. [Questions](#questions)
-11. [Controls](#controls)
-12. [Buzzers: connecting and pairing](#buzzers-connecting-and-pairing)
-13. [Troubleshooting](#troubleshooting)
-14. [Testing on a TV](#testing-on-a-tv)
-15. [Files](#files)
+9. [Picture rounds](#picture-rounds)
+10. [Christmas theme](#christmas-theme)
+11. [Questions](#questions)
+12. [Question packs: make your own](#question-packs-make-your-own)
+13. [Controls](#controls)
+14. [Buzzers: connecting and pairing](#buzzers-connecting-and-pairing)
+15. [Troubleshooting](#troubleshooting)
+16. [Testing on a TV](#testing-on-a-tv)
+17. [Files](#files)
 
 ---
 
@@ -113,9 +115,13 @@ Everything saves as you type, and an open lobby updates by itself.
 ![The admin page: round line-up with categories, and saved quizzes](docs/screenshots/admin.png)
 
 **Round line-up.** Decide which rounds to play, in what order:
-- Pick a **preset** as a starting point: Quick (3 rounds), Standard (4), Party (5), Family Night (5, with a Described Badly round), Music Night (5, with three music rounds) or Marathon (6).
+- Pick a **preset** as a starting point: Quick (3 rounds), Standard (4), Party (5), Picture Show (5, with both picture rounds), Family Night (5, with a Described Badly round), Music Night (5, with three music rounds) or Marathon (6).
 - Each row has a **round type**, a number of **questions** (1–50), a **category** and an optional **custom title**,
   for example "Family Buzz-Off". Rounds of the same type can appear more than once.
+- **Pack:** once you've made [your own packs](#question-packs-make-your-own), a round can take its questions, films or
+  songs from one of them. Question rounds start on **Lobby's questions** (whatever the lobby's *Questions from* says);
+  Described Badly and music rounds start on their built-in films and songs. The category and decade lists then show
+  that pack's categories and decades. If a round needs more questions than its pack has, it tops up from the lobby's questions.
 - **Category:** "Any category" mixes everything. Pick one (for example Space, Sport or Christmas Films) and
   that round only asks questions from it. The list shows the categories of the general, Christmas and your own
   packs. A general category works in the Christmas theme too. If a round needs more questions than the category
@@ -123,6 +129,10 @@ Everything saves as you type, and an open lobby updates by itself.
 - **Decades (music rounds):** music rounds have a decades list instead, with a tick box for each decade. It
   starts on **All decades**. Untick decades to play, say, only songs from the 1980s and 1990s. The round's intro
   screen shows the decades. Decade Detective then only offers the decades you ticked as answers (up to four of them).
+- **Pictures (picture rounds):** picture rounds have a list of picture sets instead: Landmarks, Animals, Famous
+  Faces, Flags, Food, Christmas and My Pictures, with how many pictures each has. It starts on **All pictures**
+  (everything except Christmas, which is included when the Christmas theme is on). Tick only **📁 My Pictures** for a
+  round of your own photos. Your own picture packs are listed at the bottom, and are only used when ticked.
   If you tick just one decade, it offers that decade and its neighbours, so there's still a choice.
 - **↑ / ↓** reorder rounds, **✕** removes one, and **＋ Add round** adds one at the end.
 - The **max time** column and the summary give the longest each round and the whole game can take.
@@ -197,8 +207,10 @@ The rules are listed with their **default** settings. You can change every numbe
 | 🎤 **Who Sings It?** | 🎤 Who Sings This Christmas? | A song plays; pick the artist | 20 s to answer | +500 right, up to +250 more for speed |
 | 🎧 **Song Spotter** | 🔔 Jingle Spotter | A song plays; pick the title | 20 s to answer | +500 right, up to +250 more for speed |
 | 🙃 **Described Badly** | 🎀 Badly Wrapped Films | A family film described really badly; pick the film. Goes from easy to sneaky | 20 s to answer | +300 easy, +500 medium, +750 sneaky |
+| 🖼️ **Picture This** | 📸 Christmas Snapshot | A picture appears; pick who or what it is | 15 s to answer | +500 if right |
+| 🧩 **Peek-a-Boo** | 🚪 Advent Doors | A picture hides behind tiles that flip away one by one; answer early for more points, one go each | 20 s to answer (fully shown after 17 s) | up to +1000 for a right answer straight away, at least +100 |
 
-The answer stays on screen for 4.5 s after each question (2.8 s in the Lightning Finale, 6 s in music rounds, 5 s in Described Badly). Scores never go
+The answer stays on screen for 4.5 s after each question (2.8 s in the Lightning Finale, 6 s in music rounds, 5 s in Described Badly and the picture rounds). Scores never go
 below zero.
 
 ## Music rounds
@@ -246,6 +258,52 @@ best friend, so he accidentally pushes him out of a window."* Everyone picks the
 `questions-src/described-badly.js` in the form `['easy', 'Film title', year, 'Bad description'],` (the level is
 `easy`, `medium` or `sneaky`) and encode them again. The wrong answers are other films from the same list.
 
+## Picture rounds
+
+Two rounds with a picture on screen and four answers to pick from.
+
+| 🖼️ Picture This | The answer |
+|---|---|
+| ![Picture This: a photo of a cockatoo with four bird names to pick from](docs/screenshots/picture-question.png) | ![Answer screen: the name under the picture, avatars beside the answers they picked](docs/screenshots/picture-reveal.png) |
+
+| 🧩 Peek-a-Boo: tiles flip away as the clock runs | 🚪 Advent Doors: the same round in the Christmas theme |
+|---|---|
+| ![Peek-a-Boo: most of the picture still hidden behind purple tiles, worth 1000 points now](docs/screenshots/peek-a-boo.png) | ![Advent Doors: numbered red and green doors opening over a photo](docs/screenshots/advent-doors.png) |
+
+- **Picture This:** the picture appears, and everyone picks who or what it is.
+- **Peek-a-Boo:** the picture starts almost hidden behind 24 tiles, which flip away one at a time until it's all
+  showing, a few seconds before the clock runs out. A right answer scores more the sooner you give it: the
+  banner shows what an answer is worth right now. Everyone gets **one go**, so it's a gamble: guess early for big
+  points, or wait and see more. In the Christmas theme the tiles are numbered **advent doors** that open in order.
+- **Pictures:** about 500, in six sets: 84 landmarks, 111 animals, 134 famous faces (mostly UK), 69 flags, 76 foods
+  and 35 Christmas things. The wrong answers come from the same set, and from alike pictures where possible:
+  flags from the same part of the world, a famous woman with other women, birds with birds. With the Christmas
+  theme on, the Christmas pictures come first.
+- **They come from Wikimedia Commons** (the pictures used on Wikipedia), so these rounds **need internet**. Each picture
+  is credited when the answer is shown. **No internet?** The round carries on with normal quiz questions, and a
+  message says why.
+- Pictures a household has seen recently are saved for later games, as with questions.
+
+### Your own pictures
+
+Put pictures in the **`pictures`** folder next to the game, then tick **📁 My Pictures** for a picture round on the
+admin page (or leave the round on All pictures to mix them in). Family photos, baby pictures, pets, places you've
+been on holiday: anything works.
+
+- **The file name is the answer:** `Auntie Sue.jpg`, `Our first house.png`. For a second picture with the same
+  answer, add a number in brackets: `Auntie Sue (2).jpg`.
+- **Sub-folders** such as `pictures/Pets/` keep things alike: the wrong answers come from the same folder where
+  possible, and the folder name shows as the category.
+- You need **at least 4 different answers**, because there are 4 buttons. The admin page shows how many pictures it found.
+- Your pictures don't need internet, and the `pictures` folder is ignored by git, so family photos stay on this computer.
+
+**Adding built-in pictures:** [decode the packs](#editing-the-built-in-packs), then add lines to
+`questions-src/pictures.js` in the form `['Answer', 'group'],` (or `['Answer', 'group', 'Wikipedia page title'],` if the
+page has a different name). Then run `python3 tools/check_pictures.py --pin`, which fills in each page's main picture
+and checks that every picture exists, and encode the packs again. The group only decides which wrong answers go
+together. Have a look at the picture the tool picked: if it's a map or logo, the tool warns you, and
+`python3 tools/check_pictures.py --page "Page title"` lists the other pictures on that page to choose from.
+
 ## Christmas theme
 
 In the lobby, choose **Theme → 🎄 Christmas**. It's switched on automatically in December. You get:
@@ -271,11 +329,14 @@ Choose the source under **Questions from** in the lobby:
 | **General pack** | 660 family questions, 60 in each of 11 categories, including **2026 in Review** (`questions.js`) |
 | **Online (Open Trivia DB)** | 50 random questions from the free [Open Trivia DB](https://opentdb.com), with a choice of difficulty (needs internet) |
 | **General + online** | Both mixed |
-| **My own pack** | A `.json` file you load with **📂 Load pack** |
+| 📝 **Your question packs** | Packs you made on the [question packs page](#question-packs-make-your-own), listed under *My packs* |
+| **Pack from a file (.json)** | A `.json` file you load with **📂 Load pack** |
 
 Questions you've already played are kept aside, so new games use unseen ones first.
 
-**Writing your own pack.** Make a `.json` file in either of these formats (both can be mixed):
+**A pack from a file.** The [question packs page](#question-packs-make-your-own) is the easiest way to make your own
+questions. You can also write a `.json` file in either of these formats (both can be mixed), and load it in the lobby
+or import it on the question packs page:
 
 ```json
 [
@@ -304,7 +365,58 @@ python3 tools/questions.py status   # shows whether questions-src/ has changes n
 On Windows use `py` instead of `python3`. `questions-src/` is ignored by git, so the plain text is never committed.
 `decode` won't overwrite edits you haven't encoded yet (add `--force` to throw them away). If Node.js is installed,
 `encode` also checks each file for JavaScript mistakes first. `music-songs.js` (the songs for the music rounds,
-with the years that Decade Detective asks about) is encoded the same way.
+with the years that Decade Detective asks about) and `pictures.js` (the picture rounds) are encoded the same way.
+
+## Question packs: make your own
+
+Click **✏️ Question packs…** in the lobby (or **✏️ Question packs** on the admin page), or open
+http://localhost:8765/editor.html. Make packs of your own:
+
+| Kind of pack | Used by | Each item |
+|---|---|---|
+| ❓ **Quiz questions** | Every round except music, Described Badly and picture rounds | Category, question, right answer, 3 wrong answers |
+| 🙃 **Described Badly films** | Described Badly (at least 4 films) | Level (easy, medium or sneaky), film title, year, bad description |
+| 🎵 **Music songs** | The music rounds (at least 4 songs) | Song title, artist, year it first came out |
+| 🖼️ **Pictures** | The picture rounds (at least 4 different answers) | Answer, group, picture |
+
+![Editing a question pack](docs/screenshots/editor-questions.png)
+
+- **＋ New pack** makes a pack: give it a name and pick its kind. **＋ Add** adds a row. Type straight into the table.
+- The **Status** column says what each row still needs ("Needs 3 wrong answers"), and spots repeats. The game skips
+  unfinished rows, so you can save half-done work and come back to it.
+- **💾 Save** (or **Cmd+S** / **Ctrl+S**) saves the pack. The page warns you before you leave with unsaved changes.
+- **📋 Paste rows…** adds many at once: copy rows from Excel, Numbers or Google Sheets and paste them, with the columns
+  in the order the table shows. A header row is skipped.
+- **⬇** downloads a copy of the pack, **🗑** deletes it, and **📂 Import…** turns a downloaded pack (or an old
+  one-file question pack) back into a pack.
+- **The built-in packs** are on the left too. They can't be changed here, but you can tick questions, films, songs or
+  pictures to **copy** them into one of your packs (and change them there), or **🙈 hide** them so they never come up in a game.
+
+Then pick your packs on the [admin page](#game-admin-rounds-timers-and-points) in the **Pack** column, or choose a question
+pack for the whole game in the lobby's **Questions from**.
+
+![Rounds using your packs on the admin page](docs/screenshots/admin-packs.png)
+
+**Songs are checked on Apple Music.** The music rounds play a 30-second clip of each song from Apple Music, so when you
+add or change a song, the page looks it up straight away with the same search the game uses. It shows
+**🍎 On Apple Music**, or **No clip on Apple Music** if it can't find one (the game would skip that song: check the
+spelling of the title and artist). **▶** plays the clip the game will use. If Apple's nearest release is more than a
+year away from the year you typed, it says so, because Decade Detective asks about that year.
+**🍎 Check on Apple Music** checks every song in the pack. Apple allows about 20 searches a minute, so a big pack takes a
+while. The results are remembered in this browser.
+
+![A song pack checked on Apple Music](docs/screenshots/editor-songs.png)
+
+**Pictures** can be a picture from Wikipedia, a picture anywhere on the web (paste its address), or one from the
+[`pictures` folder](#your-own-pictures). **🔍** searches Wikipedia and your pictures folder: click a picture to use it.
+Click a thumbnail to see it bigger. The **Question on screen** box sets what players are asked, for example "Whose pet is this?".
+
+![Finding a picture on Wikipedia](docs/screenshots/editor-picture-search.png)
+
+**Where packs are kept.** Each pack is a `.json` file in the `packs` folder next to the game. The list of hidden
+built-ins is in `packs/hidden.json`. Git ignores the folder, so your packs stay on this computer: back it up, or copy it to
+the same place on another computer to take your packs with you. Saving needs the game opened through the launcher
+(http://localhost:8765).
 
 ## Controls
 
@@ -360,6 +472,9 @@ If you add a replacement buzzer, all four buzzers in that set must be paired aga
 | The wrong buzzer seems to be highlighted | Players join by pressing red, so it doesn't matter which set is "Set 1". |
 | Windows: "Python is needed" or the window closes at once | Install Python from python.org with **Add python.exe to PATH** ticked, then run the `.bat` again. |
 | "Port 8765 is already in use", or the game page shows a list of files | An old server is still running, perhaps from an old window or another copy of the game. Double-click **`Stop Sofa Showdown.command`** (Windows: **`Stop Sofa Showdown.bat`**), then start the game again. It only stops Python servers; if something else is using the port, it tells you and leaves it alone. |
+| The question packs page says packs can't be saved | The game's server is an older one, from before the question packs page. Double-click **Stop Sofa Showdown**, then **Start Sofa Showdown**, and reload the page. |
+| A song says "No clip on Apple Music" | Check the spelling of the title and artist against Apple Music, and try the artist's name without "feat." extras. Some songs just aren't on Apple Music in your country: the game skips those. |
+| No pictures in a picture round | Check the internet connection: the built-in pictures come from Wikimedia Commons. Your own pictures need the game opened through the launcher (http://localhost:8765), and at least 4 different answers in the `pictures` folder. |
 | No music in a music round | Check the internet connection, and the Mac's volume and 🔊 button. If Chrome says music is blocked, click anywhere on the game page once. |
 | "Could not fetch online questions" | No internet, or Open Trivia DB is busy. The game falls back to the built-in questions automatically. |
 | Want a clean start | On the admin page, click **Reset everything to defaults**. |
@@ -392,14 +507,19 @@ The game is built to be read from the sofa on a 1080p or 4K TV.
 | `Start Sofa Showdown.command` | Mac launcher: starts the server and opens Chrome |
 | `Start Sofa Showdown.bat` | Windows launcher: starts the server and opens Chrome or Edge |
 | `Stop Sofa Showdown.command` / `Stop Sofa Showdown.bat` | Stop any Sofa Showdown servers left running (Mac / Windows) |
-| `serve.py` | Local web server, which tells the browser not to cache the game files and opens the game on Windows |
+| `serve.py` | Local web server, which tells the browser not to cache the game files, saves your packs and opens the game on Windows |
 | `index.html` | The game page and all its styling |
 | `game.js` | Game engine: buzzers (WebHID), lights, lobby, rounds, scoring, sounds, themes |
 | `admin.html` | The game admin page |
-| `config.js` | Round types, default timers and points, presets and the round line-up (shared by the game and admin page) |
+| `editor.html`, `editor.js` | The question packs page, for making your own packs |
+| `packs/` | Your packs from the question packs page, one `.json` file each, and `hidden.json` (ignored by git) |
+| `config.js` | Round types, default timers and points, presets, the round line-up, the pack formats and the Apple Music song search (shared by the game, admin page and question packs page) |
 | `questions.js` | General question pack (base64-encoded, see [Editing the built-in packs](#editing-the-built-in-packs)) |
 | `christmas-questions.js` | Christmas question pack (base64-encoded) |
 | `music-songs.js` | Songs for the music rounds: title, artist, year (base64-encoded) |
 | `described-badly.js` | Films and their bad descriptions for the Described Badly round (base64-encoded) |
+| `pictures.js` | Pictures for the picture rounds: answer, group, Wikimedia Commons file (base64-encoded) |
+| `pictures/` | Your own pictures for the picture rounds (ignored by git, apart from its README) |
 | `tools/questions.py` | Decodes the packs into `questions-src/` for editing, and encodes them again |
+| `tools/check_pictures.py` | Checks the picture list against Wikimedia Commons, and picks pictures for new entries |
 | `docs/screenshots/` | Images used in this README |

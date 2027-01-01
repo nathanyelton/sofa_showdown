@@ -1,3 +1,9 @@
 .DS_Store
 __pycache__/
 questions-src/
+# your own pictures for the picture rounds stay on this computer
+pictures/*
+!pictures/README.md
+
+# packs made on the pack editor page (editor.html) stay on this computer
+packs/

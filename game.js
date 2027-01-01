@@ -66,6 +66,7 @@ const Sound = {
   tick()    { this.tone(1300, .04, 'square', .05); },
   go()      { this.tone(880, .12, 'square', .09); this.tone(1320, .25, 'square', .09, .1); },
   freeze()  { this.tone(1800, .18, 'sine', .06, 0, 900); },
+  flip()    { this.tone(1100 + Math.random() * 500, .05, 'triangle', .035); },
   correct() { if (isXmas()) { [784, 988, 1175, 1568].forEach((f, i) => this.bell(f, i * .08, .1)); return; }
               [523, 659, 784, 1046].forEach((f, i) => this.tone(f, .2, 'triangle', .15, i * .08)); },
   wrong()   { this.tone(220, .45, 'sawtooth', .14, 0, 100); },
@@ -200,7 +201,10 @@ const S = {
   rounds: [], roundIdx: -1, round: null, qIdx: 0, pool: [],
   q: null, answers: new Map(), delta: new Map(), wagers: new Map(), locked: new Set(), buzzer: null, answerTimer: null,
   blink: null,
-  songQueue: [], musicNext: null, musicOffline: false, musicWarned: false, qToken: null,
+  songQueues: {}, musicNext: null, musicOffline: false, musicWarned: false, qToken: null,
+  ownPics: [], picQueue: [], picNext: null, picOffline: false, picWarned: false, askedPics: new Set(),
+  packs: { ok: false, packs: [], hidden: { questions: [], films: [], songs: [], pictures: [] } },   // your packs (packs folder) and hidden built-ins
+  packPools: {}, packWarned: new Set(),
 };
 
 function onButton(slot, btn) {
@@ -234,6 +238,7 @@ const Timer = {
   if (bar) { bar.style.width = (100 * r / Timer.total) + '%'; bar.classList.toggle('low', r < 3500); }
   const sec = Math.ceil(r / 1000);
   if (num) num.textContent = sec;
+  if (S.phase === 'question' && S.q && S.q.pic && S.q.pic.order) updateTiles(1 - r / Timer.total);
   if (Timer.paused == null && sec !== Timer.lastSec) { if (sec <= 3 && sec > 0 && Timer.lastSec != null) Sound.tick(); Timer.lastSec = sec; }
   if (r <= 0 && Timer.paused == null) { const f = Timer.onEnd; Timer.stop(); if (f) f(); }
 })();
@@ -380,8 +385,7 @@ function showLobby() {
           ${[['christmas', '🎄 Christmas'], ['classic', '📺 Studio']].map(([v, t]) => `<option value="${v}" ${v === st.theme ? 'selected' : ''}>${t}</option>`).join('')}
         </select></label>
         <label>Questions from <select id="setSource">
-          ${[['christmas', '🎄 Christmas pack'], ['xmasmix', '🎄 Christmas + general'], ['builtin', 'General pack'], ['online', 'Online (Open Trivia DB)'], ['mix', 'General + online'], ['custom', 'My own pack']]
-            .map(([v, t]) => `<option value="${v}" ${v === st.source ? 'selected' : ''}>${t}</option>`).join('')}
+          ${sourceOptions()}
         </select></label>
         <label id="diffRow">Online difficulty <select id="setDiff">
           ${['any', 'easy', 'medium', 'hard'].map(v => `<option ${v === st.difficulty ? 'selected' : ''}>${v}</option>`).join('')}
@@ -392,7 +396,8 @@ function showLobby() {
           <input type="file" id="packFile" accept=".json,application/json" hidden>
         </div>
         <div class="lineup" id="lineup"></div>
-        <button class="ghost" id="adminBtn">⚙️ Rounds, timers &amp; points…</button>
+        <div class="row"><button class="ghost" id="adminBtn">⚙️ Rounds, timers &amp; points…</button>
+          <button class="ghost" id="editorBtn">✏️ Question packs…</button></div>
         <div style="flex:1"></div>
         <button class="big" id="startBtn">Start game ▶</button>
       </aside>
@@ -405,6 +410,7 @@ function showLobby() {
   };
   ['#setSource', '#setDiff'].forEach(id => $(id).onchange = saveSettings);
   $('#adminBtn').onclick = () => window.open('admin.html', 'sofa-admin');
+  $('#editorBtn').onclick = () => window.open('editor.html', 'sofa-editor');
   $('#setTheme').onchange = () => {
     st.theme = $('#setTheme').value;
     // follow the theme with the matching question pack, unless a different source was picked on purpose
@@ -426,6 +432,15 @@ function showLobby() {
   renderSlots(); onDevicesChanged(); updateSetupInfo(); updateLights(); updateStartBtn();
 }
 
+/** The "Questions from" choices: the built-in packs, online, the old one-file pack, and your question packs. */
+function sourceOptions() {
+  const st = S.settings, opt = (v, t) => `<option value="${esc(v)}" ${v === st.source ? 'selected' : ''}>${esc(t)}</option>`;
+  const mine = packsOf('questions').map(p => opt('pack:' + p.id, `📝 ${p.name} (${Cfg.usableItems(p).length})`));
+  if (st.source.startsWith('pack:') && !packById(st.source.slice(5))) mine.push(opt(st.source, S.packs.ok ? '📝 (a deleted pack)' : '📝 (your pack)'));
+  return [['christmas', '🎄 Christmas pack'], ['xmasmix', '🎄 Christmas + general'], ['builtin', 'General pack'], ['online', 'Online (Open Trivia DB)'], ['mix', 'General + online'], ['custom', 'Pack from a file (.json)']]
+    .map(([v, t]) => opt(v, t)).join('') + (mine.length ? `<optgroup label="My packs (pack editor)">${mine.join('')}</optgroup>` : '');
+}
+
 function updateSetupInfo() {
   const st = S.settings;
   $('#diffRow').style.display = (st.source === 'online' || st.source === 'mix') ? '' : 'none';
@@ -433,7 +448,11 @@ function updateSetupInfo() {
   $('#packInfo').textContent = `${store.get('custom', []).length} questions loaded`;
   const plan = Cfg.plan();
   $('#lineup').innerHTML = `<b>Round line-up</b> (${plan.reduce((a, r) => a + r.count, 0)} questions):<br>` +
-    plan.map(r => { const l = roundLook(r); return `${l.icon} ${esc(l.name)}${r.cat || r.decades.length ? ` <span class="small">(${esc(r.cat || Cfg.decadesLabel(r.decades))})</span>` : ''} <span class="small">×${r.count}</span>`; }).join(' → ');
+    plan.map(r => {
+      const l = roundLook(r), pk = r.pack && packById(r.pack);
+      const note = [pk && pk.name, r.cat, Cfg.decadesLabel(r.decades)].filter(Boolean).join(', ');
+      return `${l.icon} ${esc(l.name)}${note ? ` <span class="small">(${esc(note)})</span>` : ''} <span class="small">×${r.count}</span>`;
+    }).join(' → ');
 }
 function updateStartBtn() { const b = $('#startBtn'); if (b) b.disabled = S.lobby.size === 0; }
 
@@ -513,13 +532,34 @@ async function fetchOnline(diff) {
     question: decodeHtml(x.question), correct: decodeHtml(x.correct_answer), wrong: x.incorrect_answers.map(decodeHtml),
   })).filter(Boolean);
 }
+// ---- Your own packs (made on the pack editor page, saved in the packs folder) ----
+const packById = id => S.packs.packs.find(p => p.id === id) || null;
+const packsOf = kind => S.packs.packs.filter(p => p.kind === kind);
+/** Built-in items of a kind minus the ones hidden on the pack editor page. */
+const notHidden = (kind, items) => { const h = new Set(S.packs.hidden[kind] || []); return h.size ? (items || []).filter(i => !h.has(Cfg.itemKey(kind, i))) : (items || []); };
+/** A round's own pack of the right kind, with enough usable items; otherwise null (with a one-off message). */
+function roundPack(round, kind, min = 1) {
+  if (!round || !round.pack) return null;
+  const p = packById(round.pack), warn = m => { if (!S.packWarned.has(round.pack)) { S.packWarned.add(round.pack); toast(m); } };
+  if (!p || p.kind !== kind) { warn('A round’s pack is missing (was it deleted, or is the server an old one?), so it uses the usual ones'); return null; }
+  const items = Cfg.usableItems(p);
+  if (items.length < min) { warn(`The pack “${p.name}” needs at least ${min} ${Cfg.PACK_KINDS[kind].many} for this round, so it uses the usual ones`); return null; }
+  return { ...p, items };
+}
+async function loadPacks() { S.packs = await Cfg.loadPacks(); return S.packs; }
+
 async function buildPool(needed) {
   const st = S.settings;
   let list = [];
-  const builtin = () => (window.BUILTIN_QUESTIONS || []).map(normalizeQ).filter(Boolean);
-  const xmas = () => (window.CHRISTMAS_QUESTIONS || []).map(normalizeQ).filter(Boolean);
+  const builtin = () => notHidden('questions', window.BUILTIN_QUESTIONS).map(normalizeQ).filter(Boolean);
+  const xmas = () => notHidden('questions', window.CHRISTMAS_QUESTIONS).map(normalizeQ).filter(Boolean);
   if (st.source === 'christmas' || st.source === 'xmasmix') list = xmas();
   if (st.source === 'custom') { list = store.get('custom', []).map(normalizeQ).filter(Boolean); if (!list.length) toast('No custom pack loaded, using the built-in questions'); }
+  if (st.source.startsWith('pack:')) {
+    const pk = packById(st.source.slice(5));
+    list = pk && pk.kind === 'questions' ? Cfg.usableItems(pk).map(normalizeQ).filter(Boolean) : [];
+    if (!list.length) toast(pk ? `The pack “${pk.name}” has no finished questions yet, so the game uses the built-in ones` : 'That question pack can’t be found, so the game uses the built-in questions');
+  }
   if (st.source === 'online' || st.source === 'mix') {
     try { list = list.concat(await fetchOnline(st.difficulty)); }
     catch (e) { console.warn(e); toast('Could not fetch online questions, using the built-in pack'); }
@@ -539,14 +579,32 @@ async function buildPool(needed) {
   if (fresh.length < needed) store.set('used', []);   // everything's been seen: start the cycle again
   return fresh.concat(stale);
 }
-/** Next question for a round: from its chosen category if it has one, otherwise the next in the shuffled pool. */
-function takeQuestion(cat) {
-  if (cat) {
+/** A round's own question pack, shuffled with unseen questions first (made once per game, shared by rounds using that pack). */
+function packPool(round) {
+  const pk = roundPack(round, 'questions'); if (!pk) return null;
+  if (!S.packPools[pk.id]) {
+    const used = new Set(store.get('used', [])), l = pk.items.map(normalizeQ).filter(Boolean);
+    S.packPools[pk.id] = shuffle(l.filter(x => !used.has(x.q))).concat(shuffle(l.filter(x => used.has(x.q))));
+  }
+  return S.packPools[pk.id];
+}
+/** Is there a question left for this round? */
+const questionsLeft = round => !!S.pool.length || !!(packPool(round) || []).some(x => !S.asked.has(x.q));
+/** Next question for a round: from its own pack if it has one, and from its chosen category if it has one,
+    otherwise the next in the shuffled pool. A pack that runs out is topped up from the pool. */
+function takeQuestion(round) {
+  const cat = round.cat, pp = packPool(round);
+  if (pp) {
+    let i; while ((i = pp.findIndex(x => !cat || x.cat === cat)) >= 0) { const x = pp.splice(i, 1)[0]; if (!S.asked.has(x.q)) return x; }
+    const pk = packById(round.pack);
+    if (!S.packWarned.has('out:' + round.pack)) { S.packWarned.add('out:' + round.pack); toast(`That’s all the questions in “${pk.name}”${cat ? ` (${cat})` : ''}, so the rest are from the usual pack`); }
+  }
+  if (cat && !pp) {
     const i = S.pool.findIndex(x => x.cat === cat);
     if (i >= 0) return S.pool.splice(i, 1)[0];
     // not among this game's questions (e.g. a general category in the Christmas theme): borrow from the other packs
     const used = new Set(store.get('used', []));
-    const extra = [...(window.BUILTIN_QUESTIONS || []), ...(window.CHRISTMAS_QUESTIONS || []), ...store.get('custom', [])]
+    const extra = [...notHidden('questions', window.BUILTIN_QUESTIONS), ...notHidden('questions', window.CHRISTMAS_QUESTIONS), ...store.get('custom', [])]
       .map(normalizeQ).filter(x => x && x.cat === cat && !S.asked.has(x.q));
     if (extra.length) { const fresh = extra.filter(x => !used.has(x.q)); return shuffle(fresh.length ? fresh : extra)[0]; }
     if (!S.catWarned.has(cat)) { S.catWarned.add(cat); toast(`That’s all the “${cat}” questions, so the rest of this round is a mix`); }
@@ -573,61 +631,33 @@ const Music = {
   mute(m) { if (this.el) this.el.volume = m ? 0 : this.VOL; },
 };
 const isMusicRound = () => !!S.round && Cfg.isMusic(S.round.type);
-const songObjs = (arr, x) => { const l = (arr || []).map(([t, a, y]) => ({ t, a, y, x })); l.forEach(z => z.list = l); return l; };
-function buildSongQueue() {
+const songObjs = (arr, x, cat) => { const l = (arr || []).map(([t, a, y]) => ({ t, a, y, x, cat })); l.forEach(z => z.list = l); return l; };
+/** Songs for a round, freshest first: from the round's own song pack, or the built-in songs (Christmas ones first in the Christmas theme). */
+function buildSongQueue(round) {
   const used = new Set(store.get('usedSongs', []));
   const order = l => {
     const fresh = shuffle(l.filter(z => !used.has(z.t + '|' + z.a))), stale = shuffle(l.filter(z => used.has(z.t + '|' + z.a)));
     if (fresh.length < 10) store.set('usedSongs', []);
     return fresh.concat(stale);
   };
-  const gen = order(songObjs(window.MUSIC_SONGS, false));
-  return isXmas() ? order(songObjs(window.CHRISTMAS_SONGS, true)).concat(gen) : gen;
+  const pk = roundPack(round, 'songs', 4);
+  if (pk) return order(songObjs(pk.items, false, '🎵 ' + pk.name));
+  const gen = order(songObjs(notHidden('songs', window.MUSIC_SONGS), false));
+  return isXmas() ? order(songObjs(notHidden('songs', window.CHRISTMAS_SONGS), true)).concat(gen) : gen;
 }
 const markSongUsed = z => { const u = store.get('usedSongs', []); u.push(z.t + '|' + z.a); store.set('usedSongs', u.slice(-500)); };
 
-const normTxt = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-  .replace(/\(.*?\)|\[.*?\]/g, ' ').replace(/&/g, ' and ').replace(/\b(the|feat|ft)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
-const compact = t => normTxt(t).replace(/ /g, '');
-const NOT_ORIGINAL = /\b(live|karaoke|remix|instrumental|cover|tribute|acoustic|demo|version|sped up|slowed|re-?recorded|medley)\b/i;
-function sameArtist(ours, theirs) {
-  const a = compact(ours), b = compact(theirs);
-  if (!a || !b) return false;
-  if (a.includes(b) || b.includes(a)) return true;
-  const longest = normTxt(ours).split(' ').sort((x, y) => y.length - x.length)[0] || '';
-  return longest.length >= 4 && normTxt(theirs).split(' ').includes(longest);
-}
-function sameTitle(ours, theirs) {
-  const a = compact(ours), b = compact(theirs);
-  return !!a && !!b && (b.startsWith(a) || (a.startsWith(b) && b.length >= Math.max(4, a.length * 0.6)));   // 'Cold' must not match 'Cold Heart'
-}
-/** Find a preview clip for a song. Picks the original recording: right artist + title, nearest release year, no live/remix/karaoke. */
-async function findPreview(song) {
-  const region = ((navigator.language || 'en-US').split('-')[1] || 'US').toUpperCase();
-  const term = (song.a.split(/ & | and /)[0] + ' ' + song.t).replace(/[()[\]!?.,']/g, ' ');
-  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000);
-  let res;
-  try {
-    res = await fetch(`https://itunes.apple.com/search?media=music&entity=song&limit=25&country=${region}&term=${encodeURIComponent(term)}`, { signal: ctl.signal });
-  } finally { clearTimeout(timer); }
-  if (!res.ok) return null;
-  const { results = [] } = await res.json();
-  const ok = results.filter(r => r.previewUrl && sameArtist(song.a, r.artistName) && sameTitle(song.t, r.trackName));
-  if (!ok.length) return null;
-  const score = r => Math.abs((parseInt(r.releaseDate) || 3000) - song.y) + (NOT_ORIGINAL.test(r.trackName + ' ' + r.collectionName) ? 40 : 0);
-  ok.sort((p, q) => score(p) - score(q));
-  const best = ok[0];
-  return { url: best.previewUrl, art: (best.artworkUrl100 || '').replace('100x100bb', '400x400bb') };
-}
+const findPreview = Cfg.findPreview;   // shared with the pack editor, which checks new songs have a clip
 /** Next playable song, with its clip already loading. null if offline or nothing found. */
 /** Does a song fit the round's decade filter? (No filter = every decade.) */
 const songFits = (z, round) => !round || !round.decades || !round.decades.length || round.decades.includes(Math.floor(z.y / 10) * 10);
 /** The next song for a round: the first in the shuffled queue that fits its decades (refilling the queue if needed). */
 function takeSong(round) {
-  if (!S.songQueue.length) S.songQueue = buildSongQueue();
-  let i = S.songQueue.findIndex(z => songFits(z, round));
-  if (i < 0) { S.songQueue = buildSongQueue(); i = S.songQueue.findIndex(z => songFits(z, round)); }   // all used up: start again
-  return S.songQueue.splice(Math.max(0, i), 1)[0];
+  const k = (round && round.pack) || '', Q = S.songQueues;   // one queue for the built-in songs, one per song pack
+  if (!Q[k] || !Q[k].length) Q[k] = buildSongQueue(round);
+  let i = Q[k].findIndex(z => songFits(z, round));
+  if (i < 0) { Q[k] = buildSongQueue(round); i = Q[k].findIndex(z => songFits(z, round)); }   // all used up: start again
+  return Q[k].splice(Math.max(0, i), 1)[0];
 }
 async function nextTrack(round = S.round) {
   for (let tries = 0; tries < 6 && !S.musicOffline; tries++) {
@@ -668,7 +698,7 @@ function musicQuestion(type, tr) {
     correct = z[key];
     text = type === 'artist' ? 'Who sings this song?' : 'What is this song called?';
   }
-  return { text, cat: z.x ? '🎵 Christmas Hits' : '🎵 Music', options, correctIdx: options.indexOf(correct), music: { ...z, art: tr.art } };
+  return { text, cat: z.cat || (z.x ? '🎵 Christmas Hits' : '🎵 Music'), options, correctIdx: options.indexOf(correct), music: { ...z, art: tr.art } };
 }
 async function startMusicQuestion() {
   const token = S.qToken = {};
@@ -696,9 +726,12 @@ async function startMusicQuestion() {
 const BADLY_LEVELS = ['easy', 'medium', 'sneaky'];
 const BADLY_LABEL = { easy: '🟢 Easy', medium: '🟠 Medium', sneaky: '🔴 Sneaky' };
 /** Films for one round, easy first and sneaky last; Christmas films first in the Christmas theme. Prefers films not seen recently. */
-function buildBadlyQueue(count) {
+function buildBadlyQueue(round) {
+  const count = round.count;
   const pack = arr => { const l = (arr || []).map(([lvl, t, y, d]) => ({ lvl, t, y, d })); l.forEach(f => f.pack = l); return l; };
-  const sources = isXmas() ? [pack(window.DESCRIBED_BADLY_XMAS), pack(window.DESCRIBED_BADLY)] : [pack(window.DESCRIBED_BADLY)];
+  const own = roundPack(round, 'films', 4);   // your own film pack: at least 4 films, for the 4 answers
+  const sources = own ? [pack(own.items)]
+    : isXmas() ? [pack(notHidden('films', window.DESCRIBED_BADLY_XMAS)), pack(notHidden('films', window.DESCRIBED_BADLY))] : [pack(notHidden('films', window.DESCRIBED_BADLY))];
   const used = new Set(store.get('usedBadly', []));
   const taken = new Set(), queue = [];
   const pick = lvl => {
@@ -725,6 +758,126 @@ function startBadly() {
   startAsk();
 }
 
+// ================= Picture rounds (Wikimedia Commons pictures from pictures.js, or the pictures folder) =================
+const isPictureRound = () => !!S.round && Cfg.isPicture(S.round.type);
+const picKey = z => z.set + '|' + z.a;
+const sameAnswer = (x, y) => x.trim().toLowerCase() === y.trim().toLowerCase();
+/** Pictures for one round, freshest first: from the sets it picked (or all), never one already shown this game.
+    In the Christmas theme with no sets picked, the Christmas pictures come first. */
+function buildPicQueue(round) {
+  const sets = Cfg.pictureSets(round, isXmas());
+  const used = new Set(store.get('usedPictures', []));
+  const groups = [];
+  for (const set of sets) {
+    let l;
+    if (set === 'mine') {
+      l = S.ownPics.map(p => ({ a: p.a, g: p.g, src: p.src, set, own: true, cat: p.g || Cfg.PICTURE_SETS.mine.label, ask: Cfg.PICTURE_SETS.mine.ask }));
+    } else if (set.startsWith('pack:')) {   // one of your picture packs
+      const pk = packById(set.slice(5));
+      if (!pk || pk.kind !== 'pictures') continue;
+      l = Cfg.usableItems(pk).map(([a, g, pic]) => {
+        const from = Cfg.pictureSource(pic);
+        return { a, g, src: Cfg.pictureURL(pic), set, own: from === 'folder', commons: from === 'commons', cat: '🖼️ ' + pk.name, ask: pk.ask || Cfg.PICTURE_SETS.mine.ask };
+      });
+    } else {
+      l = notHidden('pictures', ((window.PICTURES || {})[set] || []).map(x => [x[0], x[1], x[2], set])).map(([a, g, f]) =>
+        ({ a, g, src: Cfg.commonsURL(f), set, commons: true, cat: Cfg.PICTURE_SETS[set].label, ask: Cfg.PICTURE_SETS[set].ask }));
+    }
+    if ((set === 'mine' || set.startsWith('pack:')) && new Set(l.map(z => z.a.toLowerCase())).size < 4) continue;   // need 4 different answers for the buttons
+    l.forEach(z => z.pool = l);
+    groups.push(l);
+  }
+  const all = [].concat(...groups).filter(z => !S.askedPics.has(z.a.toLowerCase()));
+  const fresh = shuffle(all.filter(z => !used.has(picKey(z)))), stale = shuffle(all.filter(z => used.has(picKey(z))));
+  const first = z => isXmas() && !(round.sets && round.sets.length) && z.set === 'christmas' ? 0 : 1;
+  const queue = fresh.sort((x, y) => first(x) - first(y)).concat(stale), seen = new Set();
+  return queue.filter(z => !seen.has(z.a.toLowerCase()) && seen.add(z.a.toLowerCase()));   // one of each answer
+}
+const markPicUsed = z => { const u = store.get('usedPictures', []); u.push(picKey(z)); store.set('usedPictures', u.slice(-500)); };
+/** Load a picture. Resolves with the <img> once it can be shown, or null if it fails or takes too long. */
+function loadImage(src, ms = 9000) {
+  return new Promise(resolve => {
+    const img = new Image(), t = setTimeout(() => done(null), ms);
+    const done = v => { clearTimeout(t); img.onload = img.onerror = null; resolve(v); };
+    img.onload = () => done(img.naturalWidth ? img : null);
+    img.onerror = () => done(null);
+    img.src = src;
+  });
+}
+/** The next picture that loads, with its <img>. null if nothing loads (e.g. no internet and no pictures folder). */
+async function nextPicture() {
+  let fails = 0;
+  for (let tries = 0; tries < 8; tries++) {
+    const i = S.picQueue.findIndex(z => z.own || !S.picOffline);
+    if (i < 0) return null;
+    const z = S.picQueue.splice(i, 1)[0];
+    const img = await loadImage(z.src);
+    if (img) return { z, img };
+    console.warn('Picture failed to load', z.src);
+    if (!z.own && ++fails >= 3) S.picOffline = true;   // three Wikimedia pictures in a row: probably no internet
+  }
+  return null;
+}
+/** Four answers: the right one and three others from the same set, alike where possible (same group). */
+function pictureOptions(z) {
+  const pick = l => shuffle([...new Set(l.map(x => x.a))]).filter(a => !sameAnswer(a, z.a));
+  let wrong = pick(z.pool.filter(x => x.g === z.g)).slice(0, 3);
+  if (wrong.length < 3) wrong = wrong.concat(pick(z.pool).filter(a => !wrong.some(w => sameAnswer(w, a)))).slice(0, 3);
+  return shuffle([z.a, ...wrong]);
+}
+const TILES = 24;
+async function startPictureQuestion() {
+  const token = S.qToken = {};
+  S.phase = 'loading'; updateLights();
+  const slow = setTimeout(() => { if (S.qToken === token && S.phase === 'loading') app.innerHTML = '<div class="loading">🖼️ Finding the next picture…</div>'; }, 400);
+  const hit = await (S.picNext || nextPicture());
+  S.picNext = null; clearTimeout(slow);
+  if (S.qToken !== token || S.phase !== 'loading') return;   // the game moved on meanwhile
+  if (!hit) {   // nothing loads: play an ordinary question instead
+    if (!S.picWarned) { S.picWarned = true; toast(S.picOffline ? 'Can’t load pictures from Wikipedia (no internet?), so this round uses normal questions' : 'Ran out of pictures, so here’s a normal question'); }
+    if (!S.pool.length) return showRoundEnd();
+    const raw = S.pool.shift(); markUsed(raw.q);
+    const options = shuffle([raw.correct, ...raw.wrong]);
+    S.q = { text: raw.q, cat: raw.cat, options, correctIdx: options.indexOf(raw.correct) };
+    return startAsk();
+  }
+  const { z, img } = hit;
+  markPicUsed(z); S.askedPics.add(z.a.toLowerCase());
+  const options = pictureOptions(z);
+  const ar = img.naturalWidth / img.naturalHeight;
+  const pic = { src: img.src, ar, a: z.a, credit: !!z.commons };
+  if (S.round.type === 'reveal') {
+    pic.cols = ar >= 1.2 ? 6 : ar >= 0.85 ? 5 : 4;
+    pic.rows = Math.max(3, Math.round(TILES / pic.cols));
+    pic.order = shuffle([...Array(pic.cols * pic.rows).keys()]);
+    pic.opened = 0;
+  }
+  S.q = { text: z.ask, cat: z.cat, options, correctIdx: options.indexOf(z.a), pic };
+  if (S.qIdx + 1 < S.round.count) S.picNext = nextPicture();   // get the next picture loading meanwhile
+  startAsk();
+}
+/** Peek-a-Boo: open tiles as the clock runs (frac 0 → 1). One tile is open at the start; all are open at 85% of the time. */
+function updateTiles(frac) {
+  const p = S.q.pic, n = p.order.length;
+  const want = Math.min(n, 1 + Math.floor(Math.min(1, frac / 0.85) * (n - 1)));
+  const tiles = document.querySelectorAll('#tiles .tile');
+  if (want > p.opened && tiles.length) {
+    for (let k = p.opened; k < want; k++) tiles[p.order[k]]?.classList.add('open');
+    if (p.opened) Sound.flip();
+    p.opened = want;
+  }
+  const w = $('#worth'); if (w) w.textContent = revealPoints(Timer.remaining());
+}
+const revealPoints = remaining => { const c = S.round.cfg; return Math.max(c.minPoints, Math.round(c.maxPoints * remaining / (c.time * 1000) / 10) * 10); };
+/** Size the picture to fit its box, keeping its shape (the tiles must cover the picture exactly). */
+function fitPicture() {
+  const box = $('#pbox'), el = $('#pic'); if (!box || !el || !S.q || !S.q.pic) return;
+  const { width: bw, height: bh } = box.getBoundingClientRect(), ar = S.q.pic.ar;
+  const w = Math.min(bw, bh * ar);
+  el.style.width = Math.floor(w) + 'px'; el.style.height = Math.floor(w / ar) + 'px';
+}
+addEventListener('resize', fitPicture);
+
 // ================= Game flow =================
 async function startGame(keepPlayers = false) {
   finishAllNaming();
@@ -737,11 +890,16 @@ async function startGame(keepPlayers = false) {
   S.players.forEach(p => { p.score = 0; p.roundStart = 0; });
   S.bySlot = new Map(S.players.map(p => [p.slot, p]));
   S.rounds = Cfg.plan();
-  S.songQueue = []; S.musicNext = null; S.musicOffline = false; S.musicWarned = false;
+  S.songQueues = {}; S.musicNext = null; S.musicOffline = false; S.musicWarned = false;
   S.asked = new Set(); S.catWarned = new Set();
+  S.picQueue = []; S.picNext = null; S.picOffline = false; S.picWarned = false; S.askedPics = new Set();
+  S.packPools = {}; S.packWarned = new Set();
   S.phase = 'loading'; S.next = null; updateLights();
   app.innerHTML = '<div class="loading">🎲 Shuffling the questions…</div>';
+  const own = S.rounds.some(r => Cfg.isPicture(r.type) && Cfg.pictureSets(r, isXmas()).includes('mine')) ? Cfg.listOwnPictures() : [];
+  await loadPacks();   // your packs may have changed on the pack editor page since the lobby opened
   S.pool = await buildPool(S.rounds.reduce((a, r) => a + r.count, 0));
+  S.ownPics = await own;
   S.roundIdx = -1;
   nextRound();
 }
@@ -756,7 +914,8 @@ function nextRound() {
   const r = Object.assign(roundLook(S.round), { desc: Cfg.desc(S.round.type, S.round.cfg, isXmas()) });
   S.phase = 'intro'; S.canNextAt = performance.now() + 1500; S.next = nextQuestion;
   if (Cfg.isMusic(S.round.type) && !S.musicNext) S.musicNext = nextTrack();   // fetch the first clip during the intro
-  if (S.round.type === 'badly') S.badlyQueue = buildBadlyQueue(S.round.count);
+  if (S.round.type === 'badly') S.badlyQueue = buildBadlyQueue(S.round);
+  if (Cfg.isPicture(S.round.type)) { S.picQueue = buildPicQueue(S.round); S.picNext = nextPicture(); }   // load the first picture during the intro
   S.delta = new Map();
   app.innerHTML = `
     <div class="center">
@@ -766,6 +925,8 @@ function nextRound() {
       <div class="rdesc">${r.desc}</div>
       ${S.round.cat ? `<div class="rcat">Category: <b>${esc(S.round.cat)}</b></div>` : ''}
       ${S.round.decades && S.round.decades.length ? `<div class="rcat">Songs from the <b>${esc(Cfg.decadesLabel(S.round.decades))}</b></div>` : ''}
+      ${S.round.sets && S.round.sets.length ? `<div class="rcat">Pictures: <b>${esc(Cfg.setsLabel(S.round.sets, Object.fromEntries(S.packs.packs.map(p => [p.id, p.name]))))}</b></div>` : ''}
+      ${S.round.pack && packById(S.round.pack) ? `<div class="rcat">From the pack <b>${esc(packById(S.round.pack).name)}</b></div>` : ''}
       <div class="strip">${stripHTML()}</div>
       <div class="prompt">Anyone press <span class="redDot"></span> RED (or host presses Enter) to begin</div>
     </div>`;
@@ -775,12 +936,13 @@ function nextRound() {
 function nextQuestion() {
   clearLater(); Timer.stop(); clearTimeout(S.answerTimer); Music.stop();
   const music = isMusicRound();
-  if (S.qIdx >= S.round.count || (!Cfg.ownQuestions(S.round.type) && !S.pool.length)) return showRoundEnd();
+  if (S.qIdx >= S.round.count || (!Cfg.ownQuestions(S.round.type) && !questionsLeft(S.round))) return showRoundEnd();
   S.answers = new Map(); S.delta = new Map(); S.wagers = new Map(); S.locked = new Set(); S.buzzer = null;
   S.next = null;
   if (music) return startMusicQuestion();
   if (S.round.type === 'badly') return startBadly();
-  const raw = takeQuestion(S.round.cat); S.asked.add(raw.q); markUsed(raw.q);
+  if (isPictureRound()) return startPictureQuestion();
+  const raw = takeQuestion(S.round); S.asked.add(raw.q); markUsed(raw.q);
   const options = shuffle([raw.correct, ...raw.wrong]);
   S.q = { text: raw.q, cat: raw.cat, options, correctIdx: options.indexOf(raw.correct) };
   if (S.round.type === 'wager') startWager();
@@ -819,6 +981,8 @@ function endQuestion() {
     else if (t === 'wager') { const bet = S.wagers.get(p.slot) || Math.min(...c.bets); d = ok ? bet : -bet; }
     else if (t === 'lightning') d = ok ? c.points : (a ? -c.penalty : 0);
     else if (t === 'badly') d = ok ? c[S.q.badly.lvl + 'Points'] : 0;
+    else if (t === 'picture') d = ok ? c.points : 0;
+    else if (t === 'reveal') d = ok ? revealPoints(a.remaining) : 0;
     else if (Cfg.isMusic(t)) d = ok ? c.points + Math.round(c.speedBonus * a.remaining / total / 10) * 10 : 0;
     applyDelta(p, d);
   }
@@ -1048,20 +1212,49 @@ function topbarHTML() {
 }
 function renderQuestion() {
   const rev = S.phase === 'reveal';
+  const timer = `<div class="timer"><div id="tbar" class="tbar" ${rev ? 'style="width:0"' : ''}></div><div id="tnum" class="tnum"></div></div>`;
+  if (S.q.pic) {   // picture on the left, question and answers on the right
+    app.innerHTML = `
+      <div class="game pgame">
+        ${topbarHTML()}
+        ${timer}
+        <div class="prow">
+          <div id="pbox" class="pbox">${pictureHTML(rev)}</div>
+          <div class="pside">
+            <div class="qtext pask bulbs">${esc(S.q.text)}</div>
+            <div id="banner" class="banner">${bannerHTML()}</div>
+            <div class="answers">${answersHTML(rev)}</div>
+          </div>
+        </div>
+        <div id="strip" class="strip">${stripHTML()}</div>
+      </div>`;
+    fitPicture();
+    return;
+  }
   app.innerHTML = `
     <div class="game">
       ${topbarHTML()}
-      <div class="timer"><div id="tbar" class="tbar" ${rev ? 'style="width:0"' : ''}></div><div id="tnum" class="tnum"></div></div>
+      ${timer}
       <div class="qtext bulbs ${S.q.music ? 'mq' : S.q.badly ? 'bq' : ''}">${S.q.music ? musicHTML(rev) : S.q.badly ? badlyHTML(rev) : esc(S.q.text)}</div>
       <div id="banner" class="banner">${bannerHTML()}</div>
-      <div class="answers">${S.q.options.map((o, i) => `
-        <div class="ans ${ANSWER_COLORS[i]} ${rev ? (i === S.q.correctIdx ? 'correct' : 'dim') : ''}" style="${rev ? 'animation:none' : ''}">
-          <div class="key"></div><div class="atext">${esc(o)}</div>
-          <div class="pickers">${rev ? pickersHTML(i) : ''}</div>
-        </div>`).join('')}</div>
+      <div class="answers">${answersHTML(rev)}</div>
       <div id="strip" class="strip">${stripHTML()}</div>
     </div>`;
   if (S.round.type === 'buzzin') S.locked.forEach(s => { const a = S.answers.get(s); if (a && a.choice >= 0 && !rev) document.querySelectorAll('.ans')[a.choice]?.classList.add('struck'); });
+}
+function answersHTML(rev) {
+  return S.q.options.map((o, i) => `
+        <div class="ans ${ANSWER_COLORS[i]} ${rev ? (i === S.q.correctIdx ? 'correct' : 'dim') : ''}" style="${rev ? 'animation:none' : ''}">
+          <div class="key"></div><div class="atext">${esc(o)}</div>
+          <div class="pickers">${rev ? pickersHTML(i) : ''}</div>
+        </div>`).join('');
+}
+function pictureHTML(rev) {
+  const p = S.q.pic;
+  const tiles = p.order && !rev ? `<div id="tiles" class="tiles" style="--cols:${p.cols};--rows:${p.rows}">${
+    p.order.map((_, i) => `<div class="tile ${p.order.indexOf(i) < p.opened ? 'open' : ''}"><span>${isXmas() ? p.order.indexOf(i) + 1 : '?'}</span></div>`).join('')}</div>` : '';
+  return `<div id="pic" class="pic"><img src="${esc(p.src)}" alt="">${tiles}
+    ${rev ? `<div class="pcap">${esc(p.a)}</div>${p.credit ? '<div class="pcredit">📷 Wikimedia Commons</div>' : ''}` : ''}</div>`;
 }
 function badlyHTML(rev) {
   const f = S.q.badly;
@@ -1100,6 +1293,7 @@ function bannerHTML() {
     return n === 0 ? 'Nobody got it! 😱' : n === S.players.length && n > 1 ? 'Everybody got it! 🎉' : '';
   }
   if (t === 'fastest') return 'Faster answers score more!';
+  if (t === 'reveal' && S.q.pic && S.phase === 'question') return `Worth <b id="worth">${revealPoints(Timer.remaining() || S.round.cfg.time * 1000)}</b> points now. One go each!`;
   return '';
 }
 function stripHTML() {
@@ -1183,8 +1377,16 @@ if (isXmas() && !S.settings.xmasDefaulted) {
 }
 applyTheme();
 showLobby();
+/** Your packs changed (or first loaded): refresh the lobby's pack choices without redrawing it (keeps any name being typed). */
+async function refreshPacks() {
+  await loadPacks();
+  if (S.phase !== 'lobby' || !$('#setSource')) return;
+  $('#setSource').innerHTML = sourceOptions(); updateSetupInfo();
+}
+refreshPacks();
 // the admin page (another tab) saves to localStorage: refresh the lobby's summary when it does
 addEventListener('storage', e => {
+  if (e.key === 'sofa_packsChanged') return refreshPacks();   // saved on the pack editor page
   if (!['sofa_plan', 'sofa_roundCfg', 'sofa_settings'].includes(e.key) || S.phase !== 'lobby') return;
   if (e.key === 'sofa_settings') { Object.assign(S.settings, store.get('settings', {})); applyTheme(); showLobby(); }
   else updateSetupInfo();   // line-up / timers changed: just refresh the summary (keeps any name being typed)

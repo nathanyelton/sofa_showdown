@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofa Showdown · Question Packs</title>
+<style>
+  :root { --blue: #2f7bff; --orange: #ff8a1f; --green: #2fd15d; --yellow: #ffd21f; --red: #ff2b3d; --gold: #ffcc33;
+          --card: rgba(255,255,255,.07); --line: rgba(255,255,255,.16); --pop: #1d0f45; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; color: #fff; font-family: "Avenir Next", system-ui, sans-serif;
+         background: radial-gradient(ellipse at 50% -10%, #4a1fa0 0%, #2a0d55 40%, #140630 100%) fixed; }
+  body.xmas { --pop: #0b2a2a; background: radial-gradient(ellipse at 50% -10%, #2a8a57 0%, #11523a 35%, #0a2238 100%) fixed; }
+  header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 14px 28px;
+           background: rgba(10,4,30,.75); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  body.xmas header { background: rgba(4,20,24,.75); }
+  header h1 { margin: 0; font-size: 1.35rem; font-family: "Arial Rounded MT Bold", system-ui; }
+  header h1 span { color: var(--gold); }
+  header .grow { flex: 1; }
+  #status { font-size: .9rem; opacity: .9; }
+  #status.ok { color: var(--green); } #status.dirty { color: var(--gold); } #status.err { color: #ff8a95; }
+  button, a.btn { font: inherit; cursor: pointer; border: 0; border-radius: 10px; padding: .5em .9em; color: #fff; text-decoration: none;
+                  background: linear-gradient(#7a3cff, #5a1fd6); box-shadow: 0 3px 0 #3a0f99; display: inline-block; white-space: nowrap; }
+  body.xmas button, body.xmas a.btn { background: linear-gradient(#2fa866, #1b7a45); box-shadow: 0 3px 0 #0e4a29; }
+  button:active, a.btn:active { transform: translateY(2px); box-shadow: none; }
+  button.ghost, a.btn.ghost { background: rgba(255,255,255,.08) !important; box-shadow: none !important; border: 1px solid var(--line); }
+  button.icon { padding: .3em .55em; background: rgba(255,255,255,.08) !important; box-shadow: none !important; border: 1px solid var(--line); }
+  button.danger { background: rgba(255,43,61,.18) !important; border: 1px solid rgba(255,43,61,.5); box-shadow: none !important; }
+  button:disabled { opacity: .3; cursor: default; }
+  a.btn.play { background: linear-gradient(#ff4d5e, #d81b2c); box-shadow: 0 3px 0 #8a0d18; }
+  input, select, textarea { font: inherit; color: #fff; background: rgba(0,0,0,.35); border: 1px solid var(--line); border-radius: 8px; padding: .4em .55em; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  select option, select optgroup { background: #222; }
+
+  .layout { display: grid; grid-template-columns: 240px 1fr; gap: 20px; padding: 22px 28px 60px; align-items: start; }
+  aside { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 14px; max-height: calc(100vh - 100px); overflow: auto; }
+  aside h2 { margin: 6px 0 0; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; opacity: .65; font-weight: 600; }
+  .plist { display: flex; flex-direction: column; gap: 4px; }
+  .plist button { text-align: left; background: rgba(255,255,255,.05) !important; box-shadow: none !important; border: 1px solid transparent;
+                  display: flex; gap: 8px; align-items: center; padding: .45em .7em; white-space: normal; }
+  .plist button:hover { border-color: var(--line); }
+  .plist button.on { border-color: var(--gold); background: rgba(255,204,51,.12) !important; }
+  .plist .n { margin-left: auto; opacity: .6; font-size: .85rem; white-space: nowrap; }
+  .plist .empty { opacity: .6; font-size: .9rem; padding: 2px 4px; }
+  .abtns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  section.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px 18px; min-width: 0; }
+  .card h2 { margin: 0 0 4px; font-family: "Arial Rounded MT Bold", system-ui; font-size: 1.35rem; }
+  .sub { margin: 0 0 14px; opacity: .78; font-size: .95rem; line-height: 1.45; }
+  .warnbox { background: rgba(255,138,31,.15); border: 1px solid rgba(255,138,31,.55); border-radius: 12px; padding: 10px 14px; margin: 0 0 14px; line-height: 1.45; }
+  .warnbox b { color: var(--gold); }
+  .namebar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .namebar .pname { font-size: 1.3rem; font-weight: 700; flex: 1; min-width: 12em; }
+  .kind { font-size: .85rem; padding: .25em .7em; border-radius: 99px; background: rgba(255,255,255,.1); border: 1px solid var(--line); white-space: nowrap; }
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+  .toolbar .search { flex: 1; min-width: 12em; }
+  .counts { font-size: .92rem; opacity: .9; margin: 0 0 10px; }
+  .counts b { color: var(--gold); }
+  .packwarn { color: #ffb366; font-size: .92rem; margin: 0 0 10px; }
+
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 600; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; opacity: .65; padding: 0 5px 8px; white-space: nowrap; }
+  td { padding: 4px 3px; border-top: 1px solid var(--line); vertical-align: top; }
+  td.num { width: 2.2em; opacity: .55; font-size: .85rem; padding-top: .7em; text-align: right; }
+  td input, td select, td textarea { width: 100%; min-width: 4.8em; }
+  td textarea { resize: vertical; min-height: 2.3em; height: 2.3em; line-height: 1.3; font-size: .95rem; }
+  td.wide { min-width: 12em; width: 28%; }
+  td.w-y input { min-width: 4.5em; width: 5em; }
+  td.w-lvl select { min-width: 6em; }
+  td input.right { border-color: rgba(47,209,93,.6); }
+  td.st { font-size: .8rem; min-width: 8.5em; max-width: 14em; padding-top: .55em; line-height: 1.3; }
+  td.acts { white-space: nowrap; text-align: right; }
+  .st .ok { color: var(--green); } .st .bad { color: #ff8a95; } .st .warn { color: #ffb366; } .st .wait { opacity: .7; }
+  .st .apple { display: block; margin-top: 2px; }
+  tr.hidden td { opacity: .45; }
+  tr.hidden td.acts, tr.hidden td.pick { opacity: 1; }
+  tr.flash td { animation: flash 1.2s; }
+  @keyframes flash { from { background: rgba(255,204,51,.3); } to { background: transparent; } }
+  td.txt { font-size: .93rem; line-height: 1.35; padding-top: .45em; }
+  td.txt.right { color: #8ff0ab; }
+  td.pick { width: 2em; padding-top: .5em; }
+  .picell { display: flex; gap: 6px; align-items: center; }
+  .thumb { width: 56px; height: 42px; object-fit: cover; border-radius: 6px; background: rgba(255,255,255,.08); flex: none; cursor: zoom-in; }
+  .thumb.broken { cursor: default; opacity: .4; }
+  .more { margin-top: 12px; display: flex; gap: 10px; align-items: center; opacity: .85; }
+
+  .welcome ul { line-height: 1.6; margin: 6px 0 0; padding-left: 1.2em; }
+  .kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 10px 0 4px; }
+  .kinds button { text-align: left; white-space: normal; background: rgba(0,0,0,.25) !important; box-shadow: none !important; border: 1px solid var(--line); padding: 12px 14px; }
+  .kinds button:hover, .kinds button.on { border-color: var(--gold); }
+  .kinds button b { display: block; font-size: 1.05rem; margin-bottom: 3px; }
+  .kinds button span { font-size: .85rem; opacity: .75; }
+
+  dialog { color: #fff; background: var(--pop); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; width: min(900px, 94vw);
+           box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  dialog h3 { margin: 0 0 8px; font-size: 1.2rem; }
+  dialog .dfoot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
+  dialog textarea { width: 100%; min-height: 14em; font-family: ui-monospace, Menlo, monospace; font-size: .85rem; }
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; max-height: 55vh; overflow: auto; margin-top: 10px; }
+  .pgrid button { padding: 0; background: rgba(0,0,0,.3) !important; box-shadow: none !important; border: 2px solid transparent; border-radius: 10px; overflow: hidden;
+                  display: flex; flex-direction: column; white-space: normal; }
+  .pgrid button:hover { border-color: var(--gold); }
+  .pgrid img { width: 100%; height: 110px; object-fit: cover; display: block; background: rgba(255,255,255,.05); }
+  .pgrid small { font-size: .72rem; opacity: .8; padding: 4px 6px; text-align: left; word-break: break-word; line-height: 1.25; }
+  .pgrid h4 { grid-column: 1 / -1; margin: 6px 0 0; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; opacity: .65; }
+  #bigPic img { max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; border-radius: 10px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .small { font-size: .85rem; opacity: .75; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sofa Showdown <span>· Question Packs</span></h1>
+  <span id="status"></span>
+  <div class="grow"></div>
+  <a class="btn ghost" href="admin.html" target="sofa-admin">⚙️ Game admin</a>
+  <a class="btn play" href="index.html" target="sofa-game">▶ Open the game</a>
+</header>
+
+<div class="layout">
+  <aside>
+    <h2>My packs</h2>
+    <div class="plist" id="myPacks"></div>
+    <div class="abtns">
+      <button id="newBtn">＋ New pack</button>
+      <button class="ghost" id="importBtn">📂 Import…</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+    <h2>Built-in packs <span style="text-transform:none;letter-spacing:0">(read only)</span></h2>
+    <div class="plist" id="builtins"></div>
+  </aside>
+  <section class="card" id="view"></section>
+</div>
+
+<dialog id="dlg"></dialog>
+
+<script src="questions.js"></script>
+<script src="christmas-questions.js"></script>
+<script src="described-badly.js"></script>
+<script src="music-songs.js"></script>
+<script src="pictures.js"></script>
+<script src="config.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

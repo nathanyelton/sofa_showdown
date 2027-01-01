@@ -44,7 +44,8 @@
   td.num { width: 2.5em; font-size: 1.1rem; opacity: .7; }
   td.moves { white-space: nowrap; text-align: right; }
   td .name { width: 100%; min-width: 12em; }
-  td .cat { max-width: 15em; }
+  td .cat, td .pack { max-width: 15em; }
+  td .cell2 { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
   td .nocat { opacity: .45; padding-left: .6em; }
   details.decs { position: relative; }
   details.decs summary { list-style: none; cursor: pointer; background: rgba(0,0,0,.35); border: 1px solid var(--line); border-radius: 8px;
@@ -55,6 +56,7 @@
                          background: #1d0f45; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
   body.xmas details.decs .decbox { background: #0b2a2a; }
   details.decs label { display: flex; gap: 8px; align-items: center; padding: 3px 2px; cursor: pointer; white-space: nowrap; }
+  details.decs .setcount { opacity: .6; font-size: .85em; }
   details.decs .all { border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 4px; font-weight: 600; }
   #quizList td.qname { font-weight: 600; }
   #quizList td.qinfo { opacity: .7; font-size: .9rem; }
@@ -94,6 +96,7 @@
   <h1>Sofa Showdown <span>· Game Admin</span></h1>
   <span id="saved">✓ Saved</span>
   <div class="grow"></div>
+  <a class="btn" href="editor.html" target="sofa-editor">✏️ Question packs</a>
   <a class="btn play" href="index.html" target="sofa-game">▶ Open the game</a>
 </header>
 
@@ -104,7 +107,7 @@
       and an open game lobby updates by itself.</p>
     <div class="presets" id="presets"><span>Start from:</span></div>
     <table>
-      <thead><tr><th>#</th><th>Round type</th><th>Questions</th><th>Category / decades</th><th>Custom title <span style="text-transform:none">(optional)</span></th><th>Max time</th><th></th></tr></thead>
+      <thead><tr><th>#</th><th>Round type</th><th>Questions</th><th>Pack / category / decades / pictures</th><th>Custom title <span style="text-transform:none">(optional)</span></th><th>Max time</th><th></th></tr></thead>
       <tbody id="planBody"></tbody>
     </table>
     <div class="addrow">
@@ -136,8 +139,8 @@
 
   <section>
     <h2>Question history</h2>
-    <p class="sub">The game remembers what it has already asked in this browser, so new games pick unseen questions, songs
-      and films first. Reset it to let everything come up again.</p>
+    <p class="sub">The game remembers what it has already asked in this browser, so new games pick unseen questions, songs,
+      films and pictures first. Reset it to let everything come up again.</p>
     <div class="addrow" style="margin-top:0">
       <div class="summary" id="historyInfo" style="flex:1"></div>
       <button class="danger" id="resetHistory">Reset history</button>
@@ -153,6 +156,7 @@
 <script src="questions.js"></script>
 <script src="christmas-questions.js"></script>
 <script src="music-songs.js"></script>
+<script src="pictures.js"></script>
 <script src="config.js"></script>
 <script>
 'use strict';
@@ -167,29 +171,70 @@ let savedTimer;
 function saved() { const el = $('#saved'); el.classList.add('show'); clearTimeout(savedTimer); savedTimer = setTimeout(() => el.classList.remove('show'), 1200); }
 
 // ---------------- Round line-up ----------------
-/** Categories to choose from, grouped by question pack. */
-function categoryGroups() {
-  const cats = list => [...new Set((list || []).map(x => Array.isArray(x) ? x[0] : x && (x.category || x.cat)).filter(Boolean).map(String))];
+/** Your packs from the pack editor (loaded from the local server). */
+let packs = { ok: false, packs: [] };
+const packById = id => packs.packs.find(p => p.id === id);
+async function reloadPacks() { packs = await C.loadPacks(); renderPlan(); }
+const cats = list => [...new Set((list || []).map(x => Array.isArray(x) ? x[0] || 'General' : x && (x.category || x.cat)).filter(Boolean).map(String))];
+/** Categories to choose from, grouped by question pack (only the round's own pack's, if it has one). */
+function categoryGroups(r) {
+  const pk = r && r.pack && packById(r.pack);
+  if (pk) return [[pk.name, cats(C.usableItems(pk))]];
   let custom = []; try { custom = JSON.parse(localStorage.getItem('sofa_custom')) || []; } catch {}
-  return [['General pack', cats(window.BUILTIN_QUESTIONS)], ['Christmas pack', cats(window.CHRISTMAS_QUESTIONS)], ['My own pack', cats(custom)]]
+  return [['General pack', cats(window.BUILTIN_QUESTIONS)], ['Christmas pack', cats(window.CHRISTMAS_QUESTIONS)], ['Pack from a file', cats(custom)]]
     .filter(([, l]) => l.length);
 }
-/** Decades that have songs (Christmas songs too when the Christmas theme is on). */
-function songDecades() {
-  const songs = (window.MUSIC_SONGS || []).concat(xmas() ? window.CHRISTMAS_SONGS || [] : []);
+/** "Use the pack" choice for a round that can take one of your packs. */
+function packSelect(r) {
+  const kind = C.packKind(r.type); if (!kind || kind === 'pictures') return '';
+  const mine = packs.packs.filter(p => p.kind === kind), K = C.PACK_KINDS[kind];
+  const missing = r.pack && !packById(r.pack);
+  if (!mine.length && !r.pack) return '';
+  const usual = kind === 'questions' ? 'Lobby’s questions' : `Built-in ${K.many}`;
+  return `<select class="pack" title="Where this round’s ${esc(K.many)} come from">
+    <option value="">${esc(usual)}</option>
+    ${mine.map(p => `<option value="${esc(p.id)}" ${p.id === r.pack ? 'selected' : ''}>${K.icon} ${esc(p.name)} (${C.usableItems(p).length})</option>`).join('')}
+    ${missing ? `<option value="${esc(r.pack)}" selected>${packs.ok ? '(a deleted pack)' : '(your pack: loading…)'}</option>` : ''}</select>`;
+}
+/** Decades that have songs (Christmas songs too when the Christmas theme is on), or the round's own song pack's. */
+function songDecades(r) {
+  const pk = r && r.pack && packById(r.pack);
+  const songs = pk ? C.usableItems(pk) : (window.MUSIC_SONGS || []).concat(xmas() ? window.CHRISTMAS_SONGS || [] : []);
   return [...new Set(songs.map(s => Math.floor(s[2] / 10) * 10))].sort((a, b) => a - b);
 }
 const decadesSummary = d => d.length ? (d.length > 3 ? `${d.length} decades` : C.decadesLabel(d)) : 'All decades';
 function decadesCell(r) {
-  const all = songDecades(), on = d => !r.decades.length || r.decades.includes(d);
-  return `<details class="decs"><summary>${esc(decadesSummary(r.decades))}</summary><div class="decbox">
+  const all = songDecades(r), on = d => !r.decades.length || r.decades.includes(d);
+  return `<details class="decs" data-key="decades"><summary>${esc(decadesSummary(r.decades))}</summary><div class="decbox">
     <label class="all"><input type="checkbox" class="decall" ${r.decades.length ? '' : 'checked'}> All decades</label>
     ${all.map(d => `<label><input type="checkbox" class="dec" value="${d}" ${on(d) ? 'checked' : ''}> ${d}s</label>`).join('')}</div></details>`;
 }
+/** Picture sets, with how many pictures each has (your own are counted once the folder has been read). */
+let ownPictures = null;
+C.listOwnPictures().then(l => { ownPictures = l; document.querySelectorAll('.setcount[data-set="mine"]').forEach(el => el.textContent = mineCount()); });
+const mineCount = () => ownPictures == null ? '…' : ownPictures.length ? `(${ownPictures.length})` : '(none yet: see pictures/README.md)';
+const setCount = k => k === 'mine' ? mineCount() : k.startsWith('pack:') ? `(${packById(k.slice(5)) ? C.usableItems(packById(k.slice(5))).length : 0})` : `(${((window.PICTURES || {})[k] || []).length})`;
+const packNames = () => Object.fromEntries(packs.packs.map(p => [p.id, p.name]));
+const setsSummary = sets => sets.length ? (sets.length > 2 ? `${sets.length} picture sets` : C.setsLabel(sets, packNames())) : 'All pictures';
+function setsCell(r) {
+  const on = k => r.sets.length ? r.sets.includes(k) : C.pictureSets(r, xmas()).includes(k);
+  // your picture packs are only used when ticked (they're not part of "All pictures")
+  const mine = packs.packs.filter(p => p.kind === 'pictures').map(p => ['pack:' + p.id, '🖼️ ' + p.name])
+    .concat(r.sets.filter(k => k.startsWith('pack:') && !packById(k.slice(5))).map(k => [k, packs.ok ? '(a deleted pack)' : '(your pack: loading…)']));
+  return `<details class="decs" data-key="sets"><summary>${esc(setsSummary(r.sets))}</summary><div class="decbox">
+    <label class="all"><input type="checkbox" class="decall" ${r.sets.length ? '' : 'checked'}> All pictures${xmas() ? '' : ' (not Christmas)'}</label>
+    ${Object.entries(C.PICTURE_SETS).map(([k, s]) => [k, s.label]).concat(mine).map(([k, label]) => `<label><input type="checkbox" class="dec" value="${esc(k)}" ${on(k) ? 'checked' : ''}> ${esc(label)}
+      <span class="setcount" data-set="${esc(k)}">${esc(setCount(k))}</span></label>`).join('')}</div></details>`;
+}
 function categoryCell(r) {
-  if (C.hasDecades(r.type)) return decadesCell(r);
-  if (!C.hasCategory(r.type)) return '<span class="nocat" title="This round brings its own questions">—</span>';
-  const groups = categoryGroups(), known = groups.some(([, l]) => l.includes(r.cat));
+  const two = (a, b) => a && b ? `<div class="cell2">${a}${b}</div>` : a || b;
+  if (C.hasDecades(r.type)) return two(packSelect(r), decadesCell(r));
+  if (C.hasSets(r.type)) return setsCell(r);
+  if (!C.hasCategory(r.type)) return packSelect(r) || '<span class="nocat" title="This round brings its own questions">—</span>';
+  return two(packSelect(r), catSelect(r));
+}
+function catSelect(r) {
+  const groups = categoryGroups(r), known = groups.some(([, l]) => l.includes(r.cat));
   const opt = c => `<option value="${esc(c)}" ${c === r.cat ? 'selected' : ''}>${esc(c)}</option>`;
   return `<select class="cat"><option value="">Any category</option>${r.cat && !known ? opt(r.cat) : ''}${
     groups.map(([g, l]) => `<optgroup label="${esc(g)}">${l.map(opt).join('')}</optgroup>`).join('')}</select>`;
@@ -217,17 +262,20 @@ function renderPlan() {
     const i = +tr.dataset.i;
     tr.querySelector('.type').onchange = e => { plan[i].type = e.target.value; savePlan(); plan = C.plan(); renderPlan(); };   // C.plan() drops a category or decades the new type can't use
     const cat = tr.querySelector('.cat'); if (cat) cat.onchange = e => { plan[i].cat = e.target.value; savePlan(); };
+    // a different pack has different categories and decades: start again with any
+    const pk = tr.querySelector('.pack'); if (pk) pk.onchange = e => { Object.assign(plan[i], { pack: e.target.value, cat: '', decades: [] }); savePlan(); renderPlan(); };
     const decs = tr.querySelector('details.decs');
     if (decs) {
-      const boxes = [...decs.querySelectorAll('.dec')], allBox = decs.querySelector('.decall');
+      const key = decs.dataset.key, boxes = [...decs.querySelectorAll('.dec')], allBox = decs.querySelector('.decall');
+      const isAll = picked => key === 'sets' ? picked.join() === C.pictureSets({ sets: [] }, xmas()).join() : picked.length === boxes.length;
       const update = () => {
-        const picked = boxes.filter(b => b.checked).map(b => +b.value);
-        plan[i].decades = picked.length === boxes.length ? [] : picked;
-        allBox.checked = !plan[i].decades.length;
-        decs.querySelector('summary').textContent = decadesSummary(plan[i].decades);
+        const picked = boxes.filter(b => b.checked).map(b => key === 'sets' ? b.value : +b.value);
+        plan[i][key] = isAll(picked) ? [] : picked;
+        allBox.checked = !plan[i][key].length;
+        decs.querySelector('summary').textContent = key === 'sets' ? setsSummary(plan[i].sets) : decadesSummary(plan[i].decades);
         savePlan();
       };
-      allBox.onchange = () => { boxes.forEach(b => b.checked = true); update(); };
+      allBox.onchange = () => { boxes.forEach(b => b.checked = key !== 'sets' || C.pictureSets({ sets: [] }, xmas()).includes(b.value)); update(); };
       boxes.forEach(b => b.onchange = () => { if (!boxes.some(x => x.checked)) b.checked = true; update(); });   // at least one decade
     }
     tr.querySelector('.count').oninput = e => { const n = Math.round(+e.target.value); if (n >= 1 && n <= 50) { plan[i].count = n; savePlan(); } };
@@ -250,7 +298,7 @@ function renderSummary() {
 }
 
 $('#addType').innerHTML = Object.keys(C.TYPES).map(t => `<option value="${t}">${esc(typeLabel(t))}</option>`).join('');
-$('#addBtn').onclick = () => { plan.push({ type: $('#addType').value, count: 5, name: '', cat: '', decades: [] }); savePlan(); renderPlan(); };
+$('#addBtn').onclick = () => { plan.push({ type: $('#addType').value, count: 5, name: '', cat: '', decades: [], sets: [], pack: '' }); savePlan(); renderPlan(); };
 // close an open decades list when clicking elsewhere
 document.addEventListener('click', e => document.querySelectorAll('details.decs[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
 for (const [k, p] of Object.entries(C.PRESETS)) {
@@ -315,7 +363,7 @@ $('#resetAll').onclick = () => {
 };
 
 // ---------------- Question history ----------------
-const HISTORY = [['sofa_used', 'question'], ['sofa_usedSongs', 'song'], ['sofa_usedBadly', 'film']];
+const HISTORY = [['sofa_used', 'question'], ['sofa_usedSongs', 'song'], ['sofa_usedBadly', 'film'], ['sofa_usedPictures', 'picture']];
 const historyCount = k => { try { return (JSON.parse(localStorage.getItem(k)) || []).length; } catch { return 0; } };
 function renderHistory() {
   const parts = HISTORY.map(([k, w]) => { const n = historyCount(k); return `${n} ${w}${n === 1 ? '' : 's'}`; });
@@ -323,7 +371,7 @@ function renderHistory() {
   $('#resetHistory').disabled = HISTORY.every(([k]) => !historyCount(k));
 }
 $('#resetHistory').onclick = () => {
-  if (!confirm('Forget every question, song and film already asked, so they can all come up again?')) return;
+  if (!confirm('Forget every question, song, film and picture already asked, so they can all come up again?')) return;
   HISTORY.forEach(([k]) => localStorage.removeItem(k)); renderHistory(); saved();
 };
 addEventListener('storage', e => { if (e.key == null || HISTORY.some(([k]) => k === e.key)) renderHistory(); });
@@ -336,7 +384,8 @@ addEventListener('storage', e => {
   applyTheme(); renderPlan(); renderTypes();
 });
 function applyTheme() { document.body.classList.toggle('xmas', xmas()); }
-applyTheme(); renderPlan(); renderTypes();
+applyTheme(); renderPlan(); renderTypes(); reloadPacks();
+addEventListener('storage', e => { if (e.key === 'sofa_packsChanged') reloadPacks(); });   // saved on the pack editor page
 
 // ---------------- Saved quizzes ----------------
 const quizInfo = q => {

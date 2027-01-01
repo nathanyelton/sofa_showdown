@@ -122,6 +122,26 @@
   .minfo { text-align: left; min-width: 0; }
   .mtitle { font-weight: 800; }
   .martist { font-size: .55em; color: var(--gold); }
+  /* picture rounds: the picture on the left, the question and answers on the right */
+  .prow { flex: 1; min-height: 0; display: flex; gap: 2vw; }
+  .pbox { flex: 1.35; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .pic { position: relative; border-radius: 18px; overflow: hidden; background: #000; animation: pop .4s;
+    box-shadow: 0 10px 40px rgba(0,0,0,.6), 0 0 0 3px var(--line); }
+  .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tiles { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-template-rows: repeat(var(--rows), 1fr); perspective: 900px; }
+  .tile { display: grid; place-items: center; font-size: clamp(1rem, 2.4vw, 2.4rem); font-weight: 800; color: rgba(255,255,255,.28);
+    background: linear-gradient(135deg, #6b3be0, #2c1180); border: 1px solid rgba(255,255,255,.2); transition: transform .55s, opacity .55s; }
+  .tile:nth-child(odd) { background: linear-gradient(135deg, #5a2cc9, #241070); }
+  .tile.open { transform: rotateY(90deg); opacity: 0; }
+  .pcap { position: absolute; left: 0; right: 0; bottom: 0; padding: .9em .5em .35em; text-align: center; font-weight: 800; color: var(--gold);
+    font-size: clamp(1.3rem, 2.8vw, 2.6rem); background: linear-gradient(transparent, rgba(0,0,0,.85) 45%); animation: pop .4s; }
+  .pcredit { position: absolute; top: .5em; right: .7em; font-size: clamp(.7rem, 1vw, .95rem); background: rgba(0,0,0,.55); padding: .1em .6em; border-radius: 99px; opacity: .8; }
+  .pside { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 1.6vh; }
+  .qtext.pask { min-height: 0; font-size: clamp(1.3rem, 2.6vw, 2.4rem); padding: 1.6vh 1.5vw; }
+  .pgame .answers { flex: none; }
+  .pgame .ans { flex: none; height: 10vh; font-size: clamp(1.1rem, 2.2vw, 2rem); }
+  .pgame .ans .key { width: 6vh; height: 6vh; }
+  .banner b { color: #fff; }
   .banner { text-align: center; font-size: clamp(1.1rem, 2.2vw, 1.9rem); min-height: 1.4em; color: var(--gold); }
   .banner .who { display: inline-flex; gap: .4em; align-items: center; background: rgba(0,0,0,.35); padding: .1em .8em; border-radius: 99px; border: 2px solid var(--pc); animation: pulse .6s infinite alternate; }
   .answers { display: flex; flex-direction: column; gap: 1.2vh; flex: 1; min-height: 0; }
@@ -341,6 +361,8 @@
   body.xmas .qtext { background: linear-gradient(180deg, rgba(178,22,44,.94), rgba(86,8,22,.96)); border: 3px solid #ffcc33; border-top: 7px solid #f4fbff;
     box-shadow: 0 0 0 7px #2a0610, 0 0 50px rgba(255,204,51,.22), inset 0 6px 8px -6px #fff, inset 0 -20px 40px rgba(0,0,0,.35); }
   body.xmas .ans { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 0 16px color-mix(in srgb, var(--c) 30%, transparent); }
+  body.xmas .tile { color: #ffe9a8; background: linear-gradient(135deg, #c8102e, #7a0a1c); border: 2px solid #ffcc33; text-shadow: 0 2px 0 rgba(0,0,0,.4); }
+  body.xmas .tile:nth-child(odd) { background: linear-gradient(135deg, #1f8a52, #0d4a2c); }
   body.xmas .pchip { background: linear-gradient(180deg, #1f6b45, #0f3d29 60%, #082318); }
   body.xmas .pchip.locked { background: linear-gradient(180deg, color-mix(in srgb, var(--pc) 55%, #0f3d29), #082318); }
   body.xmas .pchip::after { content: ""; position: absolute; left: 4px; right: 4px; top: -12px; height: 14px; pointer-events: none;
@@ -383,6 +405,7 @@
   <script src="christmas-questions.js"></script>
   <script src="music-songs.js"></script>
   <script src="described-badly.js"></script>
+  <script src="pictures.js"></script>
   <script src="config.js"></script>
   <script src="game.js"></script>
 </body>
